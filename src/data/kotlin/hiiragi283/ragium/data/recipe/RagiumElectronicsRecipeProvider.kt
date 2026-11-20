@@ -62,10 +62,12 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
 
     private fun printing() {
         // Memory Disc
-        VanillaRecipeBuilders.shaped {
-            hollow4()
-            define('A') { +holderSet(HTCommonTags.Items.PLASTICS) }
-            define('B') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICON) }
+        RagiumRecipeBuilders.assembling {
+            ingredient {
+                +holderSet(HTCommonTags.Items.PLASTICS)
+                count = 4
+            }
+            ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.industrial) }
             result { +RagiumItems.MEMORY_DISC }
         }.save(exporter)
 

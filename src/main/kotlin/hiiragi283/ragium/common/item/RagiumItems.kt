@@ -304,18 +304,6 @@ data object RagiumItems {
 
     // Electronics
     @JvmField
-    val QUARTZ_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("quartz_lens") { it.stacksTo(1) }
-
-    @JvmField
-    val DIAMOND_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("diamond_lens") { it.stacksTo(1).rarity(Rarity.UNCOMMON) }
-
-    @JvmField
-    val SHADOW_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("shadow_lens") { it.stacksTo(1).rarity(Rarity.RARE) }
-
-    @JvmField
-    val NETHER_STAR_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("nether_star_lens") { it.stacksTo(1).rarity(Rarity.EPIC) }
-
-    @JvmField
     val MEMORY_DISC: HTSimpleDeferredItem = REGISTER.registerItem("memory_disc", ::HTMemoryDiscItem)
 
     // Arcane

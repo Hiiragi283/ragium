@@ -2,16 +2,16 @@
   "type": "ragium:cutting",
   "ingredient": {
     "count": 1,
-    "items": "#ragium:quartz_blocks"
+    "items": "minecraft:tnt_minecart"
   },
   "results": [
     {
       "count": 1,
-      "id": "ragium:quartz_lens"
+      "id": "minecraft:tnt"
     },
     {
       "count": 1,
-      "id": "ragium:silica_dust"
+      "id": "minecraft:minecart"
     }
   ],
   "time": 200

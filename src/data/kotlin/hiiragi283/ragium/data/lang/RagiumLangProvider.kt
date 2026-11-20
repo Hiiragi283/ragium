@@ -65,10 +65,6 @@ interface RagiumLangProvider {
         translateTiered(provider, RagiumItems.CIRCUIT_BOARDS, HTLangName("Circuit Board", "回路基板"))
         translateTiered(provider, RagiumItems.CIRCUITS, HTLangName("Circuit", "回路"))
 
-        val lensPattern = HTLangPatternProvider("%s Lens", "%sのレンズ")
-        provider.add(RagiumItems.QUARTZ_LENS, lensPattern, RagiumMaterial.Gem.QUARTZ)
-        provider.add(RagiumItems.DIAMOND_LENS, lensPattern, RagiumMaterial.Gem.DIAMOND)
-
         val partsPattern = HTLangPatternProvider("Machine Parts (%s)", "機械部品 (%s)")
         for ((machineType: HTLangName, parts: HTHasTranslationKey) in RagiumItems.MACHINE_PARTS) {
             provider.add(parts, partsPattern, machineType)

@@ -2,16 +2,16 @@
   "type": "ragium:cutting",
   "ingredient": {
     "count": 1,
-    "items": "#c:storage_blocks/diamond"
+    "items": "minecraft:furnace_minecart"
   },
   "results": [
     {
       "count": 1,
-      "id": "ragium:diamond_lens"
+      "id": "minecraft:furnace"
     },
     {
-      "count": 3,
-      "id": "ragium:diamond_dust"
+      "count": 1,
+      "id": "minecraft:minecart"
     }
   ],
   "time": 200

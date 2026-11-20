@@ -3,6 +3,7 @@ package hiiragi283.ragium.data.recipe
 import hiiragi283.lib.color.HTColoredCollection
 import hiiragi283.lib.color.VanillaColoredCollections
 import hiiragi283.lib.data.HolderAcceptor
+import hiiragi283.lib.data.buildDataPatch
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
@@ -24,6 +25,7 @@ import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.component.DataComponents
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
@@ -33,6 +35,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient
 import java.util.concurrent.CompletableFuture
 
@@ -638,25 +641,52 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             result { +Items.LEATHER }
             recipeId suffix "_from_book"
         }.save(exporter)
-
-        // Lens
+        // XX with Minecraft -> XX + Minecart
+        setOf(
+            Items.CHEST_MINECART to Items.CHEST,
+            Items.FURNACE_MINECART to Items.FURNACE,
+            Items.HOPPER_MINECART to Items.HOPPER,
+            Items.TNT_MINECART to Items.TNT,
+        ).forEach { (input: Item, output: Item) ->
+            RagiumRecipeBuilders.cutting {
+                ingredient { items { +input } }
+                result { +output }
+                result { +Items.MINECART }
+                recipeId suffix "_from_minecart"
+            }.save(exporter)
+        }
+        // Leather Armor -> Leather
         RagiumRecipeBuilders.cutting {
-            ingredient { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
-            result { +RagiumItems.QUARTZ_LENS }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.SILICA) }
-        }.save(exporter)
-        RagiumRecipeBuilders.cutting {
-            ingredient { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Gem.DIAMOND) }
-            result { +RagiumItems.DIAMOND_LENS }
+            ingredient { +DataComponentIngredient.of(false, buildDataPatch { set(DataComponents.DAMAGE, 0) }, Items.LEATHER_HELMET) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.DIAMOND)
-                count = 3
+                +Items.LEATHER
+                count = 5
             }
+            recipeId suffix "_from_helmet"
         }.save(exporter)
-
         RagiumRecipeBuilders.cutting {
-            ingredient { +holderSet(Tags.Items.NETHER_STARS) }
-            result { +RagiumItems.NETHER_STAR_LENS }
+            ingredient { +DataComponentIngredient.of(false, buildDataPatch { set(DataComponents.DAMAGE, 0) }, Items.LEATHER_CHESTPLATE) }
+            result {
+                +Items.LEATHER
+                count = 8
+            }
+            recipeId suffix "_from_chestplate"
+        }.save(exporter)
+        RagiumRecipeBuilders.cutting {
+            ingredient { +DataComponentIngredient.of(false, buildDataPatch { set(DataComponents.DAMAGE, 0) }, Items.LEATHER_LEGGINGS) }
+            result {
+                +Items.LEATHER
+                count = 7
+            }
+            recipeId suffix "_from_leggings"
+        }.save(exporter)
+        RagiumRecipeBuilders.cutting {
+            ingredient { +DataComponentIngredient.of(false, buildDataPatch { set(DataComponents.DAMAGE, 0) }, Items.LEATHER_BOOTS) }
+            result {
+                +Items.LEATHER
+                count = 4
+            }
+            recipeId suffix "_from_boots"
         }.save(exporter)
     }
 

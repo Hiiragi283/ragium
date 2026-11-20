@@ -3,7 +3,7 @@
   "ingredients": {
     "fluid": {
       "amount": 250,
-      "fluids": "#c:steam"
+      "fluids": "#c:water"
     },
     "item": {
       "count": 1,
