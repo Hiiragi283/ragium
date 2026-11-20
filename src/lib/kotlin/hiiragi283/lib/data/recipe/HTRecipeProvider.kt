@@ -6,6 +6,8 @@ import hiiragi283.lib.collection.Nel
 import hiiragi283.lib.collection.nelOf
 import hiiragi283.lib.collection.toNel
 import hiiragi283.lib.data.ExporterDataProvider
+import hiiragi283.lib.data.HolderAcceptor
+import hiiragi283.lib.data.buildDataPatch
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.vanilla.HTSmithingRecipeBuilder
 import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
@@ -14,14 +16,18 @@ import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.tag.HTTagPrefix
 import hiiragi283.ragium.api.material.RagiumMaterial
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderSet
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
 import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -83,6 +89,18 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
             builderAction()
         }.save(exporter)
     }
+
+    /**
+     * @since 26.1.14
+     */
+    protected fun nonDamaged(items: HolderSet<Item>): Ingredient =
+        DataComponentIngredient.of(false, buildDataPatch { set(DataComponents.DAMAGE, 0) }, items)
+
+    /**
+     * @since 26.1.14
+     */
+    protected inline fun nonDamaged(builderAction: HolderAcceptor.ItemSetBuilder.() -> Unit): Ingredient =
+        nonDamaged(HolderAcceptor.buildItemSet(builderAction))
 
     //    Integration    //
 
