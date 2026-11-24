@@ -35,7 +35,6 @@ abstract class HTCatalysedItemToItemBlockEntity(type: BlockEntityType<*>, pos: B
         // inputs
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0),
             HTBackgroundType.INPUT,
@@ -43,7 +42,6 @@ abstract class HTCatalysedItemToItemBlockEntity(type: BlockEntityType<*>, pos: B
         widgetHolder.track(inputSlot)
         widgetHolder += HTItemWidget.Container(
             catalystSlot,
-            1,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(2),
             HTBackgroundType.NONE,
@@ -52,7 +50,6 @@ abstract class HTCatalysedItemToItemBlockEntity(type: BlockEntityType<*>, pos: B
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            2,
             HTSlotHelper.getSlotPosX(6),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,

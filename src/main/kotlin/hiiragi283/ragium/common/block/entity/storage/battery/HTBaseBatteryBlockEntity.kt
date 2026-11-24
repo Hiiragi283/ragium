@@ -51,7 +51,6 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         // inputs
         widgetHolder += HTItemWidget.Container(
             fillSlot,
-            0,
             HTSlotHelper.getSlotPosX(1),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.NONE,
@@ -59,7 +58,6 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         widgetHolder.track(fillSlot)
         widgetHolder += HTItemWidget.Container(
             drainSlot,
-            1,
             HTSlotHelper.getSlotPosX(7),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.NONE,

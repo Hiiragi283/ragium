@@ -51,7 +51,6 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
         // inputs
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0),
             HTBackgroundType.INPUT,
@@ -59,7 +58,6 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
         widgetHolder.track(inputSlot)
         widgetHolder += HTItemWidget.Container(
             typeSlot,
-            1,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(2),
             HTBackgroundType.NONE,
@@ -68,7 +66,6 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            2,
             HTSlotHelper.getSlotPosX(6),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,

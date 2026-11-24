@@ -52,7 +52,6 @@ class HTFreezerBlockEntity(pos: BlockPos, state: BlockState) :
         // catalyst
         widgetHolder += HTItemWidget.Container(
             catalystSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.NONE,
@@ -61,7 +60,6 @@ class HTFreezerBlockEntity(pos: BlockPos, state: BlockState) :
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            1,
             HTSlotHelper.getSlotPosX(6),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,

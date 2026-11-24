@@ -103,7 +103,6 @@ abstract class HTBoilerBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
             // inputs
             widgetHolder += HTItemWidget.Container(
                 fuelSlot,
-                0,
                 HTSlotHelper.getSlotPosX(2.5),
                 HTSlotHelper.getSlotPosY(0.5),
                 HTBackgroundType.INPUT,

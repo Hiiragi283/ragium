@@ -47,7 +47,6 @@ abstract class HTItemToItemAndFluidBlockEntity(type: BlockEntityType<*>, pos: Bl
         // inputs
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.INPUT,
@@ -56,7 +55,6 @@ abstract class HTItemToItemAndFluidBlockEntity(type: BlockEntityType<*>, pos: Bl
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            2,
             HTSlotHelper.getSlotPosX(5.5),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,

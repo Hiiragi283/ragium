@@ -47,7 +47,6 @@ class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
         // inputs
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.INPUT,
@@ -63,7 +62,6 @@ class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
         // catalyst
         widgetHolder += HTItemWidget.Container(
             catalystSlot,
-            1,
             HTSlotHelper.getSlotPosX(4),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.NONE,
@@ -71,7 +69,6 @@ class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            2,
             HTSlotHelper.getSlotPosX(5.5),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,

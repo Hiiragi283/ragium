@@ -36,7 +36,6 @@ abstract class HTItemToMultiItemBlockEntity(type: BlockEntityType<*>, pos: Block
         // input
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.INPUT,
@@ -46,7 +45,6 @@ abstract class HTItemToMultiItemBlockEntity(type: BlockEntityType<*>, pos: Block
         outputSlots.forEachIndexed { index: Int, slot: HTBasicItemSlot ->
             widgetHolder += HTItemWidget.Container(
                 slot,
-                1 + index,
                 HTSlotHelper.getSlotPosX(6 + index % 2),
                 HTSlotHelper.getSlotPosY(0.5 + index / 2),
                 HTBackgroundType.OUTPUT,

@@ -47,7 +47,6 @@ abstract class HTItemCombineBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         // inputs
         widgetHolder += HTItemWidget.Container(
             topInputSlot,
-            0,
             HTSlotHelper.getSlotPosX(1),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.INPUT,
@@ -55,7 +54,6 @@ abstract class HTItemCombineBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         widgetHolder.track(topInputSlot)
         widgetHolder += HTItemWidget.Container(
             bottomInputSlot,
-            1,
             HTSlotHelper.getSlotPosX(7),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.EXTRA_INPUT,
@@ -64,7 +62,6 @@ abstract class HTItemCombineBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            2,
             HTSlotHelper.getSlotPosX(4),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,

@@ -55,7 +55,6 @@ class HTUpgradeStationBlockEntity(worldPosition: BlockPos, blockState: BlockStat
         // Tool
         widgetHolder += HTItemWidget.Container(
             toolSlot,
-            0,
             HTSlotHelper.getSlotPosX(4),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.NONE,

@@ -57,7 +57,6 @@ abstract class HTFluidSeparatingBlockEntity(type: BlockEntityType<*>, pos: Block
         // outputs
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            0,
             HTSlotHelper.getSlotPosX(4),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,
