@@ -27,6 +27,7 @@ import hiiragi283.ragium.client.gui.widget.HTEnergySlotWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTFluidWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTItemWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTSolarWidgetRenderer
+import hiiragi283.ragium.client.gui.widget.HTSwitchWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTWidgetRendererManager
 import hiiragi283.ragium.client.renderer.HTTankBlockEntityRenderer
 import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
@@ -91,6 +92,7 @@ data object RagiumClient : HTClientMod() {
         event.register(RagiumWidgetTypes.FLUID.get(), ::HTFluidWidgetRenderer)
         event.register(RagiumWidgetTypes.ITEM.get(), ::HTItemWidgetRenderer)
         event.register(RagiumWidgetTypes.SOLAR.get(), ::HTSolarWidgetRenderer)
+        event.register(RagiumWidgetTypes.SWITCH.get(), ::HTSwitchWidgetRenderer)
         event.register(RagiumWidgetTypes.TEXTURE.get()) { gui: HTGuiAccess, widget: HTTextureWidget ->
             Renderable { graphics: GuiGraphicsExtractor, _, _, _ ->
                 val (x: Int, y: Int, width: Int, height: Int) = widget.bounds

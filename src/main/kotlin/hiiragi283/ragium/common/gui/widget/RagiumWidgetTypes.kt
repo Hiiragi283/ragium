@@ -39,5 +39,8 @@ data object RagiumWidgetTypes {
     val SOLAR: HTDeferredHolder<HTWidgetType<*>, HTWidgetType<HTSolarWidget>> = register("solar")
 
     @JvmField
+    val SWITCH: HTDeferredHolder<HTWidgetType<*>, HTWidgetType<HTSwitchWidget>> = register("switch")
+
+    @JvmField
     val TEXTURE: HTDeferredHolder<HTWidgetType<*>, HTWidgetType<HTTextureWidget>> = register("texture")
 }

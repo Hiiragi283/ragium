@@ -33,7 +33,7 @@ abstract class HTAbstractWidgetRenderer<WIDGET : HTWidget>(protected val gui: HT
         mouseY: Int,
         action: (context: Item.TooltipContext, flag: TooltipFlag) -> List<Text>,
     ) {
-        if (bounds.contains(mouseX, mouseY)) {
+        if (isHovered(bounds, mouseX, mouseY)) {
             graphics.setTooltipForNextFrame(
                 Minecraft.getInstance().font,
                 action(
@@ -45,4 +45,9 @@ abstract class HTAbstractWidgetRenderer<WIDGET : HTWidget>(protected val gui: HT
             )
         }
     }
+
+    /**
+     * @since 26.1.14
+     */
+    protected fun isHovered(bounds: HTBounds, mouseX: Int, mouseY: Int): Boolean = bounds.contains(mouseX, mouseY)
 }
