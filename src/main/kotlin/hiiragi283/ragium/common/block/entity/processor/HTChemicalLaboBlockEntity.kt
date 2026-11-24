@@ -19,7 +19,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.state.BlockState
 
 class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
-    HTProcessorBlockEntity.Energized(RagiumBlockEntityTypes.CHEMICAL_LABO.get(), pos, state) {
+    HTProcessorBlockEntity(RagiumBlockEntityTypes.CHEMICAL_LABO.get(), pos, state) {
 
     private lateinit var inputTank: HTVariableFluidTank
     private lateinit var outputTank: HTVariableFluidTank

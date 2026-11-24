@@ -26,6 +26,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction
 abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
     HTBaseMachineBlockEntity(type, pos, state),
     HTRecipeLookupHandler {
+    // Progression
     protected var progress: Int = 0
     protected var maxProgress: Int = 0
 
@@ -62,39 +63,36 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
         input.getInt(HTConstants.PROGRESS).ifPresent(::progress::set)
     }
 
-    //    Energized    //
+    // Energy
+    protected lateinit var storage: HTVariableEnergyStorage
+        private set
 
-    abstract class Energized(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : HTProcessorBlockEntity(type, pos, state) {
-        protected lateinit var storage: HTVariableEnergyStorage
-            private set
-
-        final override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {
-            storage = builder.addStorage(
-                HTSlotInfo.INPUT,
-                HTVariableEnergyStorage.input({ HTMachineUpgradeHelper.modifyCapacity(components(), getConfig().capacity) }, listener),
-            )
-        }
-
-        protected abstract fun getConfig(): HTEnergyConfig
-
-        fun addEnergySlot(widgetHolder: HTWidgetHolder, x: Int, y: Int) {
-            widgetHolder += HTEnergySlotWidget(storage, x, y)
-            widgetHolder.track(storage)
-        }
-
-        protected val baseEnergyPerTick: Int
-            get() = getConfig().rate.asInt
-        protected val currentEnergyPerTick: Int
-            get() = HTMachineUpgradeHelper.modifySpeed(components(), this.baseEnergyPerTick)
-
-        protected fun getRecipeProgress(): Int = useTransaction { transaction: Transaction ->
-            val extracted: Int = storage.extract(currentEnergyPerTick, transaction, HTTransferAccess.INTERNAL)
-            if (extracted > 0) {
-                transaction.commit()
-            }
-            extracted
-        }
-
-        protected open fun getMaxRecipeProgress(time: Int): Int = HTMachineUpgradeHelper.modifyEnergy(components(), time * this.baseEnergyPerTick)
+    final override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {
+        storage = builder.addStorage(
+            HTSlotInfo.INPUT,
+            HTVariableEnergyStorage.input({ HTMachineUpgradeHelper.modifyCapacity(components(), getConfig().capacity) }, listener),
+        )
     }
+
+    protected abstract fun getConfig(): HTEnergyConfig
+
+    fun addEnergySlot(widgetHolder: HTWidgetHolder, x: Int, y: Int) {
+        widgetHolder += HTEnergySlotWidget(storage, x, y)
+        widgetHolder.track(storage)
+    }
+
+    protected val baseEnergyPerTick: Int
+        get() = getConfig().rate.asInt
+    protected val currentEnergyPerTick: Int
+        get() = HTMachineUpgradeHelper.modifySpeed(components(), this.baseEnergyPerTick)
+
+    protected fun getRecipeProgress(): Int = useTransaction { transaction: Transaction ->
+        val extracted: Int = storage.extract(currentEnergyPerTick, transaction, HTTransferAccess.INTERNAL)
+        if (extracted > 0) {
+            transaction.commit()
+        }
+        extracted
+    }
+
+    protected open fun getMaxRecipeProgress(time: Int): Int = HTMachineUpgradeHelper.modifyEnergy(components(), time * this.baseEnergyPerTick)
 }

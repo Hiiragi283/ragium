@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.transfer.transaction.Transaction
 
-class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockEntity.Energized(RagiumBlockEntityTypes.SCANNER.get(), pos, state) {
+class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockEntity(RagiumBlockEntityTypes.SCANNER.get(), pos, state) {
     override fun getConfig(): HTEnergyConfig = RagiumConfig.SERVER.processor.scanner
 
     private lateinit var targetSlot: HTBasicItemSlot
