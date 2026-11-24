@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 125,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "#c:glass_blocks/cheap"
+      "items": "minecraft:cobblestone"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:quartz"
+    "id": "minecraft:infested_cobblestone"
   },
   "time": 200
 }

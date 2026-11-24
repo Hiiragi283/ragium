@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 500,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "minecraft:amethyst_block"
+      "items": "minecraft:skeleton_skull"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:budding_amethyst"
+    "id": "minecraft:wither_skeleton_skull"
   },
   "time": 200
 }

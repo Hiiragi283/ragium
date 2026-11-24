@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 1000,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "ragium:wither_star"
+      "items": "ragium:elder_heart"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:nether_star"
+    "id": "minecraft:heart_of_the_sea"
   },
   "time": 200
 }

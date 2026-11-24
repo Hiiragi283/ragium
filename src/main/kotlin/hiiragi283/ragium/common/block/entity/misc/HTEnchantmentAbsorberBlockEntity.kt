@@ -28,7 +28,7 @@ class HTEnchantmentAbsorberBlockEntity(pos: BlockPos, state: BlockState) :
     HTBlockEntityWithMenu {
     companion object {
         @JvmStatic
-        private val resource: FluidResource by lazy { RagiumFluids.ENCHANTED_EXPERIENCE.asResourceOrEmpty() }
+        private val resource: FluidResource by lazy { RagiumFluids.ELDRITCH_FLUX.asResourceOrEmpty() }
     }
     override fun onUpdateServer(level: ServerLevel, pos: BlockPos, state: BlockState): Boolean {
         if (this.ticks % 20 == 0) {

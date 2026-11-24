@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 1000,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "minecraft:player_head"
+      "items": "ragium:wither_star"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:dragon_head"
+    "id": "minecraft:nether_star"
   },
   "time": 200
 }

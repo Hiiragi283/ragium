@@ -99,7 +99,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add("death.attack.chemicalBurn.player", $$"%1$s was injured chemical burn while fighting %2$s")
         // Fluid
         addFluid(RagiumFluids.EXPERIENCE, "Experience")
-        addFluid(RagiumFluids.ENCHANTED_EXPERIENCE, "Enchanted Experience")
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "Invalid Potion")
         add(RagiumFluids.POTION.bucketHolder, $$"%1$s Bucket")
         addFluid(RagiumFluids.HONEY, "Honey")
@@ -149,6 +148,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.HYDROCHLORIC_ACID, "Hydrochloric Acid")
         // Ca
         addFluid(RagiumFluids.LIMEWATER, "Limewater")
+        // Arcane
+        addFluid(RagiumFluids.ELDRITCH_FLUX, "Eldritch Flux")
 
         // Item
         add(RagiumItems.BAMBOO_CHARCOAL, "Bamboo Charcoal")

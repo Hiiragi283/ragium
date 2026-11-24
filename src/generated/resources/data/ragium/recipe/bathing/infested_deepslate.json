@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 125,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "minecraft:snowball"
+      "items": "minecraft:deepslate"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:wind_charge"
+    "id": "minecraft:infested_deepslate"
   },
   "time": 200
 }

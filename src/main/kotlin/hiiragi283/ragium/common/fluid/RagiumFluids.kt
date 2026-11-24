@@ -40,6 +40,7 @@ data object RagiumFluids {
         REGISTER.addAlias("synthetic_resin", "glue")
         REGISTER.addAlias("chlorine", "hydrogen_chloride")
         REGISTER.addAlias(RagiumAPI.id("salt_water"), vanillaId("water"))
+        REGISTER.addAlias("enchanted_experience", "eldritch_flux")
 
         REGISTER.register(eventBus)
     }
@@ -69,9 +70,6 @@ data object RagiumFluids {
 
     @JvmField
     val EXPERIENCE: HTFluidContent.Flowing = REGISTER.registerFlowing("experience") { properties = liquid() }
-
-    @JvmField
-    val ENCHANTED_EXPERIENCE: HTFluidContent.Flowing = REGISTER.registerFlowing("enchanted_experience") { properties = liquid() }
 
     @JvmField
     val POTION: HTFluidContent.Virtual = REGISTER.registerVirtual(HTConstants.POTION) {
@@ -256,4 +254,9 @@ data object RagiumFluids {
     // Ca
     @JvmField
     val LIMEWATER: HTFluidContent.Flowing = REGISTER.registerFlowing("limewater") { properties = liquid() }
+
+    //    Arcane    //
+
+    @JvmField
+    val ELDRITCH_FLUX: HTFluidContent.Flowing = REGISTER.registerFlowing("eldritch_flux") { properties = liquid() }
 }

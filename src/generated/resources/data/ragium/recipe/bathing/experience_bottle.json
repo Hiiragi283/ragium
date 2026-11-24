@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 250,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "#c:flowers/small"
+      "items": "#c:drinks/honey"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:chorus_flower"
+    "id": "minecraft:experience_bottle"
   },
   "time": 200
 }

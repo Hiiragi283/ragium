@@ -95,7 +95,6 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add("death.attack.chemicalBurn.player", $$"%1$sは%2$sと戦いながら化学火傷を負った")
         // Fluid
         addFluid(RagiumFluids.EXPERIENCE, "経験値")
-        addFluid(RagiumFluids.ENCHANTED_EXPERIENCE, "エンチャントされた経験値")
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "無効なポーション")
         add(RagiumFluids.POTION.bucketHolder, $$"%1$s入りバケツ")
         addFluid(RagiumFluids.HONEY, "ハチミツ")
@@ -145,6 +144,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.HYDROCHLORIC_ACID, "塩酸")
         // Ca
         addFluid(RagiumFluids.LIMEWATER, "石灰水")
+        // Arcane
+        addFluid(RagiumFluids.ELDRITCH_FLUX, "異質な流動体")
 
         // Item
         add(RagiumItems.BAMBOO_CHARCOAL, "竹炭")

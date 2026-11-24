@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 125,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "minecraft:stone"
+      "items": "#c:glass_blocks/cheap"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:infested_stone"
+    "id": "minecraft:quartz"
   },
   "time": 200
 }

@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:saddle"
+  },
+  "results": [
+    {
+      "count": 3,
+      "id": "minecraft:leather"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:iron_nugget"
+    }
+  ],
+  "time": 200
+}

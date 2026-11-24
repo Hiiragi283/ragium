@@ -117,10 +117,6 @@ data object RagiumClient : HTClientMod() {
             transparent()
             colorTint(Color(0x99ff00))
         }
-        register.register(RagiumFluids.ENCHANTED_EXPERIENCE) {
-            transparent()
-            colorTint(Color(0xcc00ff))
-        }
         for (color: DyeColor in DyeColor.entries) {
             register.register(RagiumFluids.DYES[color]) {
                 dull()
@@ -279,6 +275,12 @@ data object RagiumClient : HTClientMod() {
         register.register(RagiumFluids.LIMEWATER) {
             dull()
             colorTint(Color(0x006699))
+        }
+
+        // Arcane
+        register.register(RagiumFluids.ELDRITCH_FLUX) {
+            molten()
+            colorTint(Color(0x6633cc))
         }
     }
 

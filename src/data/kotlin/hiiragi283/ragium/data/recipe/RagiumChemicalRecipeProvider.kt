@@ -19,6 +19,7 @@ import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.level.material.Fluid
@@ -107,6 +108,8 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
     }
 
     private fun bathing() {
+        transforming()
+
         // Wood Pulp + Glue -> Particle Board
         RagiumRecipeBuilders.bathing {
             itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.WOOD) }
@@ -143,6 +146,130 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 amount = 250
             }
             result { +Items.POISONOUS_POTATO }
+        }.save(exporter)
+    }
+
+    private fun transforming() {
+        val eldritchFlux: HolderSet<Fluid> = holderSet(RagiumFluids.ELDRITCH_FLUX)
+        // Stone -> Infested Stone
+        setOf(
+            Items.STONE to Items.INFESTED_STONE,
+            Items.COBBLESTONE to Items.INFESTED_COBBLESTONE,
+            Items.STONE_BRICKS to Items.INFESTED_STONE_BRICKS,
+            Items.MOSSY_STONE_BRICKS to Items.INFESTED_MOSSY_STONE_BRICKS,
+            Items.CRACKED_STONE_BRICKS to Items.INFESTED_CRACKED_STONE_BRICKS,
+            Items.CHISELED_STONE_BRICKS to Items.INFESTED_CHISELED_STONE_BRICKS,
+            Items.DEEPSLATE to Items.INFESTED_DEEPSLATE,
+        ).forEach { (base: Item, infested: Item) ->
+            RagiumRecipeBuilders.bathing {
+                itemIngredient { items { +base } }
+                fluidIngredient {
+                    +eldritchFlux
+                    amount /= 8
+                }
+                result { +infested }
+            }.save(exporter)
+        }
+        // Glass -> Quartz
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(Tags.Items.GLASS_BLOCKS_CHEAP) }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 8
+            }
+            result { +Items.QUARTZ }
+        }.save(exporter)
+        // Snowball -> Wind Charge
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.SNOWBALL } }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 8
+            }
+            result { +Items.WIND_CHARGE }
+        }.save(exporter)
+
+        // Small Flower -> Chorus Flower
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(Tags.Items.FLOWERS_SMALL) }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 4
+            }
+            result { +Items.CHORUS_FLOWER }
+        }.save(exporter)
+        // Shroomlight -> Glowstone Dust
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.SHROOMLIGHT } }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 4
+            }
+            result { +Items.GLOWSTONE }
+        }.save(exporter)
+        // Honey Bottle -> Exp Bottle
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(Tags.Items.DRINKS_HONEY) }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 4
+            }
+            result { +Items.EXPERIENCE_BOTTLE }
+        }.save(exporter)
+        // TODO: Ender Pearl
+
+        // Amethyst Block -> Budding Amethyst
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.AMETHYST_BLOCK } }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 2
+            }
+            result { +Items.BUDDING_AMETHYST }
+        }.save(exporter)
+        // Obsidian -> Crying Obsidian
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(Tags.Items.OBSIDIANS_NORMAL) }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 2
+            }
+            result { +Items.CRYING_OBSIDIAN }
+        }.save(exporter)
+        // Skull -> Wither Skull
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.SKELETON_SKULL } }
+            fluidIngredient {
+                +eldritchFlux
+                amount /= 2
+            }
+            result { +Items.WITHER_SKELETON_SKULL }
+        }.save(exporter)
+
+        // Player Head -> Dragon Head
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.PLAYER_HEAD } }
+            fluidIngredient { +eldritchFlux }
+            result { +Items.DRAGON_HEAD }
+        }.save(exporter)
+        // Diamond Block -> Netherite Smithing Template
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Gem.DIAMOND) }
+            fluidIngredient { +eldritchFlux }
+            result { +Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE }
+        }.save(exporter)
+        // Elder Heart -> Heart of the Sea
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +RagiumItems.ELDER_HEART } }
+            fluidIngredient { +eldritchFlux }
+            result { +Items.HEART_OF_THE_SEA }
+        }.save(exporter)
+        // TODO: Heavy Core
+        // Wither Star -> Nether Star
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +RagiumItems.WITHER_STAR } }
+            fluidIngredient { +eldritchFlux }
+            result { +Items.NETHER_STAR }
         }.save(exporter)
     }
 

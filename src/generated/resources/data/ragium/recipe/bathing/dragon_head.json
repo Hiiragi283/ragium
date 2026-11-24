@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 1000,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "ragium:elder_heart"
+      "items": "minecraft:player_head"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:heart_of_the_sea"
+    "id": "minecraft:dragon_head"
   },
   "time": 200
 }

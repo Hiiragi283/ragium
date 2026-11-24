@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 500,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "#c:obsidians/normal"
+      "items": "minecraft:amethyst_block"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:crying_obsidian"
+    "id": "minecraft:budding_amethyst"
   },
   "time": 200
 }

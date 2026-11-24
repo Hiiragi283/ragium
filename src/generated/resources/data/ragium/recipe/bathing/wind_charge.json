@@ -1,18 +1,18 @@
 {
-  "type": "ragium:transforming",
+  "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
       "amount": 125,
-      "fluids": "#c:enchanted_experience"
+      "fluids": "#c:eldritch_flux"
     },
     "item": {
       "count": 1,
-      "items": "minecraft:cobblestone"
+      "items": "minecraft:snowball"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:infested_cobblestone"
+    "id": "minecraft:wind_charge"
   },
   "time": 200
 }
