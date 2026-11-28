@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ragium:item/advanced_upgrade"
+    "model": "ragium:item/upgrade/basic"
   }
 }

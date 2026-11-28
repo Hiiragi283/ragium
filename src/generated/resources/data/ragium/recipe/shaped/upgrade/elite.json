@@ -5,7 +5,7 @@
     "A": "#c:gems/diamond",
     "B": "#c:glass_blocks/quartz",
     "C": "#c:gears/gold",
-    "D": "ragium:advanced_upgrade"
+    "D": "ragium:upgrade/advanced"
   },
   "pattern": [
     "ABA",
@@ -13,6 +13,6 @@
     "ABA"
   ],
   "result": {
-    "id": "ragium:elite_upgrade"
+    "id": "ragium:upgrade/elite"
   }
 }

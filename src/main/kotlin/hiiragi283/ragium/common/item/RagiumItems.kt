@@ -77,6 +77,10 @@ data object RagiumItems {
                 REGISTER.addAlias(oldName, newName)
             }
         }
+        REGISTER.addAlias("basic_upgrade", "upgrade/basic")
+        REGISTER.addAlias("advanced_upgrade", "upgrade/advanced")
+        REGISTER.addAlias("elite_upgrade", "upgrade/elite")
+        REGISTER.addAlias("ultimate_upgrade", "upgrade/ultimate")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -352,22 +356,22 @@ data object RagiumItems {
     //    Upgrades    //
 
     @JvmField
-    val BASIC_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("basic_upgrade") {
+    val BASIC_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/basic") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 25, efficiency = 25, capacity = 25))
     }
 
     @JvmField
-    val ADVANCED_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("advanced_upgrade") {
+    val ADVANCED_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/advanced") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 50, efficiency = 50, capacity = 50))
     }
 
     @JvmField
-    val ELITE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("elite_upgrade") {
+    val ELITE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/elite") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 75, efficiency = 75, capacity = 75))
     }
 
     @JvmField
-    val ULTIMATE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ultimate_upgrade") {
+    val ULTIMATE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/ultimate") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 100, efficiency = 100, capacity = 100))
     }
 

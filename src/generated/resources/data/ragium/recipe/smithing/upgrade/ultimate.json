@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smithing_transform",
   "addition": "#c:ingots/netherite",
-  "base": "ragium:elite_upgrade",
+  "base": "ragium:upgrade/elite",
   "result": {
-    "id": "ragium:ultimate_upgrade"
+    "id": "ragium:upgrade/ultimate"
   },
   "template": "minecraft:netherite_upgrade_smithing_template"
 }
