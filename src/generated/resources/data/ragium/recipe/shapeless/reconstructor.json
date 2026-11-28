@@ -3,7 +3,10 @@
   "category": "misc",
   "ingredients": [
     "ragium:machine_casing/industrial",
-    "minecraft:brewing_stand",
+    [
+      "minecraft:beacon",
+      "minecraft:conduit"
+    ],
     "ragium:machine_parts/electronics"
   ],
   "result": {

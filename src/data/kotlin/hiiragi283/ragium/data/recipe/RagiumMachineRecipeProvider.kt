@@ -284,24 +284,22 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { items { +MachineParts.RESOURCE } }
             result { +RagiumBlocks.BREWERY }
         }.save(exporter)
-        VanillaRecipeBuilders.shaped {
-            crossLayered()
-            define('A') { items { +Items.FLOWER_POT } }
-            define('B') { items { +MachineParts.RESOURCE } }
-            define('C') { +holderSet(Tags.Items.STORAGE_BLOCKS_BONE_MEAL) }
-            define('D') { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +RagiumBlocks.MACHINE_CASINGS.basic } }
+            ingredient { items { +Items.FLOWER_POT } }
+            ingredient { items { +MachineParts.RESOURCE } }
             result { +RagiumBlocks.PLANTER }
         }.save(exporter)
         // Electronics
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
-            ingredient { items { +RagiumItems.MEMORY_DISC } }
+            ingredient { items { +Items.SPYGLASS } }
             ingredient { items { +MachineParts.ELECTRONICS } }
             result { +RagiumBlocks.SCANNER }
         }.save(exporter)
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
-            ingredient { items { +Items.SPYGLASS } }
+            ingredient { items { +RagiumItems.MEMORY_DISC } }
             ingredient { items { +MachineParts.ELECTRONICS } }
             result { +RagiumBlocks.PRINTER }
         }.save(exporter)
@@ -316,7 +314,12 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
 
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +RagiumBlocks.MACHINE_CASINGS.industrial } }
-            ingredient { items { +Items.BREWING_STAND } }
+            ingredient {
+                items {
+                    +Items.BEACON
+                    +Items.CONDUIT
+                }
+            }
             ingredient { items { +MachineParts.ELECTRONICS } }
             result { +RagiumBlocks.RECONSTRUCTOR }
         }.save(exporter)

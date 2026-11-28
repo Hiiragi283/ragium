@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "ragium:machine_casing/advanced",
-    "minecraft:spyglass",
+    "ragium:memory_disc",
     "ragium:machine_parts/electronics"
   ],
   "result": {

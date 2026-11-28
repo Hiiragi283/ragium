@@ -11,7 +11,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.level.block.state.BlockState
 
-class HTElectrolyzerBlockEntity(pos: BlockPos, state: BlockState) : HTFluidSeparatingBlockEntity(RagiumBlockEntityTypes.REFINERY.get(), pos, state) {
+class HTElectrolyzerBlockEntity(pos: BlockPos, state: BlockState) :
+    HTFluidSeparatingBlockEntity(RagiumBlockEntityTypes.ELECTROLYZER.get(), pos, state) {
     override fun getLookup(): HTRecipeLookup<HTFluidSeparatingRecipe> = RagiumRecipeLookups.ELECTROLYZING
 
     override fun onComplete() {
