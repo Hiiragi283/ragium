@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:heart_of_the_sea",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:storage_blocks/bone_meal"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:nautilus_shell"
+  },
+  "time": 200
+}

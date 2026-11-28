@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:dragon_egg",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:experience_bottle"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:dragon_breath"
+  },
+  "time": 200
+}

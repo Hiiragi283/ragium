@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:heart_of_the_sea",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:flint"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:prismarine_shard"
+  },
+  "time": 200
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:creaking_heart",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:moss_carpet"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:pale_moss_carpet"
+  },
+  "time": 200
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:wither_star",
+  "ingredient": {
+    "count": 1,
+    "items": "#minecraft:flowers"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:wither_rose"
+  },
+  "time": 200
+}

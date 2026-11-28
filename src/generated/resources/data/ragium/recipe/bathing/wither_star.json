@@ -7,12 +7,12 @@
     },
     "item": {
       "count": 1,
-      "items": "ragium:wither_star"
+      "items": "ragium:wither_doll"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:nether_star"
+    "id": "ragium:wither_star"
   },
   "time": 200
 }

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:netherite_upgrade_smithing_template",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:dripstone_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:basalt"
+  },
+  "time": 200
+}

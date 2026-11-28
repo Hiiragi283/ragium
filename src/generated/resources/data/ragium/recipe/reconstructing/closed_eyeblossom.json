@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:creaking_heart",
+  "ingredient": {
+    "count": 1,
+    "items": "#minecraft:flowers"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:closed_eyeblossom"
+  },
+  "time": 200
+}

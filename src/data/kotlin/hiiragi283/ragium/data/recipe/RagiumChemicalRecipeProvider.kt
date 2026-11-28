@@ -189,15 +189,6 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             result { +Items.WIND_CHARGE }
         }.save(exporter)
 
-        // Small Flower -> Chorus Flower
-        RagiumRecipeBuilders.bathing {
-            itemIngredient { +holderSet(Tags.Items.FLOWERS_SMALL) }
-            fluidIngredient {
-                +eldritchFlux
-                amount /= 4
-            }
-            result { +Items.CHORUS_FLOWER }
-        }.save(exporter)
         // Shroomlight -> Glowstone Dust
         RagiumRecipeBuilders.bathing {
             itemIngredient { items { +Items.SHROOMLIGHT } }
@@ -236,14 +227,14 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             }
             result { +Items.CRYING_OBSIDIAN }
         }.save(exporter)
-        // Skull -> Wither Skull
+        // Trial Key -> Ominous Trial Key
         RagiumRecipeBuilders.bathing {
-            itemIngredient { items { +Items.SKELETON_SKULL } }
+            itemIngredient { items { +Items.TRIAL_KEY } }
             fluidIngredient {
                 +eldritchFlux
                 amount /= 2
             }
-            result { +Items.WITHER_SKELETON_SKULL }
+            result { +Items.OMINOUS_TRIAL_KEY }
         }.save(exporter)
 
         // Player Head -> Dragon Head
@@ -258,18 +249,12 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             fluidIngredient { +eldritchFlux }
             result { +Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE }
         }.save(exporter)
-        // Elder Heart -> Heart of the Sea
-        RagiumRecipeBuilders.bathing {
-            itemIngredient { items { +RagiumItems.ELDER_HEART } }
-            fluidIngredient { +eldritchFlux }
-            result { +Items.HEART_OF_THE_SEA }
-        }.save(exporter)
         // TODO: Heavy Core
-        // Wither Star -> Nether Star
+        // Wither Doll -> Wither Star
         RagiumRecipeBuilders.bathing {
-            itemIngredient { items { +RagiumItems.WITHER_STAR } }
+            itemIngredient { items { +RagiumItems.WITHER_DOLL } }
             fluidIngredient { +eldritchFlux }
-            result { +Items.NETHER_STAR }
+            result { +RagiumItems.WITHER_STAR }
         }.save(exporter)
     }
 

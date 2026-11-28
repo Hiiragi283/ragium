@@ -7,12 +7,12 @@
     },
     "item": {
       "count": 1,
-      "items": "minecraft:skeleton_skull"
+      "items": "minecraft:trial_key"
     }
   },
   "result": {
     "count": 1,
-    "id": "minecraft:wither_skeleton_skull"
+    "id": "minecraft:ominous_trial_key"
   },
   "time": 200
 }

@@ -33,7 +33,6 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
-import net.neoforged.neoforge.common.crafting.DifferenceIngredient
 import java.util.concurrent.CompletableFuture
 
 class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -724,12 +723,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         }
 
         RagiumRecipeBuilders.crushing {
-            ingredient {
-                +DifferenceIngredient.of(
-                    Ingredient.of(holderSet(ItemTags.BOATS)),
-                    Ingredient.of(holderSet(ItemTags.CHEST_BOATS)),
-                )
-            }
+            ingredient { +(holderSet(ItemTags.BOATS) and notHolderSet(ItemTags.CHEST_BOATS)) }
             result {
                 +woodPulp
                 count = 5

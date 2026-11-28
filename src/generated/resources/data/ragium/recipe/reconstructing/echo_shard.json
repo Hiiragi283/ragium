@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:sculk_catalyst",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:gems/amethyst"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:echo_shard"
+  },
+  "time": 200
+}

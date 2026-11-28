@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:creaking_heart",
+  "ingredient": {
+    "count": 1,
+    "items": "#minecraft:saplings"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:pale_oak_sapling"
+  },
+  "time": 200
+}

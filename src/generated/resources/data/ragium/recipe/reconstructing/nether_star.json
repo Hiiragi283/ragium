@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "minecraft:netherite_upgrade_smithing_template",
+  "ingredient": {
+    "count": 1,
+    "items": "ragium:wither_star"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:nether_star"
+  },
+  "time": 200
+}

@@ -14,9 +14,7 @@ import hiiragi283.lib.integration.jei.ingredient.HTIngredientTypes
 import hiiragi283.lib.item.HTPotionBasedItem
 import hiiragi283.lib.item.alchemy.HTPotionHelper
 import hiiragi283.lib.recipe.RecipeKey
-import hiiragi283.lib.recipe.base.HTCatalysedItemToRecipe
 import hiiragi283.lib.recipe.display.HTDisplayableContent
-import hiiragi283.lib.recipe.display.HTMemoryDiscSlotDisplay
 import hiiragi283.lib.recipe.display.displayOrEmpty
 import hiiragi283.lib.recipe.viewer.HTCatalysedSingleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTDoubleToSingleViewerRecipe
@@ -37,7 +35,6 @@ import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.client.gui.screen.HTWidgetContainerScreen
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
-import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.integration.jei.advanced.HTFluidBucketRecipePlugin
 import hiiragi283.ragium.integration.jei.advanced.HTPotionFluidRecipePlugin
 import hiiragi283.ragium.integration.jei.category.RTFluidReactingRecipeCategory
@@ -62,7 +59,6 @@ import net.minecraft.core.Holder
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Item
-import net.minecraft.world.item.crafting.display.SlotDisplay
 import net.neoforged.neoforge.fluids.FluidStack
 
 @JeiPlugin
@@ -328,6 +324,23 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
             HTCatalysedSingleToSingleViewerRecipe(
                 key.identifier(),
                 recipe.ingredient.display(),
+                recipe.catalyst.display(),
+                recipe.catalyst.display(),
+                recipe.progressData,
+            )
+        }
+        registration.addRecipes(
+            RagiumJeiRecipeTypes.RECONSTRUCTING,
+            RagiumRecipeLookups.RECONSTRUCTING,
+            HTViewerRecipeHelper::catalysedSingleToSingle,
+        )
+        /*registration.addRecipes(
+            RagiumJeiRecipeTypes.PRINTING,
+            RagiumRecipeLookups.PRINTING,
+        ) { (key: RecipeKey, recipe: RTPrintingRecipe) ->
+            HTCatalysedSingleToSingleViewerRecipe(
+                key.identifier(),
+                recipe.ingredient.display(),
                 HTMemoryDiscSlotDisplay(SlotDisplay.ItemSlotDisplay(RagiumItems.MEMORY_DISC), recipe.catalyst.display()),
                 recipe.catalyst.display(),
                 recipe.progressData,
@@ -344,7 +357,7 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 recipe.result.display(),
                 recipe.progressData,
             )
-        }
+        }*/
         // Arcane
         registration.addRecipes(
             RagiumJeiRecipeTypes.ENCHANTING,
