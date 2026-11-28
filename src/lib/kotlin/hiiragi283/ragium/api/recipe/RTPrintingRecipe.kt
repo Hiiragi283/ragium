@@ -6,11 +6,11 @@ import hiiragi283.lib.recipe.HTSerializableRecipe
 import hiiragi283.lib.recipe.base.HTCatalysedItemToItemRecipe
 import hiiragi283.lib.recipe.base.HTProgressData
 import hiiragi283.lib.recipe.base.HTProgressRecipe
+import hiiragi283.lib.recipe.ingredient.HTIngredientHelper
 import hiiragi283.lib.recipe.ingredient.HTItemCatalyst
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
 import hiiragi283.lib.recipe.input.HTItemWithCatalystRecipeInput
 import hiiragi283.lib.serialization.codec.HTCodecs
-import hiiragi283.ragium.api.data.HTMemoryDiscDataHelper
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.world.item.ItemInstance
@@ -50,11 +50,9 @@ data class RTPrintingRecipe(val ingredient: HTItemIngredient, val catalyst: HTIt
 
     override fun getProgressData(first: ItemInstance, second: ItemInstance): HTProgressData = progressData
 
-    override fun test(input: ItemInstance, catalyst: ItemInstance): Boolean =
-        ingredient.test(input) && HTMemoryDiscDataHelper.getData(catalyst)?.let(this.catalyst::testOnlyType) ?: false
+    override fun test(input: ItemInstance, catalyst: ItemInstance): Boolean = ingredient.test(input) && this.catalyst.test(catalyst)
 
-    override fun apply(input: ItemInstance, catalyst: ItemInstance): ItemStack =
-        HTMemoryDiscDataHelper.getData(catalyst)?.toStack() ?: ItemStack.EMPTY
+    override fun apply(input: ItemInstance, catalyst: ItemInstance): ItemStack = HTIngredientHelper.unwrap(catalyst).copyWithCount(1)
 
     override fun getMatchingStack(input: ItemInstance): ItemInstance = ingredient.getMatchingStack(input)
 

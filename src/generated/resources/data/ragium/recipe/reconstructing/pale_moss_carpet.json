@@ -3,7 +3,7 @@
   "catalyst": "ragium:ticket/pale",
   "ingredient": {
     "count": 1,
-    "items": "ragium:ticket/pale"
+    "items": "minecraft:pale_moss_carpet"
   },
   "result": {
     "count": 1,

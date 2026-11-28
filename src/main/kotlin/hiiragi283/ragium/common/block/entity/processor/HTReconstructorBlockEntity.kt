@@ -10,6 +10,8 @@ import hiiragi283.ragium.config.HTEnergyConfig
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.world.item.ItemInstance
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.item.ItemResource
 
@@ -20,6 +22,8 @@ class HTReconstructorBlockEntity(pos: BlockPos, state: BlockState) :
     override fun filterInputSlot(resource: ItemResource): Boolean = HTMemoryDiscDataHelper.isNotDisc(resource)
 
     override fun filterCatalystSlot(resource: ItemResource): Boolean = HTMemoryDiscDataHelper.isWrittenDisc(resource)
+
+    override fun getSecondInput(): ItemInstance = HTMemoryDiscDataHelper.getData(super.getSecondInput())?.toStack() ?: ItemStack.EMPTY
 
     override fun onComplete() {
         playSound(SoundEvents.ALLAY_HURT)
