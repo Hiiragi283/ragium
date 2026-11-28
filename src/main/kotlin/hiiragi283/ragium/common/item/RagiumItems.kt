@@ -40,18 +40,18 @@ data object RagiumItems {
 
     @JvmStatic
     fun register(eventBus: IEventBus) {
-        REGISTER.addAlias("steel_dust", "sooty_iron_dust")
-        REGISTER.addAlias("steel_ingot", "sooty_iron_ingot")
-        REGISTER.addAlias("steel_nugget", "sooty_iron_nugget")
+        REGISTER.addAlias("steel_dust", "dust/sooty_iron")
+        REGISTER.addAlias("steel_ingot", "ingot/sooty_iron")
+        REGISTER.addAlias("steel_nugget", "nugget/sooty_iron")
         REGISTER.addAlias("coal_coke_dust", "carbon_dust")
         REGISTER.addAlias("circuit_chip", "silicon_chip")
         REGISTER.addAlias("bio_machine_parts", "resource_machine_parts")
-        REGISTER.addAlias("void_metal_ingot", "shadow_steel_ingot")
-        REGISTER.addAlias("void_metal_nugget", "shadow_steel_nugget")
+        REGISTER.addAlias("void_metal_ingot", "ingot/black_steel")
+        REGISTER.addAlias("void_metal_nugget", "nugget/black_steel")
         REGISTER.addAlias("carbon_fiber", "synthetic_fiber")
         REGISTER.addAlias("cfrp_plate", "plastic_plate")
-        REGISTER.addAlias("quartz_dust", "silica_dust")
-        REGISTER.addAlias("amethyst_dust", "silica_dust")
+        REGISTER.addAlias("quartz_dust", "dust/silica")
+        REGISTER.addAlias("amethyst_dust", "dust/silica")
         REGISTER.addAlias("blank_mold", "mold/blank")
         REGISTER.addAlias("ball_mold", "mold/ball")
         REGISTER.addAlias("block_mold", "mold/block")
@@ -70,8 +70,6 @@ data object RagiumItems {
         REGISTER.addAlias("diamond_wafer", "silicon_wafer")
         REGISTER.addAlias("silicon_boule", "silicon_dust")
         REGISTER.addAlias("silicon_wafer", "silicon_dust")
-        REGISTER.addAlias("shadow_steel_ingot", "black_steel_ingot")
-        REGISTER.addAlias("shadow_steel_nugget", "black_steel_nugget")
         MATERIAL_ITEMS.forEach { (part: HTItemPart, material: RagiumMaterial, item: HTSimpleDeferredItem) ->
             val oldName: String = part.createOldName(material)
             val newName: String = item.id().path
