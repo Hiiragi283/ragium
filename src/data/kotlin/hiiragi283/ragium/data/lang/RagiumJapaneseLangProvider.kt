@@ -72,8 +72,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.RESOURCE_PUMP, "資源ポンプ")
 
         add(RagiumBlocks.ELECTROLYZER, "電解機")
-        add(RagiumBlocks.ENGRAVER, "レーザー加工機")
         add(RagiumBlocks.PRINTER, "レーザー印刷機")
+        add(RagiumBlocks.RECONSTRUCTOR, "再構築機")
         add(RagiumBlocks.SCANNER, "レーザースキャナ")
 
         add(RagiumBlocks.ARCANE_TRANSFORMER, "神秘的変異機")
@@ -269,8 +269,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "資源汲み上げ")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "電気分解")
-        add(RagiumTranslation.RECIPE_CATEGORY_ENGRAVING, "レーザー加工")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "レーザー印刷")
+        add(RagiumTranslation.RECIPE_CATEGORY_RECONSTRUCTING, "再構築")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ENCHANTING, "エンチャント")
         add(RagiumTranslation.RECIPE_CATEGORY_TRANSFORMING, "変異")

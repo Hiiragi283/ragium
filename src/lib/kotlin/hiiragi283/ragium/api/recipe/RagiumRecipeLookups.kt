@@ -108,10 +108,10 @@ data object RagiumRecipeLookups {
     val ELECTROLYZING: HTCompoundRecipeLookup<HTFluidSeparatingRecipe> = create(RagiumConstants.ELECTROLYZING)
 
     @JvmField
-    val ENGRAVING: HTCompoundRecipeLookup<HTCatalysedItemToItemRecipe> = create(RagiumConstants.ENGRAVING)
+    val PRINTING: HTRecipeLookup<RTPrintingRecipe> = create(RagiumRecipeTypes.PRINTING)
 
     @JvmField
-    val PRINTING: HTRecipeLookup<RTPrintingRecipe> = create(RagiumRecipeTypes.PRINTING)
+    val RECONSTRUCTING: HTCompoundRecipeLookup<HTCatalysedItemToItemRecipe> = create(RagiumConstants.RECONSTRUCTING)
 
     // Arcane
     @JvmField

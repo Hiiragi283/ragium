@@ -10,7 +10,7 @@ import hiiragi283.lib.recipe.ingredient.HTItemCatalyst
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
 import hiiragi283.lib.recipe.input.HTItemWithCatalystRecipeInput
 import hiiragi283.lib.serialization.codec.HTCodecs
-import hiiragi283.ragium.api.data.RagiumDataComponents
+import hiiragi283.ragium.api.data.HTMemoryDiscDataHelper
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.world.item.ItemInstance
@@ -51,10 +51,10 @@ data class RTPrintingRecipe(val ingredient: HTItemIngredient, val catalyst: HTIt
     override fun getProgressData(first: ItemInstance, second: ItemInstance): HTProgressData = progressData
 
     override fun test(input: ItemInstance, catalyst: ItemInstance): Boolean =
-        ingredient.test(input) && catalyst.get(RagiumDataComponents.MEMORY_DISC_DATA)?.let(this.catalyst::testOnlyType) ?: false
+        ingredient.test(input) && HTMemoryDiscDataHelper.getData(catalyst)?.let(this.catalyst::testOnlyType) ?: false
 
     override fun apply(input: ItemInstance, catalyst: ItemInstance): ItemStack =
-        catalyst.get(RagiumDataComponents.MEMORY_DISC_DATA)?.toStack() ?: ItemStack.EMPTY
+        HTMemoryDiscDataHelper.getData(catalyst)?.toStack() ?: ItemStack.EMPTY
 
     override fun getMatchingStack(input: ItemInstance): ItemInstance = ingredient.getMatchingStack(input)
 

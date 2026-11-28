@@ -85,6 +85,7 @@ data object RagiumBlocks {
         REGISTER.addAlias("magmatic_dynamo", RagiumConstants.STEAM_DYNAMO)
         REGISTER.addAlias("centrifuge", RagiumConstants.EXTRACTOR)
         REGISTER.addAlias("potion_tank", "tank")
+        REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
 
         eventBus.addListener(::registerCapabilities)
 
@@ -367,10 +368,10 @@ data object RagiumBlocks {
     val ELECTROLYZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ELECTROLYZER)
 
     @JvmField
-    val ENGRAVER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ENGRAVER)
+    val PRINTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PRINTER)
 
     @JvmField
-    val PRINTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PRINTER)
+    val RECONSTRUCTOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.RECONSTRUCTOR)
 
     @JvmField
     val SCANNER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.SCANNER)
@@ -412,8 +413,8 @@ data object RagiumBlocks {
             put(HTMachineType.RESOURCE, RESOURCE_PUMP)
 
             put(HTMachineType.ELECTRONICS, ELECTROLYZER)
-            put(HTMachineType.ELECTRONICS, ENGRAVER)
             put(HTMachineType.ELECTRONICS, PRINTER)
+            put(HTMachineType.ELECTRONICS, RECONSTRUCTOR)
             put(HTMachineType.ELECTRONICS, SCANNER)
 
             put(HTMachineType.ARCANE, ARCANE_TRANSFORMER)

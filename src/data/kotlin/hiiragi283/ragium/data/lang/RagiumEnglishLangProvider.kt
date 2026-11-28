@@ -76,8 +76,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.RESOURCE_PUMP, "Resource Pump")
 
         add(RagiumBlocks.ELECTROLYZER, "Electrolyzer")
-        add(RagiumBlocks.ENGRAVER, "Laser Engraver")
         add(RagiumBlocks.PRINTER, "Laser Printer")
+        add(RagiumBlocks.RECONSTRUCTOR, "Reconstructor")
         add(RagiumBlocks.SCANNER, "Laser Scanner")
 
         add(RagiumBlocks.ARCANE_TRANSFORMER, "Arcane Transformer")
@@ -272,8 +272,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "Resource Pumping")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "Electrolyzing")
-        add(RagiumTranslation.RECIPE_CATEGORY_ENGRAVING, "Laser Engraving")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "Laser Printing")
+        add(RagiumTranslation.RECIPE_CATEGORY_RECONSTRUCTING, "Reconstructing")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ENCHANTING, "Enchanting")
         add(RagiumTranslation.RECIPE_CATEGORY_TRANSFORMING, "Transforming")

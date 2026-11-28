@@ -92,10 +92,10 @@ data object RagiumJeiRecipeTypes {
     val ELECTROLYZING: IRecipeType<HTFluidSeparatingViewerRecipe> = create(RagiumConstants.ELECTROLYZING)
 
     @JvmField
-    val ENGRAVING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.ENGRAVING)
+    val PRINTING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.PRINTING)
 
     @JvmField
-    val PRINTING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.PRINTING)
+    val RECONSTRUCTING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.RECONSTRUCTING)
 
     // Arcane
     @JvmField

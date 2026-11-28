@@ -65,8 +65,8 @@ data object RagiumConstants {
     const val NUCLEAR_REACTOR = "nuclear_reactor"
 
     const val ELECTROLYZER = "electrolyzer"
-    const val ENGRAVER = "engraver"
     const val PRINTER = "printer"
+    const val RECONSTRUCTOR = "reconstructor"
     const val SCANNER = "scanner"
 
     // Arcane
@@ -114,7 +114,7 @@ data object RagiumConstants {
 
     // Electronics
     const val ELECTROLYZING = "electrolyzing"
-    const val ENGRAVING = "engraving"
+    const val RECONSTRUCTING = "reconstructing"
     const val PRINTING = "printing"
 
     // Arcane

@@ -22,11 +22,11 @@
               "source": "block_entity"
             }
           ],
-          "name": "ragium:engraver"
+          "name": "ragium:reconstructor"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "ragium:blocks/engraver"
+  "random_sequence": "ragium:blocks/reconstructor"
 }

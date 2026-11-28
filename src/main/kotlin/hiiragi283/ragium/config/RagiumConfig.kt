@@ -223,10 +223,10 @@ data object RagiumConfig {
             val electrolyzer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.ELECTROLYZER, 64)
 
             @JvmField
-            val engraver: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.ENGRAVER, 64)
+            val printer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.PRINTER, 32)
 
             @JvmField
-            val printer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.PRINTER, 32)
+            val reconstructor: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.RECONSTRUCTOR, 64)
 
             @JvmField
             val scanner: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.SCANNER, 32)

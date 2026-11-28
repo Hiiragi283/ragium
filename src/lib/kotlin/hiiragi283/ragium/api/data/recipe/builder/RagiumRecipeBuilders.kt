@@ -28,7 +28,6 @@ import hiiragi283.ragium.api.recipe.RTCuttingRecipe
 import hiiragi283.ragium.api.recipe.RTDryingRecipe
 import hiiragi283.ragium.api.recipe.RTElectrolyzingRecipe
 import hiiragi283.ragium.api.recipe.RTEnchantingRecipe
-import hiiragi283.ragium.api.recipe.RTEngravingRecipe
 import hiiragi283.ragium.api.recipe.RTExtractingRecipe
 import hiiragi283.ragium.api.recipe.RTFillingRecipe
 import hiiragi283.ragium.api.recipe.RTFreezingRecipe
@@ -37,6 +36,7 @@ import hiiragi283.ragium.api.recipe.RTMixingRecipe
 import hiiragi283.ragium.api.recipe.RTPlantingRecipe
 import hiiragi283.ragium.api.recipe.RTPressingRecipe
 import hiiragi283.ragium.api.recipe.RTPyrolyzingRecipe
+import hiiragi283.ragium.api.recipe.RTReconstructingRecipe
 import hiiragi283.ragium.api.recipe.RTRefiningRecipe
 import hiiragi283.ragium.api.recipe.RTResourcePumpingRecipe
 import hiiragi283.ragium.api.recipe.RTSiftingRecipe
@@ -273,21 +273,21 @@ data object RagiumRecipeBuilders {
     }
 
     @JvmStatic
-    inline fun engraving(
-        builderAction: HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTEngravingRecipe>.() -> Unit,
-    ): HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTEngravingRecipe> {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        return HTSingleRecipeBuilder.Catalysed(RagiumConstants.ENGRAVING, ::RTEngravingRecipe).apply(builderAction)
-    }
-
-    @JvmStatic
     inline fun printing(builderAction: RTPrintingRecipeBuilder.() -> Unit): RTPrintingRecipeBuilder {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
         return RTPrintingRecipeBuilder().apply(builderAction)
+    }
+
+    @JvmStatic
+    inline fun reconstructing(
+        builderAction: HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTReconstructingRecipe>.() -> Unit,
+    ): HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTReconstructingRecipe> {
+        contract {
+            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
+        }
+        return HTSingleRecipeBuilder.Catalysed(RagiumConstants.RECONSTRUCTING, ::RTReconstructingRecipe).apply(builderAction)
     }
 
     // Arcane

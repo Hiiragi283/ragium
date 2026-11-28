@@ -7,21 +7,18 @@ import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.item.HTBasicItemSlot
 import hiiragi283.lib.transfer.useTransaction
 import hiiragi283.ragium.api.data.HTMemoryDiscData
+import hiiragi283.ragium.api.data.HTMemoryDiscDataHelper
 import hiiragi283.ragium.api.data.RagiumDataComponents
 import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.block.entity.processor.base.HTProcessorBlockEntity
 import hiiragi283.ragium.common.gui.widget.HTItemWidget
-import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import hiiragi283.ragium.config.HTEnergyConfig
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.BlockPos
-import net.minecraft.core.TypedInstance
-import net.minecraft.core.component.DataComponentGetter
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
-import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.item.ItemResource
@@ -35,15 +32,10 @@ class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockE
     private lateinit var outputSlot: HTBasicItemSlot
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        targetSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, filter = ::isNotDisc))
-        discSlot = builder.addSlot(HTSlotInfo.EXTRA_INPUT, HTBasicItemSlot.input(listener, filter = ::isBlankDisc))
+        targetSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, canInsert = HTMemoryDiscDataHelper::isNotDisc))
+        discSlot = builder.addSlot(HTSlotInfo.EXTRA_INPUT, HTBasicItemSlot.input(listener, canInsert = HTMemoryDiscDataHelper::isBlankDisc))
         outputSlot = builder.addSlot(HTSlotInfo.OUTPUT, HTBasicItemSlot.output(listener))
     }
-
-    private fun <T> isNotDisc(instance: T): Boolean where T : TypedInstance<Item>, T : DataComponentGetter = !RagiumItems.MEMORY_DISC.isOf(instance)
-
-    private fun <T> isBlankDisc(instance: T): Boolean where T : TypedInstance<Item>, T : DataComponentGetter =
-        RagiumItems.MEMORY_DISC.isOf(instance) && !instance.has(RagiumDataComponents.MEMORY_DISC_DATA)
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {
         super.setupMenu(widgetHolder)

@@ -31,7 +31,6 @@ import hiiragi283.ragium.common.block.entity.processor.HTCuttingMachineBlockEnti
 import hiiragi283.ragium.common.block.entity.processor.HTDryerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTElectrolyzerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTEnchanterBlockEntity
-import hiiragi283.ragium.common.block.entity.processor.HTEngraverBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTExtractorBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTFreezerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTMelterBlockEntity
@@ -41,6 +40,7 @@ import hiiragi283.ragium.common.block.entity.processor.HTPressMachineBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTPrinterBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTPulverizerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTPyrolyzerBlockEntity
+import hiiragi283.ragium.common.block.entity.processor.HTReconstructorBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTRefineryBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTResourcePumpBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTScannerBlockEntity
@@ -65,6 +65,7 @@ data object RagiumBlockEntityTypes {
     fun register(event: IEventBus) {
         REGISTER.addAlias("centrifuge", RagiumConstants.EXTRACTOR)
         REGISTER.addAlias("potion_tank", "tank")
+        REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
 
         event.addListener(::addSupportedBlocks)
         event.addListener(::registerCapabilities)
@@ -209,12 +210,12 @@ data object RagiumBlockEntityTypes {
         registerTick(RagiumConstants.ELECTROLYZER, ::HTElectrolyzerBlockEntity)
 
     @JvmField
-    val ENGRAVER: HTDeferredBlockEntityType<HTEngraverBlockEntity> =
-        registerTick(RagiumConstants.ENGRAVER, ::HTEngraverBlockEntity)
-
-    @JvmField
     val PRINTER: HTDeferredBlockEntityType<HTPrinterBlockEntity> =
         registerTick(RagiumConstants.PRINTER, ::HTPrinterBlockEntity)
+
+    @JvmField
+    val RECONSTRUCTOR: HTDeferredBlockEntityType<HTReconstructorBlockEntity> =
+        registerTick(RagiumConstants.RECONSTRUCTOR, ::HTReconstructorBlockEntity)
 
     @JvmField
     val SCANNER: HTDeferredBlockEntityType<HTScannerBlockEntity> =
@@ -327,8 +328,8 @@ data object RagiumBlockEntityTypes {
         registerBlockEntity(RESOURCE_PUMP.get())
 
         registerBlockEntity(ELECTROLYZER.get())
-        registerBlockEntity(ENGRAVER.get())
         registerBlockEntity(PRINTER.get())
+        registerBlockEntity(RECONSTRUCTOR.get())
         registerBlockEntity(SCANNER.get())
 
         registerBlockEntity(ARCANE_TRANSFORMER.get())

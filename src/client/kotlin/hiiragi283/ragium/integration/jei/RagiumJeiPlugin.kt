@@ -14,6 +14,7 @@ import hiiragi283.lib.integration.jei.ingredient.HTIngredientTypes
 import hiiragi283.lib.item.HTPotionBasedItem
 import hiiragi283.lib.item.alchemy.HTPotionHelper
 import hiiragi283.lib.recipe.RecipeKey
+import hiiragi283.lib.recipe.base.HTCatalysedItemToRecipe
 import hiiragi283.lib.recipe.display.HTDisplayableContent
 import hiiragi283.lib.recipe.display.HTMemoryDiscSlotDisplay
 import hiiragi283.lib.recipe.display.displayOrEmpty
@@ -231,14 +232,14 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 guiHelper.createDrawableItemLike(RagiumBlocks.ELECTROLYZER),
             ),
             HTCatalysedSingleToSingleViewerRecipeCategory(
-                RagiumJeiRecipeTypes.ENGRAVING,
-                RagiumTranslation.RECIPE_CATEGORY_ENGRAVING,
-                guiHelper.createDrawableItemLike(RagiumBlocks.ENGRAVER),
-            ),
-            HTCatalysedSingleToSingleViewerRecipeCategory(
                 RagiumJeiRecipeTypes.PRINTING,
                 RagiumTranslation.RECIPE_CATEGORY_PRINTING,
                 guiHelper.createDrawableItemLike(RagiumBlocks.PRINTER),
+            ),
+            HTCatalysedSingleToSingleViewerRecipeCategory(
+                RagiumJeiRecipeTypes.RECONSTRUCTING,
+                RagiumTranslation.RECIPE_CATEGORY_RECONSTRUCTING,
+                guiHelper.createDrawableItemLike(RagiumBlocks.RECONSTRUCTOR),
             ),
             // Arcane
             HTDoubleToSingleViewerRecipeCategory(
@@ -320,13 +321,27 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         }
         // Electronics
         registration.addRecipes(RagiumJeiRecipeTypes.ELECTROLYZING, RagiumRecipeLookups.ELECTROLYZING, HTViewerRecipeHelper::fluidSeparating)
-        registration.addRecipes(RagiumJeiRecipeTypes.ENGRAVING, RagiumRecipeLookups.ENGRAVING, HTViewerRecipeHelper::catalysedSingleToSingle)
-        registration.addRecipes(RagiumJeiRecipeTypes.PRINTING, RagiumRecipeLookups.PRINTING) { (key, recipe: RTPrintingRecipe) ->
+        registration.addRecipes(
+            RagiumJeiRecipeTypes.PRINTING,
+            RagiumRecipeLookups.PRINTING,
+        ) { (key: RecipeKey, recipe: RTPrintingRecipe) ->
             HTCatalysedSingleToSingleViewerRecipe(
                 key.identifier(),
                 recipe.ingredient.display(),
                 HTMemoryDiscSlotDisplay(SlotDisplay.ItemSlotDisplay(RagiumItems.MEMORY_DISC), recipe.catalyst.display()),
                 recipe.catalyst.display(),
+                recipe.progressData,
+            )
+        }
+        registration.addRecipes(
+            RagiumJeiRecipeTypes.RECONSTRUCTING,
+            RagiumRecipeLookups.RECONSTRUCTING,
+        ) { (key: RecipeKey, recipe: HTCatalysedItemToRecipe.BasicItem) ->
+            HTCatalysedSingleToSingleViewerRecipe(
+                key.identifier(),
+                recipe.ingredient.display(),
+                HTMemoryDiscSlotDisplay(SlotDisplay.ItemSlotDisplay(RagiumItems.MEMORY_DISC), recipe.catalyst.display()),
+                recipe.result.display(),
                 recipe.progressData,
             )
         }
@@ -473,9 +488,9 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         registration.addCraftingStation(RagiumJeiRecipeTypes.PLANTING, RagiumBlocks.PLANTER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.RESOURCE_PUMPING, RagiumBlocks.RESOURCE_PUMP)
         // Electronics
-        registration.addCraftingStation(RagiumJeiRecipeTypes.ENGRAVING, RagiumBlocks.ENGRAVER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.ELECTROLYZING, RagiumBlocks.ELECTROLYZER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.PRINTING, RagiumBlocks.PRINTER)
+        registration.addCraftingStation(RagiumJeiRecipeTypes.RECONSTRUCTING, RagiumBlocks.RECONSTRUCTOR)
         // Arcane
         registration.addCraftingStation(RagiumJeiRecipeTypes.ENCHANTING, RagiumBlocks.ENCHANTER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.TRANSFORMING, RagiumBlocks.ARCANE_TRANSFORMER)

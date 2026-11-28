@@ -87,7 +87,7 @@ abstract class HTBoilerBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
                 HTSlotInfo.INPUT,
                 HTBasicItemSlot.input(
                     listener,
-                    filter = { resource: ItemResource ->
+                    canInsert = { resource: ItemResource ->
                         val fuelValue: FuelValues = this.level?.fuelValues() ?: return@input false
                         resource.toStack().getBurnTime(null, fuelValue) > 0
                     },

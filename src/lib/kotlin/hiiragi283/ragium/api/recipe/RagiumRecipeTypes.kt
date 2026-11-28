@@ -109,7 +109,7 @@ data object RagiumRecipeTypes {
     val ELECTROLYZING: RecipeType<RTElectrolyzingRecipe> = create(RagiumConstants.ELECTROLYZING)
 
     @JvmField
-    val ENGRAVING: RecipeType<RTEngravingRecipe> = create(RagiumConstants.ENGRAVING)
+    val RECONSTRUCTING: RecipeType<RTReconstructingRecipe> = create(RagiumConstants.RECONSTRUCTING)
 
     @JvmField
     val PRINTING: RecipeType<RTPrintingRecipe> = create(RagiumConstants.PRINTING)

@@ -131,8 +131,8 @@ data object RagiumRecipeSerializers {
         register(RagiumConstants.ELECTROLYZING, RTElectrolyzingRecipe.SERIALIZER)
 
     @JvmField
-    val ENGRAVING: RecipeSerializer<RTEngravingRecipe> =
-        register(RagiumConstants.ENGRAVING, RTEngravingRecipe.SERIALIZER)
+    val RECONSTRUCTING: RecipeSerializer<RTReconstructingRecipe> =
+        register(RagiumConstants.RECONSTRUCTING, RTReconstructingRecipe.SERIALIZER)
 
     @JvmField
     val PRINTING: RecipeSerializer<RTPrintingRecipe> =
