@@ -249,6 +249,8 @@ sealed interface RagiumMaterial :
         REDSTONE("Redstone", "レッドストーン"),
         GLOWSTONE("Glowstone", "グロウストーン"),
 
+        ENDER_PEARL("Ender Pearl", "エンダーパール"),
+
         // Ragium
         RAGINITE("Raginite", "ラギナイト"),
         ;

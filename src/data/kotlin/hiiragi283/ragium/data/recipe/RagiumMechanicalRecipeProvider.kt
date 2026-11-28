@@ -672,6 +672,10 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             result { +RagiumItems.ELDRITCH_TEAR }
             recipeId suffix "_from_crying"
         }.save(exporter)*/
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.ENDER_PEARLS) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) }
+        }.save(exporter)
         // Gear -> Dust
         for (material: RagiumMaterial in RagiumMaterial.entries) {
             val dust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, material] ?: continue

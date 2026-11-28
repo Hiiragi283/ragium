@@ -145,6 +145,14 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             define('C') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.NITER) }
             result { +Items.BREEZE_ROD }
         }.save(exporter)
+        // Ender Pearl
+        VanillaRecipeBuilders.smelting {
+            ingredient { items { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) } }
+            result { +Items.ENDER_PEARL }
+            exp = 0.35f
+            recipeId suffix "_from_dust"
+        }.save(exporter)
+
         // Fossil Fuels
         fun fossilFuels(outputs: Int, suffix: String, ingredient: IngredientBuilder.() -> Unit) {
             // Torch
