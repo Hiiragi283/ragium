@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "ragium:machine_casing/basic",
+    "ragium:machine_casing/advanced",
     "minecraft:brewing_stand",
     "ragium:machine_parts/resource"
   ],

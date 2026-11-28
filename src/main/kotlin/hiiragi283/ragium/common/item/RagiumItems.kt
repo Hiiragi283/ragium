@@ -245,6 +245,9 @@ data object RagiumItems {
 
     // Arcane
     @JvmField
+    val ELDRITCH_PEARL: HTSimpleDeferredItem = REGISTER.registerSimpleItem("eldritch_pearl") { it.rarity(Rarity.UNCOMMON) }
+
+    @JvmField
     val ELDER_HEART: HTSimpleDeferredItem = REGISTER.registerSimpleItem("elder_heart") { it.rarity(Rarity.UNCOMMON) }
 
     @JvmField

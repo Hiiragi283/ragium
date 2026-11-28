@@ -72,7 +72,6 @@ data object RagiumConstants {
     // Arcane
     const val DISENCHANTING_DYNAMO = "disenchanting_$DYNAMO"
 
-    const val ARCANE_TRANSFORMER = "arcane_transformer"
     const val ENCHANTER = "enchanter"
     const val FLUID_DUPLICATOR = "fluid_duplicator"
     const val MASS_FABRICATOR = "mass_fabricator"
@@ -119,5 +118,4 @@ data object RagiumConstants {
 
     // Arcane
     const val ENCHANTING = "enchanting"
-    const val TRANSFORMING = "transforming"
 }

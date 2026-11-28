@@ -102,7 +102,6 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.RECONSTRUCTING.fromRecipeType(RagiumRecipeTypes.RECONSTRUCTING)
 
         RagiumRecipeLookups.ENCHANTING.fromRecipeType(RagiumRecipeTypes.ENCHANTING)
-        RagiumRecipeLookups.TRANSFORMING.fromRecipeType(RagiumRecipeTypes.TRANSFORMING)
         // runtime recipes
         RagiumRecipeLookups.ASSEMBLING.addSubLookup { (_, access: RegistryAccess) ->
             val waxes: HolderSet.Named<Item> = access.getOrNull(RagiumTags.Items.WAXES) ?: return@addSubLookup sequenceOf()

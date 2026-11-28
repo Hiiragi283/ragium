@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "ragium:machine_casing/basic",
+    "ragium:machine_casing/advanced",
     "#c:glass_blocks/quartz",
     "ragium:machine_parts/chemical"
   ],

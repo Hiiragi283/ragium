@@ -378,9 +378,6 @@ data object RagiumBlocks {
 
     // Arcane
     @JvmField
-    val ARCANE_TRANSFORMER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ARCANE_TRANSFORMER)
-
-    @JvmField
     val ENCHANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ENCHANTER)
 
     @JvmField
@@ -417,7 +414,6 @@ data object RagiumBlocks {
             put(HTMachineType.ELECTRONICS, RECONSTRUCTOR)
             put(HTMachineType.ELECTRONICS, SCANNER)
 
-            put(HTMachineType.ARCANE, ARCANE_TRANSFORMER)
             put(HTMachineType.ARCANE, ENCHANTER)
 
             put(HTMachineType.Custom("cryo", HTLangName("Cryo", "低温")), FREEZER)

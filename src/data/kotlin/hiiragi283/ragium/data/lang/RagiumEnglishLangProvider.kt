@@ -80,7 +80,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.RECONSTRUCTOR, "Reconstructor")
         add(RagiumBlocks.SCANNER, "Laser Scanner")
 
-        add(RagiumBlocks.ARCANE_TRANSFORMER, "Arcane Transformer")
         add(RagiumBlocks.ENCHANTER, "Enchanter")
 
         add(RagiumBlocks.TANK, "Variable Tank")
@@ -176,6 +175,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "Empty Circuit Board")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "Photovoltaic Cell")
         add(RagiumItems.BLANK_MUSIC_DISC, "Blank Music Disc")
+        add(RagiumItems.ELDRITCH_PEARL, "Eldritch Pearl")
         add(RagiumItems.ELDER_HEART, "Elder Heart")
         add(RagiumItems.WITHER_DOLL, "Wither Doll")
         add(RagiumItems.WITHER_STAR, "Wither Star")
@@ -283,7 +283,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_RECONSTRUCTING, "Reconstructing")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ENCHANTING, "Enchanting")
-        add(RagiumTranslation.RECIPE_CATEGORY_TRANSFORMING, "Transforming")
 
         add(RagiumTranslation.TOOLTIPS_SULFUR, "Dropped from Coal Ores")
         add(RagiumTranslation.TOOLTIPS_CINNABAR, "Dropped from Redstone Ores")

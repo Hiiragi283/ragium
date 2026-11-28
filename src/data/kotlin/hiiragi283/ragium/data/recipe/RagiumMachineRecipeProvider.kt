@@ -260,24 +260,74 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         // Chemical
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +RagiumBlocks.MACHINE_CASINGS.basic } }
-            ingredient { +holderSet(HTCommonTags.BlockItems.GLASS_BLOCKS_QUARTZ.item) }
-            ingredient { items { +MachineParts.CHEMICAL } }
-            result { +RagiumBlocks.AUTOCLAVE }
-        }.save(exporter)
-        VanillaRecipeBuilders.shapeless {
-            ingredient { items { +RagiumBlocks.MACHINE_CASINGS.basic } }
             ingredient { items { +Items.CAULDRON } }
             ingredient { items { +MachineParts.CHEMICAL } }
             result { +RagiumBlocks.CHEMICAL_BATH }
         }.save(exporter)
-        // Resource
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +RagiumBlocks.MACHINE_CASINGS.basic } }
+            ingredient { +holderSet(ItemTags.BARS) }
+            ingredient { items { +MachineParts.CHEMICAL } }
+            result { +RagiumBlocks.MIXER }
+        }.save(exporter)
+
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
+            ingredient { +holderSet(HTCommonTags.BlockItems.GLASS_BLOCKS_QUARTZ.item) }
+            ingredient { items { +MachineParts.CHEMICAL } }
+            result { +RagiumBlocks.AUTOCLAVE }
+        }.save(exporter)
+        // Resource
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
             ingredient { items { +Items.BREWING_STAND } }
             ingredient { items { +MachineParts.RESOURCE } }
             result { +RagiumBlocks.BREWERY }
         }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            crossLayered()
+            define('A') { items { +Items.FLOWER_POT } }
+            define('B') { items { +MachineParts.RESOURCE } }
+            define('C') { +holderSet(Tags.Items.STORAGE_BLOCKS_BONE_MEAL) }
+            define('D') { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
+            result { +RagiumBlocks.PLANTER }
+        }.save(exporter)
         // Electronics
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
+            ingredient { items { +RagiumItems.MEMORY_DISC } }
+            ingredient { items { +MachineParts.ELECTRONICS } }
+            result { +RagiumBlocks.SCANNER }
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
+            ingredient { items { +Items.SPYGLASS } }
+            ingredient { items { +MachineParts.ELECTRONICS } }
+            result { +RagiumBlocks.PRINTER }
+        }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            crossLayered()
+            define('A') { +holderSet(ItemTags.LIGHTNING_RODS) }
+            define('B') { items { +MachineParts.ELECTRONICS } }
+            define('C') { items { +RagiumBlocks.EXTRACTOR } }
+            define('D') { items { +RagiumBlocks.MACHINE_CASINGS.industrial } }
+            result { +RagiumBlocks.ELECTROLYZER }
+        }.save(exporter)
+
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +RagiumBlocks.MACHINE_CASINGS.industrial } }
+            ingredient { items { +Items.BREWING_STAND } }
+            ingredient { items { +MachineParts.ELECTRONICS } }
+            result { +RagiumBlocks.RECONSTRUCTOR }
+        }.save(exporter)
         // Arcane
+        VanillaRecipeBuilders.shaped {
+            crossLayered()
+            define('A') { items { +Items.ENCHANTED_BOOK } }
+            define('B') { items { +MachineParts.ARCANE } }
+            define('C') { items { +Items.ENCHANTING_TABLE } }
+            define('D') { items { +RagiumBlocks.MACHINE_CASINGS.advanced } }
+            result { +RagiumBlocks.ENCHANTER }
+        }.save(exporter)
     }
 }

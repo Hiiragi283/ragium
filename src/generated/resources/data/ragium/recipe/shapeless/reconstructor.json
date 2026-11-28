@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ragium:machine_casing/industrial",
+    "minecraft:brewing_stand",
+    "ragium:machine_parts/electronics"
+  ],
+  "result": {
+    "id": "ragium:reconstructor"
+  }
+}

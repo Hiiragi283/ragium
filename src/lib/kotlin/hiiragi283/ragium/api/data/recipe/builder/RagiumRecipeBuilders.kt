@@ -40,7 +40,6 @@ import hiiragi283.ragium.api.recipe.RTReconstructingRecipe
 import hiiragi283.ragium.api.recipe.RTRefiningRecipe
 import hiiragi283.ragium.api.recipe.RTResourcePumpingRecipe
 import hiiragi283.ragium.api.recipe.RTSiftingRecipe
-import hiiragi283.ragium.api.recipe.RTTransformingRecipe
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
@@ -297,15 +296,5 @@ data object RagiumRecipeBuilders {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
         return HTSingleRecipeBuilder.Basic(RagiumConstants.ENCHANTING, ::RTEnchantingRecipe).apply(builderAction)
-    }
-
-    @JvmStatic
-    inline fun transforming(
-        builderAction: HTItemAndFluidToItemRecipeBuilder<RTTransformingRecipe>.() -> Unit,
-    ): HTItemAndFluidToItemRecipeBuilder<RTTransformingRecipe> {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        return HTItemAndFluidToItemRecipeBuilder(RagiumConstants.TRANSFORMING, ::RTTransformingRecipe).apply(builderAction)
     }
 }

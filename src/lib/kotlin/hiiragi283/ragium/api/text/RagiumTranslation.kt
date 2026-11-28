@@ -50,7 +50,6 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
     RECIPE_CATEGORY_RECONSTRUCTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.RECONSTRUCTING),
 
     RECIPE_CATEGORY_ENCHANTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.ENCHANTING),
-    RECIPE_CATEGORY_TRANSFORMING(HTConstants.RECIPE_CATEGORY, RagiumConstants.TRANSFORMING),
 
     // Tooltips
     TOOLTIPS_SULFUR(HTConstants.TOOLTIP, "sulfur"),

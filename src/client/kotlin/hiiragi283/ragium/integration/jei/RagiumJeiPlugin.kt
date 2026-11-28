@@ -244,12 +244,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 guiHelper.createDrawableItemLike(RagiumBlocks.ENCHANTER),
                 HTBackgroundType.EXTRA_INPUT,
             ),
-            HTDoubleToSingleViewerRecipeCategory(
-                RagiumJeiRecipeTypes.TRANSFORMING,
-                RagiumTranslation.RECIPE_CATEGORY_TRANSFORMING,
-                guiHelper.createDrawableItemLike(RagiumBlocks.ARCANE_TRANSFORMER),
-                HTBackgroundType.INPUT,
-            ),
         )
     }
 
@@ -371,7 +365,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 recipe.progressData,
             )
         }
-        registration.addRecipes(RagiumJeiRecipeTypes.TRANSFORMING, RagiumRecipeLookups.TRANSFORMING, HTViewerRecipeHelper::itemAndFluidToItem)
         // registerDynamicRecipes(registration)
     }
 
@@ -506,7 +499,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         registration.addCraftingStation(RagiumJeiRecipeTypes.RECONSTRUCTING, RagiumBlocks.RECONSTRUCTOR)
         // Arcane
         registration.addCraftingStation(RagiumJeiRecipeTypes.ENCHANTING, RagiumBlocks.ENCHANTER)
-        registration.addCraftingStation(RagiumJeiRecipeTypes.TRANSFORMING, RagiumBlocks.ARCANE_TRANSFORMER)
     }
 
     override fun registerGuiHandlers(registration: IGuiHandlerRegistration) {

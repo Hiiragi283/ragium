@@ -116,7 +116,4 @@ data object RagiumRecipeLookups {
     // Arcane
     @JvmField
     val ENCHANTING: HTCompoundRecipeLookup<RTEnchantingRecipe> = create(RagiumConstants.ENCHANTING)
-
-    @JvmField
-    val TRANSFORMING: HTCompoundRecipeLookup<HTItemAndFluidToItemRecipe> = create(RagiumConstants.TRANSFORMING)
 }

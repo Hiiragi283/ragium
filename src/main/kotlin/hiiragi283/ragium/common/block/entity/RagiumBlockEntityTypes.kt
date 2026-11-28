@@ -19,7 +19,6 @@ import hiiragi283.ragium.common.block.entity.misc.HTBoilerBlockEntity
 import hiiragi283.ragium.common.block.entity.misc.HTEnchantmentAbsorberBlockEntity
 import hiiragi283.ragium.common.block.entity.misc.HTUpgradeStationBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTAlloySmelterBlockEntity
-import hiiragi283.ragium.common.block.entity.processor.HTArcaneTransformerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTAssemblerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTAutoclaveBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTBreweryBlockEntity
@@ -223,10 +222,6 @@ data object RagiumBlockEntityTypes {
 
     // Arcane
     @JvmField
-    val ARCANE_TRANSFORMER: HTDeferredBlockEntityType<HTArcaneTransformerBlockEntity> =
-        registerTick(RagiumConstants.ARCANE_TRANSFORMER, ::HTArcaneTransformerBlockEntity)
-
-    @JvmField
     val ENCHANTER: HTDeferredBlockEntityType<HTEnchanterBlockEntity> =
         registerTick(RagiumConstants.ENCHANTER, ::HTEnchanterBlockEntity)
 
@@ -332,7 +327,6 @@ data object RagiumBlockEntityTypes {
         registerBlockEntity(RECONSTRUCTOR.get())
         registerBlockEntity(SCANNER.get())
 
-        registerBlockEntity(ARCANE_TRANSFORMER.get())
         registerBlockEntity(ENCHANTER.get())
         // Storage
         registerBlockEntity(TANK.get())

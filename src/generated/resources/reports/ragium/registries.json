@@ -4,7 +4,6 @@
     "alkali_sulfate_solution",
     "alloy_smelter",
     "aluminum_block",
-    "arcane_transformer",
     "aromatic_compound",
     "assembler",
     "autoclave",
@@ -110,7 +109,6 @@
   ],
   "minecraft:block_entity_type": [
     "alloy_smelter",
-    "arcane_transformer",
     "assembler",
     "autoclave",
     "battery",
@@ -273,7 +271,6 @@
     "aluminum_nugget",
     "apatite",
     "apatite_dust",
-    "arcane_transformer",
     "aromatic_compound_bucket",
     "ash_dust",
     "assembler",
@@ -354,6 +351,7 @@
     "echo_dust",
     "elder_heart",
     "eldritch_flux_bucket",
+    "eldritch_pearl",
     "electrolyzer",
     "elite_upgrade",
     "emerald_dust",
@@ -584,8 +582,7 @@
     "reconstructing",
     "refining",
     "resource/pumping",
-    "sifting",
-    "transforming"
+    "sifting"
   ],
   "minecraft:recipe_type": [
     "alloying",
@@ -613,8 +610,7 @@
     "reconstructing",
     "refining",
     "resource/pumping",
-    "sifting",
-    "transforming"
+    "sifting"
   ],
   "minecraft:slot_display": [
     "memory_disc",

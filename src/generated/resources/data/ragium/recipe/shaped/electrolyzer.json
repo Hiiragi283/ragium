@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#minecraft:lightning_rods",
+    "B": "ragium:machine_parts/electronics",
+    "C": "ragium:extractor",
+    "D": "ragium:machine_casing/industrial"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "id": "ragium:electrolyzer"
+  }
+}

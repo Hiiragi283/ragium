@@ -76,7 +76,6 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.RECONSTRUCTOR, "再構築機")
         add(RagiumBlocks.SCANNER, "レーザースキャナ")
 
-        add(RagiumBlocks.ARCANE_TRANSFORMER, "神秘的変異機")
         add(RagiumBlocks.ENCHANTER, "エンチャンター")
 
         add(RagiumBlocks.TANK, "可変タンク")
@@ -172,6 +171,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "空の回路基板")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "太陽電池セル")
         add(RagiumItems.BLANK_MUSIC_DISC, "空の音楽ディスク")
+        add(RagiumItems.ELDRITCH_PEARL, "エルドリッチパール")
         add(RagiumItems.ELDER_HEART, "エルダーの心臓")
         add(RagiumItems.WITHER_DOLL, "ウィザー人形")
         add(RagiumItems.WITHER_STAR, "ウィザースター")
@@ -280,7 +280,6 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_RECONSTRUCTING, "再構築")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ENCHANTING, "エンチャント")
-        add(RagiumTranslation.RECIPE_CATEGORY_TRANSFORMING, "変異")
 
         add(RagiumTranslation.TOOLTIPS_SULFUR, "石炭鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_CINNABAR, "レッドストーン鉱石からドロップします")

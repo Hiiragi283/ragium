@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:enchanted_book",
+    "B": "ragium:machine_parts/arcane",
+    "C": "minecraft:enchanting_table",
+    "D": "ragium:machine_casing/advanced"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "id": "ragium:enchanter"
+  }
+}
