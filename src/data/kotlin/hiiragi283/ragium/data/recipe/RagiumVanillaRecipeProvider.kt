@@ -407,7 +407,6 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         nineToBlock(RagiumMaterial.Alloy.INVAR, HTItemPart.INGOT)
         nineToBlock(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT)
         nineToBlock(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.SHADOW_STEEL, HTItemPart.INGOT)
         // Ingot <-> Nugget
         ingotToNugget(RagiumMaterial.Metal.ALUMINUM)
         ingotToNugget(RagiumMaterial.Metal.SILVER)
@@ -417,7 +416,6 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         ingotToNugget(RagiumMaterial.Alloy.INVAR)
         ingotToNugget(RagiumMaterial.Alloy.SOOTY_IRON)
         ingotToNugget(RagiumMaterial.Alloy.BLACK_STEEL)
-        ingotToNugget(RagiumMaterial.Alloy.SHADOW_STEEL)
         // 4x Small Dust -> Dust
         RagiumMaterial.entries.forEach { material: RagiumMaterial ->
             val smallDust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.SMALL_DUST, material] ?: return@forEach

@@ -69,6 +69,8 @@ data object RagiumItems {
         REGISTER.addAlias("diamond_wafer", "silicon_wafer")
         REGISTER.addAlias("silicon_boule", "silicon_dust")
         REGISTER.addAlias("silicon_wafer", "silicon_dust")
+        REGISTER.addAlias("shadow_steel_ingot", "black_steel_ingot")
+        REGISTER.addAlias("shadow_steel_nugget", "black_steel_nugget")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -112,7 +114,6 @@ data object RagiumItems {
                 putAll(RagiumMaterial.Alloy.INVAR, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Alloy.SHADOW_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
                 // Other
                 for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
                     if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) continue
@@ -392,7 +393,6 @@ data object RagiumItems {
                         DataComponents.RARITY,
                         when (material) {
                             RagiumMaterial.Alloy.BLACK_STEEL -> Rarity.UNCOMMON
-                            RagiumMaterial.Alloy.SHADOW_STEEL -> Rarity.RARE
                             RagiumMaterial.Other.RAGINITE -> Rarity.RARE
                             RagiumMaterial.Metal.RAGIUM -> Rarity.EPIC
                             else -> null

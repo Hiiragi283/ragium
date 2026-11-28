@@ -155,11 +155,6 @@ sealed interface RagiumMaterial :
          * @since 26.1.3
          */
         BLACK_STEEL("Black Steel", "黒鋼"),
-
-        /**
-         * @since 26.1.11
-         */
-        SHADOW_STEEL("Shadow Steel", "影鋼"),
         ;
 
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))

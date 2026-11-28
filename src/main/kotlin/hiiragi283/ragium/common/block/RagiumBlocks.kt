@@ -86,6 +86,7 @@ data object RagiumBlocks {
         REGISTER.addAlias("centrifuge", RagiumConstants.EXTRACTOR)
         REGISTER.addAlias("potion_tank", "tank")
         REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
+        REGISTER.addAlias("shadow_steel_block", "black_steel_block")
 
         eventBus.addListener(::registerCapabilities)
 
@@ -159,7 +160,6 @@ data object RagiumBlocks {
         RagiumMaterial.Alloy.INVAR to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN),
         RagiumMaterial.Alloy.SOOTY_IRON to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY),
         RagiumMaterial.Alloy.BLACK_STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLACK),
-        RagiumMaterial.Alloy.SHADOW_STEEL to copyOf(Blocks.NETHERITE_BLOCK).mapColor(MapColor.TERRACOTTA_PURPLE),
     ).associateTo(sortedMapOf(RagiumMaterial.COMPARATOR)) { (material: RagiumMaterial, properties: BlockBehaviour.Properties) ->
         material to REGISTER.registerSimple(HTStorageBlockPart.DEFAULT.createName(material), properties)
     }
