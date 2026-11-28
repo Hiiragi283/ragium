@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#minecraft:logs"
+  },
+  "result": {
+    "count": 6,
+    "id": "ragium:dust/wood"
+  },
+  "time": 200
+}

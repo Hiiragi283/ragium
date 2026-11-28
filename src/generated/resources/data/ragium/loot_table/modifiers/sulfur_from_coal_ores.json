@@ -18,7 +18,7 @@
               "enchantment": "minecraft:fortune"
             }
           ],
-          "name": "ragium:sulfur_dust"
+          "name": "ragium:dust/sulfur"
         }
       ],
       "rolls": 1.0

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ingot/ragium",
+  "key": {
+    "A": "#c:nuggets/ragium",
+    "B": "ragium:nugget/ragium"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:ingot/ragium"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "parent": "ragium:alloy_smelter",
   "criteria": {
-    "has_black_steel_ingot": {
+    "has_ingot_black_steel": {
       "conditions": {
         "items": [
           {
@@ -17,7 +17,7 @@
       "translate": "advancement.ragium.black_steel.desc"
     },
     "icon": {
-      "id": "ragium:black_steel_ingot"
+      "id": "ragium:ingot/black_steel"
     },
     "title": {
       "translate": "advancement.ragium.black_steel.title"
@@ -25,7 +25,7 @@
   },
   "requirements": [
     [
-      "has_black_steel_ingot"
+      "has_ingot_black_steel"
     ]
   ],
   "sends_telemetry_event": true

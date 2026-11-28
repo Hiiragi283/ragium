@@ -1,0 +1,18 @@
+{
+  "type": "ragium:pyrolyzing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:blaze_powder"
+  },
+  "result": {
+    "fluid": {
+      "amount": 1000,
+      "id": "ragium:sulfur_trioxide"
+    },
+    "item": {
+      "count": 1,
+      "id": "ragium:dust/ash"
+    }
+  },
+  "time": 200
+}

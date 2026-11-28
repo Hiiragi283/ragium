@@ -4,7 +4,7 @@
   "group": "storage_block/constantan",
   "key": {
     "A": "#c:ingots/constantan",
-    "B": "ragium:constantan_ingot"
+    "B": "ragium:ingot/constantan"
   },
   "pattern": [
     "AAA",

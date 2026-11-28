@@ -88,7 +88,11 @@ data object RagiumBlocks {
         REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
         REGISTER.addAlias("shadow_steel_block", "black_steel_block")
         for ((material: RagiumMaterial, block: HTSimpleDeferredBlockAndItem) in STORAGE_BLOCKS) {
-            REGISTER.addAlias("${material.materialName}_block", block.id().path)
+            val oldName: String = HTStorageBlockPart.DEFAULT.createOldName(material)
+            val newName: String = block.id().path
+            if (oldName != newName) {
+                REGISTER.addAlias(oldName, newName)
+            }
         }
 
         eventBus.addListener(::registerCapabilities)

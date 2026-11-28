@@ -4,6 +4,7 @@ import hiiragi283.lib.capability.HTFluidCapabilities
 import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildSetMultiMap
 import hiiragi283.lib.collection.flatMapTable
+import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.item.component.HTToolCollection
 import hiiragi283.lib.item.component.HTToolType
 import hiiragi283.lib.registry.HTDeferredItemRegister
@@ -71,6 +72,13 @@ data object RagiumItems {
         REGISTER.addAlias("silicon_wafer", "silicon_dust")
         REGISTER.addAlias("shadow_steel_ingot", "black_steel_ingot")
         REGISTER.addAlias("shadow_steel_nugget", "black_steel_nugget")
+        MATERIAL_ITEMS.forEach { (part: HTItemPart, material: RagiumMaterial, item: HTSimpleDeferredItem) ->
+            val oldName: String = part.createOldName(material)
+            val newName: String = item.id().path
+            if (oldName != newName) {
+                REGISTER.addAlias(oldName, newName)
+            }
+        }
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -101,9 +109,9 @@ data object RagiumItems {
                 putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
                 // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
                 // Metal
-                putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR)
-                putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+                putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+                putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
+                putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.DUST, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.SILVER, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
@@ -132,7 +140,7 @@ data object RagiumItems {
                     RagiumMaterial.Gem.DIAMOND,
                     RagiumMaterial.Gem.EMERALD,
                     RagiumMaterial.Other.REDSTONE,
-                ).forEach { putAll(it, HTItemPart.CRUSHED_ORES, HTItemPart.RAW) }
+                ).forEach { putAll(it, HTItemPart.CRUSHED_ORE, HTItemPart.RAW) }
             },
             ::sortedSetOf,
         ).flatMapTable { (material: RagiumMaterial, parts: Collection<HTItemPart>) ->

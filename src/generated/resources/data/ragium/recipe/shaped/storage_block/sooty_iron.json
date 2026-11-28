@@ -4,7 +4,7 @@
   "group": "storage_block/sooty_iron",
   "key": {
     "A": "#c:ingots/sooty_iron",
-    "B": "ragium:sooty_iron_ingot"
+    "B": "ragium:ingot/sooty_iron"
   },
   "pattern": [
     "AAA",

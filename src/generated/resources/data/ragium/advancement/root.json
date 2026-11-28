@@ -18,7 +18,7 @@
       "translate": "advancement.ragium.root.desc"
     },
     "icon": {
-      "id": "ragium:raginite_dust"
+      "id": "ragium:dust/raginite"
     },
     "show_toast": false,
     "title": {

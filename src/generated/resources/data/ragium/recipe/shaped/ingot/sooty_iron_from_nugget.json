@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ingot/sooty_iron",
+  "key": {
+    "A": "#c:nuggets/sooty_iron",
+    "B": "ragium:nugget/sooty_iron"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:ingot/sooty_iron"
+  }
+}

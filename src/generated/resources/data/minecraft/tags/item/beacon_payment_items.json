@@ -1,14 +1,14 @@
 {
   "values": [
-    "ragium:aluminum_ingot",
-    "ragium:apatite",
-    "ragium:black_steel_ingot",
-    "ragium:cinnabar",
-    "ragium:constantan_ingot",
-    "ragium:fluorite",
-    "ragium:invar_ingot",
-    "ragium:ragium_ingot",
-    "ragium:silver_ingot",
-    "ragium:sooty_iron_ingot"
+    "ragium:gem/apatite",
+    "ragium:gem/cinnabar",
+    "ragium:gem/fluorite",
+    "ragium:ingot/aluminum",
+    "ragium:ingot/black_steel",
+    "ragium:ingot/constantan",
+    "ragium:ingot/invar",
+    "ragium:ingot/ragium",
+    "ragium:ingot/silver",
+    "ragium:ingot/sooty_iron"
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "nugget/sooty_iron",
+  "ingredients": [
+    "#c:ingots/sooty_iron"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:nugget/sooty_iron"
+  }
+}

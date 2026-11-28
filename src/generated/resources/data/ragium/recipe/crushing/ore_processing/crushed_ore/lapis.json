@@ -1,0 +1,18 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:ores/lapis",
+        "c:raw_materials/lapis"
+      ]
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "ragium:crushed_ore/lapis"
+  },
+  "time": 200
+}

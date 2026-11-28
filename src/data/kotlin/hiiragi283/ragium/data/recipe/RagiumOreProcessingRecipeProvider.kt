@@ -94,7 +94,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
     }
 
     private inline fun crushOre(material: RagiumMaterial, builderAction: HTItemToMultiItemRecipeBuilder<RTCrushingRecipe>.() -> Unit = {}) {
-        val crushedOre: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.CRUSHED_ORES, material] ?: return
+        val crushedOre: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.CRUSHED_ORE, material] ?: return
         RagiumRecipeBuilders.crushing {
             ingredient { +oreOrRaw(material) }
             result {

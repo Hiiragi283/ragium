@@ -1,0 +1,26 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "neoforge:or",
+          "values": [
+            "#minecraft:boats"
+          ]
+        },
+        {
+          "type": "neoforge:not",
+          "value": "#minecraft:chest_boats"
+        }
+      ]
+    }
+  },
+  "result": {
+    "count": 5,
+    "id": "ragium:dust/wood"
+  },
+  "time": 200
+}

@@ -4,7 +4,7 @@
   "group": "storage_block/ragium",
   "key": {
     "A": "#c:ingots/ragium",
-    "B": "ragium:ragium_ingot"
+    "B": "ragium:ingot/ragium"
   },
   "pattern": [
     "AAA",

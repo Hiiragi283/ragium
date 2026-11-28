@@ -4,7 +4,7 @@
   "cookingtime": 100,
   "experience": 0.35,
   "group": "netherite_ingot",
-  "ingredient": "ragium:netherite_dust",
+  "ingredient": "ragium:dust/netherite",
   "result": {
     "id": "minecraft:netherite_ingot"
   }

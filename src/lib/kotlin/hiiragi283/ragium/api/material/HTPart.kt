@@ -12,6 +12,8 @@ import hiiragi283.lib.tag.HTTagPrefix
 sealed interface HTPart : HTLangPatternProvider {
     val tagPrefix: HTTagPrefix
 
+    fun createOldName(material: HTMaterialLike): String
+
     fun createName(material: HTMaterialLike): String
 }
 
@@ -33,18 +35,23 @@ sealed interface HTBlockPart : HTPart {
  * @author Hiiragi Tsubasa
  * @since 26.1.5
  */
-enum class HTOreBlockPart(provider: HTLangPatternProvider) :
+enum class HTOreBlockPart(private val idPattern: String, provider: HTLangPatternProvider) :
     HTBlockPart,
     HTLangPatternProvider by provider {
-    STONE("%s Ore", "%s鉱石"),
-    DEEPSLATE("Deepslate %s Ore", "深層%s鉱石"),
-    NETHER("Nether %s Ore", "ネザー%s鉱石"),
-    END("End %s Ore", "エンド%s鉱石"),
+    STONE("%s_ore", "%s Ore", "%s鉱石"),
+    DEEPSLATE("deepslate_%s_ore", "Deepslate %s Ore", "深層%s鉱石"),
+    NETHER("nether_%s_ore", "Nether %s Ore", "ネザー%s鉱石"),
+    END("end_%s_ore", "End %s Ore", "エンド%s鉱石"),
     ;
 
-    constructor(enPattern: String, jaPattern: String) : this(HTLangPatternProvider(enPattern, jaPattern))
+    constructor(idPattern: String, enPattern: String, jaPattern: String) : this(
+        idPattern,
+        HTLangPatternProvider(enPattern, jaPattern),
+    )
 
     override val tagPrefix: HTTagPrefix = CommonTagPrefixes.ORE
+
+    override fun createOldName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
 
     override fun createName(material: HTMaterialLike): String = buildString {
         when (this@HTOreBlockPart) {
@@ -61,16 +68,21 @@ enum class HTOreBlockPart(provider: HTLangPatternProvider) :
  * @author Hiiragi Tsubasa
  * @since 26.1.5
  */
-enum class HTStorageBlockPart(provider: HTLangPatternProvider) :
+enum class HTStorageBlockPart(private val idPattern: String, provider: HTLangPatternProvider) :
     HTBlockPart,
     HTLangPatternProvider by provider {
-    RAW("Block of Raw %s", "%sの原石ブロック"),
-    DEFAULT("Block of %s", "%sブロック"),
+    RAW("raw_%s_block", "Block of Raw %s", "%sの原石ブロック"),
+    DEFAULT("%s_block", "Block of %s", "%sブロック"),
     ;
 
-    constructor(enPattern: String, jaPattern: String) : this(HTLangPatternProvider(enPattern, jaPattern))
+    constructor(idPattern: String, enPattern: String, jaPattern: String) : this(
+        idPattern,
+        HTLangPatternProvider(enPattern, jaPattern),
+    )
 
     override val tagPrefix: HTTagPrefix = CommonTagPrefixes.STORAGE_BLOCK
+
+    override fun createOldName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
 
     override fun createName(material: HTMaterialLike): String = buildString {
         append("storage_block/")
@@ -94,7 +106,7 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
     /**
      * @since 26.1.13
      */
-    CRUSHED_ORES("crushed_%s_ore", CommonTagPrefixes.CRUSHED_ORES, "Crushed %s Ore", "粉砕された%s鉱石"),
+    CRUSHED_ORE("crushed_%s_ore", CommonTagPrefixes.CRUSHED_ORES, "Crushed %s Ore", "粉砕された%s鉱石"),
 
     // Dust
     DUST("%s_dust", CommonTagPrefixes.DUST, "%s Dust", "%sの粉"),
@@ -122,5 +134,7 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
         HTLangPatternProvider(enPattern, jaPattern),
     )
 
-    override fun createName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+    override fun createOldName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+
+    override fun createName(material: HTMaterialLike): String = "${this.name.lowercase()}/${material.materialName}"
 }

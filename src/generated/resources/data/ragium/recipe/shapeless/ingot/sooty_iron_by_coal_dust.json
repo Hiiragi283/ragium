@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "ingot/sooty_iron",
+  "ingredients": [
+    "#c:ingots/iron",
+    {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:dusts/coal",
+        "c:dusts/charcoal"
+      ]
+    }
+  ],
+  "result": {
+    "id": "ragium:ingot/sooty_iron"
+  }
+}

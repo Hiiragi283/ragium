@@ -4,7 +4,7 @@
   "group": "storage_block/invar",
   "key": {
     "A": "#c:ingots/invar",
-    "B": "ragium:invar_ingot"
+    "B": "ragium:ingot/invar"
   },
   "pattern": [
     "AAA",

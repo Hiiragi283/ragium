@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ingot/aluminum",
+  "key": {
+    "A": "#c:nuggets/aluminum",
+    "B": "ragium:nugget/aluminum"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:ingot/aluminum"
+  }
+}
