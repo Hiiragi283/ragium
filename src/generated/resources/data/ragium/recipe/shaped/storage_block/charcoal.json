@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "storage_block/charcoal",
+  "key": {
+    "A": "minecraft:charcoal",
+    "B": "minecraft:charcoal"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:storage_block/charcoal"
+  }
+}

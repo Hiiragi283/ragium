@@ -87,6 +87,9 @@ data object RagiumBlocks {
         REGISTER.addAlias("potion_tank", "tank")
         REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
         REGISTER.addAlias("shadow_steel_block", "black_steel_block")
+        for ((material: RagiumMaterial, block: HTSimpleDeferredBlockAndItem) in STORAGE_BLOCKS) {
+            REGISTER.addAlias("${material.materialName}_block", block.id().path)
+        }
 
         eventBus.addListener(::registerCapabilities)
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "storage_block/pitch_coke",
+  "key": {
+    "A": "ragium:pitch_coke",
+    "B": "ragium:pitch_coke"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:storage_block/pitch_coke"
+  }
+}

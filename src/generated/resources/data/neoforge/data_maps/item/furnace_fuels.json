@@ -3,19 +3,19 @@
     "ragium:bamboo_charcoal": {
       "burn_time": 1200
     },
-    "ragium:charcoal_block": {
-      "burn_time": 16000
-    },
     "ragium:coal_coke": {
       "burn_time": 3200
-    },
-    "ragium:coal_coke_block": {
-      "burn_time": 32000
     },
     "ragium:pitch_coke": {
       "burn_time": 2400
     },
-    "ragium:pitch_coke_block": {
+    "ragium:storage_block/charcoal": {
+      "burn_time": 16000
+    },
+    "ragium:storage_block/coal_coke": {
+      "burn_time": 32000
+    },
+    "ragium:storage_block/pitch_coke": {
       "burn_time": 24000
     },
     "ragium:tar": {
