@@ -86,6 +86,7 @@ class HTFluidContentRegister(modId: String) : RegistryAliasAcceptor {
         blockRegister.addAlias(from, to)
 
         itemRegister.addAlias(from.withSuffix("_bucket"), to.withSuffix("_bucket"))
+        itemRegister.addAlias(to.withSuffix("_bucket"), to.withPrefix("bucket/"))
     }
 
     override fun addAlias(from: String, to: String) {
@@ -97,6 +98,7 @@ class HTFluidContentRegister(modId: String) : RegistryAliasAcceptor {
         blockRegister.addAlias(from, to)
 
         itemRegister.addAlias("${from}_bucket", "${to}_bucket")
+        itemRegister.addAlias("${to}_bucket", "bucket/$to")
     }
 
     /**
@@ -188,11 +190,13 @@ class HTFluidContentRegister(modId: String) : RegistryAliasAcceptor {
             // Fluid Holder
             val sourceHolder: HTDeferredHolder<Fluid, FLUID> = HTDeferredHolder(fluidRegister.createKey(name))
             // Bucket Item
+            val bucketName = "bucket/$name"
             val bucketHolder: HTSimpleDeferredItem = itemRegister.registerItem(
-                "${name}_bucket",
+                bucketName,
                 { bucketFactory(sourceHolder.get(), it) },
                 { bucketProperties(it).stacksTo(1).craftRemainder(Items.BUCKET) },
             )
+            itemRegister.addAlias("${name}_bucket", bucketName)
             val content: CONTENT = createContent(
                 typeHolder,
                 sourceHolder,
