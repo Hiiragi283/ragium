@@ -186,6 +186,13 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.BLOCK_MOLD, "ブロックの鋳型")
         add(RagiumItems.PLATE_MOLD, "板の鋳型")
         add(RagiumItems.MEMORY_DISC, "メモリーディスク")
+        add(RagiumItems.AQUATIC_TICKET, "海洋のチケット")
+        add(RagiumItems.DRACONIC_TICKET, "ドラゴンのチケット")
+        add(RagiumItems.ENDER_TICKET, "エンダーのチケット")
+        add(RagiumItems.NETHER_TICKET, "ネザーのチケット")
+        add(RagiumItems.PALE_TICKET, "ペールのチケット")
+        add(RagiumItems.SCULK_TICKET, "スカルクのチケット")
+        add(RagiumItems.WITHER_TICKET, "ウィザーのチケット")
 
         add(RagiumItems.BASIC_UPGRADE, "基本アップグレード")
         add(RagiumItems.ADVANCED_UPGRADE, "発展アップグレード")

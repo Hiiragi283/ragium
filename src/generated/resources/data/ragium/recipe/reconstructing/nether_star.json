@@ -1,6 +1,6 @@
 {
   "type": "ragium:reconstructing",
-  "catalyst": "minecraft:netherite_upgrade_smithing_template",
+  "catalyst": "ragium:ticket/nether",
   "ingredient": {
     "count": 1,
     "items": "ragium:wither_star"

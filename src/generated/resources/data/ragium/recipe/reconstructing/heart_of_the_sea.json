@@ -1,6 +1,6 @@
 {
   "type": "ragium:reconstructing",
-  "catalyst": "minecraft:heart_of_the_sea",
+  "catalyst": "ragium:ticket/aquatic",
   "ingredient": {
     "count": 1,
     "items": "ragium:elder_heart"

@@ -1,6 +1,6 @@
 {
   "type": "ragium:reconstructing",
-  "catalyst": "minecraft:dragon_egg",
+  "catalyst": "ragium:ticket/draconic",
   "ingredient": {
     "count": 1,
     "items": "minecraft:experience_bottle"

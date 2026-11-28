@@ -1,9 +1,9 @@
 {
   "type": "ragium:reconstructing",
-  "catalyst": "minecraft:creaking_heart",
+  "catalyst": "ragium:ticket/pale",
   "ingredient": {
     "count": 1,
-    "items": "minecraft:moss_carpet"
+    "items": "ragium:ticket/pale"
   },
   "result": {
     "count": 1,

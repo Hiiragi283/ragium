@@ -306,6 +306,27 @@ data object RagiumItems {
     @JvmField
     val MEMORY_DISC: HTSimpleDeferredItem = REGISTER.registerItem("memory_disc", ::HTMemoryDiscItem)
 
+    @JvmField
+    val AQUATIC_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/aquatic") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val DRACONIC_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/draconic") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val ENDER_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/ender") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val NETHER_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/nether") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val PALE_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/pale") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val SCULK_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/sculk") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val WITHER_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/wither") { it.rarity(Rarity.RARE) }
+
     // Arcane
 
     //    Tool    //

@@ -1,6 +1,6 @@
 {
   "type": "ragium:reconstructing",
-  "catalyst": "#c:ender_pearls",
+  "catalyst": "ragium:ticket/ender",
   "ingredient": {
     "count": 1,
     "items": "#c:foods/fruit"

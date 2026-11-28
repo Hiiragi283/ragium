@@ -190,6 +190,13 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.BLOCK_MOLD, "Block Mold")
         add(RagiumItems.PLATE_MOLD, "Plate Mold")
         add(RagiumItems.MEMORY_DISC, "Memory Disc")
+        add(RagiumItems.AQUATIC_TICKET, "Aquatic Ticket")
+        add(RagiumItems.DRACONIC_TICKET, "Draconic Ticket")
+        add(RagiumItems.ENDER_TICKET, "Ender Ticket")
+        add(RagiumItems.NETHER_TICKET, "Nether Ticket")
+        add(RagiumItems.PALE_TICKET, "Pale Ticket")
+        add(RagiumItems.SCULK_TICKET, "Sculk Ticket")
+        add(RagiumItems.WITHER_TICKET, "Wither Ticket")
 
         add(RagiumItems.BASIC_UPGRADE, "Basic Upgrade")
         add(RagiumItems.ADVANCED_UPGRADE, "Advanced Upgrade")

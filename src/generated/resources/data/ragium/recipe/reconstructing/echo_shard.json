@@ -1,6 +1,6 @@
 {
   "type": "ragium:reconstructing",
-  "catalyst": "minecraft:sculk_catalyst",
+  "catalyst": "ragium:ticket/sculk",
   "ingredient": {
     "count": 1,
     "items": "#c:gems/amethyst"

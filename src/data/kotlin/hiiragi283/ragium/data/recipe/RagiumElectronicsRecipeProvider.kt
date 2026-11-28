@@ -107,58 +107,58 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
         // Dripstone + Nether -> Basalt
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +Items.DRIPSTONE_BLOCK } }
-            catalyst { items { +Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE } }
+            catalyst { items { +RagiumItems.NETHER_TICKET } }
             result { +Items.BASALT }
         }.save(exporter)
         // Wither Star + Nether -> Nether Star
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +RagiumItems.WITHER_STAR } }
-            catalyst { items { +Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE } }
+            catalyst { items { +RagiumItems.NETHER_TICKET } }
             result { +Items.NETHER_STAR }
         }.save(exporter)
 
         // Skeleton Skull + Wither -> Wither Skeleton Skull
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +Items.SKELETON_SKULL } }
-            catalyst { items { +RagiumItems.WITHER_STAR } }
+            catalyst { items { +RagiumItems.WITHER_TICKET } }
             result { +Items.WITHER_SKELETON_SKULL }
         }.save(exporter)
         // Flower + Wither -> Wither Rose
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(ItemTags.FLOWERS) }
-            catalyst { items { +RagiumItems.WITHER_STAR } }
+            catalyst { items { +RagiumItems.WITHER_TICKET } }
             result { +Items.WITHER_ROSE }
         }.save(exporter)
 
         // Cobblestone + Ender -> End Stone
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(Tags.Items.COBBLESTONES_NORMAL) }
-            catalyst { +holderSet(Tags.Items.ENDER_PEARLS) }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
             result { +Items.END_STONE }
         }.save(exporter)
         // Fruit + Ender -> Chorus Fruit
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(Tags.Items.FOODS_FRUIT) }
-            catalyst { +holderSet(Tags.Items.ENDER_PEARLS) }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
             result { +Items.CHORUS_FRUIT }
         }.save(exporter)
         // Flower + Ender -> Chorus Flower
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(ItemTags.FLOWERS) }
-            catalyst { +holderSet(Tags.Items.ENDER_PEARLS) }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
             result { +Items.CHORUS_FLOWER }
         }.save(exporter)
         // Nautilus Shell + Ender -> Shulker Shell
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +Items.NAUTILUS_SHELL } }
-            catalyst { +holderSet(Tags.Items.ENDER_PEARLS) }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
             result { +Items.SHULKER_SHELL }
         }.save(exporter)
 
         // Exp Bottle + Dragon -> Dragon Breath
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +Items.EXPERIENCE_BOTTLE } }
-            catalyst { items { +Items.DRAGON_EGG } }
+            catalyst { items { +RagiumItems.DRACONIC_TICKET } }
             result { +Items.DRAGON_BREATH }
         }.save(exporter)
 
@@ -166,25 +166,25 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
         // Flint + Aquatic -> Prismarine Shard
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +Items.FLINT } }
-            catalyst { items { +Items.HEART_OF_THE_SEA } }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
             result { +Items.PRISMARINE_SHARD }
         }.save(exporter)
         // Quartz + Aquatic -> Prismarine Crystal
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.QUARTZ) }
-            catalyst { items { +Items.HEART_OF_THE_SEA } }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
             result { +Items.PRISMARINE_CRYSTALS }
         }.save(exporter)
         // Bone Block + Aquatic -> Nautilus Shell
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(Tags.Items.STORAGE_BLOCKS_BONE_MEAL) }
-            catalyst { items { +Items.HEART_OF_THE_SEA } }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
             result { +Items.NAUTILUS_SHELL }
         }.save(exporter)
         // Elder Heart + Aquatic -> Heart of the Sea
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +RagiumItems.ELDER_HEART } }
-            catalyst { items { +Items.HEART_OF_THE_SEA } }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
             result { +Items.HEART_OF_THE_SEA }
         }.save(exporter)
 
@@ -192,7 +192,7 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
         // Amethyst + Skulk -> Echo Shard
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.AMETHYST) }
-            catalyst { items { +Items.SCULK_CATALYST } }
+            catalyst { items { +RagiumItems.SCULK_TICKET } }
             result { +Items.ECHO_SHARD }
         }.save(exporter)
 
@@ -200,30 +200,30 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
         // Moss + Pale -> Pale Moss
         RagiumRecipeBuilders.reconstructing {
             ingredient { items { +Items.MOSS_BLOCK } }
-            catalyst { items { +Items.CREAKING_HEART } }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
             result { +Items.PALE_MOSS_BLOCK }
         }.save(exporter)
         RagiumRecipeBuilders.reconstructing {
-            ingredient { items { +Items.MOSS_CARPET } }
-            catalyst { items { +Items.CREAKING_HEART } }
+            ingredient { items { +Items.PALE_MOSS_CARPET } }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
             result { +Items.PALE_MOSS_CARPET }
         }.save(exporter)
         // Sapling + Pale -> Pale Oak
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(ItemTags.SAPLINGS) }
-            catalyst { items { +Items.CREAKING_HEART } }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
             result { +Items.PALE_OAK_SAPLING }
         }.save(exporter)
         // Flower + Pale -> Eye blossom
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(ItemTags.FLOWERS) }
-            catalyst { items { +Items.CREAKING_HEART } }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
             result { +Items.CLOSED_EYEBLOSSOM }
         }.save(exporter)
         // Resin + Pale -> Resin
         RagiumRecipeBuilders.reconstructing {
             ingredient { +holderSet(Tags.Items.CLUMPS_RESIN) }
-            catalyst { items { +Items.CREAKING_HEART } }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
             result { +Items.RESIN_CLUMP }
         }.save(exporter)
     }

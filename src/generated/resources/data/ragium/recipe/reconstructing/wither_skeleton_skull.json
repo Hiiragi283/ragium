@@ -1,6 +1,6 @@
 {
   "type": "ragium:reconstructing",
-  "catalyst": "ragium:wither_star",
+  "catalyst": "ragium:ticket/wither",
   "ingredient": {
     "count": 1,
     "items": "minecraft:skeleton_skull"
