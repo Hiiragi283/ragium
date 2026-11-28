@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/sooty_iron",
+    "B": "#c:ingots/invar",
+    "C": {
+      "type": "neoforge:or",
+      "values": [
+        "#c:storage_blocks/copper",
+        "minecraft:magma_block"
+      ]
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "id": "ragium:machine_parts/heat"
+  }
+}

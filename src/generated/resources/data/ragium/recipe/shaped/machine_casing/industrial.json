@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#c:plastics",
+    "B": "#c:dusts/diamond",
+    "C": "ragium:machine_casing/advanced"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "ragium:machine_casing/industrial"
+  }
+}

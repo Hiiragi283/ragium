@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#c:ingots/silver",
+    "B": "#c:ingots/invar",
+    "C": "ragium:machine_casing/basic"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "id": "ragium:machine_casing/advanced"
+  }
+}
