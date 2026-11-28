@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:hopper_minecart"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:hopper"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:minecart"
+    }
+  ],
+  "time": 200
+}

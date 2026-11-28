@@ -7,9 +7,7 @@ import hiiragi283.lib.recipe.base.HTCatalysedSingleRecipe
 import hiiragi283.lib.recipe.base.HTFluidSeparatingRecipe
 import hiiragi283.lib.recipe.base.HTItemAndFluidToRecipe
 import hiiragi283.lib.recipe.base.HTItemCombineRecipe
-import hiiragi283.lib.recipe.base.HTItemSeparatingRecipe
-import hiiragi283.lib.recipe.base.HTItemToRecipe
-import hiiragi283.lib.recipe.base.HTSizedShapelessRecipe
+import hiiragi283.lib.recipe.base.HTItemToMultiItemRecipe
 import hiiragi283.lib.recipe.display.HTDisplayableContent
 import hiiragi283.lib.recipe.display.displayOrEmpty
 import hiiragi283.lib.recipe.result.HTItemOrFluidResult
@@ -28,8 +26,8 @@ data object HTViewerRecipeHelper {
     }
 
     @JvmStatic
-    fun singleToMultiItem(holder: HTRecipeHolder<HTItemToRecipe.BasicMultiItem>): HTSingleToMultiViewerRecipe {
-        val (id: RecipeKey, recipe: HTItemToRecipe.BasicMultiItem) = holder
+    fun singleToMultiItem(holder: HTRecipeHolder<HTItemToMultiItemRecipe.Basic>): HTSingleToMultiViewerRecipe {
+        val (id: RecipeKey, recipe: HTItemToMultiItemRecipe.Basic) = holder
         return HTSingleToMultiViewerRecipe(
             id.identifier(),
             recipe.ingredient.display(),
@@ -65,17 +63,6 @@ data object HTViewerRecipeHelper {
         )
     }
 
-    @JvmStatic
-    fun itemSeparating(holder: HTRecipeHolder<HTItemSeparatingRecipe.Basic>): HTItemSeparatingViewerRecipe {
-        val (id: RecipeKey, recipe: HTItemSeparatingRecipe.Basic) = holder
-        return HTItemSeparatingViewerRecipe(
-            id.identifier(),
-            recipe.ingredient.display(),
-            recipe.result.content.mapLeft { it.map(HTDisplayableContent::display) }.mapRight(HTDisplayableContent::display),
-            recipe.progressData,
-        )
-    }
-
     // Double
     @JvmStatic
     fun catalysedSingleToSingle(
@@ -92,7 +79,7 @@ data object HTViewerRecipeHelper {
     }
 
     @JvmStatic
-    fun combineItem(holder: HTRecipeHolder<HTItemCombineRecipe.Basic>): HTDoubleToSingleViewerRecipe {
+    fun itemCombine(holder: HTRecipeHolder<HTItemCombineRecipe.Basic>): HTDoubleToSingleViewerRecipe {
         val (id: RecipeKey, recipe: HTItemCombineRecipe.Basic) = holder
         return HTDoubleToSingleViewerRecipe(
             id.identifier(),
@@ -122,18 +109,6 @@ data object HTViewerRecipeHelper {
             id.identifier(),
             recipe.itemIngredient.display(),
             recipe.fluidIngredient.display(),
-            recipe.result.display(),
-            recipe.progressData,
-        )
-    }
-
-    // Multi
-    @JvmStatic
-    fun sizedShapeless(holder: HTRecipeHolder<HTSizedShapelessRecipe.Basic>): HTMultiToSingleViewerRecipe {
-        val (id: RecipeKey, recipe: HTSizedShapelessRecipe.Basic) = holder
-        return HTMultiToSingleViewerRecipe(
-            id.identifier(),
-            recipe.ingredients.map(HTDisplayableContent::display),
             recipe.result.display(),
             recipe.progressData,
         )

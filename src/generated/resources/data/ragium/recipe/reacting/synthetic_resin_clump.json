@@ -1,0 +1,20 @@
+{
+  "type": "ragium:reacting/fluid",
+  "ingredients": [
+    {
+      "amount": 250,
+      "fluids": "#c:aromatic_compound"
+    },
+    {
+      "amount": 250,
+      "fluids": "#ragium:aldehydes"
+    }
+  ],
+  "results": {
+    "item": {
+      "count": 1,
+      "id": "ragium:synthetic_resin_clump"
+    }
+  },
+  "time": 200
+}

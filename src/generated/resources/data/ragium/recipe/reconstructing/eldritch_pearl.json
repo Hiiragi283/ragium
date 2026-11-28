@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "#c:ender_pearls",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:circuits/industrial"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:eldritch_pearl"
+  },
+  "time": 200
+}

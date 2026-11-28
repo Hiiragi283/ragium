@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "#c:nuggets/black_steel",
+    "A": "#minecraft:lightning_rods",
     "B": "ragium:machine_parts/electronics",
-    "C": "#c:gears/diamond",
-    "D": "#minecraft:lightning_rods"
+    "C": "ragium:extractor",
+    "D": "ragium:machine_casing/industrial"
   },
   "pattern": [
     "ABA",
-    "BCB",
-    "ADA"
+    "CDC",
+    "ABA"
   ],
   "result": {
     "id": "ragium:electrolyzer"

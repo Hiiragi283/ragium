@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:ticket/ender",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:cobblestones/normal"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:end_stone"
+  },
+  "time": 200
+}

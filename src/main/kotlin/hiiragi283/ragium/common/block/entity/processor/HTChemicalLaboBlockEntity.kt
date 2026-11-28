@@ -19,14 +19,14 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.state.BlockState
 
 class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
-    HTProcessorBlockEntity.Energized(RagiumBlockEntityTypes.CHEMICAL_LABO.get(), pos, state) {
+    HTProcessorBlockEntity(RagiumBlockEntityTypes.CHEMICAL_LABO.get(), pos, state) {
 
     private lateinit var inputTank: HTVariableFluidTank
     private lateinit var outputTank: HTVariableFluidTank
 
     override fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable) {
-        inputTank = builder.addSlot(HTSlotInfo.INPUT, HTVariableFluidTank.input(getTankCapacity(), listener))
-        outputTank = builder.addSlot(HTSlotInfo.OUTPUT, HTVariableFluidTank.output(getTankCapacity(), listener))
+        inputTank = builder.addSlot(HTSlotInfo.INPUT, HTVariableFluidTank.input(::getTankCapacity, listener))
+        outputTank = builder.addSlot(HTSlotInfo.OUTPUT, HTVariableFluidTank.output(::getTankCapacity, listener))
     }
 
     private lateinit var inputSlot: HTBasicItemSlot
@@ -47,7 +47,6 @@ class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
         // inputs
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.INPUT,
@@ -63,7 +62,6 @@ class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
         // catalyst
         widgetHolder += HTItemWidget.Container(
             catalystSlot,
-            1,
             HTSlotHelper.getSlotPosX(4),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.NONE,
@@ -71,7 +69,6 @@ class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            2,
             HTSlotHelper.getSlotPosX(5.5),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,
@@ -88,5 +85,5 @@ class HTChemicalLaboBlockEntity(pos: BlockPos, state: BlockState) :
 
     override fun onUpdateMachine(level: ServerLevel, pos: BlockPos, state: BlockState): Boolean = false // TODO
 
-    override fun getConfig(): HTEnergyConfig = RagiumConfig.SERVER.machine.chemicalLabo
+    override fun getConfig(): HTEnergyConfig = RagiumConfig.SERVER.processor.chemicalLabo
 }

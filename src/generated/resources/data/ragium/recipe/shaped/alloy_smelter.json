@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "#c:nuggets/sooty_iron",
+    "A": "#c:bricks/normal",
     "B": "ragium:machine_parts/heat",
-    "C": "#c:gears/iron",
-    "D": "minecraft:blast_furnace"
+    "C": "ragium:smelter",
+    "D": "ragium:machine_casing/advanced"
   },
   "pattern": [
     "ABA",
-    "BCB",
-    "ADA"
+    "CDC",
+    "ABA"
   ],
   "result": {
     "id": "ragium:alloy_smelter"

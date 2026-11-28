@@ -3,20 +3,16 @@
   "ingredients": [
     {
       "count": 1,
-      "items": "#c:ingots/sooty_iron"
-    },
-    {
-      "count": 1,
       "items": {
         "neoforge:ingredient_type": "ragium:material_tags",
         "tags": [
-          "c:dusts/nickel",
-          "c:ingots/nickel"
+          "c:dusts/invar",
+          "c:ingots/invar"
         ]
       }
     },
     {
-      "count": 2,
+      "count": 4,
       "items": "#c:dusts/obsidian"
     }
   ],

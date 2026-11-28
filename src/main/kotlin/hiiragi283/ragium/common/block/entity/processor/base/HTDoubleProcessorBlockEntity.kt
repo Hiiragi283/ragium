@@ -14,7 +14,7 @@ abstract class HTDoubleProcessorBlockEntity<IN_A : Any, IN_B : Any, OUT : Any, R
     type: BlockEntityType<*>,
     pos: BlockPos,
     state: BlockState,
-) : HTProcessorBlockEntity.Energized(type, pos, state),
+) : HTProcessorBlockEntity(type, pos, state),
     HTDoubleRecipeLookupHandler<IN_A, IN_B, R> {
     override fun writeValue(output: ValueOutput) {
         super.writeValue(output)

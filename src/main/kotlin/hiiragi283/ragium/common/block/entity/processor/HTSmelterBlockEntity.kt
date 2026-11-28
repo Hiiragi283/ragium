@@ -51,7 +51,6 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
         // inputs
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0),
             HTBackgroundType.INPUT,
@@ -59,7 +58,6 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
         widgetHolder.track(inputSlot)
         widgetHolder += HTItemWidget.Container(
             typeSlot,
-            1,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(2),
             HTBackgroundType.NONE,
@@ -68,7 +66,6 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
         // output
         widgetHolder += HTItemWidget.Container(
             outputSlot,
-            2,
             HTSlotHelper.getSlotPosX(6),
             HTSlotHelper.getSlotPosY(1),
             HTBackgroundType.OUTPUT,
@@ -81,9 +78,9 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
     override fun getLookup(): HTRecipeLookup<HTItemToItemRecipe> = HTRecipeLookup { context: HTRecipeLookup.Context ->
         val resourceIn: ItemResource = typeSlot.resource
         when {
-            resourceIn.`is`(Items.BLAST_FURNACE) -> RecipeType.SMELTING
-            resourceIn.`is`(Items.SMOKER) -> RecipeType.BLASTING
-            else -> RecipeType.SMOKING
+            resourceIn.`is`(Items.BLAST_FURNACE) -> RecipeType.BLASTING
+            resourceIn.`is`(Items.SMOKER) -> RecipeType.SMOKING
+            else -> RecipeType.SMELTING
         }.let(context::byType).map { it.map(::wrapRecipe) }
     }
 
@@ -92,12 +89,10 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
 
         override fun apply(input: ItemInstance): ItemStack = recipe.assemble(FAKE_INPUT)
 
-        override fun getMatchingStack(input: ItemInstance): ItemInstance = ingredient.getMatchingStack(input)
-
         override fun getProgressData(input: ItemInstance): HTProgressData = HTProgressData.time(recipe.cookingTime())
     }
 
     override fun createOutputHandler(): HTOutputHandler<ItemStack> = HTOutputHandlerHelper.forItem(outputSlot)
 
-    override fun getConfig(): HTEnergyConfig = RagiumConfig.SERVER.machine.smelter
+    override fun getConfig(): HTEnergyConfig = RagiumConfig.SERVER.processor.smelter
 }

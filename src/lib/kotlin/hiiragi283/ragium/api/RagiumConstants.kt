@@ -10,23 +10,29 @@ import hiiragi283.lib.HTConstants
 data object RagiumConstants {
     //    Blocks    //
 
-    const val DYNAMO = "dynamo"
     const val MACHINE = "machine"
+    const val DYNAMO = "dynamo"
+    const val GENERATOR = "generator"
+    const val PROCESSOR = "processor"
 
     // Mechanical
-    const val FUEL_DYNAMO = "fuel_$DYNAMO"
+    const val WATER_MILL = "water_mill"
+    const val WIND_MILL = "wind_mill"
 
     const val ASSEMBLER = "assembler"
-    const val CENTRIFUGE = "centrifuge"
     const val COMPRESSOR = "compressor"
     const val CRUSHER = "crusher"
     const val CUTTING_MACHINE = "cutting_machine"
     const val EXTRACTOR = "extractor"
     const val PRESS_MACHINE = "press_machine"
     const val PULVERIZER = "pulverizer"
+    const val SIFTING_MACHINE = "sifting_machine"
 
     // Heat
-    const val MAGMATIC_DYNAMO = "magmatic_$DYNAMO"
+    const val BOILER = "boiler"
+    const val SOLID_BOILER = "solid_$BOILER"
+    const val SOLAR_BOILER = "solar_$BOILER"
+    const val STEAM_DYNAMO = "steam_$DYNAMO"
 
     const val ALLOY_SMELTER = "alloy_smelter"
     const val DRYER = "dryer"
@@ -46,9 +52,8 @@ data object RagiumConstants {
     const val MIXER = "mixer"
 
     // Resource
-    const val SOLAR_GENERATOR = "solar_generator"
+    const val SOLAR_PANEL = "solar_generator"
     const val THERMAL_GENERATOR = "thermal_generator"
-    const val WIND_GENERATOR = "wind_generator"
 
     const val BREWERY = "brewery"
     const val PLANTER = "planter"
@@ -57,17 +62,16 @@ data object RagiumConstants {
     const val RESOURCE_PUMP = "resource_pump"
 
     // Electronics
-    const val NUCLEAR_DYNAMO = "nuclear_$DYNAMO"
+    const val NUCLEAR_REACTOR = "nuclear_reactor"
 
     const val ELECTROLYZER = "electrolyzer"
-    const val ENGRAVER = "engraver"
     const val PRINTER = "printer"
+    const val RECONSTRUCTOR = "reconstructor"
     const val SCANNER = "scanner"
 
     // Arcane
-    const val ARCANE_DYNAMO = "arcane_$DYNAMO"
+    const val DISENCHANTING_DYNAMO = "disenchanting_$DYNAMO"
 
-    const val ARCANE_TRANSFORMER = "arcane_transformer"
     const val ENCHANTER = "enchanter"
     const val FLUID_DUPLICATOR = "fluid_duplicator"
     const val MASS_FABRICATOR = "mass_fabricator"
@@ -76,14 +80,13 @@ data object RagiumConstants {
 
     // Mechanical
     const val ASSEMBLING = "assembling"
-    const val CENTRIFUGING = "centrifuging"
     const val COMPRESSING = "compressing"
     const val CRUSHING = "crushing"
     const val CUTTING = "cutting"
     const val EXTRACTING = "extracting"
     const val FILLING = "filling"
     const val PRESSING = "pressing"
-    const val PULVERIZING = "pulverizing"
+    const val SIFTING = "sifting"
 
     // Heat
     const val ALLOYING = "alloying"
@@ -110,10 +113,9 @@ data object RagiumConstants {
 
     // Electronics
     const val ELECTROLYZING = "electrolyzing"
-    const val ENGRAVING = "engraving"
+    const val RECONSTRUCTING = "reconstructing"
     const val PRINTING = "printing"
 
     // Arcane
     const val ENCHANTING = "enchanting"
-    const val TRANSFORMING = "transforming"
 }

@@ -4,8 +4,6 @@ import hiiragi283.lib.integration.jei.IRecipeType
 import hiiragi283.lib.recipe.viewer.HTCatalysedSingleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTDoubleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTFluidSeparatingViewerRecipe
-import hiiragi283.lib.recipe.viewer.HTItemSeparatingViewerRecipe
-import hiiragi283.lib.recipe.viewer.HTMultiToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTSingleToItemAndFluidViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTSingleToMultiViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTSingleToSingleViewerRecipe
@@ -21,10 +19,7 @@ data object RagiumJeiRecipeTypes {
 
     // Mechanical
     @JvmField
-    val ASSEMBLING: IRecipeType<HTMultiToSingleViewerRecipe> = create(RagiumConstants.ASSEMBLING)
-
-    @JvmField
-    val CENTRIFUGING: IRecipeType<HTItemSeparatingViewerRecipe> = create(RagiumConstants.CENTRIFUGING)
+    val ASSEMBLING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.ASSEMBLING)
 
     @JvmField
     val COMPRESSING: IRecipeType<HTSingleToSingleViewerRecipe> = create(RagiumConstants.COMPRESSING)
@@ -36,7 +31,7 @@ data object RagiumJeiRecipeTypes {
     val CUTTING: IRecipeType<HTSingleToMultiViewerRecipe> = create(RagiumConstants.CUTTING)
 
     @JvmField
-    val EXTRACTING: IRecipeType<HTSingleToSingleViewerRecipe> = create(RagiumConstants.EXTRACTING)
+    val EXTRACTING: IRecipeType<HTSingleToItemAndFluidViewerRecipe> = create(RagiumConstants.EXTRACTING)
 
     @JvmField
     val FILLING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.FILLING)
@@ -45,11 +40,11 @@ data object RagiumJeiRecipeTypes {
     val PRESSING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.PRESSING)
 
     @JvmField
-    val PULVERIZING: IRecipeType<HTSingleToSingleViewerRecipe> = create(RagiumConstants.PULVERIZING)
+    val SIFTING: IRecipeType<HTSingleToMultiViewerRecipe> = create(RagiumConstants.SIFTING)
 
     // Heat
     @JvmField
-    val ALLOYING: IRecipeType<HTMultiToSingleViewerRecipe> = create(RagiumConstants.ALLOYING)
+    val ALLOYING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.ALLOYING)
 
     @JvmField
     val DRYING: IRecipeType<HTSingleToItemAndFluidViewerRecipe> = create(RagiumConstants.DRYING)
@@ -61,7 +56,7 @@ data object RagiumJeiRecipeTypes {
     val MELTING: IRecipeType<HTSingleToSingleViewerRecipe> = create(RagiumConstants.MELTING)
 
     @JvmField
-    val PYROLYZING: IRecipeType<HTItemSeparatingViewerRecipe> = create(RagiumConstants.PYROLYZING)
+    val PYROLYZING: IRecipeType<HTSingleToItemAndFluidViewerRecipe> = create(RagiumConstants.PYROLYZING)
 
     @JvmField
     val REFINING: IRecipeType<HTFluidSeparatingViewerRecipe> = create(RagiumConstants.REFINING)
@@ -97,15 +92,12 @@ data object RagiumJeiRecipeTypes {
     val ELECTROLYZING: IRecipeType<HTFluidSeparatingViewerRecipe> = create(RagiumConstants.ELECTROLYZING)
 
     @JvmField
-    val ENGRAVING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.ENGRAVING)
+    val PRINTING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.PRINTING)
 
     @JvmField
-    val PRINTING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.PRINTING)
+    val RECONSTRUCTING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.RECONSTRUCTING)
 
     // Arcane
     @JvmField
     val ENCHANTING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.ENCHANTING)
-
-    @JvmField
-    val TRANSFORMING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.TRANSFORMING)
 }

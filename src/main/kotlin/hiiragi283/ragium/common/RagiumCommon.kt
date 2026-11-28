@@ -20,16 +20,17 @@ import hiiragi283.ragium.api.recipe.RagiumRecipeLookups
 import hiiragi283.ragium.api.recipe.RagiumRecipeTypes
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
-import hiiragi283.ragium.common.recipe.RTBucketCentrifugingRecipe
+import hiiragi283.ragium.common.recipe.RTBucketExtractingRecipe
 import hiiragi283.ragium.common.recipe.RTBucketFillingRecipe
-import hiiragi283.ragium.common.recipe.RTPotionBottleCentrifugingRecipe
+import hiiragi283.ragium.common.recipe.RTPotionBottleExtractingRecipe
 import hiiragi283.ragium.common.recipe.RTPotionBottleFillingRecipe
 import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderSet
+import net.minecraft.core.Registry
 import net.minecraft.core.RegistryAccess
-import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
@@ -75,14 +76,13 @@ internal data object RagiumCommon {
     private fun initRecipeLookups() {
         // from recipe types
         RagiumRecipeLookups.ASSEMBLING.fromRecipeType(RagiumRecipeTypes.ASSEMBLING)
-        RagiumRecipeLookups.CENTRIFUGING.fromRecipeType(RagiumRecipeTypes.CENTRIFUGING)
         RagiumRecipeLookups.COMPRESSING.fromRecipeType(RagiumRecipeTypes.COMPRESSING)
         RagiumRecipeLookups.CRUSHING.fromRecipeType(RagiumRecipeTypes.CRUSHING)
         RagiumRecipeLookups.CUTTING.fromRecipeType(RagiumRecipeTypes.CUTTING)
         RagiumRecipeLookups.EXTRACTING.fromRecipeType(RagiumRecipeTypes.EXTRACTING)
         RagiumRecipeLookups.FILLING.fromRecipeType(RagiumRecipeTypes.FILLING)
         RagiumRecipeLookups.PRESSING.fromRecipeType(RagiumRecipeTypes.PRESSING)
-        RagiumRecipeLookups.PULVERIZING.fromRecipeType(RagiumRecipeTypes.PULVERIZING)
+        RagiumRecipeLookups.SIFTING.fromRecipeType(RagiumRecipeTypes.SIFTING)
 
         RagiumRecipeLookups.ALLOYING.fromRecipeType(RagiumRecipeTypes.ALLOYING)
         RagiumRecipeLookups.DRYING.fromRecipeType(RagiumRecipeTypes.DRYING)
@@ -99,18 +99,18 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.PLANTING.fromRecipeType(RagiumRecipeTypes.PLANTING)
 
         RagiumRecipeLookups.ELECTROLYZING.fromRecipeType(RagiumRecipeTypes.ELECTROLYZING)
-        RagiumRecipeLookups.ENGRAVING.fromRecipeType(RagiumRecipeTypes.ENGRAVING)
+        RagiumRecipeLookups.RECONSTRUCTING.fromRecipeType(RagiumRecipeTypes.RECONSTRUCTING)
 
         RagiumRecipeLookups.ENCHANTING.fromRecipeType(RagiumRecipeTypes.ENCHANTING)
-        RagiumRecipeLookups.TRANSFORMING.fromRecipeType(RagiumRecipeTypes.TRANSFORMING)
         // runtime recipes
-        RagiumRecipeLookups.ASSEMBLING.addSubLookup { (_, registries: RegistryAccess) ->
-            val waxes: HolderSet.Named<Item> = registries.getOrNull(RagiumTags.Items.WAXES) ?: return@addSubLookup sequenceOf()
-            BuiltInRegistries.BLOCK
+        RagiumRecipeLookups.ASSEMBLING.addSubLookup { (_, access: RegistryAccess) ->
+            val waxes: HolderSet.Named<Item> = access.getOrNull(RagiumTags.Items.WAXES) ?: return@addSubLookup sequenceOf()
+            val registry: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
+            registry
                 .getDataMap(NeoForgeDataMaps.WAXABLES)
                 .asSequence()
                 .mapNotNull { (key: ResourceKey<Block>, value: Waxable) ->
-                    val base: Item = BuiltInRegistries.BLOCK.getValue(key)?.asItem() ?: return@mapNotNull null
+                    val base: Item = registry.getValue(key)?.asItem() ?: return@mapNotNull null
                     RagiumRecipeBuilders.assembling {
                         ingredient { items { +base } }
                         ingredient { +waxes }
@@ -120,12 +120,49 @@ internal data object RagiumCommon {
                     }.buildSynthetic()
                 }
         }
-        RagiumRecipeLookups.CUTTING.addSubLookup {
-            BuiltInRegistries.BLOCK
+        /*RagiumRecipeLookups.CUTTING.addSubLookup { (_, access: RegistryAccess) ->
+            val items: Registry<Item> = access.lookupOrThrow(Registries.ITEM)
+            val blocks: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
+
+            fun findSlab(base: ResourceKey<Item>): Holder<Item>? {
+                val id: Identifier = base.identifier()
+                if (!blocks.containsKey(id)) return null
+                return id.modifyPath {
+                    var basePath: String = it
+                    // なんでレンガ類だけ派生形が単数形になるんや
+                    if (basePath.endsWith("bricks")) {
+                        basePath = basePath.dropLast(1)
+                    }
+                    // 木材もかよ
+                    if (basePath.endsWith("_planks")) {
+                        basePath = basePath.removeSuffix("_planks")
+                    }
+                    if (basePath.endsWith("_block")) {
+                        basePath = basePath.removeSuffix("_block")
+                    }
+                    "${basePath}_slab"
+                }.let(Registries.ITEM::createKey).let(items::getOrNull)
+            }
+
+            items.asHolderSequence().mapNotNull { holder: Holder.Reference<Item> ->
+                val slab: Holder<Item> = findSlab(holder.key()) ?: return@mapNotNull null
+                RagiumRecipeBuilders.cutting {
+                    ingredient { items { +holder } }
+                    result {
+                        +slab
+                        count = 2
+                    }
+                    recipeId suffix "_from_full"
+                }.buildSynthetic()
+            }
+        }*/
+        RagiumRecipeLookups.CUTTING.addSubLookup { (_, access: RegistryAccess) ->
+            val registry: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
+            registry
                 .getDataMap(NeoForgeDataMaps.WAXABLES)
                 .asSequence()
                 .mapNotNull { (key: ResourceKey<Block>, value: Waxable) ->
-                    val base: Item = BuiltInRegistries.BLOCK.getValue(key)?.asItem() ?: return@mapNotNull null
+                    val base: Item = registry.getValue(key)?.asItem() ?: return@mapNotNull null
                     RagiumRecipeBuilders.cutting {
                         ingredient { items { +value.waxed().asItem() } }
                         result { +base }
@@ -134,13 +171,13 @@ internal data object RagiumCommon {
                     }.buildSynthetic()
                 }
         }
-        RagiumRecipeLookups.CENTRIFUGING.addRecipes(
+        RagiumRecipeLookups.EXTRACTING.addRecipes(
             buildMap {
                 HTBottleType.entries.forEach { bottleType: HTBottleType ->
-                    this[RagiumAPI.id("/${RagiumConstants.CENTRIFUGING}/potion_bottle/${bottleType.serializedName}")] =
-                        RTPotionBottleCentrifugingRecipe(bottleType)
+                    this[RagiumAPI.id("/${RagiumConstants.EXTRACTING}/potion_bottle/${bottleType.serializedName}")] =
+                        RTPotionBottleExtractingRecipe(bottleType)
                 }
-                this[RagiumAPI.id("/${RagiumConstants.CENTRIFUGING}/bucket")] = RTBucketCentrifugingRecipe
+                this[RagiumAPI.id("/${RagiumConstants.EXTRACTING}/bucket")] = RTBucketExtractingRecipe
             },
         )
         RagiumRecipeLookups.FILLING.addRecipes(
@@ -153,13 +190,14 @@ internal data object RagiumCommon {
             },
         )
 
-        RagiumRecipeLookups.BATHING.addSubLookup { (_, registries: RegistryAccess) ->
-            val oxygen: HolderSet<Fluid> = registries.getOrNull(RagiumFluids.OXYGEN) ?: return@addSubLookup sequenceOf()
-            BuiltInRegistries.BLOCK
+        RagiumRecipeLookups.BATHING.addSubLookup { (_, access: RegistryAccess) ->
+            val oxygen: HolderSet<Fluid> = access.getOrNull(RagiumFluids.OXYGEN) ?: return@addSubLookup sequenceOf()
+            val registry: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
+            registry
                 .getDataMap(NeoForgeDataMaps.OXIDIZABLES)
                 .asSequence()
                 .mapNotNull { (key: ResourceKey<Block>, value: Oxidizable) ->
-                    val base: Item = BuiltInRegistries.BLOCK.getValue(key)?.asItem() ?: return@mapNotNull null
+                    val base: Item = registry.getValue(key)?.asItem() ?: return@mapNotNull null
                     RagiumRecipeBuilders.bathing {
                         itemIngredient { items { +base } }
                         fluidIngredient {
@@ -171,13 +209,14 @@ internal data object RagiumCommon {
                     }.buildSynthetic()
                 }
         }
-        RagiumRecipeLookups.BATHING.addSubLookup { (_, registries: RegistryAccess) ->
-            val hydrogen: HolderSet<Fluid> = registries.getOrNull(RagiumFluids.HYDROGEN) ?: return@addSubLookup sequenceOf()
-            BuiltInRegistries.BLOCK
+        RagiumRecipeLookups.BATHING.addSubLookup { (_, access: RegistryAccess) ->
+            val hydrogen: HolderSet<Fluid> = access.getOrNull(RagiumFluids.HYDROGEN) ?: return@addSubLookup sequenceOf()
+            val registry: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
+            registry
                 .getDataMap(NeoForgeDataMaps.OXIDIZABLES)
                 .asSequence()
                 .mapNotNull { (key: ResourceKey<Block>, value: Oxidizable) ->
-                    val base: Item = BuiltInRegistries.BLOCK.getValue(key)?.asItem() ?: return@mapNotNull null
+                    val base: Item = registry.getValue(key)?.asItem() ?: return@mapNotNull null
                     RagiumRecipeBuilders.bathing {
                         itemIngredient { items { +value.nextOxidationStage().asItem() } }
                         fluidIngredient {

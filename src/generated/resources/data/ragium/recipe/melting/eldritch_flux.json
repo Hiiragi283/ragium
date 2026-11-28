@@ -1,0 +1,12 @@
+{
+  "type": "ragium:melting",
+  "ingredient": {
+    "count": 1,
+    "items": "ragium:eldritch_pearl"
+  },
+  "result": {
+    "amount": 250,
+    "id": "ragium:eldritch_flux"
+  },
+  "time": 200
+}

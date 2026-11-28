@@ -39,10 +39,6 @@ data object RagiumRecipeSerializers {
         register(RagiumConstants.ASSEMBLING, RTAssemblingRecipe.SERIALIZER)
 
     @JvmField
-    val CENTRIFUGING: RecipeSerializer<RTCentrifugingRecipe> =
-        register(RagiumConstants.CENTRIFUGING, RTCentrifugingRecipe.SERIALIZER)
-
-    @JvmField
     val COMPRESSING: RecipeSerializer<RTCompressingRecipe> =
         register(RagiumConstants.COMPRESSING, RTCompressingRecipe.SERIALIZER)
 
@@ -67,8 +63,8 @@ data object RagiumRecipeSerializers {
         register(RagiumConstants.PRESSING, RTPressingRecipe.SERIALIZER)
 
     @JvmField
-    val PULVERIZING: RecipeSerializer<RTPulverizingRecipe> =
-        register(RagiumConstants.PULVERIZING, RTPulverizingRecipe.SERIALIZER)
+    val SIFTING: RecipeSerializer<RTSiftingRecipe> =
+        register(RagiumConstants.SIFTING, RTSiftingRecipe.SERIALIZER)
 
     // Heat
     @JvmField
@@ -135,8 +131,8 @@ data object RagiumRecipeSerializers {
         register(RagiumConstants.ELECTROLYZING, RTElectrolyzingRecipe.SERIALIZER)
 
     @JvmField
-    val ENGRAVING: RecipeSerializer<RTEngravingRecipe> =
-        register(RagiumConstants.ENGRAVING, RTEngravingRecipe.SERIALIZER)
+    val RECONSTRUCTING: RecipeSerializer<RTReconstructingRecipe> =
+        register(RagiumConstants.RECONSTRUCTING, RTReconstructingRecipe.SERIALIZER)
 
     @JvmField
     val PRINTING: RecipeSerializer<RTPrintingRecipe> =
@@ -146,8 +142,4 @@ data object RagiumRecipeSerializers {
     @JvmField
     val ENCHANTING: RecipeSerializer<RTEnchantingRecipe> =
         register(RagiumConstants.ENCHANTING, RTEnchantingRecipe.SERIALIZER)
-
-    @JvmField
-    val TRANSFORMING: RecipeSerializer<RTTransformingRecipe> =
-        register(RagiumConstants.TRANSFORMING, RTTransformingRecipe.SERIALIZER)
 }

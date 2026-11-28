@@ -38,18 +38,21 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.QUARTZ_GLASS, "クォーツガラス")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "クォーツガラス板")
 
-        add(RagiumBlocks.FUEL_DYNAMO, "燃料ダイナモ")
-        add(RagiumBlocks.MAGMATIC_DYNAMO, "溶岩ダイナモ")
+        add(RagiumBlocks.WATER_MILL, "水力発電機")
+        add(RagiumBlocks.WIND_MILL, "風力発電機")
+        add(RagiumBlocks.SOLID_BOILER, "固体燃料ボイラー")
+        add(RagiumBlocks.SOLAR_BOILER, "太陽熱ボイラー")
+        add(RagiumBlocks.STEAM_DYNAMO, "蒸気ダイナモ")
         add(RagiumBlocks.COMBUSTION_DYNAMO, "燃焼ダイナモ")
 
         add(RagiumBlocks.ASSEMBLER, "組立機")
-        add(RagiumBlocks.CENTRIFUGE, "遠心分離機")
         add(RagiumBlocks.CRUSHER, "破砕機")
         add(RagiumBlocks.COMPRESSOR, "圧縮機")
         add(RagiumBlocks.CUTTING_MACHINE, "裁断機")
         add(RagiumBlocks.EXTRACTOR, "抽出機")
         add(RagiumBlocks.PRESS_MACHINE, "プレス機")
         add(RagiumBlocks.PULVERIZER, "粉砕機")
+        add(RagiumBlocks.SIFTING_MACHINE, "選別機")
 
         add(RagiumBlocks.ALLOY_SMELTER, "合金炉")
         add(RagiumBlocks.DRYER, "乾燥機")
@@ -69,40 +72,36 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.RESOURCE_PUMP, "資源ポンプ")
 
         add(RagiumBlocks.ELECTROLYZER, "電解機")
-        add(RagiumBlocks.ENGRAVER, "レーザー加工機")
         add(RagiumBlocks.PRINTER, "レーザー印刷機")
+        add(RagiumBlocks.RECONSTRUCTOR, "再構築機")
         add(RagiumBlocks.SCANNER, "レーザースキャナ")
 
-        add(RagiumBlocks.ARCANE_TRANSFORMER, "神秘的変異機")
         add(RagiumBlocks.ENCHANTER, "エンチャンター")
 
         add(RagiumBlocks.TANK, "可変タンク")
-        add(RagiumBlocks.POTION_TANK, "ポーションタンク")
         add(RagiumBlocks.EXPERIENCE_TANK, "経験値タンク")
         add(RagiumBlocks.VOID_TANK, "廃棄タンク")
         add(RagiumBlocks.CREATIVE_TANK, "クリエイティブ用タンク")
 
         add(RagiumBlocks.ENERGY_PIPE, "エネルギーパイプ")
+        add(RagiumBlocks.BATTERY, "可変バッテリー")
         add(RagiumBlocks.CREATIVE_BATTERY, "クリエイティブ用バッテリー")
 
         add(RagiumBlocks.UPGRADE_STATION, "強化ステーション")
         add(RagiumBlocks.ENCHANTMENT_ABSORBER, "エンチャントパワー吸収器")
-
-        add(RagiumBlocks.MACHINE_CASING, "機械外装")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$sは化学火傷を負った")
         add("death.attack.chemicalBurn.player", $$"%1$sは%2$sと戦いながら化学火傷を負った")
         // Fluid
         addFluid(RagiumFluids.EXPERIENCE, "経験値")
-        addFluid(RagiumFluids.ENCHANTED_EXPERIENCE, "エンチャントされた経験値")
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "無効なポーション")
         add(RagiumFluids.POTION.bucketHolder, $$"%1$s入りバケツ")
         addFluid(RagiumFluids.HONEY, "ハチミツ")
-        addFluid(RagiumFluids.RESIN, "樹脂")
         addFluid(RagiumFluids.MOLTEN_GLASS, "溶融ガラス")
 
         // H
         addFluid(RagiumFluids.HYDROGEN, "水素")
+        addFluid(RagiumFluids.STEAM, "蒸気")
         // C
         addFluid(RagiumFluids.CARBON_DIOXIDE, "二酸化炭素")
         addFluid(RagiumFluids.CREOSOTE, "クレオソート")
@@ -118,7 +117,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.SULFURIC_FUEL, "硫化燃料油")
         addFluid(RagiumFluids.FUEL, "燃料油")
         addFluid(RagiumFluids.MOLTEN_PLASTIC, "溶融プラスチック")
-        addFluid(RagiumFluids.SYNTHETIC_RESIN, "合成樹脂")
+        addFluid(RagiumFluids.GLUE, "接着剤")
         // N
         addFluid(RagiumFluids.NITRIC_ACID, "硝酸")
         addFluid(RagiumFluids.LIQUID_EXPLOSIVE, "液体爆薬")
@@ -128,13 +127,10 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.HYDROGEN_FLUORIDE, "フッ化水素")
         addFluid(RagiumFluids.HYDROFLUORIC_ACID, "フッ化水素酸")
         // Na
-        addFluid(RagiumFluids.SALT_WATER, "塩水")
         addFluid(RagiumFluids.HYDROXIDE_SOLUTION, "アルカリ水酸化物溶液")
         addFluid(RagiumFluids.SULFATE_SOLUTION, "アルカリ硫酸塩溶液")
         // Al
         addFluid(RagiumFluids.ALUMINA_SOLUTION, "アルミナ水溶液")
-        // Si
-        addFluid(RagiumFluids.MOLTEN_SILICON, "溶融シリコン")
         // P
         addFluid(RagiumFluids.PHOSPHORIC_ACID, "リン酸")
         // S
@@ -143,36 +139,39 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.SULFUR_TRIOXIDE, "三酸化硫黄")
         addFluid(RagiumFluids.SULFURIC_ACID, "硫酸")
         // Cl
-        addFluid(RagiumFluids.CHLORINE, "塩素")
         addFluid(RagiumFluids.HYDROGEN_CHLORIDE, "塩化水素")
         addFluid(RagiumFluids.HYDROCHLORIC_ACID, "塩酸")
         // Ca
         addFluid(RagiumFluids.LIMEWATER, "石灰水")
+        // Arcane
+        addFluid(RagiumFluids.ELDRITCH_FLUX, "異質な流動体")
 
         // Item
         add(RagiumItems.BAMBOO_CHARCOAL, "竹炭")
         add(RagiumItems.PARTICLE_BOARD, "パーティクルボード")
         add(RagiumItems.CEMENT, "セメント")
+        add(RagiumItems.REDSTONE_CIRCUIT_BOARD, "レッドストーン回路基板")
         add(RagiumItems.TAR, "タール")
         add(RagiumItems.STICKY_BALL, "粘着質な塊")
         add(RagiumItems.ALKALI_HYDROXIDE, "アルカリ水酸化物")
         add(RagiumItems.ALKALI_CARBONATE, "アルカリ炭酸塩")
         add(RagiumItems.ALKALI_SULFATE, "アルカリ硫酸塩")
+        add(RagiumItems.SOAP, "石鹸")
         add(RagiumItems.PLASTIC_PLATE, "プラスチック板")
         add(RagiumItems.SYNTHETIC_FEATHER, "合成羽")
         add(RagiumItems.SYNTHETIC_LEATHER, "合成牛皮")
         add(RagiumItems.SYNTHETIC_FIBER, "合成繊維")
+        add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "合成樹脂")
         // add(RagiumItems.ALCLAD_PLATE, "アルクラッド板")
         add(RagiumItems.BEESWAX, "蜜蠟")
         add(RagiumItems.BIO_CHAFF, "バイオチャフ")
         add(RagiumItems.SPLASH_BOTTLE, "スプラッシュ瓶")
         add(RagiumItems.LINGERING_BOTTLE, "残留瓶")
         add(RagiumItems.CRUDE_SILICON, "粗製シリコン")
-        add(RagiumItems.SILICON_BOULE, "シリコンブール")
-        add(RagiumItems.SILICON_WAFER, "シリコンウェハ")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "空の回路基板")
-        add(RagiumItems.DIAMOND_WAFER, "ダイヤモンドウェハ")
+        add(RagiumItems.PHOTOVOLTAIC_CELL, "太陽電池セル")
         add(RagiumItems.BLANK_MUSIC_DISC, "空の音楽ディスク")
+        add(RagiumItems.ELDRITCH_PEARL, "エルドリッチパール")
         add(RagiumItems.ELDER_HEART, "エルダーの心臓")
         add(RagiumItems.WITHER_DOLL, "ウィザー人形")
         add(RagiumItems.WITHER_STAR, "ウィザースター")
@@ -186,9 +185,14 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.BALL_MOLD, "ボールの鋳型")
         add(RagiumItems.BLOCK_MOLD, "ブロックの鋳型")
         add(RagiumItems.PLATE_MOLD, "板の鋳型")
-        add(RagiumItems.SHADOW_LENS, "影のレンズ")
-        add(RagiumItems.NETHER_STAR_LENS, "ネザースターのレンズ")
         add(RagiumItems.MEMORY_DISC, "メモリーディスク")
+        add(RagiumItems.AQUATIC_TICKET, "海洋のチケット")
+        add(RagiumItems.DRACONIC_TICKET, "ドラゴンのチケット")
+        add(RagiumItems.ENDER_TICKET, "エンダーのチケット")
+        add(RagiumItems.NETHER_TICKET, "ネザーのチケット")
+        add(RagiumItems.PALE_TICKET, "ペールのチケット")
+        add(RagiumItems.SCULK_TICKET, "スカルクのチケット")
+        add(RagiumItems.WITHER_TICKET, "ウィザーのチケット")
 
         add(RagiumItems.BASIC_UPGRADE, "基本アップグレード")
         add(RagiumItems.ADVANCED_UPGRADE, "発展アップグレード")
@@ -232,6 +236,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
 
         add(HTCommonTranslation.BIOME, $$"バイオーム: %1$s")
         add(HTCommonTranslation.ENCHANTMENT_POWER, $$"エンチャントパワー: %1$s")
+        add(HTCommonTranslation.SOLAR_POWER, $$"太陽光レベル: %1$s")
 
         add(HTCommonTranslation.TOOLTIP_INTRINSIC_ENCHANTMENT, $$"常に少なくとも%1$sがあります")
         add(HTCommonTranslation.TOOLTIP_SHOW_DESCRIPTION, "シフトキーを押して説明を表示")
@@ -245,14 +250,13 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.CONFIG_ENERGY_RATE, "エネルギー使用速度")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ASSEMBLING, "組立")
-        add(RagiumTranslation.RECIPE_CATEGORY_CENTRIFUGING, "遠心分離")
         add(RagiumTranslation.RECIPE_CATEGORY_COMPRESSING, "圧縮")
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "破砕")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "切断")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "抽出")
         add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "封入")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "プレス加工")
-        add(RagiumTranslation.RECIPE_CATEGORY_PULVERIZING, "粉砕")
+        add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "ふるい分け")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ALLOYING, "合金")
         add(RagiumTranslation.RECIPE_CATEGORY_DRYING, "乾燥")
@@ -272,11 +276,10 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "資源汲み上げ")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "電気分解")
-        add(RagiumTranslation.RECIPE_CATEGORY_ENGRAVING, "レーザー加工")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "レーザー印刷")
+        add(RagiumTranslation.RECIPE_CATEGORY_RECONSTRUCTING, "再構築")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ENCHANTING, "エンチャント")
-        add(RagiumTranslation.RECIPE_CATEGORY_TRANSFORMING, "変異")
 
         add(RagiumTranslation.TOOLTIPS_SULFUR, "石炭鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_CINNABAR, "レッドストーン鉱石からドロップします")

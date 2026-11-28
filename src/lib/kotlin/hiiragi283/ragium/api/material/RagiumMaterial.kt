@@ -112,6 +112,13 @@ sealed interface RagiumMaterial :
          * @since 26.1.11
          */
         SILVER("Silver", "銀"),
+
+        // Ragium
+
+        /**
+         * @since 26.1.14
+         */
+        RAGIUM("Ragium", "ラギウム"),
         ;
 
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
@@ -132,6 +139,11 @@ sealed interface RagiumMaterial :
          */
         CONSTANTAN("Constantan", "コンスタンタン"),
 
+        /**
+         * @since 26.1.14
+         */
+        INVAR("Invar", "インバー"),
+
         // Ragium
 
         /**
@@ -143,11 +155,6 @@ sealed interface RagiumMaterial :
          * @since 26.1.3
          */
         BLACK_STEEL("Black Steel", "黒鋼"),
-
-        /**
-         * @since 26.1.11
-         */
-        SHADOW_STEEL("Shadow Steel", "影鋼"),
         ;
 
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
@@ -236,6 +243,8 @@ sealed interface RagiumMaterial :
         OBSIDIAN("Obsidian", "黒曜石"),
         REDSTONE("Redstone", "レッドストーン"),
         GLOWSTONE("Glowstone", "グロウストーン"),
+
+        ENDER_PEARL("Ender Pearl", "エンダーパール"),
 
         // Ragium
         RAGINITE("Raginite", "ラギナイト"),

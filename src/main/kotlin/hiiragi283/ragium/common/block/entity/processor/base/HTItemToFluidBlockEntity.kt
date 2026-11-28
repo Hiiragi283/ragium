@@ -22,7 +22,7 @@ abstract class HTItemToFluidBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
     private lateinit var outputTank: HTVariableFluidTank
 
     override fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable) {
-        outputTank = builder.addSlot(HTSlotInfo.OUTPUT, HTVariableFluidTank.output(getTankCapacity(), listener))
+        outputTank = builder.addSlot(HTSlotInfo.OUTPUT, HTVariableFluidTank.output(::getTankCapacity, listener))
     }
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
@@ -37,7 +37,6 @@ abstract class HTItemToFluidBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         // input
         widgetHolder += HTItemWidget.Container(
             inputSlot,
-            0,
             HTSlotHelper.getSlotPosX(2.5),
             HTSlotHelper.getSlotPosY(0.5),
             HTBackgroundType.INPUT,

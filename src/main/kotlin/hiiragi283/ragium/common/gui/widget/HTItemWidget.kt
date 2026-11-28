@@ -36,14 +36,6 @@ sealed class HTItemWidget(val backgroundType: HTBackgroundType) :
             backgroundType: HTBackgroundType,
         ) : this(HTItemContainerSlot.create(slot, x, y), backgroundType)
 
-        constructor(
-            slot: HTItemStackSlot,
-            index: Int,
-            x: Int,
-            y: Int,
-            backgroundType: HTBackgroundType,
-        ) : this(HTItemContainerSlot.create(slot, x, y), backgroundType)
-
         override fun getStack(): ItemStack = slot.item
 
         override val bounds: HTBounds = HTBounds.createSlot(slot.x - 1, slot.y - 1)

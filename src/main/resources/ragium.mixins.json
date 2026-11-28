@@ -4,9 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [],
   "mixins": [
-    "RecipeManagerMixin",
-    "RegistryFixedCodecMixin",
-    "RegistryMixin"
+    "RecipeManagerMixin"
   ],
   "minVersion": "0.8.3"
 }

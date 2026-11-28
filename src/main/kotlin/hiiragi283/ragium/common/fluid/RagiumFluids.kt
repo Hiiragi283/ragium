@@ -36,6 +36,11 @@ data object RagiumFluids {
         REGISTER.addAlias("ammonia", "nitric_acid")
         REGISTER.addAlias("sodium_hydroxide_solution", "alkali_hydroxide_solution")
         REGISTER.addAlias("natural_gas", "synthetic_gas")
+        REGISTER.addAlias("resin", "glue")
+        REGISTER.addAlias("synthetic_resin", "glue")
+        REGISTER.addAlias("chlorine", "hydrogen_chloride")
+        REGISTER.addAlias(RagiumAPI.id("salt_water"), vanillaId("water"))
+        REGISTER.addAlias("enchanted_experience", "eldritch_flux")
 
         REGISTER.register(eventBus)
     }
@@ -65,9 +70,6 @@ data object RagiumFluids {
 
     @JvmField
     val EXPERIENCE: HTFluidContent.Flowing = REGISTER.registerFlowing("experience") { properties = liquid() }
-
-    @JvmField
-    val ENCHANTED_EXPERIENCE: HTFluidContent.Flowing = REGISTER.registerFlowing("enchanted_experience") { properties = liquid() }
 
     @JvmField
     val POTION: HTFluidContent.Virtual = REGISTER.registerVirtual(HTConstants.POTION) {
@@ -100,12 +102,6 @@ data object RagiumFluids {
     }
 
     @JvmField
-    val RESIN: HTFluidContent.Flowing = REGISTER.registerFlowing("resin") {
-        properties = create(SoundEvents.RESIN_PLACE, SoundEvents.RESIN_BREAK)
-        fluidProperties = STICK_PROPERTY
-    }
-
-    @JvmField
     val MOLTEN_GLASS: HTFluidContent.Virtual = REGISTER.registerVirtual("molten_glass") { properties = molten() }
 
     //    Chemical    //
@@ -114,6 +110,9 @@ data object RagiumFluids {
     // H
     @JvmField
     val HYDROGEN: HTFluidContent.Virtual = REGISTER.registerVirtual("hydrogen") { properties = gaseous() }
+
+    @JvmField
+    val STEAM: HTFluidContent.Virtual = REGISTER.registerVirtual("steam") { properties = gaseous() }
 
     // 2rd
     // C
@@ -185,7 +184,7 @@ data object RagiumFluids {
     val MOLTEN_PLASTIC: HTFluidContent.Virtual = REGISTER.registerVirtual("molten_plastic") { properties = molten() }
 
     @JvmField
-    val SYNTHETIC_RESIN: HTFluidContent.Virtual = REGISTER.registerVirtual("synthetic_resin") { properties = liquid() }
+    val GLUE: HTFluidContent.Flowing = REGISTER.registerFlowing("glue") { properties = liquid() }
 
     // N
     @JvmField
@@ -211,9 +210,6 @@ data object RagiumFluids {
     // 3rd
     // Na
     @JvmField
-    val SALT_WATER: HTFluidContent.Flowing = REGISTER.registerFlowing("salt_water") { properties = liquid() }
-
-    @JvmField
     val HYDROXIDE_SOLUTION: HTFluidContent.Flowing = REGISTER.registerFlowing("alkali_hydroxide_solution") { properties = liquid() }
 
     @JvmField
@@ -222,10 +218,6 @@ data object RagiumFluids {
     // Al
     @JvmField
     val ALUMINA_SOLUTION: HTFluidContent.Virtual = REGISTER.registerVirtual("alumina_solution") { properties = liquid() }
-
-    // Si
-    @JvmField
-    val MOLTEN_SILICON: HTFluidContent.Virtual = REGISTER.registerVirtual("molten_silicon") { properties = molten() }
 
     // P
     @JvmField
@@ -249,9 +241,6 @@ data object RagiumFluids {
 
     // Cl
     @JvmField
-    val CHLORINE: HTFluidContent.Virtual = REGISTER.registerVirtual("chlorine") { properties = gaseous() }
-
-    @JvmField
     val HYDROGEN_CHLORIDE: HTFluidContent.Virtual = REGISTER.registerVirtual("hydrogen_chloride") {
         properties = gaseous()
     }
@@ -265,4 +254,9 @@ data object RagiumFluids {
     // Ca
     @JvmField
     val LIMEWATER: HTFluidContent.Flowing = REGISTER.registerFlowing("limewater") { properties = liquid() }
+
+    //    Arcane    //
+
+    @JvmField
+    val ELDRITCH_FLUX: HTFluidContent.Flowing = REGISTER.registerFlowing("eldritch_flux") { properties = liquid() }
 }

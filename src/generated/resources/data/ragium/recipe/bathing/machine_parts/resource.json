@@ -2,12 +2,12 @@
   "type": "ragium:bathing",
   "ingredients": {
     "fluid": {
-      "amount": 180,
+      "amount": 90,
       "fluids": "#c:molten_plastic"
     },
     "item": {
       "count": 1,
-      "items": "ragium:machine_parts/chemical"
+      "items": "#c:ingots/black_steel"
     }
   },
   "result": {

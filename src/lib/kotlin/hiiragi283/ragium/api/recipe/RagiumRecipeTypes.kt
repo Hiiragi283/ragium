@@ -39,9 +39,6 @@ data object RagiumRecipeTypes {
     val ASSEMBLING: RecipeType<RTAssemblingRecipe> = create(RagiumConstants.ASSEMBLING)
 
     @JvmField
-    val CENTRIFUGING: RecipeType<RTCentrifugingRecipe> = create(RagiumConstants.CENTRIFUGING)
-
-    @JvmField
     val COMPRESSING: RecipeType<RTCompressingRecipe> = create(RagiumConstants.COMPRESSING)
 
     @JvmField
@@ -60,7 +57,7 @@ data object RagiumRecipeTypes {
     val PRESSING: RecipeType<RTPressingRecipe> = create(RagiumConstants.PRESSING)
 
     @JvmField
-    val PULVERIZING: RecipeType<RTPulverizingRecipe> = create(RagiumConstants.PULVERIZING)
+    val SIFTING: RecipeType<RTSiftingRecipe> = create(RagiumConstants.SIFTING)
 
     // Heat
     @JvmField
@@ -112,7 +109,7 @@ data object RagiumRecipeTypes {
     val ELECTROLYZING: RecipeType<RTElectrolyzingRecipe> = create(RagiumConstants.ELECTROLYZING)
 
     @JvmField
-    val ENGRAVING: RecipeType<RTEngravingRecipe> = create(RagiumConstants.ENGRAVING)
+    val RECONSTRUCTING: RecipeType<RTReconstructingRecipe> = create(RagiumConstants.RECONSTRUCTING)
 
     @JvmField
     val PRINTING: RecipeType<RTPrintingRecipe> = create(RagiumConstants.PRINTING)
@@ -120,7 +117,4 @@ data object RagiumRecipeTypes {
     // Arcane
     @JvmField
     val ENCHANTING: RecipeType<RTEnchantingRecipe> = create(RagiumConstants.ENCHANTING)
-
-    @JvmField
-    val TRANSFORMING: RecipeType<RTTransformingRecipe> = create(RagiumConstants.TRANSFORMING)
 }

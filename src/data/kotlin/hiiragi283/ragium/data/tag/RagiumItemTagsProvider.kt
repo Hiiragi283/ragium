@@ -10,11 +10,13 @@ import hiiragi283.lib.resource.HTSimpleValueWithKey
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTCommonTags
+import hiiragi283.lib.tag.HTMaterialKey
 import hiiragi283.lib.tag.HTTagPrefix
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
@@ -47,6 +49,10 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
                     builder(ItemTags.METAL_NUGGETS).add(item)
                 }
             }
+
+        RagiumItems.CIRCUITS.zip(HTTieredContents.MATERIAL) { circuit: HTSimpleValueWithKey<Item>, key: HTMaterialKey ->
+            builder(CommonTagPrefixes.CIRCUITS, key).add(circuit)
+        }
         // Buckets
         for (content: HTFluidContent in RagiumFluids.REGISTER.asSequence()) {
             builders(Tags.Items.BUCKETS, content.bucketTag).add(content.bucketHolder)
@@ -61,6 +67,7 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         // Other
         builder(ItemTags.PLANKS).add(RagiumItems.PARTICLE_BOARD)
 
+        builder(Tags.Items.CLUMPS_RESIN).add(RagiumItems.SYNTHETIC_RESIN_CLUMP)
         builder(Tags.Items.FEATHERS).add(RagiumItems.SYNTHETIC_FEATHER)
         builder(Tags.Items.LEATHERS).add(RagiumItems.SYNTHETIC_LEATHER)
         builder(Tags.Items.STRINGS).add(RagiumItems.SYNTHETIC_FIBER)
@@ -90,11 +97,15 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
                 builder(RagiumTags.Items.SMELTING_FLUXES).addTag(prefix.itemTagKey(gem))
             }
         }
+
         RagiumBlocks.TANKS.forEach { builder(RagiumTags.Items.SHOW_FLUID_TOOLTIPS).add(it) }
+        RagiumBlocks.BATTERIES.forEach { builder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS).add(it) }
+
         builder(RagiumTags.Items.SUPPORT_UPGRADES)
             .add(RagiumBlocks.TANK)
-            .add(RagiumBlocks.POTION_TANK)
-            .addTag(HTMachineType.MACHINE_PREFIX.rawCommonTag.item)
+            .add(RagiumBlocks.BATTERY)
+            .addTag(HTMachineType.GENERATOR_PREFIX.rawCommonTag.item)
+            .addTag(HTMachineType.PROCESSOR_PREFIX.rawCommonTag.item)
         builder(RagiumTags.Items.WAXES)
             .add(vanillaId("honeycomb"))
             .add(RagiumItems.BEESWAX)

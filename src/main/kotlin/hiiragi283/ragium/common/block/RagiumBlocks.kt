@@ -6,7 +6,6 @@ import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildListMultiMap
 import hiiragi283.lib.collection.buildTable
 import hiiragi283.lib.data.lang.HTLangName
-import hiiragi283.lib.item.alchemy.HTPotionHelper
 import hiiragi283.lib.registry.HTBasicDeferredBlockAndItem
 import hiiragi283.lib.registry.HTDecorationContent
 import hiiragi283.lib.registry.HTDeferredBlockAndItem
@@ -19,25 +18,28 @@ import hiiragi283.lib.resource.vanillaId
 import hiiragi283.lib.transfer.fluid.HTFluidTankUtil
 import hiiragi283.lib.transfer.fluid.HTItemAccessFluidHandler
 import hiiragi283.ragium.api.RagiumAPI
+import hiiragi283.ragium.api.RagiumConstants
+import hiiragi283.ragium.api.data.RagiumDataComponents
 import hiiragi283.ragium.api.machine.HTMachineType
+import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.api.material.HTBlockPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
+import hiiragi283.ragium.common.block.generator.HTDynamoBlock
+import hiiragi283.ragium.common.block.generator.HTGeneratorBlock
+import hiiragi283.ragium.common.block.misc.HTBoilerBlock
 import hiiragi283.ragium.common.block.misc.HTEnchantmentAbsorberBlock
 import hiiragi283.ragium.common.block.misc.HTUpgradeStationBlock
-import hiiragi283.ragium.common.block.storage.HTPotionTankBlock
-import hiiragi283.ragium.common.block.storage.HTTankBlock
-import hiiragi283.ragium.common.block.storage.HTVoidTankBlock
+import hiiragi283.ragium.common.block.storage.battery.HTBatteryBlock
+import hiiragi283.ragium.common.block.storage.tank.HTTankBlock
+import hiiragi283.ragium.common.block.storage.tank.HTVoidTankBlock
+import hiiragi283.ragium.common.item.block.HTBatteryBlockItem
 import hiiragi283.ragium.common.item.block.HTCreativeTankBlockItem
-import hiiragi283.ragium.common.item.block.HTPotionTankBlockItem
 import hiiragi283.ragium.config.RagiumConfig
-import net.minecraft.core.component.DataComponentMap
-import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Rarity
-import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.IronBarsBlock
@@ -47,9 +49,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.material.MapColor
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent
 import net.neoforged.neoforge.transfer.InfiniteResourceHandler
+import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler
+import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 data object RagiumBlocks {
@@ -74,9 +77,18 @@ data object RagiumBlocks {
         REGISTER.addAlias(RagiumAPI.id("nether_niter_ore"), vanillaId("netherrack"))
 
         REGISTER.addAlias("blender", "mixer")
+        HTMachineType.entries.forEach { machineType: HTMachineType ->
+            val name: String = machineType.materialName
+            REGISTER.addAlias("${name}_machine_casing", "decoration_hull/$name")
+        }
+        REGISTER.addAlias("machine_casing", "decoration_casing/basic")
+        REGISTER.addAlias("magmatic_dynamo", RagiumConstants.STEAM_DYNAMO)
+        REGISTER.addAlias("centrifuge", RagiumConstants.EXTRACTOR)
+        REGISTER.addAlias("potion_tank", "tank")
+        REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
+        REGISTER.addAlias("shadow_steel_block", "black_steel_block")
 
         eventBus.addListener(::registerCapabilities)
-        eventBus.addListener(::modifyDefaultComponents)
 
         REGISTER.register(eventBus)
     }
@@ -138,17 +150,17 @@ data object RagiumBlocks {
 
     @JvmField
     val STORAGE_BLOCKS: Map<RagiumMaterial, HTSimpleDeferredBlockAndItem> = setOf(
-        RagiumMaterial.Fuel.CHARCOAL to copyOf(Blocks.COAL_BLOCK).sound(SoundType.TUFF),
+        RagiumMaterial.Fuel.CHARCOAL to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.TUFF),
         RagiumMaterial.Fuel.COAL_COKE to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_GRAY),
-        RagiumMaterial.Fuel.PITCH_COKE to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_BLUE),
+        RagiumMaterial.Fuel.PITCH_COKE to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE),
         RagiumMaterial.Metal.ALUMINUM to copyOf(Blocks.COPPER_BLOCK).mapColor(MapColor.COLOR_PINK),
         RagiumMaterial.Metal.SILVER to copyOf(Blocks.COPPER_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY),
+        RagiumMaterial.Metal.RAGIUM to copyOf(Blocks.NETHERITE_BLOCK).mapColor(MapColor.CRIMSON_NYLIUM),
+        RagiumMaterial.Alloy.CONSTANTAN to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_ORANGE),
+        RagiumMaterial.Alloy.INVAR to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN),
         RagiumMaterial.Alloy.SOOTY_IRON to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY),
         RagiumMaterial.Alloy.BLACK_STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLACK),
-        RagiumMaterial.Alloy.SHADOW_STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE),
-    ).associateTo(
-        sortedMapOf(RagiumMaterial.COMPARATOR),
-    ) { (material: RagiumMaterial, properties: BlockBehaviour.Properties) ->
+    ).associateTo(sortedMapOf(RagiumMaterial.COMPARATOR)) { (material: RagiumMaterial, properties: BlockBehaviour.Properties) ->
         material to REGISTER.registerSimple(HTStorageBlockPart.DEFAULT.createName(material), properties)
     }
 
@@ -217,7 +229,19 @@ data object RagiumBlocks {
         // CRYOLITE_DECORATION
     )
 
-    //    Dynamo    //
+    //    Machine    //
+
+    @JvmField
+    val MACHINE_CASINGS: HTTieredContents<HTSimpleDeferredBlockAndItem> =
+        HTTieredContents.NAMES.map { name: String -> REGISTER.registerSimple("machine_casing/$name", machine()) }
+
+    //    Generator    //
+
+    @JvmStatic
+    private fun registerGenerator(
+        type: HTDeferredBlockEntityType<*>,
+        properties: BlockBehaviour.Properties = machine(),
+    ): HTBasicDeferredBlockAndItem<HTGeneratorBlock> = registerWithBE(type, ::HTGeneratorBlock, properties)
 
     @JvmStatic
     private fun registerDynamo(
@@ -225,135 +249,149 @@ data object RagiumBlocks {
         properties: BlockBehaviour.Properties = machine().noOcclusion(),
     ): HTBasicDeferredBlockAndItem<HTDynamoBlock> = registerWithBE(type, ::HTDynamoBlock, properties)
 
+    // Mechanical
     @JvmField
-    val FUEL_DYNAMO: HTBasicDeferredBlockAndItem<HTDynamoBlock> = registerDynamo(RagiumBlockEntityTypes.FUEL_DYNAMO)
+    val WATER_MILL: HTBasicDeferredBlockAndItem<HTGeneratorBlock> = registerGenerator(RagiumBlockEntityTypes.WATER_MILL)
 
     @JvmField
-    val MAGMATIC_DYNAMO: HTBasicDeferredBlockAndItem<HTDynamoBlock> = registerDynamo(RagiumBlockEntityTypes.MAGMATIC_DYNAMO)
+    val WIND_MILL: HTBasicDeferredBlockAndItem<HTGeneratorBlock> = registerGenerator(RagiumBlockEntityTypes.WIND_MILL)
 
+    // Heat
+    @JvmField
+    val SOLID_BOILER: HTBasicDeferredBlockAndItem<HTBoilerBlock> = registerWithBE(RagiumBlockEntityTypes.SOLID_BOILER, ::HTBoilerBlock, machine())
+
+    @JvmField
+    val SOLAR_BOILER: HTBasicDeferredBlockAndItem<HTBoilerBlock> = registerWithBE(RagiumBlockEntityTypes.SOLAR_BOILER, ::HTBoilerBlock, machine())
+
+    @JvmField
+    val STEAM_DYNAMO: HTBasicDeferredBlockAndItem<HTDynamoBlock> = registerDynamo(RagiumBlockEntityTypes.STEAM_DYNAMO)
+
+    // Chemical
     @JvmField
     val COMBUSTION_DYNAMO: HTBasicDeferredBlockAndItem<HTDynamoBlock> = registerDynamo(RagiumBlockEntityTypes.COMBUSTION_DYNAMO)
 
     @JvmField
-    val DYNAMOS: Map<HTMachineType, List<HTBasicDeferredBlockAndItem<HTDynamoBlock>>> = buildListMultiMap(
+    val GENERATORS: Map<HTMachineType, List<HTSimpleDeferredBlockAndItem>> = buildListMultiMap(
         sortedMapOf(HTMachineType.COMPARATOR),
         {
-            put(HTMachineType.MECHANICAL, FUEL_DYNAMO)
-            put(HTMachineType.HEAT, MAGMATIC_DYNAMO)
+            put(HTMachineType.MECHANICAL, WATER_MILL)
+            put(HTMachineType.MECHANICAL, WIND_MILL)
+
+            put(HTMachineType.HEAT, SOLID_BOILER)
+            put(HTMachineType.HEAT, SOLAR_BOILER)
+            put(HTMachineType.HEAT, STEAM_DYNAMO)
+
             put(HTMachineType.CHEMICAL, COMBUSTION_DYNAMO)
         },
     )
 
-    //    Machine    //
+    //    Processor    //
 
     @JvmStatic
-    private fun registerMachine(
+    private fun registerProcessor(
         type: HTDeferredBlockEntityType<*>,
         properties: BlockBehaviour.Properties = machine(),
     ): HTBasicDeferredBlockAndItem<HTMachineBlock> = registerWithBE(type, ::HTMachineBlock, properties)
 
     // Mechanical
     @JvmField
-    val ASSEMBLER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.ASSEMBLER)
+    val ASSEMBLER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ASSEMBLER)
 
     @JvmField
-    val CENTRIFUGE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.CENTRIFUGE)
+    val CRUSHER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CRUSHER)
 
     @JvmField
-    val CRUSHER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.CRUSHER)
+    val COMPRESSOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.COMPRESSOR)
 
     @JvmField
-    val COMPRESSOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.COMPRESSOR)
+    val CUTTING_MACHINE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CUTTING_MACHINE)
 
     @JvmField
-    val CUTTING_MACHINE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.CUTTING_MACHINE)
+    val EXTRACTOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.EXTRACTOR)
 
     @JvmField
-    val EXTRACTOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.EXTRACTOR)
+    val PRESS_MACHINE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PRESS_MACHINE)
 
     @JvmField
-    val PRESS_MACHINE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.PRESS_MACHINE)
+    val PULVERIZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PULVERIZER)
 
     @JvmField
-    val PULVERIZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.PULVERIZER)
+    val SIFTING_MACHINE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.SIFTING_MACHINE)
 
     // Heat
     @JvmField
-    val ALLOY_SMELTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.ALLOY_SMELTER)
+    val ALLOY_SMELTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ALLOY_SMELTER)
 
     @JvmField
-    val DRYER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.DRYER)
+    val DRYER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.DRYER)
 
     @JvmField
-    val FREEZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.FREEZER)
+    val FREEZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.FREEZER)
 
     @JvmField
-    val MELTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.MELTER)
+    val MELTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.MELTER)
 
     @JvmField
-    val PYROLYZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.PYROLYZER)
+    val PYROLYZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PYROLYZER)
 
     @JvmField
-    val REFINERY: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.REFINERY)
+    val REFINERY: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.REFINERY)
 
     @JvmField
-    val SMELTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.SMELTER)
+    val SMELTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.SMELTER)
 
     // Chemical
     @JvmField
-    val AUTOCLAVE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.AUTOCLAVE)
+    val AUTOCLAVE: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.AUTOCLAVE)
 
     @JvmField
-    val CHEMICAL_BATH: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.CHEMICAL_BATH)
+    val CHEMICAL_BATH: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_BATH)
 
     @JvmField
-    val CHEMICAL_LABO: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.CHEMICAL_LABO)
+    val CHEMICAL_LABO: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_LABO)
 
     @JvmField
-    val MIXER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.MIXER)
+    val MIXER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.MIXER)
 
     // Resource
     @JvmField
-    val BREWERY: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.BREWERY)
+    val BREWERY: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.BREWERY)
 
     @JvmField
-    val PLANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.PLANTER)
+    val PLANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PLANTER)
 
     @JvmField
-    val RESOURCE_PUMP: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.RESOURCE_PUMP)
+    val RESOURCE_PUMP: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.RESOURCE_PUMP)
 
     // Electronics
     @JvmField
-    val ELECTROLYZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.ELECTROLYZER)
+    val ELECTROLYZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ELECTROLYZER)
 
     @JvmField
-    val ENGRAVER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.ENGRAVER)
+    val PRINTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PRINTER)
 
     @JvmField
-    val PRINTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.PRINTER)
+    val RECONSTRUCTOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.RECONSTRUCTOR)
 
     @JvmField
-    val SCANNER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.SCANNER)
+    val SCANNER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.SCANNER)
 
     // Arcane
     @JvmField
-    val ARCANE_TRANSFORMER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.ARCANE_TRANSFORMER)
+    val ENCHANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ENCHANTER)
 
     @JvmField
-    val ENCHANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerMachine(RagiumBlockEntityTypes.ENCHANTER)
-
-    @JvmField
-    val MACHINES: Map<HTMachineType, List<HTBasicDeferredBlockAndItem<HTMachineBlock>>> = buildListMultiMap(
+    val PROCESSORS: Map<HTMachineType, List<HTBasicDeferredBlockAndItem<HTMachineBlock>>> = buildListMultiMap(
         sortedMapOf(HTMachineType.COMPARATOR),
         {
             put(HTMachineType.MECHANICAL, ASSEMBLER)
-            put(HTMachineType.MECHANICAL, CENTRIFUGE)
             put(HTMachineType.MECHANICAL, CRUSHER)
             put(HTMachineType.MECHANICAL, COMPRESSOR)
             put(HTMachineType.MECHANICAL, CUTTING_MACHINE)
             put(HTMachineType.MECHANICAL, EXTRACTOR)
             put(HTMachineType.MECHANICAL, PRESS_MACHINE)
             put(HTMachineType.MECHANICAL, PULVERIZER)
+            put(HTMachineType.MECHANICAL, SIFTING_MACHINE)
 
             put(HTMachineType.HEAT, ALLOY_SMELTER)
             put(HTMachineType.HEAT, DRYER)
@@ -372,11 +410,10 @@ data object RagiumBlocks {
             put(HTMachineType.RESOURCE, RESOURCE_PUMP)
 
             put(HTMachineType.ELECTRONICS, ELECTROLYZER)
-            put(HTMachineType.ELECTRONICS, ENGRAVER)
             put(HTMachineType.ELECTRONICS, PRINTER)
+            put(HTMachineType.ELECTRONICS, RECONSTRUCTOR)
             put(HTMachineType.ELECTRONICS, SCANNER)
 
-            put(HTMachineType.ARCANE, ARCANE_TRANSFORMER)
             put(HTMachineType.ARCANE, ENCHANTER)
 
             put(HTMachineType.Custom("cryo", HTLangName("Cryo", "低温")), FREEZER)
@@ -396,14 +433,6 @@ data object RagiumBlocks {
     val TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
         RagiumBlockEntityTypes.TANK,
         ::HTTankBlock,
-        tankProperty,
-    )
-
-    @JvmField
-    val POTION_TANK: HTDeferredBlockAndItem<HTPotionTankBlock, HTPotionTankBlockItem> = registerWithBE(
-        RagiumBlockEntityTypes.POTION_TANK,
-        ::HTPotionTankBlock,
-        ::HTPotionTankBlockItem,
         tankProperty,
     )
 
@@ -430,7 +459,7 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val TANKS: List<HTSimpleDeferredBlockAndItem> = listOf(TANK, POTION_TANK, EXPERIENCE_TANK, VOID_TANK, CREATIVE_TANK)
+    val TANKS: List<HTSimpleDeferredBlockAndItem> = listOf(TANK, EXPERIENCE_TANK, VOID_TANK, CREATIVE_TANK)
 
     // Battery
     @JvmField
@@ -441,8 +470,15 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val CREATIVE_BATTERY: HTBasicDeferredBlockAndItem<HTBasicEntityBlock> =
-        registerWithBE(RagiumBlockEntityTypes.CREATIVE_BATTERY, ::HTBasicEntityBlock)
+    val BATTERY: HTDeferredBlockAndItem<HTBatteryBlock, HTBatteryBlockItem> =
+        registerWithBE(RagiumBlockEntityTypes.BATTERY, ::HTBatteryBlock, ::HTBatteryBlockItem)
+
+    @JvmField
+    val CREATIVE_BATTERY: HTDeferredBlockAndItem<HTBatteryBlock, HTBatteryBlockItem> =
+        registerWithBE(RagiumBlockEntityTypes.CREATIVE_BATTERY, ::HTBatteryBlock, ::HTBatteryBlockItem)
+
+    @JvmField
+    val BATTERIES: List<HTSimpleDeferredBlockAndItem> = listOf(BATTERY, CREATIVE_BATTERY)
 
     //    Misc    //
 
@@ -457,15 +493,13 @@ data object RagiumBlocks {
     //    Decoration    //
 
     @JvmField
-    val MACHINE_CASING: HTSimpleDeferredBlockAndItem = REGISTER.registerSimple("machine_casing", machine())
+    val DECORATION_CASINGS: HTTieredContents<HTSimpleDeferredBlockAndItem> =
+        HTTieredContents.NAMES.map { name: String -> REGISTER.registerSimple("decoration_casing/$name", machine()) }
 
     @JvmField
-    val MACHINE_CASINGS: Map<HTMachineType, HTSimpleDeferredBlockAndItem> = HTMachineType.entries.associateWith { machineType: HTMachineType ->
-        REGISTER.registerSimple("${machineType.materialName}_machine_casing", machine())
+    val DECORATION_HULLS: Map<HTMachineType, HTSimpleDeferredBlockAndItem> = HTMachineType.entries.associateWith { machineType: HTMachineType ->
+        REGISTER.registerSimple("decoration_hull/${machineType.materialName}", machine())
     }
-
-    @JvmStatic
-    fun getCasing(machineType: HTMachineType): HTSimpleDeferredBlockAndItem = MACHINE_CASINGS[machineType]!!
 
     //    Events    //
 
@@ -480,32 +514,12 @@ data object RagiumBlocks {
         // Item
         event.registerItem(
             HTFluidCapabilities.item,
-            { _, access ->
-                HTItemAccessFluidHandler.create(access, RagiumConfig.SERVER.tankCapacity.asInt)
+            { stack: ItemStack, access: ItemAccess ->
+                HTItemAccessFluidHandler.create(access, HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.tankCapacity))
             },
             TANK,
         )
-        event.registerItem(
-            HTFluidCapabilities.item,
-            { _, access ->
-                HTItemAccessFluidHandler.create(
-                    access,
-                    RagiumConfig.SERVER.tankCapacity.asInt,
-                    filter = HTPotionHelper::hasAnyEffect,
-                )
-            },
-            POTION_TANK,
-        )
-        event.registerItem(
-            HTFluidCapabilities.item,
-            { _, _ -> HTVoidTankBlock.VOIDING_HANDLER },
-            VOID_TANK,
-        )
-        event.registerItem(
-            HTEnergyCapabilities.item,
-            { _, _ -> InfiniteEnergyHandler.INSTANCE },
-            CREATIVE_BATTERY,
-        )
+        event.registerItem(HTFluidCapabilities.item, { _, _ -> HTVoidTankBlock.VOIDING_HANDLER }, VOID_TANK)
         event.registerItem(
             HTFluidCapabilities.item,
             { stack: ItemStack, _ ->
@@ -516,24 +530,18 @@ data object RagiumBlocks {
             },
             CREATIVE_TANK,
         )
-    }
 
-    @JvmStatic
-    private fun modifyDefaultComponents(event: ModifyDefaultComponentsEvent) {
-        // Block
-        setOf(
-            RagiumMaterial.Alloy.BLACK_STEEL to Rarity.UNCOMMON,
-            RagiumMaterial.Alloy.SHADOW_STEEL to Rarity.RARE,
-        ).forEach { (material: RagiumMaterial, rarity: Rarity) ->
-            for (part: HTBlockPart in HTBlockPart.entries) {
-                val block: ItemLike = MATERIAL_BLOCKS[part, material] ?: continue
-                event.modify(block) { builder: DataComponentMap.Builder, _, _ ->
-                    builder.set(DataComponents.RARITY, rarity)
-                }
-            }
-        }
-        event.modify(CREATIVE_BATTERY) { builder: DataComponentMap.Builder, _, _ ->
-            builder.set(DataComponents.RARITY, Rarity.EPIC)
-        }
+        event.registerItem(
+            HTEnergyCapabilities.item,
+            { stack: ItemStack, access: ItemAccess ->
+                ItemAccessEnergyHandler(
+                    access,
+                    RagiumDataComponents.ENERGY,
+                    HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.batteryCapacity),
+                )
+            },
+            BATTERY,
+        )
+        event.registerItem(HTEnergyCapabilities.item, { _, _ -> InfiniteEnergyHandler.INSTANCE }, CREATIVE_BATTERY)
     }
 }

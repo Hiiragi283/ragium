@@ -1,0 +1,32 @@
+{
+  "type": "ragium:assembling",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:or",
+            "values": [
+              "#minecraft:wool"
+            ]
+          },
+          {
+            "type": "neoforge:not",
+            "value": "#c:dyed/white"
+          }
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "items": "ragium:soap"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:white_wool"
+  },
+  "time": 200
+}

@@ -37,21 +37,26 @@ class RagiumBlockItemTagsProvider(factory: (BlockItemTag) -> HTBlockItemTagBuild
         builder(HTCommonTags.BlockItems.GLASS_PANES_QUARTZ).add(RagiumBlocks.QUARTZ_GLASS_PANE)
 
         RagiumBlocks.ALL_DECORATIONS.forEach { it.appendTags(::builder) }
-        // Dynamo
-        for ((machineType: HTMachineType, dynamos: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.DYNAMOS.entries) {
-            for (dynamo: HTSimpleDeferredBlockAndItem in dynamos) {
-                builder(HTMachineType.DYNAMO_PREFIX, machineType).add(dynamo)
+        // Generator
+        for ((machineType: HTMachineType, generators: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.GENERATORS.entries) {
+            for (generator: HTSimpleDeferredBlockAndItem in generators) {
+                builder(HTMachineType.GENERATOR_PREFIX, machineType).add(generator)
             }
         }
-        // Machine
-        for ((machineType: HTMachineType, machines: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.MACHINES.entries) {
-            for (machine: HTSimpleDeferredBlockAndItem in machines) {
-                builder(HTMachineType.MACHINE_PREFIX, machineType).add(machine)
+        // Processor
+        for ((machineType: HTMachineType, processors: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.PROCESSORS.entries) {
+            for (processor: HTSimpleDeferredBlockAndItem in processors) {
+                builder(HTMachineType.PROCESSOR_PREFIX, machineType).add(processor)
             }
         }
         // Storage
         builder(RagiumTags.BlockItems.STORAGES_CREATIVE)
             .add(RagiumBlocks.CREATIVE_BATTERY)
             .add(RagiumBlocks.CREATIVE_TANK)
+        // Machine Decoration
+        builder(RagiumTags.BlockItems.DECORATIONS_MACHINE).apply {
+            RagiumBlocks.DECORATION_CASINGS.forEach(this::add)
+            RagiumBlocks.DECORATION_HULLS.values.forEach(this::add)
+        }
     }
 }

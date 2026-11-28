@@ -1,6 +1,7 @@
 package hiiragi283.ragium.client
 
 import hiiragi283.lib.HTConstants
+import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.capability.HTFluidCapabilities
 import hiiragi283.lib.event.HTRegisterWidgetRendererEvent
 import hiiragi283.lib.fluid.FluidStackTintSource
@@ -13,17 +14,20 @@ import hiiragi283.lib.network.HTPayloadHandlers
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.lib.text.HTCommonTranslation
 import hiiragi283.lib.text.Text
+import hiiragi283.lib.transfer.energy.HTEnergyView
 import hiiragi283.lib.transfer.fluid.HTFluidView
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.RagiumDataComponents
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.client.gui.screen.HTWidgetContainerScreen
 import hiiragi283.ragium.client.gui.screen.tooltip.HTMemoryDiscClientTooltipComponent
+import hiiragi283.ragium.client.gui.widget.HTArrowWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTEnchantmentWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTEnergySlotWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTFluidWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTItemWidgetRenderer
-import hiiragi283.ragium.client.gui.widget.HTProgressWidgetRenderer
+import hiiragi283.ragium.client.gui.widget.HTSolarWidgetRenderer
+import hiiragi283.ragium.client.gui.widget.HTSwitchWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTWidgetRendererManager
 import hiiragi283.ragium.client.renderer.HTTankBlockEntityRenderer
 import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
@@ -49,7 +53,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
-import net.neoforged.neoforge.client.fluid.FluidTintSources
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent
 import net.neoforged.neoforge.common.tooltip.TooltipAppender
 import net.neoforged.neoforge.common.tooltip.TooltipLocation
@@ -82,11 +85,14 @@ data object RagiumClient : HTClientMod() {
     }
 
     override fun registerWidgetRenderer(event: HTRegisterWidgetRendererEvent) {
+        event.register(RagiumWidgetTypes.ARROW_RIGHT.get(), HTArrowWidgetRenderer<*>::Right)
+        event.register(RagiumWidgetTypes.ARROW_LEFT.get(), HTArrowWidgetRenderer<*>::Left)
         event.register(RagiumWidgetTypes.ENCHANTMENT.get(), ::HTEnchantmentWidgetRenderer)
         event.register(RagiumWidgetTypes.ENERGY.get(), ::HTEnergySlotWidgetRenderer)
         event.register(RagiumWidgetTypes.FLUID.get(), ::HTFluidWidgetRenderer)
         event.register(RagiumWidgetTypes.ITEM.get(), ::HTItemWidgetRenderer)
-        event.register(RagiumWidgetTypes.PROGRESS.get(), ::HTProgressWidgetRenderer)
+        event.register(RagiumWidgetTypes.SOLAR.get(), ::HTSolarWidgetRenderer)
+        event.register(RagiumWidgetTypes.SWITCH.get(), ::HTSwitchWidgetRenderer)
         event.register(RagiumWidgetTypes.TEXTURE.get()) { gui: HTGuiAccess, widget: HTTextureWidget ->
             Renderable { graphics: GuiGraphicsExtractor, _, _, _ ->
                 val (x: Int, y: Int, width: Int, height: Int) = widget.bounds
@@ -113,10 +119,6 @@ data object RagiumClient : HTClientMod() {
             transparent()
             colorTint(Color(0x99ff00))
         }
-        register.register(RagiumFluids.ENCHANTED_EXPERIENCE) {
-            transparent()
-            colorTint(Color(0xcc00ff))
-        }
         for (color: DyeColor in DyeColor.entries) {
             register.register(RagiumFluids.DYES[color]) {
                 dull()
@@ -125,9 +127,6 @@ data object RagiumClient : HTClientMod() {
         }
         register.register(RagiumFluids.HONEY) {
             still = Material(vanillaId(HTConstants.BLOCK, "honey_block_top"), true)
-        }
-        register.register(RagiumFluids.RESIN) {
-            still = Material(vanillaId(HTConstants.BLOCK, "resin_block"))
         }
         register.register(RagiumFluids.MOLTEN_GLASS) {
             molten()
@@ -138,6 +137,10 @@ data object RagiumClient : HTClientMod() {
         register.register(RagiumFluids.HYDROGEN) {
             transparent()
             colorTint(Color(0x003399))
+        }
+        register.register(RagiumFluids.STEAM) {
+            transparent()
+            colorTint(Color(0xccffff))
         }
         // C
         register.register(RagiumFluids.CARBON_DIOXIDE) {
@@ -196,8 +199,8 @@ data object RagiumClient : HTClientMod() {
             molten()
             colorTint(Color(0xccccdd))
         }
-        register.register(RagiumFluids.SYNTHETIC_RESIN) {
-            molten()
+        register.register(RagiumFluids.GLUE) {
+            transparent()
             colorTint(Color(0xff6633))
         }
         // N
@@ -225,10 +228,6 @@ data object RagiumClient : HTClientMod() {
         }
 
         // Na
-        register.register(RagiumFluids.SALT_WATER) {
-            dull()
-            tintSource = FluidTintSources.water()
-        }
         register.register(RagiumFluids.HYDROXIDE_SOLUTION) {
             dull()
             colorTint(Color(0x003366))
@@ -241,11 +240,6 @@ data object RagiumClient : HTClientMod() {
         register.register(RagiumFluids.ALUMINA_SOLUTION) {
             transparent()
             colorTint(Color(0xffcccc))
-        }
-        // Si
-        register.register(RagiumFluids.MOLTEN_SILICON) {
-            molten()
-            colorTint(Color(0x336699))
         }
         // P
         register.register(RagiumFluids.PHOSPHORIC_ACID) {
@@ -270,10 +264,6 @@ data object RagiumClient : HTClientMod() {
             colorTint(Color(0xcc9900))
         }
         // Cl
-        register.register(RagiumFluids.CHLORINE) {
-            transparent()
-            colorTint(Color(0x66cc33))
-        }
         register.register(RagiumFluids.HYDROGEN_CHLORIDE) {
             transparent()
             colorTint(Color(0x99cc66))
@@ -288,6 +278,12 @@ data object RagiumClient : HTClientMod() {
             dull()
             colorTint(Color(0x006699))
         }
+
+        // Arcane
+        register.register(RagiumFluids.ELDRITCH_FLUX) {
+            molten()
+            colorTint(Color(0x6633cc))
+        }
     }
 
     override fun registerScreens(event: RegisterMenuScreensEvent) {
@@ -296,12 +292,31 @@ data object RagiumClient : HTClientMod() {
 
     override fun registerEntityRenderer(event: EntityRenderersEvent.RegisterRenderers) {
         event.registerBlockEntityRenderer(RagiumBlockEntityTypes.TANK.get(), ::HTTankBlockEntityRenderer)
-        event.registerBlockEntityRenderer(RagiumBlockEntityTypes.POTION_TANK.get(), ::HTTankBlockEntityRenderer)
+        event.registerBlockEntityRenderer(RagiumBlockEntityTypes.EXPERIENCE_TANK.get(), ::HTTankBlockEntityRenderer)
         event.registerBlockEntityRenderer(RagiumBlockEntityTypes.CREATIVE_TANK.get(), ::HTTankBlockEntityRenderer)
     }
 
     @JvmStatic
     private fun registerTooltipAppenders(event: RegisterTooltipAppendersEvent) {
+        event.registerAppender(
+            TooltipLocation.HEAD,
+        ) { stack: ItemStack, _, _, _, _, builder: Consumer<Text> ->
+            if (!stack.`is`(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS)) return@registerAppender
+            val view: HTEnergyView = HTEnergyCapabilities.getStorage(stack) ?: return@registerAppender
+            val isCreative: Boolean = stack.`is`(RagiumTags.BlockItems.STORAGES_CREATIVE.item)
+            // Energy Amount
+            val amount: Int = view.amount
+            when {
+                isCreative -> HTCommonTranslation.STORED_FE.translateColored(ChatFormatting.GRAY, HTCommonTranslation.INFINITE)
+                amount <= 0 -> HTCommonTranslation.EMPTY.translateColored(ChatFormatting.RED)
+                else -> HTCommonTranslation.STORED_FE.translateColored(ChatFormatting.GRAY, amount)
+            }.let(builder::accept)
+            // Energy Capacity
+            when (isCreative) {
+                true -> HTCommonTranslation.CAPACITY.translateColored(ChatFormatting.BLUE, ChatFormatting.GRAY, HTCommonTranslation.INFINITE)
+                false -> HTCommonTranslation.CAPACITY_FE.translateColored(ChatFormatting.BLUE, ChatFormatting.GRAY, view.capacity)
+            }.let(builder::accept)
+        }
         event.registerAppender(
             TooltipLocation.HEAD,
         ) { stack: ItemStack, _, _, _, _, builder: Consumer<Text> ->
@@ -329,17 +344,8 @@ data object RagiumClient : HTClientMod() {
             }.let(builder::accept)
             // Tank Capacity
             when (isCreative) {
-                true -> HTCommonTranslation.CAPACITY.translateColored(
-                    ChatFormatting.BLUE,
-                    ChatFormatting.GRAY,
-                    HTCommonTranslation.INFINITE,
-                )
-
-                false -> HTCommonTranslation.CAPACITY_MB.translateColored(
-                    ChatFormatting.BLUE,
-                    ChatFormatting.GRAY,
-                    view.currentCapacity,
-                )
+                true -> HTCommonTranslation.CAPACITY.translateColored(ChatFormatting.BLUE, ChatFormatting.GRAY, HTCommonTranslation.INFINITE)
+                false -> HTCommonTranslation.CAPACITY_MB.translateColored(ChatFormatting.BLUE, ChatFormatting.GRAY, view.currentCapacity)
             }.let(builder::accept)
         }
 

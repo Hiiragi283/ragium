@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:ticket/ender",
+  "ingredient": {
+    "count": 1,
+    "items": "#minecraft:flowers"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:chorus_flower"
+  },
+  "time": 200
+}

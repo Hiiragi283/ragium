@@ -63,10 +63,10 @@ data object RagiumConfig {
         val enchantmentAbsorberTankCapacity: ModConfigSpec.IntValue = builder.definePositiveInt("enchantmentAbsorberTankCapacity", 8000)
 
         @JvmField
-        val dynamo: Dynamo
+        val generator: Generator
 
         @JvmField
-        val machine: Machine
+        val processor: Processor
 
         // Storage
         @JvmField
@@ -82,14 +82,14 @@ data object RagiumConfig {
         val tankCapacity: ModConfigSpec.IntValue
 
         init {
-            builder.push(RagiumConstants.DYNAMO)
-            builder.comment("Configurations for Dynamos")
-            dynamo = Dynamo(builder)
+            builder.push(RagiumConstants.GENERATOR)
+            builder.comment("Configurations for Generators")
+            generator = Generator(builder)
             builder.pop()
 
-            builder.push(RagiumConstants.MACHINE)
+            builder.push(RagiumConstants.PROCESSOR)
             builder.comment("Configurations for Machines")
-            machine = Machine(builder)
+            processor = Processor(builder)
             builder.pop()
 
             builder.push("storage")
@@ -100,36 +100,51 @@ data object RagiumConfig {
             builder.pop()
         }
 
-        class Dynamo(builder: ModConfigSpec.Builder) {
+        class Generator(builder: ModConfigSpec.Builder) {
             // Mechanical
             @JvmField
-            val fuelDynamo: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.FUEL_DYNAMO, 32)
+            val waterMill: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.WATER_MILL, 8)
 
             @JvmField
-            val steamDynamoWaterPerTick: ModConfigSpec.IntValue
+            val windMill: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.WIND_MILL, 16)
 
             // Heat
             @JvmField
-            val magmaticDynamo: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.MAGMATIC_DYNAMO, 64)
+            val boilerWaterPerTick: ModConfigSpec.IntValue
+
+            @JvmField
+            val boilerTickPerLava: ModConfigSpec.IntValue
+
+            @JvmField
+            val boilerSteamRate: ModConfigSpec.IntValue
+
+            @JvmField
+            val steamDynamo: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.STEAM_DYNAMO, 64)
+
+            @JvmField
+            val steamDynamoTickPerMb: ModConfigSpec.IntValue
 
             // Chemical
             @JvmField
             val combustionDynamo: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.COMBUSTION_DYNAMO, 96)
 
             init {
-                builder.push(RagiumConstants.FUEL_DYNAMO)
-                steamDynamoWaterPerTick = builder.definePositiveInt("waterPerTick", 2)
+                builder.push(RagiumConstants.BOILER)
+                boilerWaterPerTick = builder.definePositiveInt("waterPerTick", 1)
+                boilerTickPerLava = builder.definePositiveInt("tickPerLava", 20)
+                boilerSteamRate = builder.definePositiveInt("steamRate", 5)
+                builder.pop()
+
+                builder.push(RagiumConstants.STEAM_DYNAMO)
+                steamDynamoTickPerMb = builder.definePositiveInt("tickPerMb", 5)
                 builder.pop()
             }
         }
 
-        class Machine(builder: ModConfigSpec.Builder) {
+        class Processor(builder: ModConfigSpec.Builder) {
             // Mechanical
             @JvmField
             val assembler: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.ASSEMBLER)
-
-            @JvmField
-            val centrifuge: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.CENTRIFUGE, 32)
 
             @JvmField
             val crusher: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.CRUSHER, 32)
@@ -148,6 +163,9 @@ data object RagiumConfig {
 
             @JvmField
             val pulverizer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.PULVERIZER)
+
+            @JvmField
+            val siftingMachine: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.SIFTING_MACHINE, 32)
 
             // Heat
             @JvmField
@@ -205,18 +223,15 @@ data object RagiumConfig {
             val electrolyzer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.ELECTROLYZER, 64)
 
             @JvmField
-            val engraver: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.ENGRAVER, 64)
+            val printer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.PRINTER, 32)
 
             @JvmField
-            val printer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.PRINTER, 32)
+            val reconstructor: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.RECONSTRUCTOR, 64)
 
             @JvmField
             val scanner: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.SCANNER, 32)
 
             // Arcane
-            @JvmField
-            val arcaneTransformer: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.ARCANE_TRANSFORMER, 256)
-
             @JvmField
             val enchanter: HTEnergyConfig = HTEnergyConfig.createMachine(builder, RagiumConstants.ENCHANTER, 256)
 

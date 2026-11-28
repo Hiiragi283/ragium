@@ -6,11 +6,11 @@ import hiiragi283.lib.recipe.base.HTFluidSeparatingRecipe
 import hiiragi283.lib.recipe.base.HTFluidToItemAndFluidRecipe
 import hiiragi283.lib.recipe.base.HTItemAndFluidToFluidRecipe
 import hiiragi283.lib.recipe.base.HTItemAndFluidToItemRecipe
-import hiiragi283.lib.recipe.base.HTItemSeparatingRecipe
+import hiiragi283.lib.recipe.base.HTItemCombineRecipe
 import hiiragi283.lib.recipe.base.HTItemToFluidRecipe
+import hiiragi283.lib.recipe.base.HTItemToItemAndFluidRecipe
 import hiiragi283.lib.recipe.base.HTItemToItemRecipe
 import hiiragi283.lib.recipe.base.HTItemToMultiItemRecipe
-import hiiragi283.lib.recipe.base.HTSizedShapelessRecipe
 import hiiragi283.lib.recipe.lookup.HTCompoundRecipeLookup
 import hiiragi283.lib.recipe.lookup.HTRecipeLookup
 import hiiragi283.lib.recipe.lookup.HTVanillaRecipeLookup
@@ -35,10 +35,7 @@ data object RagiumRecipeLookups {
 
     // Mechanical
     @JvmField
-    val ASSEMBLING: HTCompoundRecipeLookup<HTSizedShapelessRecipe> = create(RagiumConstants.ASSEMBLING)
-
-    @JvmField
-    val CENTRIFUGING: HTCompoundRecipeLookup<HTItemSeparatingRecipe> = create(RagiumConstants.CENTRIFUGING)
+    val ASSEMBLING: HTCompoundRecipeLookup<HTItemCombineRecipe> = create(RagiumConstants.ASSEMBLING)
 
     @JvmField
     val COMPRESSING: HTCompoundRecipeLookup<HTItemToItemRecipe> = create(RagiumConstants.COMPRESSING)
@@ -50,7 +47,7 @@ data object RagiumRecipeLookups {
     val CUTTING: HTCompoundRecipeLookup<HTItemToMultiItemRecipe> = create(RagiumConstants.CUTTING)
 
     @JvmField
-    val EXTRACTING: HTCompoundRecipeLookup<HTItemToItemRecipe> = create(RagiumConstants.EXTRACTING)
+    val EXTRACTING: HTCompoundRecipeLookup<HTItemToItemAndFluidRecipe> = create(RagiumConstants.EXTRACTING)
 
     @JvmField
     val FILLING: HTCompoundRecipeLookup<HTItemAndFluidToItemRecipe> = create(RagiumConstants.FILLING)
@@ -59,11 +56,11 @@ data object RagiumRecipeLookups {
     val PRESSING: HTCompoundRecipeLookup<HTCatalysedItemToItemRecipe> = create(RagiumConstants.PRESSING)
 
     @JvmField
-    val PULVERIZING: HTCompoundRecipeLookup<HTItemToItemRecipe> = create(RagiumConstants.PULVERIZING)
+    val SIFTING: HTCompoundRecipeLookup<HTItemToMultiItemRecipe> = create(RagiumConstants.SIFTING)
 
     // Heat
     @JvmField
-    val ALLOYING: HTCompoundRecipeLookup<HTSizedShapelessRecipe> = create(RagiumConstants.ALLOYING)
+    val ALLOYING: HTCompoundRecipeLookup<HTItemCombineRecipe> = create(RagiumConstants.ALLOYING)
 
     @JvmField
     val DRYING: HTCompoundRecipeLookup<HTFluidToItemAndFluidRecipe> = create(RagiumConstants.DRYING)
@@ -75,7 +72,7 @@ data object RagiumRecipeLookups {
     val MELTING: HTCompoundRecipeLookup<HTItemToFluidRecipe> = create(RagiumConstants.MELTING)
 
     @JvmField
-    val PYROLYZING: HTCompoundRecipeLookup<HTItemSeparatingRecipe> = create(RagiumConstants.PYROLYZING)
+    val PYROLYZING: HTCompoundRecipeLookup<HTItemToItemAndFluidRecipe> = create(RagiumConstants.PYROLYZING)
 
     @JvmField
     val REFINING: HTCompoundRecipeLookup<HTFluidSeparatingRecipe> = create(RagiumConstants.REFINING)
@@ -111,15 +108,12 @@ data object RagiumRecipeLookups {
     val ELECTROLYZING: HTCompoundRecipeLookup<HTFluidSeparatingRecipe> = create(RagiumConstants.ELECTROLYZING)
 
     @JvmField
-    val ENGRAVING: HTCompoundRecipeLookup<HTCatalysedItemToItemRecipe> = create(RagiumConstants.ENGRAVING)
+    val PRINTING: HTRecipeLookup<RTPrintingRecipe> = create(RagiumRecipeTypes.PRINTING)
 
     @JvmField
-    val PRINTING: HTRecipeLookup<RTPrintingRecipe> = create(RagiumRecipeTypes.PRINTING)
+    val RECONSTRUCTING: HTCompoundRecipeLookup<HTCatalysedItemToItemRecipe> = create(RagiumConstants.RECONSTRUCTING)
 
     // Arcane
     @JvmField
     val ENCHANTING: HTCompoundRecipeLookup<RTEnchantingRecipe> = create(RagiumConstants.ENCHANTING)
-
-    @JvmField
-    val TRANSFORMING: HTCompoundRecipeLookup<HTItemAndFluidToItemRecipe> = create(RagiumConstants.TRANSFORMING)
 }

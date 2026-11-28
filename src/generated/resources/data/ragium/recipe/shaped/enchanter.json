@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "#c:nuggets/shadow_steel",
+    "A": "minecraft:enchanted_book",
     "B": "ragium:machine_parts/arcane",
-    "C": "#c:gears/netherite",
-    "D": "minecraft:enchanting_table"
+    "C": "minecraft:enchanting_table",
+    "D": "ragium:machine_casing/advanced"
   },
   "pattern": [
     "ABA",
-    "BCB",
-    "ADA"
+    "CDC",
+    "ABA"
   ],
   "result": {
     "id": "ragium:enchanter"

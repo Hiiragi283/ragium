@@ -3,9 +3,12 @@ package hiiragi283.ragium.data.model
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.model.HTModelProvider
 import hiiragi283.lib.data.model.HTModelTemplates
+import hiiragi283.lib.data.model.buildTextureMapping
+import hiiragi283.lib.data.model.createBlock
 import hiiragi283.lib.registry.HTFluidContent
+import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.resource.HTSimpleValueWithKey
-import hiiragi283.lib.resource.blockId
+import hiiragi283.lib.resource.modifyPath
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
@@ -38,12 +41,11 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         val dripFluids: List<HTFluidContent> = buildList {
             addAll(RagiumFluids.DYES)
             add(RagiumFluids.HONEY)
-            add(RagiumFluids.RESIN)
             add(RagiumFluids.MOLTEN_GLASS)
 
             add(RagiumFluids.CRUDE_OIL)
             add(RagiumFluids.MOLTEN_PLASTIC)
-            add(RagiumFluids.SYNTHETIC_RESIN)
+            add(RagiumFluids.GLUE)
             add(RagiumFluids.SULFURIC_ACID)
         }
         for (content: HTFluidContent in RagiumFluids.REGISTER.asSequence()) {
@@ -68,27 +70,58 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             yield(RagiumBlocks.FLUORITE_BLOCK)
             // yield(RagiumBlocks.CRYOLITE_BLOCK)
 
-            yield(RagiumBlocks.CREATIVE_BATTERY) // TODO
-
-            yield(RagiumBlocks.MACHINE_CASING)
+            yieldAll(RagiumBlocks.MACHINE_CASINGS)
         }.forEach { generators.createTrivialCube(it.getOrThrow()) }
 
-        RagiumBlocks.ALL_DECORATIONS.forEach { generators.createDecoration(it) }
         createEnergyPipe(generators)
 
-        // Dynamo
-        RagiumBlocks.DYNAMOS.values.flatten().forEach {
-            val block: Block = it.getOrThrow()
+        // Generator
+        generators.createSimple(RagiumBlocks.WATER_MILL, TexturedModel.CUBE_TOP)
+        generators.createSimple(RagiumBlocks.WIND_MILL, TexturedModel.CUBE_TOP)
+        RagiumBlocks.SOLID_BOILER.let { boiler ->
             generators.blockStateOutput.accept(
-                MultiVariantGenerator.dispatch(
-                    block,
-                    BlockModelGenerators.plainVariant(HTModelTemplates.Providers.DYNAMO_TEMPLATE.create(block, generators.modelOutput)),
-                ).with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING),
+                MultiVariantGenerator.dispatch(boiler.getOrThrow())
+                    .with(
+                        PropertyDispatch.initial(RagiumBlockStateProperties.IS_ACTIVE)
+                            .select(
+                                false,
+                                generators.plainVariant(
+                                    boiler,
+                                    ModelTemplates.CUBE_BOTTOM_TOP,
+                                    buildTextureMapping(TextureMapping.cubeBottomTop(boiler.getOrThrow())) {
+                                        put(TextureSlot.BOTTOM, Material(vanillaId(HTConstants.BLOCK, "bricks")))
+                                    },
+                                ),
+                            )
+                            .select(
+                                true,
+                                BlockModelGenerators.plainVariant(
+                                    ModelTemplates.CUBE_BOTTOM_TOP.createBlock(
+                                        boiler,
+                                        buildTextureMapping(TextureMapping.cubeBottomTop(boiler.getOrThrow())) {
+                                            put(TextureSlot.SIDE, Material(boiler.blockId().withSuffix("_side_active")))
+                                            put(TextureSlot.BOTTOM, Material(vanillaId(HTConstants.BLOCK, "bricks")))
+                                        },
+                                        generators.modelOutput,
+                                        "_active",
+                                    ),
+                                ),
+                            ),
+                    ),
             )
         }
-        // Machine
+        generators.createSimple(
+            RagiumBlocks.SOLAR_BOILER,
+            ModelTemplates.CUBE_BOTTOM_TOP,
+            buildTextureMapping(TextureMapping.cubeBottomTop(RagiumBlocks.SOLAR_BOILER.getOrThrow())) {
+                put(TextureSlot.BOTTOM, Material(vanillaId(HTConstants.BLOCK, "bricks")))
+            },
+        )
+        createDynamoBlock(generators, RagiumBlocks.STEAM_DYNAMO)
+        createDynamoBlock(generators, RagiumBlocks.COMBUSTION_DYNAMO)
+        // Processor
         val inactiveModels: MutableMap<HTMachineType, Identifier> = hashMapOf()
-        RagiumBlocks.MACHINES
+        RagiumBlocks.PROCESSORS
             .entries
             .forEach { (machineType: HTMachineType, blockItems: List<HTSimpleValueWithKey<Block>>) ->
                 val inactive: Identifier = inactiveModels.computeIfAbsent(machineType) {
@@ -114,23 +147,32 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             RagiumBlocks.QUARTZ_GLASS.getOrThrow(),
             RagiumBlocks.QUARTZ_GLASS_PANE.getOrThrow(),
         )
+        RagiumBlocks.ALL_DECORATIONS.forEach { generators.createDecoration(it) }
 
-        for ((machineType: HTMachineType, block: HTSimpleValueWithKey<Block>) in RagiumBlocks.MACHINE_CASINGS) {
+        RagiumBlocks.DECORATION_CASINGS.zip(
+            RagiumBlocks.MACHINE_CASINGS,
+        ) { decoration: HTSimpleDeferredBlockAndItem, casing: HTSimpleDeferredBlockAndItem ->
+            generators.createSimple(decoration, ModelTemplates.CUBE_ALL, TextureMapping.cube(Material(casing.blockId())))
+        }
+        for ((machineType: HTMachineType, block: HTSimpleValueWithKey<Block>) in RagiumBlocks.DECORATION_HULLS) {
             generators.createSimple(block, ModelTemplates.CUBE_TOP, textureMapping(machineType))
         }
         // Storage
-        for (blockItem: HTSimpleValueWithKey<Block> in RagiumBlocks.TANKS) {
-            generators.createTrivialBlock(blockItem.getOrThrow(), HTModelTemplates.Providers.TANK_TEMPLATE)
+        for (tank: HTSimpleValueWithKey<Block> in RagiumBlocks.TANKS) {
+            generators.createSimple(tank, HTModelTemplates.Providers.TANK_TEMPLATE)
+        }
+        for (battery: HTSimpleValueWithKey<Block> in RagiumBlocks.BATTERIES) {
+            generators.createTrivialCube(battery.getOrThrow()) // TODO
         }
         // Misc
-        generators.createTrivialBlock(RagiumBlocks.UPGRADE_STATION.getOrThrow(), TexturedModel.CUBE_TOP_BOTTOM)
-        generators.createTrivialBlock(RagiumBlocks.ENCHANTMENT_ABSORBER.getOrThrow(), TexturedModel.CUBE_TOP_BOTTOM)
+        generators.createSimple(RagiumBlocks.UPGRADE_STATION, TexturedModel.CUBE_TOP_BOTTOM)
+        generators.createSimple(RagiumBlocks.ENCHANTMENT_ABSORBER, TexturedModel.CUBE_TOP_BOTTOM)
     }
 
     private fun createEnergyPipe(generators: BlockModelGenerators) {
         val block: Block = RagiumBlocks.ENERGY_PIPE.getOrThrow()
-        val core: Identifier = RagiumAPI.id("block/energy_pipe")
-        val arm = BlockModelGenerators.plainVariant(RagiumAPI.id("block/energy_pipe_arm"))
+        val core: Identifier = RagiumAPI.id(HTConstants.BLOCK, "energy_pipe")
+        val arm = BlockModelGenerators.plainVariant(RagiumAPI.id(HTConstants.BLOCK, "energy_pipe_arm"))
         val multipart: MultiPartGenerator = MultiPartGenerator.multiPart(block).with(BlockModelGenerators.plainVariant(core))
         for ((side, property) in PipeBlock.PROPERTY_BY_DIRECTION) {
             val variant = when (side) {
@@ -147,6 +189,16 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         generators.registerSimpleItemModel(block, core)
     }
 
+    private fun createDynamoBlock(generators: BlockModelGenerators, block: HTSimpleValueWithKey<Block>) {
+        val block: Block = block.getOrThrow()
+        generators.blockStateOutput.accept(
+            MultiVariantGenerator.dispatch(
+                block,
+                BlockModelGenerators.plainVariant(HTModelTemplates.Providers.DYNAMO_TEMPLATE.create(block, generators.modelOutput)),
+            ).with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING),
+        )
+    }
+
     private fun createMachineBlock(generators: BlockModelGenerators, block: HTSimpleValueWithKey<Block>, inactive: Identifier, active: Identifier) {
         generators.blockStateOutput.accept(
             MultiVariantGenerator.dispatch(block.getOrThrow())
@@ -158,21 +210,22 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         )
     }
 
-    private fun machineModel(generators: BlockModelGenerators, machineType: HTMachineType, block: HTSimpleValueWithKey<Block>): Identifier {
-        val blockId: Identifier = block.id().blockId
-        return ModelTemplates.CUBE_ORIENTABLE.create(
-            blockId,
-            textureMapping(machineType).put(TextureSlot.FRONT, Material(blockId.withSuffix("_front"))),
+    private fun machineModel(generators: BlockModelGenerators, machineType: HTMachineType, block: HTSimpleValueWithKey<Block>): Identifier =
+        ModelTemplates.CUBE_ORIENTABLE.create(
+            block.blockId(),
+            buildTextureMapping(textureMapping(machineType)) {
+                put(
+                    TextureSlot.FRONT,
+                    Material(block.id().modifyPath { "${HTConstants.BLOCK}/${RagiumConstants.MACHINE}/${it}_front" }),
+                )
+            },
             generators.modelOutput,
         )
-    }
 
-    private fun textureMapping(machineType: HTMachineType): TextureMapping = TextureMapping()
-        .put(TextureSlot.TOP, Material(RagiumBlocks.MACHINE_CASING.id().blockId))
-        .put(
-            TextureSlot.SIDE,
-            Material(RagiumAPI.id(HTConstants.BLOCK, RagiumConstants.MACHINE, "${machineType.materialName}_side")),
-        )
+    private fun textureMapping(machineType: HTMachineType): TextureMapping = buildTextureMapping {
+        put(TextureSlot.TOP, Material(RagiumBlocks.MACHINE_CASINGS.basic.blockId()))
+        put(TextureSlot.SIDE, Material(RagiumAPI.id(HTConstants.BLOCK, RagiumConstants.MACHINE, "${machineType.materialName}_side")))
+    }
 
     private fun registerItemModels(generators: ItemModelGenerators) {
         val handheld: Set<HTSimpleValueWithKey<Item>> = buildSet {

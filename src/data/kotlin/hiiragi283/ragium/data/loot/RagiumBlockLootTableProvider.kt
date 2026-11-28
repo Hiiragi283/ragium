@@ -23,18 +23,18 @@ class RagiumBlockLootTableProvider(registries: HolderLookup.Provider) :
         RagiumBlocks.STORAGE_BLOCKS.values.forEach(::dropSelf)
 
         RagiumBlocks.ALL_DECORATIONS.forEach { add(it.slab, ::createSlabItemTable) }
-        // Dynamo, Machine
-        sequenceOf(RagiumBlocks.DYNAMOS, RagiumBlocks.MACHINES)
+        // Generator, Machine
+        sequenceOf(RagiumBlocks.GENERATORS, RagiumBlocks.PROCESSORS)
             .flatMap { it.values }
             .flatten()
             .forEach { add(it, ::copyComponent) }
         // Storage
-        listOf(
-            RagiumBlocks.TANK,
-            RagiumBlocks.POTION_TANK,
-            RagiumBlocks.CREATIVE_TANK,
-        ).forEach { blockItem: HTSimpleDeferredBlockAndItem ->
+        for (blockItem: HTSimpleDeferredBlockAndItem in RagiumBlocks.TANKS) {
             add(blockItem) { block: Block -> copyComponent(block) { include(RagiumDataComponents.FLUID) } }
+        }
+
+        for (blockItem: HTSimpleDeferredBlockAndItem in RagiumBlocks.BATTERIES) {
+            add(blockItem) { block: Block -> copyComponent(block) { include(RagiumDataComponents.ENERGY) } }
         }
         // Misc
         add(RagiumBlocks.UPGRADE_STATION, ::copyComponent)

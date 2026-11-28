@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:leather_chestplate"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "minecraft:leather"
+  },
+  "time": 200
+}

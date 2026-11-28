@@ -2,6 +2,8 @@ package hiiragi283.ragium.common
 
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.loot.predicates.HTBlockSetLootCondition
+import hiiragi283.lib.gui.sync.HTBoolSyncPayload
+import hiiragi283.lib.gui.sync.HTFloatSyncPayload
 import hiiragi283.lib.gui.sync.HTFluidSyncPayload
 import hiiragi283.lib.gui.sync.HTIntSyncPayload
 import hiiragi283.lib.gui.sync.HTItemSyncPayload
@@ -18,10 +20,11 @@ import hiiragi283.lib.recipe.result.HTItemResult
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumRegistries
 import hiiragi283.ragium.api.data.RagiumDataComponents
+import hiiragi283.ragium.api.material.HTItemPart
+import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.recipe.RagiumRecipeSerializers
 import hiiragi283.ragium.api.recipe.RagiumRecipeTypes
 import hiiragi283.ragium.api.text.RagiumTranslation
-import hiiragi283.ragium.common.attachment.RagiumAttachments
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.effect.RagiumMobEffects
@@ -33,10 +36,10 @@ import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import hiiragi283.ragium.common.network.HTInteractWithCursorPayload
 import hiiragi283.ragium.common.network.HTUpdateBlockEntityPacket
 import hiiragi283.ragium.common.network.HTUpdateMenuPacket
+import hiiragi283.ragium.common.transfer.energy.HTEnergyNetwork
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.item.CreativeModeTab
-import net.minecraft.world.item.Items
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.ModContainer
 import net.neoforged.fml.common.Mod
@@ -60,7 +63,6 @@ data object Ragium : HTCommonMod() {
         RagiumMobEffects.register(eventBus)
         RagiumPotions.register(eventBus)
 
-        RagiumAttachments.register(eventBus)
         RagiumWidgetTypes.REGISTER.register(eventBus)
 
         container.registerConfig(ModConfig.Type.COMMON, RagiumConfig.COMMON_SPEC)
@@ -75,7 +77,7 @@ data object Ragium : HTCommonMod() {
                 RagiumAPI.id("common"),
                 HTCreativeModeTabHelper.createSimpleTab(
                     RagiumTranslation.RAGIUM,
-                    Items.RED_DYE,
+                    RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Metal.RAGIUM),
                 ) { parameters: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output ->
                     // Items
                     HTCreativeModeTabHelper.addToDisplay(parameters, output, items = RagiumItems.REGISTER.asSequence())
@@ -129,6 +131,9 @@ data object Ragium : HTCommonMod() {
         event.register(NeoForgeRegistries.Keys.FLUID_INGREDIENT_TYPES) { helper ->
             helper.register(RagiumAPI.id(HTConstants.POTION), HTPotionFluidIngredient.TYPE)
         }
+        event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES) { helper ->
+            helper.register(RagiumAPI.id("energy_network"), HTEnergyNetwork.TYPE)
+        }
 
         event.register(RagiumRegistries.Keys.FLUID_RESULT_TYPE) { helper ->
             helper.register(RagiumAPI.id("simple"), HTFluidResult.SimpleEntry.TYPE)
@@ -140,8 +145,11 @@ data object Ragium : HTCommonMod() {
             helper.register(RagiumAPI.id("enchanted_book"), HTItemResult.EnchantedBookEntry.TYPE)
         }
         event.register(RagiumRegistries.Keys.SYNCABLE_SLOT_TYPE) { helper ->
+            helper.register(RagiumAPI.id("boolean"), HTBoolSyncPayload.TYPE)
             helper.register(RagiumAPI.id("integer"), HTIntSyncPayload.TYPE)
             helper.register(RagiumAPI.id("long"), HTLongSyncPayload.TYPE)
+            helper.register(RagiumAPI.id("float"), HTFloatSyncPayload.TYPE)
+
             helper.register(RagiumAPI.id(HTConstants.ITEM), HTItemSyncPayload.TYPE)
             helper.register(RagiumAPI.id(HTConstants.FLUID), HTFluidSyncPayload.TYPE)
         }

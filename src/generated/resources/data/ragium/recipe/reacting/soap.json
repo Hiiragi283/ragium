@@ -1,0 +1,20 @@
+{
+  "type": "ragium:reacting/fluid",
+  "ingredients": [
+    {
+      "amount": 1000,
+      "fluids": "#c:alkali_hydroxide_solution"
+    },
+    {
+      "amount": 1000,
+      "fluids": "#c:plant_oil"
+    }
+  ],
+  "results": {
+    "item": {
+      "count": 4,
+      "id": "ragium:soap"
+    }
+  },
+  "time": 200
+}

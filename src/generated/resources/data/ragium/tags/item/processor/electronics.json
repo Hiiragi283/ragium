@@ -1,0 +1,8 @@
+{
+  "values": [
+    "ragium:electrolyzer",
+    "ragium:printer",
+    "ragium:reconstructor",
+    "ragium:scanner"
+  ]
+}

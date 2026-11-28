@@ -42,18 +42,21 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.QUARTZ_GLASS, "Quartz Glass")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "Quartz Glass Pane")
 
-        add(RagiumBlocks.FUEL_DYNAMO, "Fuel Dynamo")
-        add(RagiumBlocks.MAGMATIC_DYNAMO, "Magmatic Dynamo")
+        add(RagiumBlocks.WATER_MILL, "Water Mill")
+        add(RagiumBlocks.WIND_MILL, "Wind Mill")
+        add(RagiumBlocks.SOLID_BOILER, "Solid Fuel Boiler")
+        add(RagiumBlocks.SOLAR_BOILER, "Solar Boiler")
+        add(RagiumBlocks.STEAM_DYNAMO, "Steam Dynamo")
         add(RagiumBlocks.COMBUSTION_DYNAMO, "Combustion Dynamo")
 
         add(RagiumBlocks.ASSEMBLER, "Assembler")
-        add(RagiumBlocks.CENTRIFUGE, "Centrifuge")
         add(RagiumBlocks.CRUSHER, "Crusher")
         add(RagiumBlocks.COMPRESSOR, "Compressor")
         add(RagiumBlocks.CUTTING_MACHINE, "Cutting Machine")
         add(RagiumBlocks.EXTRACTOR, "Extractor")
         add(RagiumBlocks.PRESS_MACHINE, "Press Machine")
         add(RagiumBlocks.PULVERIZER, "Pulverizer")
+        add(RagiumBlocks.SIFTING_MACHINE, "Sifting Machine")
 
         add(RagiumBlocks.ALLOY_SMELTER, "Alloy Smelter")
         add(RagiumBlocks.DRYER, "Dryer")
@@ -73,40 +76,36 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.RESOURCE_PUMP, "Resource Pump")
 
         add(RagiumBlocks.ELECTROLYZER, "Electrolyzer")
-        add(RagiumBlocks.ENGRAVER, "Laser Engraver")
         add(RagiumBlocks.PRINTER, "Laser Printer")
+        add(RagiumBlocks.RECONSTRUCTOR, "Reconstructor")
         add(RagiumBlocks.SCANNER, "Laser Scanner")
 
-        add(RagiumBlocks.ARCANE_TRANSFORMER, "Arcane Transformer")
         add(RagiumBlocks.ENCHANTER, "Enchanter")
 
         add(RagiumBlocks.TANK, "Variable Tank")
-        add(RagiumBlocks.POTION_TANK, "Potion Tank")
         add(RagiumBlocks.EXPERIENCE_TANK, "Experience Tank")
         add(RagiumBlocks.VOID_TANK, "Void Tank")
         add(RagiumBlocks.CREATIVE_TANK, "Creative Tank")
 
         add(RagiumBlocks.ENERGY_PIPE, "Energy Pipe")
+        add(RagiumBlocks.BATTERY, "Variable Battery")
         add(RagiumBlocks.CREATIVE_BATTERY, "Creative Battery")
 
         add(RagiumBlocks.UPGRADE_STATION, "Upgrade Station")
         add(RagiumBlocks.ENCHANTMENT_ABSORBER, "Enchantment Absorber")
-
-        add(RagiumBlocks.MACHINE_CASING, "Machine Casing")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$s was injured chemical burn")
         add("death.attack.chemicalBurn.player", $$"%1$s was injured chemical burn while fighting %2$s")
         // Fluid
         addFluid(RagiumFluids.EXPERIENCE, "Experience")
-        addFluid(RagiumFluids.ENCHANTED_EXPERIENCE, "Enchanted Experience")
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "Invalid Potion")
         add(RagiumFluids.POTION.bucketHolder, $$"%1$s Bucket")
         addFluid(RagiumFluids.HONEY, "Honey")
-        addFluid(RagiumFluids.RESIN, "Resin")
         addFluid(RagiumFluids.MOLTEN_GLASS, "Molten Glass")
 
         // H
         addFluid(RagiumFluids.HYDROGEN, "Hydrogen")
+        addFluid(RagiumFluids.STEAM, "Steam")
         // C
         addFluid(RagiumFluids.CARBON_DIOXIDE, "Carbon Dioxide")
         addFluid(RagiumFluids.CREOSOTE, "Creosote")
@@ -122,7 +121,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.SULFURIC_FUEL, "Sulfuric Fuel")
         addFluid(RagiumFluids.FUEL, "Fuel")
         addFluid(RagiumFluids.MOLTEN_PLASTIC, "Molten Plastic")
-        addFluid(RagiumFluids.SYNTHETIC_RESIN, "Synthetic Resin")
+        addFluid(RagiumFluids.GLUE, "Glue")
         // N
         addFluid(RagiumFluids.NITRIC_ACID, "Nitric Acid")
         addFluid(RagiumFluids.LIQUID_EXPLOSIVE, "Liquid Explosive")
@@ -132,13 +131,10 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.HYDROGEN_FLUORIDE, "Hydrogen Fluoride")
         addFluid(RagiumFluids.HYDROFLUORIC_ACID, "Hydrofluoric Acid")
         // Na
-        addFluid(RagiumFluids.SALT_WATER, "Salt Water")
         addFluid(RagiumFluids.HYDROXIDE_SOLUTION, "Alkali Hydroxide Solution")
         addFluid(RagiumFluids.SULFATE_SOLUTION, "Alkali Sulfate Solution")
         // Al
         addFluid(RagiumFluids.ALUMINA_SOLUTION, "Alumina Solution")
-        // Si
-        addFluid(RagiumFluids.MOLTEN_SILICON, "Molten Silicon")
         // P
         addFluid(RagiumFluids.PHOSPHORIC_ACID, "Phosphoric Acid")
         // S
@@ -147,36 +143,39 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.SULFUR_TRIOXIDE, "Sulfur Trioxide")
         addFluid(RagiumFluids.SULFURIC_ACID, "Sulfuric Acid")
         // Cl
-        addFluid(RagiumFluids.CHLORINE, "Chlorine")
         addFluid(RagiumFluids.HYDROGEN_CHLORIDE, "Hydrogen Chloride")
         addFluid(RagiumFluids.HYDROCHLORIC_ACID, "Hydrochloric Acid")
         // Ca
         addFluid(RagiumFluids.LIMEWATER, "Limewater")
+        // Arcane
+        addFluid(RagiumFluids.ELDRITCH_FLUX, "Eldritch Flux")
 
         // Item
         add(RagiumItems.BAMBOO_CHARCOAL, "Bamboo Charcoal")
         add(RagiumItems.PARTICLE_BOARD, "Particle Board")
         add(RagiumItems.CEMENT, "Cement")
+        add(RagiumItems.REDSTONE_CIRCUIT_BOARD, "Redstone Circuit Board")
         add(RagiumItems.TAR, "Tar")
         add(RagiumItems.STICKY_BALL, "Sticky Ball")
         add(RagiumItems.ALKALI_HYDROXIDE, "Alkali Hydroxide")
         add(RagiumItems.ALKALI_CARBONATE, "Alkali Carbonate")
         add(RagiumItems.ALKALI_SULFATE, "Alkali Sulfate")
+        add(RagiumItems.SOAP, "Soap")
         add(RagiumItems.PLASTIC_PLATE, "Plastic Plate")
         add(RagiumItems.SYNTHETIC_FEATHER, "Synthetic Feather")
         add(RagiumItems.SYNTHETIC_LEATHER, "Synthetic Leather")
         add(RagiumItems.SYNTHETIC_FIBER, "Synthetic Fiber")
+        add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "Synthetic Resin Clump")
         // add(RagiumItems.ALCLAD_PLATE, "Alclad Plate")
         add(RagiumItems.BEESWAX, "Beeswax")
         add(RagiumItems.BIO_CHAFF, "Bio Chaff")
         add(RagiumItems.SPLASH_BOTTLE, "Splash Bottle")
         add(RagiumItems.LINGERING_BOTTLE, "Lingering Bottle")
         add(RagiumItems.CRUDE_SILICON, "Crude Silicon")
-        add(RagiumItems.SILICON_BOULE, "Silicon Boule")
-        add(RagiumItems.SILICON_WAFER, "Silicon Wafer")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "Empty Circuit Board")
-        add(RagiumItems.DIAMOND_WAFER, "Diamond Wafer")
+        add(RagiumItems.PHOTOVOLTAIC_CELL, "Photovoltaic Cell")
         add(RagiumItems.BLANK_MUSIC_DISC, "Blank Music Disc")
+        add(RagiumItems.ELDRITCH_PEARL, "Eldritch Pearl")
         add(RagiumItems.ELDER_HEART, "Elder Heart")
         add(RagiumItems.WITHER_DOLL, "Wither Doll")
         add(RagiumItems.WITHER_STAR, "Wither Star")
@@ -190,9 +189,14 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.BALL_MOLD, "Ball Mold")
         add(RagiumItems.BLOCK_MOLD, "Block Mold")
         add(RagiumItems.PLATE_MOLD, "Plate Mold")
-        add(RagiumItems.SHADOW_LENS, "Shadow Lens")
-        add(RagiumItems.NETHER_STAR_LENS, "Nether Star Lens")
         add(RagiumItems.MEMORY_DISC, "Memory Disc")
+        add(RagiumItems.AQUATIC_TICKET, "Aquatic Ticket")
+        add(RagiumItems.DRACONIC_TICKET, "Draconic Ticket")
+        add(RagiumItems.ENDER_TICKET, "Ender Ticket")
+        add(RagiumItems.NETHER_TICKET, "Nether Ticket")
+        add(RagiumItems.PALE_TICKET, "Pale Ticket")
+        add(RagiumItems.SCULK_TICKET, "Sculk Ticket")
+        add(RagiumItems.WITHER_TICKET, "Wither Ticket")
 
         add(RagiumItems.BASIC_UPGRADE, "Basic Upgrade")
         add(RagiumItems.ADVANCED_UPGRADE, "Advanced Upgrade")
@@ -235,6 +239,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(HTCommonTranslation.BIOME, $$"Biome: %1$s")
         add(HTCommonTranslation.ENCHANTMENT_POWER, $$"Enchantment Power: %1$s")
+        add(HTCommonTranslation.SOLAR_POWER, $$"Solar Level: %1$s")
 
         add(HTCommonTranslation.TOOLTIP_INTRINSIC_ENCHANTMENT, $$"Always has at least %1$s")
         add(HTCommonTranslation.TOOLTIP_SHOW_DESCRIPTION, "Press Shift to show description")
@@ -248,14 +253,13 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.CONFIG_ENERGY_RATE, "Energy Rate")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ASSEMBLING, "Assembling")
-        add(RagiumTranslation.RECIPE_CATEGORY_CENTRIFUGING, "Centrifuging")
         add(RagiumTranslation.RECIPE_CATEGORY_COMPRESSING, "Compressing")
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "Crushing")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "Cutting")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "Extracting")
         add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "Filling")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "Pressing")
-        add(RagiumTranslation.RECIPE_CATEGORY_PULVERIZING, "Pulverizing")
+        add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "Sifting")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ALLOYING, "Alloying")
         add(RagiumTranslation.RECIPE_CATEGORY_DRYING, "Drying")
@@ -275,11 +279,10 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "Resource Pumping")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "Electrolyzing")
-        add(RagiumTranslation.RECIPE_CATEGORY_ENGRAVING, "Laser Engraving")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "Laser Printing")
+        add(RagiumTranslation.RECIPE_CATEGORY_RECONSTRUCTING, "Reconstructing")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ENCHANTING, "Enchanting")
-        add(RagiumTranslation.RECIPE_CATEGORY_TRANSFORMING, "Transforming")
 
         add(RagiumTranslation.TOOLTIPS_SULFUR, "Dropped from Coal Ores")
         add(RagiumTranslation.TOOLTIPS_CINNABAR, "Dropped from Redstone Ores")

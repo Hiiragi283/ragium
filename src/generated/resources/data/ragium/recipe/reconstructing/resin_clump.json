@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:ticket/pale",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:clumps/resin"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:resin_clump"
+  },
+  "time": 200
+}

@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 250,
+      "fluids": "#c:eldritch_flux"
+    },
+    "item": {
+      "count": 1,
+      "items": "#c:ingots/black_steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:machine_parts/arcane"
+  },
+  "time": 200
+}

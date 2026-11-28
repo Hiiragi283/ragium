@@ -1,0 +1,18 @@
+{
+  "type": "ragium:assembling",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": "#c:ingots/black_steel"
+    },
+    {
+      "count": 1,
+      "items": "#c:circuits/advanced"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ragium:machine_parts/electronics"
+  },
+  "time": 200
+}

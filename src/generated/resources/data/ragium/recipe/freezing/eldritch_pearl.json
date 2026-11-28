@@ -1,0 +1,13 @@
+{
+  "type": "ragium:freezing",
+  "catalyst": "ragium:mold/ball",
+  "ingredient": {
+    "amount": 250,
+    "fluids": "#c:eldritch_flux"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:eldritch_pearl"
+  },
+  "time": 200
+}

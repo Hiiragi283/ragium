@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:ticket/nether",
+  "ingredient": {
+    "count": 1,
+    "items": "ragium:wither_star"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:nether_star"
+  },
+  "time": 200
+}

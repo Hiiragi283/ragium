@@ -1,5 +1,6 @@
 package hiiragi283.ragium.data.recipe
 
+import hiiragi283.lib.collection.nelOf
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
@@ -17,13 +18,11 @@ import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.tag.HTTagPrefix
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
-import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
-import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.item.component.RagiumToolMaterials
 import hiiragi283.ragium.common.material.RagiumMaterialHelper
@@ -45,18 +44,10 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
     override fun exportValues() {
         vanilla()
         decoration()
-        machine()
-        dynamo()
         storage()
         upgrade()
         material()
 
-        // Bamboo Charcoal
-        VanillaRecipeBuilders.smelting {
-            ingredient { items { +Items.BAMBOO } }
-            result { +RagiumItems.BAMBOO_CHARCOAL }
-            exp = 0.5f
-        }.save(exporter)
         // Particle Board
         VanillaRecipeBuilders.shaped {
             hollow8()
@@ -86,77 +77,6 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             }
             recipeId suffix "_with_lime"
         }.save(exporter)
-
-        // Splash Bottle
-        VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(Tags.Items.GUNPOWDERS) }
-            repeat(4) { ingredient { items { +Items.GLASS_BOTTLE } } }
-            result {
-                +RagiumItems.SPLASH_BOTTLE
-                count = 4
-            }
-        }.save(exporter)
-        // Lingering Bottle
-        VanillaRecipeBuilders.shapeless {
-            ingredient { items { +Items.DRAGON_BREATH } }
-            repeat(4) { ingredient { items { +Items.GLASS_BOTTLE } } }
-            result {
-                +RagiumItems.LINGERING_BOTTLE
-                count = 4
-            }
-        }.save(exporter)
-        // Blank Music Disc
-        VanillaRecipeBuilders.shaped {
-            +" A "
-            +"A A"
-            +" A "
-            define('A') { +holderSet(HTCommonTags.Items.PLASTICS) }
-            result { +RagiumItems.BLANK_MUSIC_DISC }
-        }.save(exporter)
-        // Memory Disc
-        VanillaRecipeBuilders.shaped {
-            hollow4()
-            define('A') { +holderSet(HTCommonTags.Items.PLASTICS) }
-            define('B') { items { +RagiumItems.SILICON_WAFER } }
-            result { +RagiumItems.MEMORY_DISC }
-        }.save(exporter)
-
-        // Wither Doll
-        VanillaRecipeBuilders.shaped {
-            +"AAA"
-            +"BBB"
-            +" B "
-            define('A') { items { +Items.WITHER_SKELETON_SKULL } }
-            define('B') { +holderSet(ItemTags.SOUL_FIRE_BASE_BLOCKS) }
-            result { +RagiumItems.WITHER_DOLL }
-        }.save(exporter)
-
-        // XX Press Die
-        VanillaRecipeBuilders.shaped {
-            +"AA"
-            +"AA"
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            result { +RagiumItems.BLANK_DIE }
-        }.save(exporter)
-        for (pressDie: HTSimpleDeferredItem in RagiumItems.PRESS_DIES) {
-            VanillaRecipeBuilders.stonecutting {
-                ingredient { +holderSet(RagiumTags.Items.PRESS_DIES) }
-                result { +pressDie }
-            }.save(exporter)
-        }
-        // XX Mold
-        VanillaRecipeBuilders.shaped {
-            +"AA"
-            +"AA"
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.GOLD) }
-            result { +RagiumItems.BLANK_MOLD }
-        }.save(exporter)
-        for (mold: HTSimpleDeferredItem in RagiumItems.MOLDS) {
-            VanillaRecipeBuilders.stonecutting {
-                ingredient { +holderSet(RagiumTags.Items.MOLDS) }
-                result { +mold }
-            }.save(exporter)
-        }
 
         // XX Tools
         registerTools(RagiumItems.SOOTY_IRON_TOOLS, RagiumToolMaterials.SOOTY_IRON)
@@ -225,95 +145,77 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             define('C') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.NITER) }
             result { +Items.BREEZE_ROD }
         }.save(exporter)
-        // Candle
-        VanillaRecipeBuilders.shaped {
-            +"A"
-            +"B"
-            define('A') { +holderSet(Tags.Items.STRINGS) }
-            define('B') { items { +RagiumItems.BEESWAX } }
-            result { +Items.CANDLE }
-            category = RecipeCategory.DECORATIONS
+        // Ender Pearl
+        VanillaRecipeBuilders.smelting {
+            ingredient { items { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) } }
+            result { +Items.ENDER_PEARL }
+            exp = 0.35f
+            recipeId suffix "_from_dust"
         }.save(exporter)
-        // Torch
-        VanillaRecipeBuilders.shaped {
-            +"A"
-            +"B"
-            define('A') { items { +RagiumItems.TAR } }
-            define('B') { +holderSet(Tags.Items.RODS_WOODEN) }
-            result {
-                +Items.TORCH
-                count = 3
-            }
-            recipeId suffix "_from_tar"
-        }.save(exporter)
-        VanillaRecipeBuilders.shaped {
-            +"A"
-            +"B"
-            define('A') { +holderSet(HTCommonTags.Items.PITCH_COKE) }
-            define('B') { +holderSet(Tags.Items.RODS_WOODEN) }
-            result {
-                +Items.TORCH
-                count = 6
-            }
-            recipeId suffix "_from_pitch_coke"
-        }.save(exporter)
-        VanillaRecipeBuilders.shaped {
-            +"A"
-            +"B"
-            define('A') { +holderSet(HTCommonTags.Items.COAL_COKE) }
-            define('B') { +holderSet(Tags.Items.RODS_WOODEN) }
-            result {
-                +Items.TORCH
-                count = 8
-            }
-            recipeId suffix "_from_coal_coke"
-        }.save(exporter)
-        // Fire Charge
-        VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(Tags.Items.GUNPOWDERS) }
-            ingredient { items { +Items.BLAZE_POWDER } }
-            ingredient { +holderSet(HTCommonTags.Items.PITCH_COKE) }
-            result {
-                +Items.FIRE_CHARGE
-                count = 4
-            }
-            recipeId suffix "_from_pitch_coke"
-        }.save(exporter)
-        VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(Tags.Items.GUNPOWDERS) }
-            ingredient { items { +Items.BLAZE_POWDER } }
-            ingredient { +holderSet(HTCommonTags.Items.COAL_COKE) }
-            result {
-                +Items.FIRE_CHARGE
-                count = 6
-            }
-            recipeId suffix "_from_coal_coke"
-        }.save(exporter)
-        // Hopper
-        VanillaRecipeBuilders.shaped {
-            +"A A"
-            +"ABA"
-            +" A "
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            define('B') { +holderSet(Tags.Items.CHESTS_WOODEN) }
-            result {
-                +Items.HOPPER
-                count = 2
-            }
-            recipeId suffix "_by_sooty_iron"
-        }.save(exporter)
-        VanillaRecipeBuilders.shaped {
-            +"A A"
-            +"ABA"
-            +" A "
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
-            define('B') { +holderSet(Tags.Items.CHESTS_WOODEN) }
-            result {
-                +Items.HOPPER
-                count = 4
-            }
-            recipeId suffix "_by_black_steel"
-        }.save(exporter)
+
+        // Fossil Fuels
+        fun fossilFuels(outputs: Int, suffix: String, ingredient: IngredientBuilder.() -> Unit) {
+            // Torch
+            VanillaRecipeBuilders.shaped {
+                +"A"
+                +"B"
+                define('A', ingredient)
+                define('B') { +holderSet(Tags.Items.RODS_WOODEN) }
+                result {
+                    +Items.TORCH
+                    count = outputs
+                }
+                recipeId suffix "_from_$suffix"
+            }.save(exporter)
+            // Fire Charge
+            VanillaRecipeBuilders.shapeless {
+                ingredient { +holderSet(Tags.Items.GUNPOWDERS) }
+                ingredient { items { +Items.BLAZE_POWDER } }
+                ingredient(ingredient)
+                result {
+                    +Items.FIRE_CHARGE
+                    count = outputs - 2
+                }
+                recipeId suffix "_from_$suffix"
+            }.save(exporter)
+        }
+
+        fossilFuels(3, "tar") { items { +RagiumItems.TAR } }
+        fossilFuels(6, "pitch_coke") { +holderSet(HTCommonTags.Items.PITCH_COKE) }
+        fossilFuels(8, "coal_coke") { +holderSet(HTCommonTags.Items.COAL_COKE) }
+        // Iron Alt
+        fun ironAlt(material: HTMaterialLike, modifier: Float) {
+            // Hopper
+            VanillaRecipeBuilders.shaped {
+                +"A A"
+                +"ABA"
+                +" A "
+                define('A') { +holderSet(CommonTagPrefixes.INGOT, material) }
+                define('B') { +holderSet(Tags.Items.CHESTS_WOODEN) }
+                result {
+                    +Items.HOPPER
+                    count = modifier.toInt()
+                }
+                recipeId suffix "_by_${material.materialName}"
+            }.save(exporter)
+            // Rail
+            VanillaRecipeBuilders.shaped {
+                +"A A"
+                +"ABA"
+                +"A A"
+                define('A') { +holderSet(CommonTagPrefixes.INGOT, material) }
+                define('B') { +holderSet(Tags.Items.RODS_WOODEN) }
+                result {
+                    +Items.RAIL
+                    count = (16 * modifier).toInt()
+                }
+                recipeId suffix "_by_${material.materialName}"
+            }.save(exporter)
+        }
+
+        ironAlt(RagiumMaterial.Alloy.SOOTY_IRON, 2f)
+        ironAlt(RagiumMaterial.Alloy.INVAR, 3f)
+        ironAlt(RagiumMaterial.Alloy.BLACK_STEEL, 4f)
     }
 
     //    Decoration    //
@@ -331,6 +233,26 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
                 count = 8
             }
         }.save(exporter)
+
+        // Machine
+        VanillaRecipeBuilders.shaped {
+            +"ABA"
+            +"B B"
+            +"ABA"
+            define('A') { +holderSet(CommonTagPrefixes.NUGGET, RagiumMaterial.Alloy.SOOTY_IRON) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
+            result {
+                +RagiumBlocks.DECORATION_CASINGS.basic
+                count = 4
+            }
+        }.save(exporter)
+
+        sequenceOf(RagiumBlocks.DECORATION_CASINGS, RagiumBlocks.DECORATION_HULLS.values).flatten().forEach { block: HTSimpleDeferredBlockAndItem ->
+            VanillaRecipeBuilders.stonecutting {
+                ingredient { +holderSet(RagiumTags.BlockItems.DECORATIONS_MACHINE.item) }
+                result { +block }
+            }.save(exporter)
+        }
     }
 
     private fun registerDecoration(content: HTDecorationContent) {
@@ -398,274 +320,6 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }
     }
 
-    //    Machine    //
-
-    private fun machine() {
-        // Mechanical
-        VanillaRecipeBuilders.shaped {
-            layered2()
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            define('B') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
-            result { +RagiumItems.getParts(HTMachineType.MECHANICAL) }
-        }.save(exporter)
-        RagiumRecipeBuilders.assembling {
-            ingredient {
-                +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
-                count = 2
-            }
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
-            result { +RagiumItems.getParts(HTMachineType.MECHANICAL) }
-        }.save(exporter)
-
-        mechanical(RagiumBlocks.ASSEMBLER) { items { +Items.CRAFTER } }
-        mechanical(RagiumBlocks.CENTRIFUGE) { +holderSet(ItemTags.BARS) }
-        mechanical(RagiumBlocks.CRUSHER) { items { +Items.FLINT } }
-        mechanical(RagiumBlocks.COMPRESSOR) { +holderSet(ItemTags.ANVIL) }
-        mechanical(RagiumBlocks.CUTTING_MACHINE) { items { +Items.STONECUTTER } }
-        mechanical(RagiumBlocks.EXTRACTOR) { items { +Items.HOPPER } }
-        mechanical(RagiumBlocks.PRESS_MACHINE) { items { +Items.PISTON } }
-        mechanical(RagiumBlocks.PULVERIZER) { items { +Items.GRINDSTONE } }
-        // Heat
-        VanillaRecipeBuilders.shaped {
-            hollow4()
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.CONSTANTAN) }
-            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            result {
-                +RagiumItems.HEATING_COIL
-                count = 3
-            }
-        }.save(exporter)
-        RagiumRecipeBuilders.assembling {
-            ingredient {
-                +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.CONSTANTAN)
-                count = 4
-            }
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            result {
-                +RagiumItems.HEATING_COIL
-                count = 6
-            }
-        }.save(exporter)
-
-        VanillaRecipeBuilders.shaped {
-            layered2()
-            define('A') { items { +RagiumItems.HEATING_COIL } }
-            define('B') { items { +RagiumItems.getParts(HTMachineType.MECHANICAL) } }
-            result { +RagiumItems.getParts(HTMachineType.HEAT) }
-        }.save(exporter)
-        RagiumRecipeBuilders.assembling {
-            ingredient { items { +RagiumItems.getParts(HTMachineType.MECHANICAL) } }
-            ingredient {
-                items { +RagiumItems.HEATING_COIL }
-                count = 2
-            }
-            result { +RagiumItems.getParts(HTMachineType.HEAT) }
-        }.save(exporter)
-
-        heat(RagiumBlocks.ALLOY_SMELTER) { items { +Items.BLAST_FURNACE } }
-        heat(RagiumBlocks.DRYER) { items { +Items.SOUL_SAND } }
-        heat(RagiumBlocks.MELTER) { +holderSet(Tags.Items.BUCKETS_LAVA) }
-
-        heat(RagiumBlocks.SMELTER) { items { +Items.FURNACE } }
-        // Chemical
-        RagiumRecipeBuilders.alloying {
-            ingredient { items { +RagiumItems.getParts(HTMachineType.HEAT) } }
-            ingredient { +dustOrIngot(RagiumMaterial.Metal.GOLD) }
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.GLOWSTONE) }
-            result { +RagiumItems.getParts(HTMachineType.CHEMICAL) }
-        }.save(exporter)
-
-        chemical(RagiumBlocks.AUTOCLAVE) { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Metal.IRON) }
-        chemical(RagiumBlocks.CHEMICAL_BATH) { items { +Items.CAULDRON } }
-        chemical(RagiumBlocks.CHEMICAL_LABO) { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.DIAMOND) }
-        chemical(RagiumBlocks.MIXER) { +holderSet(Tags.Items.BUCKETS_EMPTY) }
-        // Resource
-        RagiumRecipeBuilders.bathing {
-            itemIngredient { items { +RagiumItems.getParts(HTMachineType.CHEMICAL) } }
-            fluidIngredient {
-                +holderSet(RagiumFluids.MOLTEN_PLASTIC)
-                amount = 90 * 2
-            }
-            result { +RagiumItems.getParts(HTMachineType.RESOURCE) }
-        }.save(exporter)
-
-        resource(RagiumBlocks.BREWERY) { items { +Items.BREWING_STAND } }
-        resource(RagiumBlocks.PLANTER) { items { +Items.FLOWER_POT } }
-        // Electronics
-        RagiumRecipeBuilders.assembling {
-            ingredient { items { +RagiumItems.getParts(HTMachineType.RESOURCE) } }
-            ingredient {
-                items { +RagiumItems.CIRCUITS.advanced }
-                count = 2
-            }
-            recipeId suffix "_advanced"
-            result { +RagiumItems.getParts(HTMachineType.ELECTRONICS) }
-        }.save(exporter)
-        RagiumRecipeBuilders.assembling {
-            ingredient { items { +RagiumItems.getParts(HTMachineType.RESOURCE) } }
-            ingredient { items { +RagiumItems.CIRCUITS.industrial } }
-            result { +RagiumItems.getParts(HTMachineType.ELECTRONICS) }
-            recipeId suffix "_industrial"
-        }.save(exporter)
-
-        electronics(RagiumBlocks.ELECTROLYZER) { +holderSet(ItemTags.LIGHTNING_RODS) }
-        // Arcane
-        arcane(RagiumBlocks.ARCANE_TRANSFORMER) { +holderSet(Tags.Items.NETHER_STARS) }
-        arcane(RagiumBlocks.ENCHANTER) { items { +Items.ENCHANTING_TABLE } }
-        // Other
-        VanillaRecipeBuilders.shaped {
-            cross8()
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
-            define('B') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Metal.COPPER) }
-            define('C') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Metal.IRON) }
-            result { +RagiumBlocks.FREEZER }
-        }.save(exporter)
-
-        // Decoration
-        VanillaRecipeBuilders.shaped {
-            +"ABA"
-            +"B B"
-            +"ABA"
-            define('A') { +holderSet(CommonTagPrefixes.NUGGET, RagiumMaterial.Alloy.SOOTY_IRON) }
-            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            result {
-                +RagiumBlocks.MACHINE_CASING
-                count = 4
-            }
-        }.save(exporter)
-
-        for (block: HTSimpleDeferredBlockAndItem in RagiumBlocks.MACHINE_CASINGS.values) {
-            VanillaRecipeBuilders.stonecutting {
-                ingredient { items { +RagiumBlocks.MACHINE_CASING } }
-                result { +block }
-            }.save(exporter)
-        }
-    }
-
-    private inline fun machine(
-        machineType: HTMachineType,
-        material: HTMaterialLike,
-        gear: HTMaterialLike,
-        result: HTSimpleDeferredBlockAndItem,
-        builderAction: IngredientBuilder.() -> Unit,
-    ) {
-        VanillaRecipeBuilders.shaped {
-            +"ABA"
-            +"BCB"
-            +"ADA"
-            define('A') { +holderSet(CommonTagPrefixes.NUGGET, material) }
-            define('B') { items { +RagiumItems.getParts(machineType) } }
-            define('C') { +holderSet(CommonTagPrefixes.GEAR, gear) }
-            define('D', builderAction)
-            result { +result }
-        }.save(exporter)
-    }
-
-    private inline fun mechanical(result: HTSimpleDeferredBlockAndItem, builderAction: IngredientBuilder.() -> Unit) {
-        machine(
-            HTMachineType.MECHANICAL,
-            RagiumMaterial.Alloy.SOOTY_IRON,
-            RagiumMaterial.Metal.COPPER,
-            result,
-            builderAction,
-        )
-    }
-
-    private inline fun heat(result: HTSimpleDeferredBlockAndItem, builderAction: IngredientBuilder.() -> Unit) {
-        machine(
-            HTMachineType.HEAT,
-            RagiumMaterial.Alloy.SOOTY_IRON,
-            RagiumMaterial.Metal.IRON,
-            result,
-            builderAction,
-        )
-    }
-
-    private inline fun chemical(result: HTSimpleDeferredBlockAndItem, builderAction: IngredientBuilder.() -> Unit) {
-        machine(
-            HTMachineType.CHEMICAL,
-            RagiumMaterial.Alloy.BLACK_STEEL,
-            RagiumMaterial.Metal.GOLD,
-            result,
-            builderAction,
-        )
-    }
-
-    private inline fun resource(result: HTSimpleDeferredBlockAndItem, builderAction: IngredientBuilder.() -> Unit) {
-        machine(
-            HTMachineType.RESOURCE,
-            RagiumMaterial.Alloy.BLACK_STEEL,
-            RagiumMaterial.Gem.EMERALD,
-            result,
-            builderAction,
-        )
-    }
-
-    private inline fun electronics(result: HTSimpleDeferredBlockAndItem, builderAction: IngredientBuilder.() -> Unit) {
-        machine(
-            HTMachineType.ELECTRONICS,
-            RagiumMaterial.Alloy.BLACK_STEEL,
-            RagiumMaterial.Gem.DIAMOND,
-            result,
-            builderAction,
-        )
-    }
-
-    private inline fun arcane(result: HTSimpleDeferredBlockAndItem, builderAction: IngredientBuilder.() -> Unit) {
-        machine(
-            HTMachineType.ARCANE,
-            RagiumMaterial.Alloy.SHADOW_STEEL,
-            RagiumMaterial.Alloy.NETHERITE,
-            result,
-            builderAction,
-        )
-    }
-
-    //    Dynamo    //
-
-    private fun dynamo() {
-        // Fuel
-        VanillaRecipeBuilders.shaped {
-            +" A "
-            +"BCB"
-            +"DED"
-            define('A') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
-            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            define('C') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Metal.COPPER) }
-            define('D') { items { +RagiumItems.getParts(HTMachineType.MECHANICAL) } }
-            define('E') { +holderSet(Tags.Items.PLAYER_WORKSTATIONS_FURNACES) }
-            result { +RagiumBlocks.FUEL_DYNAMO }
-        }.save(exporter)
-        // Magmatic
-        VanillaRecipeBuilders.shaped {
-            +" A "
-            +"BCB"
-            +"DED"
-            define('A') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
-            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            define('C') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Metal.IRON) }
-            define('D') { items { +RagiumItems.getParts(HTMachineType.HEAT) } }
-            define('E') { +holderSet(Tags.Items.BUCKETS_LAVA) }
-            result { +RagiumBlocks.MAGMATIC_DYNAMO }
-        }.save(exporter)
-        // Combustion
-        VanillaRecipeBuilders.shaped {
-            +" A "
-            +"BCB"
-            +"DED"
-            define('A') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
-            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
-            define('C') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Metal.GOLD) }
-            define('D') { items { +RagiumItems.getParts(HTMachineType.CHEMICAL) } }
-            define('E') { items { +RagiumBlocks.TANK } }
-            result { +RagiumBlocks.COMBUSTION_DYNAMO }
-        }.save(exporter)
-        // Thermal Generator
-        // Photovoltaic
-        // Fission
-        // Disenchantment
-    }
-
     //    Storage    //
 
     private fun storage() {
@@ -683,13 +337,6 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             define('B') { +holderSet(Tags.Items.BUCKETS_EMPTY) }
             result { +RagiumBlocks.TANK }
             recipeId suffix "_by_black_steel"
-        }.save(exporter)
-        // Potion Tank
-        VanillaRecipeBuilders.shaped {
-            hollow4()
-            define('A') { +holderSet(Tags.Items.RODS_BLAZE) }
-            define('B') { +holderSet(Tags.Items.BUCKETS_EMPTY) }
-            result { +RagiumBlocks.POTION_TANK }
         }.save(exporter)
         // Void Tank
         VanillaRecipeBuilders.shapeless {
@@ -755,20 +402,33 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
 
         nineToBlock(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT)
         nineToBlock(RagiumMaterial.Metal.SILVER, HTItemPart.INGOT)
+        nineToBlock(RagiumMaterial.Metal.RAGIUM, HTItemPart.INGOT)
+        nineToBlock(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.INGOT)
+        nineToBlock(RagiumMaterial.Alloy.INVAR, HTItemPart.INGOT)
         nineToBlock(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT)
         nineToBlock(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.SHADOW_STEEL, HTItemPart.INGOT)
         // Ingot <-> Nugget
         ingotToNugget(RagiumMaterial.Metal.ALUMINUM)
         ingotToNugget(RagiumMaterial.Metal.SILVER)
+        ingotToNugget(RagiumMaterial.Metal.RAGIUM)
         ingotToNugget(RagiumMaterial.Alloy.NETHERITE, ingot = HTSimpleDeferredItem(vanillaId("netherite_ingot")))
+        ingotToNugget(RagiumMaterial.Alloy.CONSTANTAN)
+        ingotToNugget(RagiumMaterial.Alloy.INVAR)
         ingotToNugget(RagiumMaterial.Alloy.SOOTY_IRON)
         ingotToNugget(RagiumMaterial.Alloy.BLACK_STEEL)
-        ingotToNugget(RagiumMaterial.Alloy.SHADOW_STEEL)
         // 4x Small Dust -> Dust
-        smallToDust(RagiumMaterial.Metal.GOLD)
-        smallToDust(RagiumMaterial.Metal.NICKEL)
-        smallToDust(RagiumMaterial.Metal.SILVER)
+        RagiumMaterial.entries.forEach { material: RagiumMaterial ->
+            val smallDust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.SMALL_DUST, material] ?: return@forEach
+            val dust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, material] ?: return@forEach
+            VanillaRecipeBuilders.shaped {
+                +"AA"
+                +"AB"
+                define('A') { +holderSet(CommonTagPrefixes.SMALL_DUST, material) }
+                define('B') { items { +smallDust } }
+                result { +dust }
+                recipeId suffix "_from_small"
+            }.save(exporter)
+        }
         // Gear
         RagiumItems.getOrThrow(HTItemPart.GEAR, RagiumMaterial.Other.WOOD).let { gear: HTSimpleDeferredItem ->
             val inputs: HolderSet<Item> = holderSet(ItemTags.PLANKS)
@@ -800,6 +460,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
                 result { +it }
             }
         }
+        gear(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR)
         // Dust -> Ingot
         for (metalLike: RagiumMaterial.MetalLike in RagiumMaterial.MetalLike.entries) {
             val dust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, metalLike] ?: continue
@@ -843,25 +504,57 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         VanillaRecipeBuilders.shaped {
             hollow8()
             define('A') {
-                +setOf(RagiumMaterial.Fuel.COAL, RagiumMaterial.Fuel.CHARCOAL)
-                    .map(CommonTagPrefixes.TINY::itemTagKey)
-                    .let(::holderSet)
+                +materialTags(
+                    CommonTagPrefixes.TINY,
+                    nelOf(RagiumMaterial.Fuel.COAL, RagiumMaterial.Fuel.CHARCOAL),
+                )
             }
             define('B') { +ironIngot }
             result { +sootyIronIngot }
             group = sootyIronIngot.id.path
+            recipeId suffix "_by_coal"
         }.save(exporter)
         VanillaRecipeBuilders.shaped {
             hollow4()
             define('A') {
-                +setOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE)
-                    .map(CommonTagPrefixes.TINY::itemTagKey)
-                    .let(::holderSet)
+                +materialTags(
+                    CommonTagPrefixes.TINY,
+                    nelOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE, RagiumMaterial.Chemical.CARBON),
+                )
             }
             define('B') { +ironIngot }
             result { +sootyIronIngot }
             group = sootyIronIngot.id.path
-            recipeId suffix "_from_coke"
+            recipeId suffix "_by_coke"
+        }.save(exporter)
+
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +ironIngot }
+            ingredient {
+                +materialTags(
+                    CommonTagPrefixes.DUST,
+                    nelOf(RagiumMaterial.Fuel.COAL, RagiumMaterial.Fuel.CHARCOAL),
+                )
+            }
+            result { +sootyIronIngot }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coal_dust"
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +ironIngot }
+            ingredient { +ironIngot }
+            ingredient {
+                +materialTags(
+                    CommonTagPrefixes.DUST,
+                    nelOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE, RagiumMaterial.Chemical.CARBON),
+                )
+            }
+            result {
+                +sootyIronIngot
+                count = 2
+            }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coke_dust"
         }.save(exporter)
     }
 
@@ -941,19 +634,6 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             result { +ingot }
             group = ingot.id.path
             recipeId suffix "_from_nugget"
-        }.save(exporter)
-    }
-
-    private fun smallToDust(material: RagiumMaterial) {
-        val smallDust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, material)
-        val dust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, material)
-        VanillaRecipeBuilders.shaped {
-            +"AA"
-            +"AB"
-            define('A') { +holderSet(CommonTagPrefixes.SMALL_DUST, material) }
-            define('B') { items { +smallDust } }
-            result { +dust }
-            recipeId suffix "_from_small"
         }.save(exporter)
     }
 

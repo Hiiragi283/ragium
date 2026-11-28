@@ -2,13 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "ragium:heating_coil",
-    "B": "ragium:machine_parts/mechanical"
+    "A": "#c:ingots/sooty_iron",
+    "B": "#c:ingots/invar",
+    "C": {
+      "type": "neoforge:or",
+      "values": [
+        "#c:storage_blocks/copper",
+        "minecraft:magma_block"
+      ]
+    }
   },
   "pattern": [
-    "AAA",
-    "BBB",
-    "AAA"
+    " A ",
+    "BCB",
+    " A "
   ],
   "result": {
     "id": "ragium:machine_parts/heat"

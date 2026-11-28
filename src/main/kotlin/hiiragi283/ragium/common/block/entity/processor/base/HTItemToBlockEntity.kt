@@ -24,7 +24,7 @@ abstract class HTItemToBlockEntity<OUTPUT : Any, RECIPE : HTItemToRecipe<OUTPUT>
         private set
 
     protected fun createInputSlot(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        inputSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, filter = ::hasRecipe))
+        inputSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, canInsert = ::hasRecipe))
     }
 
     //    HTSingleProcessorBlockEntity    //

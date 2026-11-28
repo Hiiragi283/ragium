@@ -19,6 +19,12 @@ data object RagiumTags {
      * @since 26.1.5
      */
     data object BlockItems {
+        /**
+         * @since 26.1.14
+         */
+        @JvmField
+        val DECORATIONS_MACHINE: BlockItemTag = create("decorations/machine")
+
         @JvmField
         val QUARTZ_BLOCKS: BlockItemTag = create("quartz_blocks")
 
@@ -37,12 +43,6 @@ data object RagiumTags {
      * @since 26.1.5
      */
     data object Fluids {
-        /**
-         * @since 26.1.7
-         */
-        @JvmField
-        val RESINS: TagKey<Fluid> = create("resins")
-
         /**
          * @since 26.1.8
          */
@@ -87,6 +87,12 @@ data object RagiumTags {
          */
         @JvmField
         val PRESS_DIES: TagKey<Item> = create("press_dies")
+
+        /**
+         * @since 26.1.14
+         */
+        @JvmField
+        val SHOW_ENERGY_TOOLTIPS: TagKey<Item> = create("show_energy_tooltips")
 
         /**
          * @since 26.1.7

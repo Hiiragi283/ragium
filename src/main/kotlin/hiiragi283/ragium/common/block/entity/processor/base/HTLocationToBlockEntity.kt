@@ -15,7 +15,7 @@ abstract class HTLocationToBlockEntity<OUTPUT : Any, RECIPE : HTLocationToRecipe
     type: BlockEntityType<*>,
     pos: BlockPos,
     state: BlockState,
-) : HTProcessorBlockEntity.Energized(type, pos, state) {
+) : HTProcessorBlockEntity(type, pos, state) {
 
     val recipeCache: HTRecipeCacheHelper.Located<RECIPE> = HTRecipeCacheHelper.Located(getLookup())
 

@@ -3,7 +3,7 @@
   "ingredients": [
     {
       "count": 1,
-      "items": "ragium:machine_parts/heat"
+      "items": "#c:ingots/black_steel"
     },
     {
       "count": 1,
@@ -14,10 +14,6 @@
           "c:ingots/gold"
         ]
       }
-    },
-    {
-      "count": 1,
-      "items": "#c:dusts/glowstone"
     }
   ],
   "result": {

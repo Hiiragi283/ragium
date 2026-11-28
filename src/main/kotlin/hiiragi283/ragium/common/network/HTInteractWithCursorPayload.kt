@@ -1,6 +1,7 @@
 package hiiragi283.ragium.common.network
 
 import hiiragi283.lib.gui.widget.HTCursorInteractiveWidget
+import hiiragi283.lib.gui.widget.HTWidget
 import hiiragi283.lib.network.HTCustomPayload
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.common.gui.menu.HTWidgetContainerMenu
@@ -10,6 +11,7 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 
 @JvmRecord
 data class HTInteractWithCursorPayload(val containerId: Int, val widgetId: Int) : HTCustomPayload.C2S {
@@ -25,6 +27,15 @@ data class HTInteractWithCursorPayload(val containerId: Int, val widgetId: Int) 
             HTInteractWithCursorPayload::widgetId,
             ::HTInteractWithCursorPayload,
         )
+
+        /**
+         * @since 26.1.14
+         */
+        @JvmStatic
+        fun sendPayload(widget: HTWidget, access: HTWidget.MenuAccess) {
+            HTInteractWithCursorPayload(access.clientMenu.containerId, access.widgetHolder.getWidgetId(widget))
+                .let(ClientPacketDistributor::sendToServer)
+        }
     }
 
     override fun type(): CustomPacketPayload.Type<HTInteractWithCursorPayload> = TYPE

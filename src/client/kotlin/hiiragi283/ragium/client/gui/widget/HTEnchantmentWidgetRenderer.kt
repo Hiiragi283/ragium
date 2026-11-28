@@ -17,7 +17,7 @@ import net.minecraft.world.item.Items
 class HTEnchantmentWidgetRenderer(gui: HTGuiAccess, widget: HTEnchantmentWidget) : HTAbstractWidgetRenderer<HTEnchantmentWidget>(gui, widget) {
     companion object {
         @JvmField
-        val BACKGROUND: Identifier = RagiumAPI.id(HTConstants.TEXTURES, HTConstants.GUI, "enchantment_slot_background.png")
+        val BACKGROUND: Identifier = RagiumAPI.id(HTConstants.TEXTURES, HTConstants.GUI, HTConstants.BACKGROUND, "enchantment_slot.png")
 
         @JvmField
         val ENCHANTED_BOOK = ItemStack(Items.ENCHANTED_BOOK)
@@ -27,7 +27,7 @@ class HTEnchantmentWidgetRenderer(gui: HTGuiAccess, widget: HTEnchantmentWidget)
         // Render background
         HTSpriteRenderHelper.blit(graphics, BACKGROUND, bounds)
         // Render front
-        val power: Float = widget.power()
+        val power: Float = widget.enchantmentPower
         if (power > 0f) {
             val (x: Int, y: Int) = bounds
             graphics.item(ENCHANTED_BOOK, x + 1, y + 1)

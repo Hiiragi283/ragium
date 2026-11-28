@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:ticket/aquatic",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:gems/quartz"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:prismarine_crystals"
+  },
+  "time": 200
+}

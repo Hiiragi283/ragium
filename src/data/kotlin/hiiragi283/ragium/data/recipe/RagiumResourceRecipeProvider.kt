@@ -1,6 +1,7 @@
 package hiiragi283.ragium.data.recipe
 
 import hiiragi283.lib.data.recipe.HTRecipeProvider
+import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.item.component.PotionContents
@@ -9,9 +10,12 @@ import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
+import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.tags.TagKey
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
@@ -30,11 +34,34 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
     override fun exportValues() {
         brewing()
         planting()
-
         resourcePumping()
+
+        honey()
+        bioFuel()
     }
 
+    override fun getName(): String = "Bio Recipes"
+
     private fun brewing() {
+        // Splash Bottle
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +holderSet(Tags.Items.GUNPOWDERS) }
+            repeat(4) { ingredient { items { +Items.GLASS_BOTTLE } } }
+            result {
+                +RagiumItems.SPLASH_BOTTLE
+                count = 4
+            }
+        }.save(exporter)
+        // Lingering Bottle
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +Items.DRAGON_BREATH } }
+            repeat(4) { ingredient { items { +Items.GLASS_BOTTLE } } }
+            result {
+                +RagiumItems.LINGERING_BOTTLE
+                count = 4
+            }
+        }.save(exporter)
+
         // Haste
         // Nausea
         RagiumRecipeBuilders.brewing {
@@ -233,7 +260,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.resourcePumping {
             biomes { +holderSet(Tags.Biomes.IS_OCEAN) }
             result {
-                +RagiumFluids.SALT_WATER
+                water()
                 amount *= 4
             }
             recipeId suffix "_at_ocean"
@@ -272,5 +299,107 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         }.save(exporter)
     }
 
-    override fun getName(): String = "Bio Recipes"
+    private fun honey() {
+        // Block -> Liquid
+        RagiumRecipeBuilders.melting {
+            ingredient { items { +Items.HONEY_BLOCK } }
+            result { +RagiumFluids.HONEY }
+            recipeId suffix "_from_block"
+        }.save(exporter)
+        // Liquid -> Block
+        RagiumRecipeBuilders.freezing {
+            ingredient { +holderSet(RagiumFluids.HONEY) }
+            catalyst { items { +RagiumItems.BLOCK_MOLD } }
+            result { +Items.HONEY_BLOCK }
+        }.save(exporter)
+
+        // Honey Bottle -> Glass Bottle + Liquid
+        RagiumRecipeBuilders.extracting {
+            ingredient { +holderSet(Tags.Items.DRINKS_HONEY) }
+            itemResult { +Items.GLASS_BOTTLE }
+            fluidResult {
+                +RagiumFluids.HONEY
+                amount = 250
+            }
+            recipeId replace id("honey_from_bottle")
+        }.save(exporter)
+        // Glass Bottle + Liquid -> Honey Bottle
+        RagiumRecipeBuilders.filling {
+            itemIngredient { items { +Items.GLASS_BOTTLE } }
+            fluidIngredient {
+                +holderSet(RagiumFluids.HONEY)
+                amount = 250
+            }
+            result { +Items.HONEY_BOTTLE }
+        }.save(exporter)
+
+        // Honeycomb -> Beeswax + Liquid
+        RagiumRecipeBuilders.extracting {
+            ingredient { items { +Items.HONEYCOMB } }
+            itemResult { +RagiumItems.BEESWAX }
+            fluidResult {
+                +RagiumFluids.HONEY
+                amount = 250
+            }
+            recipeId replace id("honey_from_comb")
+        }.save(exporter)
+        // Candle
+        VanillaRecipeBuilders.shaped {
+            +"A"
+            +"B"
+            define('A') { +holderSet(Tags.Items.STRINGS) }
+            define('B') { items { +RagiumItems.BEESWAX } }
+            result { +Items.CANDLE }
+            category = RecipeCategory.DECORATIONS
+        }.save(exporter)
+    }
+
+    private fun bioFuel() {
+        // Seed -> Plant Oil + Bio Chaff
+        RagiumRecipeBuilders.extracting {
+            ingredient {
+                +holderSet(Tags.Items.SEEDS)
+                count *= 8
+            }
+            itemResult { +RagiumItems.BIO_CHAFF }
+            fluidResult { +RagiumFluids.PLANT_OIL }
+        }.save(exporter)
+        // Bio Chaff -> Dirt
+        RagiumRecipeBuilders.compressing {
+            ingredient {
+                items { +RagiumItems.BIO_CHAFF }
+                count *= 4
+            }
+            result { +Items.DIRT }
+            recipeId suffix "_from_chaff"
+        }.save(exporter)
+
+        // Water + Potato / Sugarcane -> Alcohol
+        RagiumRecipeBuilders.brewing {
+            itemIngredient { +holderSet(setOf(Tags.Items.CROPS_POTATO, Tags.Items.CROPS_SUGAR_CANE)) }
+            fluidIngredient {
+                +waterSet()
+                amount /= 4
+            }
+            result {
+                +RagiumFluids.ALCOHOL
+                amount /= 4
+            }
+            recipeId prefix "bio_"
+        }.save(exporter)
+
+        // Plant Oil + R-OH + NaOH -> Fuel + Glycerol
+        RagiumRecipeBuilders.fluidReacting {
+            ingredient { +holderSet(RagiumFluids.PLANT_OIL) }
+            ingredient {
+                +holderSet(RagiumTags.Fluids.ALCOHOLS)
+                amount *= 6
+            }
+            fluidResult {
+                +RagiumFluids.FUEL
+                amount *= 6
+            }
+            recipeId prefix "bio_"
+        }.save(exporter)
+    }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 500,
+      "fluids": "#c:eldritch_flux"
+    },
+    "item": {
+      "count": 1,
+      "items": "#c:obsidians/normal"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:crying_obsidian"
+  },
+  "time": 200
+}

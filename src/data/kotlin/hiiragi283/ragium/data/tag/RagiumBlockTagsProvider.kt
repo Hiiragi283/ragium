@@ -30,14 +30,16 @@ class RagiumBlockTagsProvider(output: PackOutput, lookupProvider: CompletableFut
             yield(RagiumBlocks.QUARTZ_GLASS_PANE)
             yieldAll(RagiumBlocks.ALL_DECORATIONS.flatMap { it.all })
 
-            yieldAll(RagiumBlocks.DYNAMOS.values.flatten())
-            yieldAll(RagiumBlocks.MACHINES.values.flatten())
-            yield(RagiumBlocks.MACHINE_CASING)
-            yieldAll(RagiumBlocks.MACHINE_CASINGS.values)
+            yieldAll(RagiumBlocks.GENERATORS.values.flatten())
+            yieldAll(RagiumBlocks.PROCESSORS.values.flatten())
+
+            yieldAll(RagiumBlocks.MACHINE_CASINGS)
+            yieldAll(RagiumBlocks.DECORATION_CASINGS)
+            yieldAll(RagiumBlocks.DECORATION_HULLS.values)
 
             yieldAll(RagiumBlocks.TANKS)
+            yieldAll(RagiumBlocks.BATTERIES)
             yield(RagiumBlocks.ENERGY_PIPE)
-            yield(RagiumBlocks.CREATIVE_BATTERY)
 
             yield(RagiumBlocks.UPGRADE_STATION)
             yield(RagiumBlocks.ENCHANTMENT_ABSORBER)

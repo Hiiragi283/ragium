@@ -1,6 +1,7 @@
 package hiiragi283.ragium.data.recipe
 
 import hiiragi283.lib.data.recipe.HTRecipeProvider
+import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.tag.CommonTagPrefixes
@@ -8,16 +9,19 @@ import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.enchantment.Enchantments
+import net.minecraft.world.level.material.Fluid
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.common.crafting.CompoundIngredient
 import java.util.concurrent.CompletableFuture
@@ -26,8 +30,21 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
     HTRecipeProvider(packOutput, future, RagiumAPI.MOD_ID) {
     override fun exportValues() {
         enchanting()
-        transforming()
+
+        eldritch()
+
+        // Wither Doll
+        VanillaRecipeBuilders.shaped {
+            +"AAA"
+            +"BBB"
+            +" B "
+            define('A') { items { +Items.WITHER_SKELETON_SKULL } }
+            define('B') { +holderSet(ItemTags.SOUL_FIRE_BASE_BLOCKS) }
+            result { +RagiumItems.WITHER_DOLL }
+        }.save(exporter)
     }
+
+    override fun getName(): String = "Arcane Recipes"
 
     private fun enchanting() {
         // Armor
@@ -287,7 +304,35 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
         }.save(exporter)
     }
 
+    private fun eldritch() {
+        // Industrial Circuit + Ender Pearl -> Eldritch Pearl
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.industrial) }
+            catalyst { +holderSet(Tags.Items.ENDER_PEARLS) }
+            result { +RagiumItems.ELDRITCH_PEARL }
+        }.save(exporter)
+        // Eldritch Pearl <-> Eldritch Flux
+        RagiumRecipeBuilders.melting {
+            ingredient { items { +RagiumItems.ELDRITCH_PEARL } }
+            result {
+                +RagiumFluids.ELDRITCH_FLUX
+                amount /= 4
+            }
+        }.save(exporter)
+        RagiumRecipeBuilders.freezing {
+            ingredient {
+                +holderSet(RagiumFluids.ELDRITCH_FLUX)
+                amount /= 4
+            }
+            catalyst { items { +RagiumItems.BALL_MOLD } }
+            result { +RagiumItems.ELDRITCH_PEARL }
+        }.save(exporter)
+
+        transforming()
+    }
+
     private fun transforming() {
+        val eldritchFlux: HolderSet<Fluid> = holderSet(RagiumFluids.ELDRITCH_FLUX)
         // Stone -> Infested Stone
         setOf(
             Items.STONE to Items.INFESTED_STONE,
@@ -298,57 +343,48 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
             Items.CHISELED_STONE_BRICKS to Items.INFESTED_CHISELED_STONE_BRICKS,
             Items.DEEPSLATE to Items.INFESTED_DEEPSLATE,
         ).forEach { (base: Item, infested: Item) ->
-            RagiumRecipeBuilders.transforming {
+            RagiumRecipeBuilders.bathing {
                 itemIngredient { items { +base } }
                 fluidIngredient {
-                    +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                    +eldritchFlux
                     amount /= 8
                 }
                 result { +infested }
             }.save(exporter)
         }
         // Glass -> Quartz
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { +holderSet(Tags.Items.GLASS_BLOCKS_CHEAP) }
             fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                +eldritchFlux
                 amount /= 8
             }
             result { +Items.QUARTZ }
         }.save(exporter)
         // Snowball -> Wind Charge
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { items { +Items.SNOWBALL } }
             fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                +eldritchFlux
                 amount /= 8
             }
             result { +Items.WIND_CHARGE }
         }.save(exporter)
 
-        // Small Flower -> Chorus Flower
-        RagiumRecipeBuilders.transforming {
-            itemIngredient { +holderSet(Tags.Items.FLOWERS_SMALL) }
-            fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
-                amount /= 4
-            }
-            result { +Items.CHORUS_FLOWER }
-        }.save(exporter)
         // Shroomlight -> Glowstone Dust
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { items { +Items.SHROOMLIGHT } }
             fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                +eldritchFlux
                 amount /= 4
             }
             result { +Items.GLOWSTONE }
         }.save(exporter)
         // Honey Bottle -> Exp Bottle
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { +holderSet(Tags.Items.DRINKS_HONEY) }
             fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                +eldritchFlux
                 amount /= 4
             }
             result { +Items.EXPERIENCE_BOTTLE }
@@ -356,59 +392,51 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
         // TODO: Ender Pearl
 
         // Amethyst Block -> Budding Amethyst
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { items { +Items.AMETHYST_BLOCK } }
             fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                +eldritchFlux
                 amount /= 2
             }
             result { +Items.BUDDING_AMETHYST }
         }.save(exporter)
         // Obsidian -> Crying Obsidian
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { +holderSet(Tags.Items.OBSIDIANS_NORMAL) }
             fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                +eldritchFlux
                 amount /= 2
             }
             result { +Items.CRYING_OBSIDIAN }
         }.save(exporter)
-        // Skull -> Wither Skull
-        RagiumRecipeBuilders.transforming {
-            itemIngredient { items { +Items.SKELETON_SKULL } }
+        // Trial Key -> Ominous Trial Key
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.TRIAL_KEY } }
             fluidIngredient {
-                +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE)
+                +eldritchFlux
                 amount /= 2
             }
-            result { +Items.WITHER_SKELETON_SKULL }
+            result { +Items.OMINOUS_TRIAL_KEY }
         }.save(exporter)
 
         // Player Head -> Dragon Head
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { items { +Items.PLAYER_HEAD } }
-            fluidIngredient { +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE) }
+            fluidIngredient { +eldritchFlux }
             result { +Items.DRAGON_HEAD }
         }.save(exporter)
         // Diamond Block -> Netherite Smithing Template
-        RagiumRecipeBuilders.transforming {
+        RagiumRecipeBuilders.bathing {
             itemIngredient { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Gem.DIAMOND) }
-            fluidIngredient { +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE) }
+            fluidIngredient { +eldritchFlux }
             result { +Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE }
         }.save(exporter)
-        // Elder Heart -> Heart of the Sea
-        RagiumRecipeBuilders.transforming {
-            itemIngredient { items { +RagiumItems.ELDER_HEART } }
-            fluidIngredient { +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE) }
-            result { +Items.HEART_OF_THE_SEA }
-        }.save(exporter)
         // TODO: Heavy Core
-        // Wither Star -> Nether Star
-        RagiumRecipeBuilders.transforming {
-            itemIngredient { items { +RagiumItems.WITHER_STAR } }
-            fluidIngredient { +holderSet(RagiumFluids.ENCHANTED_EXPERIENCE) }
-            result { +Items.NETHER_STAR }
+        // Wither Doll -> Wither Star
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +RagiumItems.WITHER_DOLL } }
+            fluidIngredient { +eldritchFlux }
+            result { +RagiumItems.WITHER_STAR }
         }.save(exporter)
     }
-
-    override fun getName(): String = "Arcane Recipes"
 }

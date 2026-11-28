@@ -1,7 +1,8 @@
 {
   "values": [
-    "#ragium:machines",
-    "ragium:potion_tank",
+    "#ragium:generators",
+    "#ragium:processors",
+    "ragium:battery",
     "ragium:tank"
   ]
 }

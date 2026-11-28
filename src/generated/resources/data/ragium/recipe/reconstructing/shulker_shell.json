@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:ticket/ender",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:nautilus_shell"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:shulker_shell"
+  },
+  "time": 200
+}

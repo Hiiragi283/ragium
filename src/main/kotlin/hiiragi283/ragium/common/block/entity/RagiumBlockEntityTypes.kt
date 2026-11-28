@@ -11,25 +11,25 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.common.block.HTBasicEntityBlock
 import hiiragi283.ragium.common.block.RagiumBlocks
-import hiiragi283.ragium.common.block.entity.dynamo.HTCombustionDynamoBlockEntity
-import hiiragi283.ragium.common.block.entity.dynamo.HTFuelDynamoBlockEntity
-import hiiragi283.ragium.common.block.entity.dynamo.HTMagmaticDynamoBlockEntity
+import hiiragi283.ragium.common.block.entity.generator.HTWaterMillBlockEntity
+import hiiragi283.ragium.common.block.entity.generator.HTWindMillBlockEntity
+import hiiragi283.ragium.common.block.entity.generator.dynamo.HTCombustionDynamoBlockEntity
+import hiiragi283.ragium.common.block.entity.generator.dynamo.HTSteamDynamoBlockEntity
+import hiiragi283.ragium.common.block.entity.misc.HTBoilerBlockEntity
 import hiiragi283.ragium.common.block.entity.misc.HTEnchantmentAbsorberBlockEntity
 import hiiragi283.ragium.common.block.entity.misc.HTUpgradeStationBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTAlloySmelterBlockEntity
-import hiiragi283.ragium.common.block.entity.processor.HTArcaneTransformerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTAssemblerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTAutoclaveBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTBreweryBlockEntity
-import hiiragi283.ragium.common.block.entity.processor.HTCentrifugeBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTChemicalBathBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTChemicalLaboBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTCompressorBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTCrusherBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTCuttingMachineBlockEntity
+import hiiragi283.ragium.common.block.entity.processor.HTDryerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTElectrolyzerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTEnchanterBlockEntity
-import hiiragi283.ragium.common.block.entity.processor.HTEngraverBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTExtractorBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTFreezerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTMelterBlockEntity
@@ -39,21 +39,22 @@ import hiiragi283.ragium.common.block.entity.processor.HTPressMachineBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTPrinterBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTPulverizerBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTPyrolyzerBlockEntity
+import hiiragi283.ragium.common.block.entity.processor.HTReconstructorBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTRefineryBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTResourcePumpBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTScannerBlockEntity
+import hiiragi283.ragium.common.block.entity.processor.HTSiftingMachineBlockEntity
 import hiiragi283.ragium.common.block.entity.processor.HTSmelterBlockEntity
-import hiiragi283.ragium.common.block.entity.storage.HTCreativeBatteryBlockEntity
-import hiiragi283.ragium.common.block.entity.storage.HTCreativeTankBlockEntity
-import hiiragi283.ragium.common.block.entity.storage.HTExperienceTankBlockEntity
-import hiiragi283.ragium.common.block.entity.storage.HTPotionTankBlockEntity
-import hiiragi283.ragium.common.block.entity.storage.HTTankBlockEntity
+import hiiragi283.ragium.common.block.entity.storage.battery.HTBatteryBlockEntity
+import hiiragi283.ragium.common.block.entity.storage.battery.HTCreativeBatteryBlockEntity
+import hiiragi283.ragium.common.block.entity.storage.tank.HTCreativeTankBlockEntity
+import hiiragi283.ragium.common.block.entity.storage.tank.HTExperienceTankBlockEntity
+import hiiragi283.ragium.common.block.entity.storage.tank.HTTankBlockEntity
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent
-import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler
 
 data object RagiumBlockEntityTypes {
     @JvmField
@@ -61,7 +62,9 @@ data object RagiumBlockEntityTypes {
 
     @JvmStatic
     fun register(event: IEventBus) {
-        REGISTER.addAlias("brewery", "mixer")
+        REGISTER.addAlias("centrifuge", RagiumConstants.EXTRACTOR)
+        REGISTER.addAlias("potion_tank", "tank")
+        REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
 
         event.addListener(::addSupportedBlocks)
         event.addListener(::registerCapabilities)
@@ -73,30 +76,45 @@ data object RagiumBlockEntityTypes {
     private fun <BE : HTBlockEntity> registerTick(name: String, factory: BlockEntityType.BlockEntitySupplier<BE>): HTDeferredBlockEntityType<BE> =
         REGISTER.registerType(name, factory, HTBlockEntity::tickServer, HTBlockEntity::tickClient)
 
-    //    Dynamo    //
+    //    Generator    //
+
+    // Mechanical
+    @JvmField
+    val WATER_MILL: HTDeferredBlockEntityType<HTWaterMillBlockEntity> =
+        registerTick(RagiumConstants.WATER_MILL, ::HTWaterMillBlockEntity)
 
     @JvmField
-    val FUEL_DYNAMO: HTDeferredBlockEntityType<HTFuelDynamoBlockEntity> =
-        registerTick(RagiumConstants.FUEL_DYNAMO, ::HTFuelDynamoBlockEntity)
+    val WIND_MILL: HTDeferredBlockEntityType<HTWindMillBlockEntity> =
+        registerTick(RagiumConstants.WIND_MILL, ::HTWindMillBlockEntity)
+
+    // Heat
+    @JvmField
+    val SOLID_BOILER: HTDeferredBlockEntityType<HTBoilerBlockEntity.Solid> =
+        registerTick(RagiumConstants.SOLID_BOILER, HTBoilerBlockEntity::Solid)
 
     @JvmField
-    val MAGMATIC_DYNAMO: HTDeferredBlockEntityType<HTMagmaticDynamoBlockEntity> =
-        registerTick(RagiumConstants.MAGMATIC_DYNAMO, ::HTMagmaticDynamoBlockEntity)
+    val SOLAR_BOILER: HTDeferredBlockEntityType<HTBoilerBlockEntity.Solar> =
+        registerTick(RagiumConstants.SOLAR_BOILER, HTBoilerBlockEntity::Solar)
 
+    @JvmField
+    val STEAM_DYNAMO: HTDeferredBlockEntityType<HTSteamDynamoBlockEntity> =
+        registerTick(RagiumConstants.STEAM_DYNAMO, ::HTSteamDynamoBlockEntity)
+
+    // Chemical
     @JvmField
     val COMBUSTION_DYNAMO: HTDeferredBlockEntityType<HTCombustionDynamoBlockEntity> =
         registerTick(RagiumConstants.COMBUSTION_DYNAMO, ::HTCombustionDynamoBlockEntity)
 
-    //    Machine    //
+    // Resource
+    // Electronics
+    // Arcane
+
+    //    Processor    //
 
     // Mechanical
     @JvmField
     val ASSEMBLER: HTDeferredBlockEntityType<HTAssemblerBlockEntity> =
         registerTick(RagiumConstants.ASSEMBLER, ::HTAssemblerBlockEntity)
-
-    @JvmField
-    val CENTRIFUGE: HTDeferredBlockEntityType<HTCentrifugeBlockEntity> =
-        registerTick(RagiumConstants.CENTRIFUGE, ::HTCentrifugeBlockEntity)
 
     @JvmField
     val CRUSHER: HTDeferredBlockEntityType<HTCrusherBlockEntity> =
@@ -122,14 +140,18 @@ data object RagiumBlockEntityTypes {
     val PULVERIZER: HTDeferredBlockEntityType<HTPulverizerBlockEntity> =
         registerTick(RagiumConstants.PULVERIZER, ::HTPulverizerBlockEntity)
 
+    @JvmField
+    val SIFTING_MACHINE: HTDeferredBlockEntityType<HTSiftingMachineBlockEntity> =
+        registerTick(RagiumConstants.SIFTING_MACHINE, ::HTSiftingMachineBlockEntity)
+
     // Heat
     @JvmField
     val ALLOY_SMELTER: HTDeferredBlockEntityType<HTAlloySmelterBlockEntity> =
         registerTick(RagiumConstants.ALLOY_SMELTER, ::HTAlloySmelterBlockEntity)
 
     @JvmField
-    val DRYER: HTDeferredBlockEntityType<HTFreezerBlockEntity> =
-        registerTick(RagiumConstants.DRYER, ::HTFreezerBlockEntity) // TODO
+    val DRYER: HTDeferredBlockEntityType<HTDryerBlockEntity> =
+        registerTick(RagiumConstants.DRYER, ::HTDryerBlockEntity)
 
     @JvmField
     val FREEZER: HTDeferredBlockEntityType<HTFreezerBlockEntity> =
@@ -187,22 +209,18 @@ data object RagiumBlockEntityTypes {
         registerTick(RagiumConstants.ELECTROLYZER, ::HTElectrolyzerBlockEntity)
 
     @JvmField
-    val ENGRAVER: HTDeferredBlockEntityType<HTEngraverBlockEntity> =
-        registerTick(RagiumConstants.ENGRAVER, ::HTEngraverBlockEntity)
-
-    @JvmField
     val PRINTER: HTDeferredBlockEntityType<HTPrinterBlockEntity> =
         registerTick(RagiumConstants.PRINTER, ::HTPrinterBlockEntity)
+
+    @JvmField
+    val RECONSTRUCTOR: HTDeferredBlockEntityType<HTReconstructorBlockEntity> =
+        registerTick(RagiumConstants.RECONSTRUCTOR, ::HTReconstructorBlockEntity)
 
     @JvmField
     val SCANNER: HTDeferredBlockEntityType<HTScannerBlockEntity> =
         registerTick(RagiumConstants.SCANNER, ::HTScannerBlockEntity)
 
     // Arcane
-    @JvmField
-    val ARCANE_TRANSFORMER: HTDeferredBlockEntityType<HTArcaneTransformerBlockEntity> =
-        registerTick(RagiumConstants.ARCANE_TRANSFORMER, ::HTArcaneTransformerBlockEntity)
-
     @JvmField
     val ENCHANTER: HTDeferredBlockEntityType<HTEnchanterBlockEntity> =
         registerTick(RagiumConstants.ENCHANTER, ::HTEnchanterBlockEntity)
@@ -213,10 +231,6 @@ data object RagiumBlockEntityTypes {
     @JvmField
     val TANK: HTDeferredBlockEntityType<HTTankBlockEntity> =
         registerTick(HTConstants.TANK, ::HTTankBlockEntity)
-
-    @JvmField
-    val POTION_TANK: HTDeferredBlockEntityType<HTPotionTankBlockEntity> =
-        registerTick("potion_tank", ::HTPotionTankBlockEntity)
 
     @JvmField
     val EXPERIENCE_TANK: HTDeferredBlockEntityType<HTExperienceTankBlockEntity> =
@@ -230,6 +244,10 @@ data object RagiumBlockEntityTypes {
     @JvmField
     val ENERGY_PIPE: HTDeferredBlockEntityType<HTEnergyPipeBlockEntity> =
         REGISTER.registerType("energy_pipe", ::HTEnergyPipeBlockEntity)
+
+    @JvmField
+    val BATTERY: HTDeferredBlockEntityType<HTBatteryBlockEntity> =
+        registerTick("battery", ::HTBatteryBlockEntity)
 
     @JvmField
     val CREATIVE_BATTERY: HTDeferredBlockEntityType<HTCreativeBatteryBlockEntity> =
@@ -267,20 +285,25 @@ data object RagiumBlockEntityTypes {
             event.registerBlockEntity(HTItemCapabilities.block, type, HTBlockEntity::getItemHandler)
         }
 
-        // Dynamo
-        registerBlockEntity(FUEL_DYNAMO.get())
-        registerBlockEntity(MAGMATIC_DYNAMO.get())
+        // Generator
+        registerBlockEntity(WATER_MILL.get())
+        registerBlockEntity(WIND_MILL.get())
+
+        registerBlockEntity(SOLID_BOILER.get())
+        registerBlockEntity(SOLAR_BOILER.get())
+        registerBlockEntity(STEAM_DYNAMO.get())
+
         registerBlockEntity(COMBUSTION_DYNAMO.get())
 
-        // Machine
+        // Processor
         registerBlockEntity(ASSEMBLER.get())
-        registerBlockEntity(CENTRIFUGE.get())
         registerBlockEntity(CRUSHER.get())
         registerBlockEntity(COMPRESSOR.get())
         registerBlockEntity(CUTTING_MACHINE.get())
         registerBlockEntity(EXTRACTOR.get())
         registerBlockEntity(PRESS_MACHINE.get())
         registerBlockEntity(PULVERIZER.get())
+        registerBlockEntity(SIFTING_MACHINE.get())
 
         registerBlockEntity(ALLOY_SMELTER.get())
         registerBlockEntity(DRYER.get())
@@ -300,22 +323,18 @@ data object RagiumBlockEntityTypes {
         registerBlockEntity(RESOURCE_PUMP.get())
 
         registerBlockEntity(ELECTROLYZER.get())
-        registerBlockEntity(ENGRAVER.get())
         registerBlockEntity(PRINTER.get())
+        registerBlockEntity(RECONSTRUCTOR.get())
         registerBlockEntity(SCANNER.get())
 
-        registerBlockEntity(ARCANE_TRANSFORMER.get())
         registerBlockEntity(ENCHANTER.get())
         // Storage
         registerBlockEntity(TANK.get())
-        registerBlockEntity(POTION_TANK.get())
         registerBlockEntity(EXPERIENCE_TANK.get())
         registerBlockEntity(CREATIVE_TANK.get())
 
-        event.registerBlockEntity(
-            HTEnergyCapabilities.block,
-            CREATIVE_BATTERY.get(),
-        ) { _, _ -> InfiniteEnergyHandler.INSTANCE }
+        registerBlockEntity(BATTERY.get())
+        registerBlockEntity(CREATIVE_BATTERY.get())
         // Misc
         registerBlockEntity(UPGRADE_STATION.get())
         registerBlockEntity(ENCHANTMENT_ABSORBER.get())

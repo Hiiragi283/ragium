@@ -16,7 +16,6 @@ import hiiragi283.lib.transfer.fluid.HTFluidView
 import hiiragi283.lib.transfer.fluid.getFluidStack
 import hiiragi283.lib.util.Either
 import hiiragi283.ragium.common.network.HTInteractWithCursorPayload
-import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.transfer.access.ItemAccess
 
@@ -40,7 +39,7 @@ sealed class HTFluidWidget(
     final override fun getType(): HTWidgetType<*> = RagiumWidgetTypes.FLUID.get()
 
     final override fun mouseClicked(access: HTWidget.MenuAccess, mouseX: Double, mouseY: Double, button: Int) {
-        HTInteractWithCursorPayload(access.clientMenu.containerId, access.widgetHolder.getWidgetId(this)).let(ClientPacketDistributor::sendToServer)
+        HTInteractWithCursorPayload.sendPayload(this, access)
     }
 
     final override fun interactWithCursor(access: ItemAccess) {

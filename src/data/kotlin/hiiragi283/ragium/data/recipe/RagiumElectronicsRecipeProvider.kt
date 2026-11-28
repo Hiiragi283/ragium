@@ -11,11 +11,13 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
+import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.Items
 import net.neoforged.neoforge.common.Tags
 import java.util.concurrent.CompletableFuture
@@ -25,11 +27,11 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
     override fun exportValues() {
         electrolyzing()
         printing()
+        reconstructing()
 
         circuitBoard()
         circuit()
         silicon()
-        diamond()
     }
 
     override fun getName(): String = "Electronics Recipes"
@@ -46,7 +48,7 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
             recipeId replace id("water")
         }.save(exporter)
         // 2x NaCl(aq) -> H2 + Cl2 + 2x NaOH(aq)
-        RagiumRecipeBuilders.electrolyzing {
+        /*RagiumRecipeBuilders.electrolyzing {
             ingredient { +holderSet(RagiumFluids.SALT_WATER) }
             fluidResult {
                 +RagiumFluids.HYDROGEN
@@ -58,10 +60,20 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
             }
             itemResult { +RagiumItems.ALKALI_HYDROXIDE }
             recipeId replace id("salt_water")
-        }.save(exporter)
+        }*/
     }
 
     private fun printing() {
+        // Memory Disc
+        RagiumRecipeBuilders.assembling {
+            ingredient {
+                +holderSet(HTCommonTags.Items.PLASTICS)
+                count = 4
+            }
+            ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.industrial) }
+            result { +RagiumItems.MEMORY_DISC }
+        }.save(exporter)
+
         // Book + Written Book
         RagiumRecipeBuilders.printing {
             ingredient { items { +Items.WRITABLE_BOOK } }
@@ -75,11 +87,144 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
             recipeId replace id("filled_map")
         }.save(exporter)
 
+        // Blank Music Disc
+        VanillaRecipeBuilders.shaped {
+            +" A "
+            +"A A"
+            +" A "
+            define('A') { +holderSet(HTCommonTags.Items.PLASTICS) }
+            result { +RagiumItems.BLANK_MUSIC_DISC }
+        }.save(exporter)
         // Blank Music Disc + Music Disc
         RagiumRecipeBuilders.printing {
             ingredient { items { +RagiumItems.BLANK_MUSIC_DISC } }
             catalyst { +holderSet(Tags.Items.MUSIC_DISCS) }
             recipeId replace id("music_disc")
+        }.save(exporter)
+    }
+
+    private fun reconstructing() {
+        // Dripstone + Nether -> Basalt
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +Items.DRIPSTONE_BLOCK } }
+            catalyst { items { +RagiumItems.NETHER_TICKET } }
+            result { +Items.BASALT }
+        }.save(exporter)
+        // Wither Star + Nether -> Nether Star
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +RagiumItems.WITHER_STAR } }
+            catalyst { items { +RagiumItems.NETHER_TICKET } }
+            result { +Items.NETHER_STAR }
+        }.save(exporter)
+
+        // Skeleton Skull + Wither -> Wither Skeleton Skull
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +Items.SKELETON_SKULL } }
+            catalyst { items { +RagiumItems.WITHER_TICKET } }
+            result { +Items.WITHER_SKELETON_SKULL }
+        }.save(exporter)
+        // Flower + Wither -> Wither Rose
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(ItemTags.FLOWERS) }
+            catalyst { items { +RagiumItems.WITHER_TICKET } }
+            result { +Items.WITHER_ROSE }
+        }.save(exporter)
+
+        // Cobblestone + Ender -> End Stone
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(Tags.Items.COBBLESTONES_NORMAL) }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
+            result { +Items.END_STONE }
+        }.save(exporter)
+        // Fruit + Ender -> Chorus Fruit
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(Tags.Items.FOODS_FRUIT) }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
+            result { +Items.CHORUS_FRUIT }
+        }.save(exporter)
+        // Flower + Ender -> Chorus Flower
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(ItemTags.FLOWERS) }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
+            result { +Items.CHORUS_FLOWER }
+        }.save(exporter)
+        // Nautilus Shell + Ender -> Shulker Shell
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +Items.NAUTILUS_SHELL } }
+            catalyst { items { +RagiumItems.ENDER_TICKET } }
+            result { +Items.SHULKER_SHELL }
+        }.save(exporter)
+
+        // Exp Bottle + Dragon -> Dragon Breath
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +Items.EXPERIENCE_BOTTLE } }
+            catalyst { items { +RagiumItems.DRACONIC_TICKET } }
+            result { +Items.DRAGON_BREATH }
+        }.save(exporter)
+
+        // MC1.13
+        // Flint + Aquatic -> Prismarine Shard
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +Items.FLINT } }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
+            result { +Items.PRISMARINE_SHARD }
+        }.save(exporter)
+        // Quartz + Aquatic -> Prismarine Crystal
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.QUARTZ) }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
+            result { +Items.PRISMARINE_CRYSTALS }
+        }.save(exporter)
+        // Bone Block + Aquatic -> Nautilus Shell
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(Tags.Items.STORAGE_BLOCKS_BONE_MEAL) }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
+            result { +Items.NAUTILUS_SHELL }
+        }.save(exporter)
+        // Elder Heart + Aquatic -> Heart of the Sea
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +RagiumItems.ELDER_HEART } }
+            catalyst { items { +RagiumItems.AQUATIC_TICKET } }
+            result { +Items.HEART_OF_THE_SEA }
+        }.save(exporter)
+
+        // MC1.19
+        // Amethyst + Skulk -> Echo Shard
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.AMETHYST) }
+            catalyst { items { +RagiumItems.SCULK_TICKET } }
+            result { +Items.ECHO_SHARD }
+        }.save(exporter)
+
+        // MC1.21.4
+        // Moss + Pale -> Pale Moss
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +Items.MOSS_BLOCK } }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
+            result { +Items.PALE_MOSS_BLOCK }
+        }.save(exporter)
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { items { +Items.PALE_MOSS_CARPET } }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
+            result { +Items.PALE_MOSS_CARPET }
+        }.save(exporter)
+        // Sapling + Pale -> Pale Oak
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(ItemTags.SAPLINGS) }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
+            result { +Items.PALE_OAK_SAPLING }
+        }.save(exporter)
+        // Flower + Pale -> Eye blossom
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(ItemTags.FLOWERS) }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
+            result { +Items.CLOSED_EYEBLOSSOM }
+        }.save(exporter)
+        // Resin + Pale -> Resin
+        RagiumRecipeBuilders.reconstructing {
+            ingredient { +holderSet(Tags.Items.CLUMPS_RESIN) }
+            catalyst { items { +RagiumItems.PALE_TICKET } }
+            result { +Items.RESIN_CLUMP }
         }.save(exporter)
     }
 
@@ -152,23 +297,37 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
             +"AAA"
             define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.COPPER) }
             define('B') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
-            define('C') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
+            define('C') { +holderSet(ItemTags.PLANKS) }
             result { +RagiumItems.CIRCUITS.basic }
+        }.save(exporter)
+        RagiumRecipeBuilders.assembling {
+            ingredient { items { +RagiumItems.CIRCUIT_BOARDS.basic } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
+            result { +RagiumItems.CIRCUITS.basic }
+        }.save(exporter)
+        RagiumRecipeBuilders.assembling {
+            ingredient {
+                items { +RagiumItems.CIRCUIT_BOARDS.basic }
+                count = 2
+            }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.GLOWSTONE) }
+            result {
+                +RagiumItems.CIRCUITS.basic
+                count = 2
+            }
+            recipeId suffix "_with_glowstone"
         }.save(exporter)
         RagiumRecipeBuilders.assembling {
             ingredient {
                 items { +RagiumItems.CIRCUIT_BOARDS.basic }
                 count = 4
             }
-            ingredient { items { +RagiumItems.SILICON_WAFER } }
-            ingredient {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE)
-                count = 4
-            }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.DIAMOND) }
             result {
                 +RagiumItems.CIRCUITS.basic
                 count = 4
             }
+            recipeId suffix "_with_diamond"
         }.save(exporter)
         // Basic -> Advanced
         VanillaRecipeBuilders.shaped {
@@ -176,29 +335,30 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
             define('A') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.LAPIS) }
             define('B') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
             define('C') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.GLOWSTONE) }
-            define('D') { items { +RagiumItems.CIRCUITS.basic } }
+            define('D') { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.basic) }
             result { +RagiumItems.CIRCUITS.advanced }
         }.save(exporter)
         // Advanced
+        RagiumRecipeBuilders.assembling {
+            ingredient { items { +RagiumItems.CIRCUIT_BOARDS.advanced } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.GLOWSTONE) }
+            result { +RagiumItems.CIRCUITS.advanced }
+        }.save(exporter)
         RagiumRecipeBuilders.assembling {
             ingredient {
                 items { +RagiumItems.CIRCUIT_BOARDS.advanced }
                 count = 2
             }
-            ingredient { items { +RagiumItems.SILICON_WAFER } }
-            ingredient {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.GLOWSTONE)
-                count = 2
-            }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.DIAMOND) }
             result {
                 +RagiumItems.CIRCUITS.advanced
                 count = 2
             }
+            recipeId suffix "_with_diamond"
         }.save(exporter)
         // Industrial
         RagiumRecipeBuilders.assembling {
             ingredient { items { +RagiumItems.CIRCUIT_BOARDS.industrial } }
-            ingredient { items { +RagiumItems.SILICON_WAFER } }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.DIAMOND) }
             result { +RagiumItems.CIRCUITS.industrial }
         }.save(exporter)
@@ -233,36 +393,15 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
                 amount = 100
             }
         }.save(exporter)
-        // Molten Si + Redstone -> Silicon Boule
-        RagiumRecipeBuilders.autoclaving {
-            itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.RAGINITE) }
-            fluidIngredient {
-                +holderSet(RagiumFluids.MOLTEN_SILICON)
-                amount = 90 * 8
-            }
-            result { +RagiumItems.SILICON_BOULE }
-            time *= 16
-        }.save(exporter)
-        // Silicon Boule -> Silicon Wafer
-        RagiumRecipeBuilders.cutting {
-            ingredient { items { +RagiumItems.SILICON_BOULE } }
-            result {
-                +RagiumItems.SILICON_WAFER
-                count = 12
-            }
-        }.save(exporter)
-    }
 
-    private fun diamond() {
-        // Carbon -> Diamond Wafer
-        // TODO: CVD法
-        RagiumRecipeBuilders.engraving {
+        // Si + Lapis -> Photovoltaic Cell
+        RagiumRecipeBuilders.alloying {
             ingredient {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.CARBON)
-                count = 8
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICON)
+                count = 3
             }
-            catalyst { items { +RagiumItems.DIAMOND_LENS } }
-            result { +RagiumItems.DIAMOND_WAFER }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.LAPIS) }
+            result { +RagiumItems.PHOTOVOLTAIC_CELL }
         }.save(exporter)
     }
 }

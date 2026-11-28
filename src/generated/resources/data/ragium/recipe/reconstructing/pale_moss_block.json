@@ -1,0 +1,13 @@
+{
+  "type": "ragium:reconstructing",
+  "catalyst": "ragium:ticket/pale",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:moss_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:pale_moss_block"
+  },
+  "time": 200
+}

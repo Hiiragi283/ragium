@@ -18,10 +18,12 @@ import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.api.text.HTItemTooltip
 import hiiragi283.ragium.api.text.RagiumTranslation
+import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.component.RagiumToolMaterials
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.core.component.DataComponentType
+import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.HoneycombItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Rarity
@@ -64,6 +66,11 @@ data object RagiumItems {
         REGISTER.addAlias("electric_circuit", "circuit_board/advanced")
         REGISTER.addAlias("circuit_board/elite", "circuit_board/industrial")
         REGISTER.addAlias("circuit/elite", "circuit/industrial")
+        REGISTER.addAlias("diamond_wafer", "silicon_wafer")
+        REGISTER.addAlias("silicon_boule", "silicon_dust")
+        REGISTER.addAlias("silicon_wafer", "silicon_dust")
+        REGISTER.addAlias("shadow_steel_ingot", "black_steel_ingot")
+        REGISTER.addAlias("shadow_steel_nugget", "black_steel_nugget")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -94,24 +101,29 @@ data object RagiumItems {
                 putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
                 // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
                 // Metal
-                putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR)
+                putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR)
                 putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.DUST, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.SILVER, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
+                putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
                 // Alloy
                 putAll(RagiumMaterial.Alloy.NETHERITE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.DUST, HTItemPart.INGOT)
+                putAll(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
+                putAll(RagiumMaterial.Alloy.INVAR, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Alloy.SHADOW_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
                 // Other
                 for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
                     if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) continue
                     putAll(dustLike, HTItemPart.DUST)
                 }
+                put(RagiumMaterial.Chemical.SALT, HTItemPart.SMALL_DUST)
+                put(RagiumMaterial.Chemical.NITER, HTItemPart.SMALL_DUST)
+
                 putAll(RagiumMaterial.Other.WOOD, HTItemPart.GEAR)
+                put(RagiumMaterial.Other.RAGINITE, HTItemPart.SMALL_DUST)
                 // Raws
                 setOf(
                     RagiumMaterial.Fuel.COAL,
@@ -129,12 +141,6 @@ data object RagiumItems {
                     part,
                     material,
                     REGISTER.registerSimpleItem(part.createName(material)) { properties: Item.Properties ->
-                        when (material) {
-                            RagiumMaterial.Alloy.BLACK_STEEL -> Rarity.UNCOMMON
-                            RagiumMaterial.Alloy.SHADOW_STEEL -> Rarity.RARE
-                            RagiumMaterial.Other.RAGINITE -> Rarity.EPIC
-                            else -> null
-                        }?.let(properties::rarity)
                         if (material == RagiumMaterial.Alloy.NETHERITE) {
                             properties.fireResistant()
                         }
@@ -157,6 +163,9 @@ data object RagiumItems {
 
     @JvmField
     val CEMENT: HTSimpleDeferredItem = REGISTER.registerSimpleItem("cement")
+
+    @JvmField
+    val REDSTONE_CIRCUIT_BOARD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("circuit_board/redstone")
 
     // Heat
     @JvmField
@@ -182,6 +191,9 @@ data object RagiumItems {
     val ALKALI_SULFATE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("alkali_sulfate")
 
     @JvmField
+    val SOAP: HTSimpleDeferredItem = REGISTER.registerSimpleItem("soap")
+
+    @JvmField
     val PLASTIC_PLATE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("plastic_plate")
 
     @JvmField
@@ -192,6 +204,9 @@ data object RagiumItems {
 
     @JvmField
     val SYNTHETIC_FIBER: HTSimpleDeferredItem = REGISTER.registerSimpleItem("synthetic_fiber")
+
+    @JvmField
+    val SYNTHETIC_RESIN_CLUMP: HTSimpleDeferredItem = REGISTER.registerSimpleItem("synthetic_resin_clump")
 
     // val ALCLAD_PLATE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("alclad_plate")
 
@@ -213,12 +228,6 @@ data object RagiumItems {
     val CRUDE_SILICON: HTSimpleDeferredItem = REGISTER.registerSimpleItem("crude_silicon")
 
     @JvmField
-    val SILICON_BOULE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("silicon_boule") { it.stacksTo(1) }
-
-    @JvmField
-    val SILICON_WAFER: HTSimpleDeferredItem = REGISTER.registerSimpleItem("silicon_wafer")
-
-    @JvmField
     val BLANK_CIRCUIT_BOARD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("circuit_board/blank")
 
     @JvmField
@@ -230,12 +239,15 @@ data object RagiumItems {
         HTTieredContents.NAMES.map { name: String -> REGISTER.registerSimpleItem("circuit/$name") }
 
     @JvmField
-    val DIAMOND_WAFER: HTSimpleDeferredItem = REGISTER.registerSimpleItem("diamond_wafer")
+    val PHOTOVOLTAIC_CELL: HTSimpleDeferredItem = REGISTER.registerSimpleItem("photovoltaic_cell")
 
     @JvmField
     val BLANK_MUSIC_DISC: HTSimpleDeferredItem = REGISTER.registerSimpleItem("blank_music_disc")
 
     // Arcane
+    @JvmField
+    val ELDRITCH_PEARL: HTSimpleDeferredItem = REGISTER.registerSimpleItem("eldritch_pearl") { it.rarity(Rarity.UNCOMMON) }
+
     @JvmField
     val ELDER_HEART: HTSimpleDeferredItem = REGISTER.registerSimpleItem("elder_heart") { it.rarity(Rarity.UNCOMMON) }
 
@@ -248,13 +260,12 @@ data object RagiumItems {
     //    Parts    //
 
     @JvmField
-    val MACHINE_PARTS: Map<HTMachineType, HTSimpleDeferredItem> = HTMachineType.entries
-        .associateWith { machineType: HTMachineType ->
-            REGISTER.registerSimpleItem("machine_parts/${machineType.materialName}")
-        }
+    val MACHINE_PARTS: Map<HTMachineType, HTSimpleDeferredItem> = HTMachineType.entries.associateWith { machineType: HTMachineType ->
+        REGISTER.registerSimpleItem("machine_parts/${machineType.materialName}")
+    }
 
     @JvmStatic
-    fun getParts(machineType: HTMachineType): HTSimpleDeferredItem = MACHINE_PARTS[machineType]!!
+    fun getParts(machineType: HTMachineType): HTSimpleDeferredItem = MACHINE_PARTS.getValue(machineType)
 
     // Mechanical
     @JvmField
@@ -297,19 +308,28 @@ data object RagiumItems {
 
     // Electronics
     @JvmField
-    val QUARTZ_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("quartz_lens") { it.stacksTo(1) }
-
-    @JvmField
-    val DIAMOND_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("diamond_lens") { it.stacksTo(1).rarity(Rarity.UNCOMMON) }
-
-    @JvmField
-    val SHADOW_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("shadow_lens") { it.stacksTo(1).rarity(Rarity.RARE) }
-
-    @JvmField
-    val NETHER_STAR_LENS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("nether_star_lens") { it.stacksTo(1).rarity(Rarity.EPIC) }
-
-    @JvmField
     val MEMORY_DISC: HTSimpleDeferredItem = REGISTER.registerItem("memory_disc", ::HTMemoryDiscItem)
+
+    @JvmField
+    val AQUATIC_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/aquatic") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val DRACONIC_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/draconic") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val ENDER_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/ender") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val NETHER_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/nether") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val PALE_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/pale") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val SCULK_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/sculk") { it.rarity(Rarity.RARE) }
+
+    @JvmField
+    val WITHER_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/wither") { it.rarity(Rarity.RARE) }
 
     // Arcane
 
@@ -362,6 +382,26 @@ data object RagiumItems {
     private fun modifyDefaultComponents(event: ModifyDefaultComponentsEvent) {
         fun <T : Any> set(item: ItemLike, type: DataComponentType<T>, value: T) {
             event.modify(item) { builder: DataComponentMap.Builder, _, _ -> builder.set(type, value) }
+        }
+
+        // Rarity
+        sequenceOf(RagiumBlocks.MATERIAL_BLOCKS, MATERIAL_ITEMS)
+            .flatMap { it.entries.map { (_, material: RagiumMaterial, item: ItemLike) -> material to item } }
+            .forEach { (material, item) ->
+                event.modify(item) { builder, _, _ ->
+                    builder.set(
+                        DataComponents.RARITY,
+                        when (material) {
+                            RagiumMaterial.Alloy.BLACK_STEEL -> Rarity.UNCOMMON
+                            RagiumMaterial.Other.RAGINITE -> Rarity.RARE
+                            RagiumMaterial.Metal.RAGIUM -> Rarity.EPIC
+                            else -> null
+                        },
+                    )
+                }
+            }
+        event.modify(RagiumBlocks.CREATIVE_BATTERY) { builder, _, _ ->
+            builder.set(DataComponents.RARITY, Rarity.EPIC)
         }
 
         // Tooltip

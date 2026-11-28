@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "#c:nuggets/sooty_iron",
+    "A": "minecraft:piston",
     "B": "ragium:machine_parts/mechanical",
-    "C": "#c:gears/copper",
-    "D": "minecraft:piston"
+    "C": "ragium:compressor",
+    "D": "ragium:machine_casing/advanced"
   },
   "pattern": [
     "ABA",
-    "BCB",
-    "ADA"
+    "CDC",
+    "ABA"
   ],
   "result": {
     "id": "ragium:press_machine"

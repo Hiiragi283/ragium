@@ -1,7 +1,11 @@
 {
   "values": [
+    "#c:small_dusts/copper",
     "#c:small_dusts/gold",
     "#c:small_dusts/nickel",
+    "#c:small_dusts/niter",
+    "#c:small_dusts/raginite",
+    "#c:small_dusts/salt",
     "#c:small_dusts/silver"
   ]
 }

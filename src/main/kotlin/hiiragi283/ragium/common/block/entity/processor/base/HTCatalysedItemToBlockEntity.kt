@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.world.item.ItemInstance
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.transfer.transaction.Transaction
 
 abstract class HTCatalysedItemToBlockEntity<OUTPUT : Any, RECIPE : HTCatalysedItemToRecipe<OUTPUT>>(
@@ -27,12 +28,16 @@ abstract class HTCatalysedItemToBlockEntity<OUTPUT : Any, RECIPE : HTCatalysedIt
         private set
 
     protected fun createInputSlot(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        inputSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener))
+        inputSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, canInsert = ::filterInputSlot))
     }
 
+    protected open fun filterInputSlot(resource: ItemResource): Boolean = true
+
     protected fun createCatalystSlot(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        catalystSlot = builder.addSlot(HTSlotInfo.NONE, HTBasicItemSlot.catalyst(listener))
+        catalystSlot = builder.addSlot(HTSlotInfo.NONE, HTBasicItemSlot.catalyst(listener, filter = ::filterCatalystSlot))
     }
+
+    protected open fun filterCatalystSlot(resource: ItemResource): Boolean = true
 
     //    HTDoubleProcessorBlockEntity    //
 

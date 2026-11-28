@@ -6,13 +6,13 @@ import hiiragi283.lib.data.recipe.builder.HTFluidSeparatingRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTFluidToItemAndFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemAndFluidToFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemAndFluidToItemRecipeBuilder
-import hiiragi283.lib.data.recipe.builder.HTItemSeparatingRecipeBuilder
+import hiiragi283.lib.data.recipe.builder.HTItemCombineRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemToFluidRecipeBuilder
+import hiiragi283.lib.data.recipe.builder.HTItemToItemAndFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemToItemRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemToMultiItemRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTLocationToFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTSingleRecipeBuilder
-import hiiragi283.lib.data.recipe.builder.HTSizedShapelessRecipeBuilder
 import hiiragi283.lib.recipe.ingredient.HTFluidIngredient
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
 import hiiragi283.lib.recipe.result.HTItemResult
@@ -22,14 +22,12 @@ import hiiragi283.ragium.api.recipe.RTAssemblingRecipe
 import hiiragi283.ragium.api.recipe.RTAutoclavingRecipe
 import hiiragi283.ragium.api.recipe.RTBathingRecipe
 import hiiragi283.ragium.api.recipe.RTBrewingRecipe
-import hiiragi283.ragium.api.recipe.RTCentrifugingRecipe
 import hiiragi283.ragium.api.recipe.RTCompressingRecipe
 import hiiragi283.ragium.api.recipe.RTCrushingRecipe
 import hiiragi283.ragium.api.recipe.RTCuttingRecipe
 import hiiragi283.ragium.api.recipe.RTDryingRecipe
 import hiiragi283.ragium.api.recipe.RTElectrolyzingRecipe
 import hiiragi283.ragium.api.recipe.RTEnchantingRecipe
-import hiiragi283.ragium.api.recipe.RTEngravingRecipe
 import hiiragi283.ragium.api.recipe.RTExtractingRecipe
 import hiiragi283.ragium.api.recipe.RTFillingRecipe
 import hiiragi283.ragium.api.recipe.RTFreezingRecipe
@@ -37,11 +35,11 @@ import hiiragi283.ragium.api.recipe.RTMeltingRecipe
 import hiiragi283.ragium.api.recipe.RTMixingRecipe
 import hiiragi283.ragium.api.recipe.RTPlantingRecipe
 import hiiragi283.ragium.api.recipe.RTPressingRecipe
-import hiiragi283.ragium.api.recipe.RTPulverizingRecipe
 import hiiragi283.ragium.api.recipe.RTPyrolyzingRecipe
+import hiiragi283.ragium.api.recipe.RTReconstructingRecipe
 import hiiragi283.ragium.api.recipe.RTRefiningRecipe
 import hiiragi283.ragium.api.recipe.RTResourcePumpingRecipe
-import hiiragi283.ragium.api.recipe.RTTransformingRecipe
+import hiiragi283.ragium.api.recipe.RTSiftingRecipe
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
@@ -54,13 +52,11 @@ import kotlin.contracts.contract
 data object RagiumRecipeBuilders {
     // Mechanical
     @JvmStatic
-    inline fun assembling(
-        builderAction: HTSizedShapelessRecipeBuilder<RTAssemblingRecipe>.() -> Unit,
-    ): HTSizedShapelessRecipeBuilder<RTAssemblingRecipe> {
+    inline fun assembling(builderAction: HTItemCombineRecipeBuilder<RTAssemblingRecipe>.() -> Unit): HTItemCombineRecipeBuilder<RTAssemblingRecipe> {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
-        return HTSizedShapelessRecipeBuilder(RagiumConstants.ASSEMBLING, ::RTAssemblingRecipe).apply(builderAction)
+        return HTItemCombineRecipeBuilder(RagiumConstants.ASSEMBLING, ::RTAssemblingRecipe).apply(builderAction)
     }
 
     @JvmStatic
@@ -90,21 +86,13 @@ data object RagiumRecipeBuilders {
     }
 
     @JvmStatic
-    inline fun centrifuging(
-        builderAction: HTItemSeparatingRecipeBuilder<RTCentrifugingRecipe>.() -> Unit,
-    ): HTItemSeparatingRecipeBuilder<RTCentrifugingRecipe> {
+    inline fun extracting(
+        builderAction: HTItemToItemAndFluidRecipeBuilder<RTExtractingRecipe>.() -> Unit,
+    ): HTItemToItemAndFluidRecipeBuilder<RTExtractingRecipe> {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
-        return HTItemSeparatingRecipeBuilder(RagiumConstants.CENTRIFUGING, ::RTCentrifugingRecipe).apply(builderAction)
-    }
-
-    @JvmStatic
-    inline fun extracting(builderAction: HTItemToItemRecipeBuilder<RTExtractingRecipe>.() -> Unit): HTItemToItemRecipeBuilder<RTExtractingRecipe> {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        return HTSingleRecipeBuilder.Basic(RagiumConstants.EXTRACTING, ::RTExtractingRecipe).apply(builderAction)
+        return HTItemToItemAndFluidRecipeBuilder(RagiumConstants.EXTRACTING, ::RTExtractingRecipe).apply(builderAction)
     }
 
     @JvmStatic
@@ -128,20 +116,20 @@ data object RagiumRecipeBuilders {
     }
 
     @JvmStatic
-    inline fun pulverizing(builderAction: HTItemToItemRecipeBuilder<RTPulverizingRecipe>.() -> Unit): HTItemToItemRecipeBuilder<RTPulverizingRecipe> {
+    inline fun sifting(builderAction: HTItemToMultiItemRecipeBuilder<RTSiftingRecipe>.() -> Unit): HTItemToMultiItemRecipeBuilder<RTSiftingRecipe> {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
-        return HTSingleRecipeBuilder.Basic(RagiumConstants.PULVERIZING, ::RTPulverizingRecipe).apply(builderAction)
+        return HTItemToMultiItemRecipeBuilder(RagiumConstants.SIFTING, ::RTSiftingRecipe).apply(builderAction)
     }
 
     // Heat
     @JvmStatic
-    inline fun alloying(builderAction: HTSizedShapelessRecipeBuilder<RTAlloyingRecipe>.() -> Unit): HTSizedShapelessRecipeBuilder<RTAlloyingRecipe> {
+    inline fun alloying(builderAction: HTItemCombineRecipeBuilder<RTAlloyingRecipe>.() -> Unit): HTItemCombineRecipeBuilder<RTAlloyingRecipe> {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
-        return HTSizedShapelessRecipeBuilder(RagiumConstants.ALLOYING, ::RTAlloyingRecipe).apply(builderAction)
+        return HTItemCombineRecipeBuilder(RagiumConstants.ALLOYING, ::RTAlloyingRecipe).apply(builderAction)
     }
 
     @JvmStatic
@@ -174,12 +162,12 @@ data object RagiumRecipeBuilders {
 
     @JvmStatic
     inline fun pyrolyzing(
-        builderAction: HTItemSeparatingRecipeBuilder<RTPyrolyzingRecipe>.() -> Unit,
-    ): HTItemSeparatingRecipeBuilder<RTPyrolyzingRecipe> {
+        builderAction: HTItemToItemAndFluidRecipeBuilder<RTPyrolyzingRecipe>.() -> Unit,
+    ): HTItemToItemAndFluidRecipeBuilder<RTPyrolyzingRecipe> {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
-        return HTItemSeparatingRecipeBuilder(RagiumConstants.PYROLYZING, ::RTPyrolyzingRecipe).apply(builderAction)
+        return HTItemToItemAndFluidRecipeBuilder(RagiumConstants.PYROLYZING, ::RTPyrolyzingRecipe).apply(builderAction)
     }
 
     @JvmStatic
@@ -284,21 +272,21 @@ data object RagiumRecipeBuilders {
     }
 
     @JvmStatic
-    inline fun engraving(
-        builderAction: HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTEngravingRecipe>.() -> Unit,
-    ): HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTEngravingRecipe> {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        return HTSingleRecipeBuilder.Catalysed(RagiumConstants.ENGRAVING, ::RTEngravingRecipe).apply(builderAction)
-    }
-
-    @JvmStatic
     inline fun printing(builderAction: RTPrintingRecipeBuilder.() -> Unit): RTPrintingRecipeBuilder {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
         return RTPrintingRecipeBuilder().apply(builderAction)
+    }
+
+    @JvmStatic
+    inline fun reconstructing(
+        builderAction: HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTReconstructingRecipe>.() -> Unit,
+    ): HTSingleRecipeBuilder.Catalysed<HTItemIngredient, HTItemResult, RTReconstructingRecipe> {
+        contract {
+            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
+        }
+        return HTSingleRecipeBuilder.Catalysed(RagiumConstants.RECONSTRUCTING, ::RTReconstructingRecipe).apply(builderAction)
     }
 
     // Arcane
@@ -308,15 +296,5 @@ data object RagiumRecipeBuilders {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
         return HTSingleRecipeBuilder.Basic(RagiumConstants.ENCHANTING, ::RTEnchantingRecipe).apply(builderAction)
-    }
-
-    @JvmStatic
-    inline fun transforming(
-        builderAction: HTItemAndFluidToItemRecipeBuilder<RTTransformingRecipe>.() -> Unit,
-    ): HTItemAndFluidToItemRecipeBuilder<RTTransformingRecipe> {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        return HTItemAndFluidToItemRecipeBuilder(RagiumConstants.TRANSFORMING, ::RTTransformingRecipe).apply(builderAction)
     }
 }
