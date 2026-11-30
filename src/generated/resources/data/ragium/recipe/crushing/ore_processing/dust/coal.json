@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/coal"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/coal"
+  },
+  "time": 200
+}

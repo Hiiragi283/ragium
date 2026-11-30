@@ -4,6 +4,7 @@ import hiiragi283.lib.capability.HTFluidCapabilities
 import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildSetMultiMap
 import hiiragi283.lib.collection.flatMapTable
+import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.item.component.HTToolCollection
 import hiiragi283.lib.item.component.HTToolType
 import hiiragi283.lib.registry.HTDeferredItemRegister
@@ -39,18 +40,18 @@ data object RagiumItems {
 
     @JvmStatic
     fun register(eventBus: IEventBus) {
-        REGISTER.addAlias("steel_dust", "sooty_iron_dust")
-        REGISTER.addAlias("steel_ingot", "sooty_iron_ingot")
-        REGISTER.addAlias("steel_nugget", "sooty_iron_nugget")
+        REGISTER.addAlias("steel_dust", "dust/sooty_iron")
+        REGISTER.addAlias("steel_ingot", "ingot/sooty_iron")
+        REGISTER.addAlias("steel_nugget", "nugget/sooty_iron")
         REGISTER.addAlias("coal_coke_dust", "carbon_dust")
         REGISTER.addAlias("circuit_chip", "silicon_chip")
         REGISTER.addAlias("bio_machine_parts", "resource_machine_parts")
-        REGISTER.addAlias("void_metal_ingot", "shadow_steel_ingot")
-        REGISTER.addAlias("void_metal_nugget", "shadow_steel_nugget")
+        REGISTER.addAlias("void_metal_ingot", "ingot/black_steel")
+        REGISTER.addAlias("void_metal_nugget", "nugget/black_steel")
         REGISTER.addAlias("carbon_fiber", "synthetic_fiber")
         REGISTER.addAlias("cfrp_plate", "plastic_plate")
-        REGISTER.addAlias("quartz_dust", "silica_dust")
-        REGISTER.addAlias("amethyst_dust", "silica_dust")
+        REGISTER.addAlias("quartz_dust", "dust/silica")
+        REGISTER.addAlias("amethyst_dust", "dust/silica")
         REGISTER.addAlias("blank_mold", "mold/blank")
         REGISTER.addAlias("ball_mold", "mold/ball")
         REGISTER.addAlias("block_mold", "mold/block")
@@ -69,8 +70,17 @@ data object RagiumItems {
         REGISTER.addAlias("diamond_wafer", "silicon_wafer")
         REGISTER.addAlias("silicon_boule", "silicon_dust")
         REGISTER.addAlias("silicon_wafer", "silicon_dust")
-        REGISTER.addAlias("shadow_steel_ingot", "black_steel_ingot")
-        REGISTER.addAlias("shadow_steel_nugget", "black_steel_nugget")
+        MATERIAL_ITEMS.forEach { (part: HTItemPart, material: RagiumMaterial, item: HTSimpleDeferredItem) ->
+            val oldName: String = part.createOldName(material)
+            val newName: String = item.id().path
+            if (oldName != newName) {
+                REGISTER.addAlias(oldName, newName)
+            }
+        }
+        REGISTER.addAlias("basic_upgrade", "upgrade/basic")
+        REGISTER.addAlias("advanced_upgrade", "upgrade/advanced")
+        REGISTER.addAlias("elite_upgrade", "upgrade/elite")
+        REGISTER.addAlias("ultimate_upgrade", "upgrade/ultimate")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -101,9 +111,9 @@ data object RagiumItems {
                 putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
                 // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
                 // Metal
-                putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR)
-                putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORES, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+                putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+                putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
+                putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.DUST, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.SILVER, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
@@ -132,7 +142,7 @@ data object RagiumItems {
                     RagiumMaterial.Gem.DIAMOND,
                     RagiumMaterial.Gem.EMERALD,
                     RagiumMaterial.Other.REDSTONE,
-                ).forEach { putAll(it, HTItemPart.CRUSHED_ORES, HTItemPart.RAW) }
+                ).forEach { putAll(it, HTItemPart.CRUSHED_ORE, HTItemPart.RAW) }
             },
             ::sortedSetOf,
         ).flatMapTable { (material: RagiumMaterial, parts: Collection<HTItemPart>) ->
@@ -346,22 +356,22 @@ data object RagiumItems {
     //    Upgrades    //
 
     @JvmField
-    val BASIC_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("basic_upgrade") {
+    val BASIC_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/basic") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 25, efficiency = 25, capacity = 25))
     }
 
     @JvmField
-    val ADVANCED_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("advanced_upgrade") {
+    val ADVANCED_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/advanced") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 50, efficiency = 50, capacity = 50))
     }
 
     @JvmField
-    val ELITE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("elite_upgrade") {
+    val ELITE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/elite") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 75, efficiency = 75, capacity = 75))
     }
 
     @JvmField
-    val ULTIMATE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ultimate_upgrade") {
+    val ULTIMATE_UPGRADE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("upgrade/ultimate") {
         it.component(RagiumDataComponents.UPGRADE, HTMachineUpgrade(speed = 100, efficiency = 100, capacity = 100))
     }
 

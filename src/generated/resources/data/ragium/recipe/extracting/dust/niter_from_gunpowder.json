@@ -1,0 +1,14 @@
+{
+  "type": "ragium:extracting",
+  "ingredient": {
+    "count": 3,
+    "items": "#c:gunpowders"
+  },
+  "result": {
+    "item": {
+      "count": 1,
+      "id": "ragium:dust/niter"
+    }
+  },
+  "time": 200
+}

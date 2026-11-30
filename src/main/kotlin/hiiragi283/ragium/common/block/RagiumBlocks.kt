@@ -64,10 +64,10 @@ data object RagiumBlocks {
 
     @JvmStatic
     fun register(eventBus: IEventBus) {
-        REGISTER.addAlias("steel_block", "sooty_iron_block")
+        REGISTER.addAlias("steel_block", "storage_block/sooty_iron")
         REGISTER.addAlias("bio_machine_casing", "resource_machine_casing")
         REGISTER.addAlias("precision_assembler", "assembler")
-        REGISTER.addAlias("void_metal_block", "shadow_steel_block")
+        REGISTER.addAlias("void_metal_block", "storage_block/black_steel")
 
         REGISTER.addAlias(RagiumAPI.id("sulfur_ore"), vanillaId("stone"))
         REGISTER.addAlias(RagiumAPI.id("deepslate_sulfur_ore"), vanillaId("deepslate"))
@@ -86,7 +86,13 @@ data object RagiumBlocks {
         REGISTER.addAlias("centrifuge", RagiumConstants.EXTRACTOR)
         REGISTER.addAlias("potion_tank", "tank")
         REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
-        REGISTER.addAlias("shadow_steel_block", "black_steel_block")
+        for ((material: RagiumMaterial, block: HTSimpleDeferredBlockAndItem) in STORAGE_BLOCKS) {
+            val oldName: String = HTStorageBlockPart.DEFAULT.createOldName(material)
+            val newName: String = block.id().path
+            if (oldName != newName) {
+                REGISTER.addAlias(oldName, newName)
+            }
+        }
 
         eventBus.addListener(::registerCapabilities)
 

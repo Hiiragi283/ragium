@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ingot/sooty_iron",
+  "key": {
+    "A": {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:tiny/coal_coke",
+        "c:tiny/pitch_coke",
+        "c:tiny/carbon"
+      ]
+    },
+    "B": "#c:ingots/iron"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "ragium:ingot/sooty_iron"
+  }
+}

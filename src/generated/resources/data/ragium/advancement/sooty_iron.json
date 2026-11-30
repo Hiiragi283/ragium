@@ -1,7 +1,7 @@
 {
   "parent": "ragium:root",
   "criteria": {
-    "has_sooty_iron_ingot": {
+    "has_ingot_sooty_iron": {
       "conditions": {
         "items": [
           {
@@ -17,7 +17,7 @@
       "translate": "advancement.ragium.sooty_iron.desc"
     },
     "icon": {
-      "id": "ragium:sooty_iron_ingot"
+      "id": "ragium:ingot/sooty_iron"
     },
     "title": {
       "translate": "advancement.ragium.sooty_iron.title"
@@ -25,7 +25,7 @@
   },
   "requirements": [
     [
-      "has_sooty_iron_ingot"
+      "has_ingot_sooty_iron"
     ]
   ],
   "sends_telemetry_event": true

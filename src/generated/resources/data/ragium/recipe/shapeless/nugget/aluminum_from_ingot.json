@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "nugget/aluminum",
+  "ingredients": [
+    "#c:ingots/aluminum"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:nugget/aluminum"
+  }
+}

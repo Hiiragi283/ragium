@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "ingot/black_steel",
+  "ingredients": [
+    "#c:storage_blocks/black_steel"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:ingot/black_steel"
+  }
+}

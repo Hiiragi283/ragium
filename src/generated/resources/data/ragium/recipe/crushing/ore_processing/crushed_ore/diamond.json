@@ -1,0 +1,18 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:ores/diamond",
+        "c:raw_materials/diamond"
+      ]
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "ragium:crushed_ore/diamond"
+  },
+  "time": 200
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ingot/invar",
+  "key": {
+    "A": "#c:nuggets/invar",
+    "B": "ragium:nugget/invar"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:ingot/invar"
+  }
+}

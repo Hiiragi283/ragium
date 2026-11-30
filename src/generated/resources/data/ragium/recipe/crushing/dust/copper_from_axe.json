@@ -1,0 +1,24 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:copper_axe"
+    }
+  },
+  "results": [
+    {
+      "count": 3,
+      "id": "ragium:dust/copper"
+    },
+    {
+      "count": 2,
+      "id": "ragium:dust/wood"
+    }
+  ],
+  "time": 200
+}

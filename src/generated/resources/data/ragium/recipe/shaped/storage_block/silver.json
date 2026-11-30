@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "storage_block/silver",
+  "key": {
+    "A": "#c:ingots/silver",
+    "B": "ragium:ingot/silver"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:storage_block/silver"
+  }
+}

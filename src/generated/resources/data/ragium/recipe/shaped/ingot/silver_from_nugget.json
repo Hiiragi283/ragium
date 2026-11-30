@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "ingot/silver",
+  "key": {
+    "A": "#c:nuggets/silver",
+    "B": "ragium:nugget/silver"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:ingot/silver"
+  }
+}

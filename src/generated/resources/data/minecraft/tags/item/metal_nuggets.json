@@ -1,12 +1,12 @@
 {
   "values": [
-    "ragium:aluminum_nugget",
-    "ragium:black_steel_nugget",
-    "ragium:constantan_nugget",
-    "ragium:invar_nugget",
-    "ragium:netherite_nugget",
-    "ragium:ragium_nugget",
-    "ragium:silver_nugget",
-    "ragium:sooty_iron_nugget"
+    "ragium:nugget/aluminum",
+    "ragium:nugget/black_steel",
+    "ragium:nugget/constantan",
+    "ragium:nugget/invar",
+    "ragium:nugget/netherite",
+    "ragium:nugget/ragium",
+    "ragium:nugget/silver",
+    "ragium:nugget/sooty_iron"
   ]
 }

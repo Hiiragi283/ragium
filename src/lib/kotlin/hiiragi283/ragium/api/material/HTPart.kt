@@ -12,6 +12,8 @@ import hiiragi283.lib.tag.HTTagPrefix
 sealed interface HTPart : HTLangPatternProvider {
     val tagPrefix: HTTagPrefix
 
+    fun createOldName(material: HTMaterialLike): String
+
     fun createName(material: HTMaterialLike): String
 }
 
@@ -49,7 +51,17 @@ enum class HTOreBlockPart(private val idPattern: String, provider: HTLangPattern
 
     override val tagPrefix: HTTagPrefix = CommonTagPrefixes.ORE
 
-    override fun createName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+    override fun createOldName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+
+    override fun createName(material: HTMaterialLike): String = buildString {
+        when (this@HTOreBlockPart) {
+            STONE -> append("ore/")
+            DEEPSLATE -> append("deepslate_ore/")
+            NETHER -> append("nether_ore/")
+            END -> append("end_ore/")
+        }
+        append(material.materialName)
+    }
 }
 
 /**
@@ -70,7 +82,15 @@ enum class HTStorageBlockPart(private val idPattern: String, provider: HTLangPat
 
     override val tagPrefix: HTTagPrefix = CommonTagPrefixes.STORAGE_BLOCK
 
-    override fun createName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+    override fun createOldName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+
+    override fun createName(material: HTMaterialLike): String = buildString {
+        append("storage_block/")
+        if (this@HTStorageBlockPart == RAW) {
+            append("raw_")
+        }
+        append(material.materialName)
+    }
 }
 
 /**
@@ -86,7 +106,7 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
     /**
      * @since 26.1.13
      */
-    CRUSHED_ORES("crushed_%s_ore", CommonTagPrefixes.CRUSHED_ORES, "Crushed %s Ore", "粉砕された%s鉱石"),
+    CRUSHED_ORE("crushed_%s_ore", CommonTagPrefixes.CRUSHED_ORES, "Crushed %s Ore", "粉砕された%s鉱石"),
 
     // Dust
     DUST("%s_dust", CommonTagPrefixes.DUST, "%s Dust", "%sの粉"),
@@ -114,5 +134,7 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
         HTLangPatternProvider(enPattern, jaPattern),
     )
 
-    override fun createName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+    override fun createOldName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
+
+    override fun createName(material: HTMaterialLike): String = "${this.name.lowercase()}/${material.materialName}"
 }

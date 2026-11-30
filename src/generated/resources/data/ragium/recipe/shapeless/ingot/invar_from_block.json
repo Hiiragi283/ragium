@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "ingot/invar",
+  "ingredients": [
+    "#c:storage_blocks/invar"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:ingot/invar"
+  }
+}

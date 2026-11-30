@@ -1,0 +1,18 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:copper_leggings"
+    }
+  },
+  "result": {
+    "count": 7,
+    "id": "ragium:dust/copper"
+  },
+  "time": 200
+}

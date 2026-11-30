@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "storage_block/constantan",
+  "key": {
+    "A": "#c:ingots/constantan",
+    "B": "ragium:ingot/constantan"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:storage_block/constantan"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "ragium:extracting",
+  "ingredient": {
+    "count": 8,
+    "items": "#c:netherracks"
+  },
+  "result": {
+    "item": {
+      "count": 1,
+      "id": "ragium:dust/sulfur"
+    }
+  },
+  "time": 200
+}

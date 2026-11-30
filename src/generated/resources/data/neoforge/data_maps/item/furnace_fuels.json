@@ -3,34 +3,34 @@
     "ragium:bamboo_charcoal": {
       "burn_time": 1200
     },
-    "ragium:charcoal_block": {
-      "burn_time": 16000
-    },
     "ragium:coal_coke": {
       "burn_time": 3200
-    },
-    "ragium:coal_coke_block": {
-      "burn_time": 32000
     },
     "ragium:pitch_coke": {
       "burn_time": 2400
     },
-    "ragium:pitch_coke_block": {
+    "ragium:storage_block/charcoal": {
+      "burn_time": 16000
+    },
+    "ragium:storage_block/coal_coke": {
+      "burn_time": 32000
+    },
+    "ragium:storage_block/pitch_coke": {
       "burn_time": 24000
     },
     "ragium:tar": {
       "burn_time": 800
     },
-    "ragium:tiny_charcoal": {
+    "ragium:tiny/charcoal": {
       "burn_time": 200
     },
-    "ragium:tiny_coal": {
+    "ragium:tiny/coal": {
       "burn_time": 200
     },
-    "ragium:tiny_coal_coke": {
+    "ragium:tiny/coal_coke": {
       "burn_time": 400
     },
-    "ragium:tiny_pitch_coke": {
+    "ragium:tiny/pitch_coke": {
       "burn_time": 300
     }
   }

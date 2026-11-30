@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "nugget/ragium",
+  "ingredients": [
+    "#c:ingots/ragium"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:nugget/ragium"
+  }
+}

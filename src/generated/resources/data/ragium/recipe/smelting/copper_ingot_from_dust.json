@@ -4,7 +4,7 @@
   "cookingtime": 200,
   "experience": 0.35,
   "group": "copper_ingot",
-  "ingredient": "ragium:copper_dust",
+  "ingredient": "ragium:dust/copper",
   "result": {
     "id": "minecraft:copper_ingot"
   }

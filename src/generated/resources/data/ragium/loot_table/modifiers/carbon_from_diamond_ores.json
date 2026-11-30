@@ -18,7 +18,7 @@
               "enchantment": "minecraft:fortune"
             }
           ],
-          "name": "ragium:carbon_dust"
+          "name": "ragium:dust/carbon"
         }
       ],
       "rolls": 1.0
