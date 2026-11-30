@@ -27,7 +27,8 @@ class HTEnergyItemSlot(
     canInsert: BiPredicate<ItemResource, HTTransferAccess>,
     filter: Predicate<ItemResource>,
     listener: Runnable?,
-) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener) {
+) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener),
+    HTContainerInItemSlot {
     companion object {
         /**
          * スロット内のアイテムに含まれるエネルギーを[storage]に移動する[HTEnergyItemSlot]を作成します。
@@ -104,7 +105,7 @@ class HTEnergyItemSlot(
     /**
      * スロット内のアイテムからエネルギーを移動します
      */
-    fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
+    override fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
         if (this.isEmpty || this.storage.needed == 0) {
             return false
         }
@@ -127,7 +128,7 @@ class HTEnergyItemSlot(
     /**
      * スロット内のアイテムにエネルギーを移動します
      */
-    fun drainContainerToSlot(parent: TransactionContext?): Boolean {
+    override fun drainContainerToSlot(parent: TransactionContext?): Boolean {
         if (this.isEmpty || this.storage.isEmpty) {
             return false
         }

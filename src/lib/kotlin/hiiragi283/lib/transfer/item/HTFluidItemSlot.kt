@@ -29,7 +29,8 @@ class HTFluidItemSlot(
     canInsert: BiPredicate<ItemResource, HTTransferAccess>,
     filter: Predicate<ItemResource>,
     listener: Runnable?,
-) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener) {
+) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener),
+    HTContainerInItemSlot {
     companion object {
         @JvmStatic
         fun fill(tank: HTFluidTank, listener: Runnable?, filter: Predicate<ItemResource> = HTTransferPredicates.alwaysTrue()): HTFluidItemSlot =
@@ -81,7 +82,7 @@ class HTFluidItemSlot(
     /**
      * スロット内のアイテムから液体を移動します
      */
-    fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
+    override fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
         if (isEmpty) return false
         val handler: FluidResourceHandler = HTFluidCapabilities.getCapability(itemAccess) ?: return false
 
@@ -101,7 +102,7 @@ class HTFluidItemSlot(
     /**
      * スロット内のアイテムに液体を移動します
      */
-    fun drainContainerToSlot(parent: TransactionContext?): Boolean {
+    override fun drainContainerToSlot(parent: TransactionContext?): Boolean {
         if (isEmpty || tank.isEmpty) return false
         val handler: FluidResourceHandler = HTFluidCapabilities.getCapability(itemAccess) ?: return false
 

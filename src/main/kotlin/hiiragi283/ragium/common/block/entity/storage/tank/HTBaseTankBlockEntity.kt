@@ -6,7 +6,6 @@ import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.transfer.HTResourceSlotUtil
 import hiiragi283.lib.transfer.fluid.HTFluidTank
 import hiiragi283.lib.transfer.item.HTFluidItemSlot
-import hiiragi283.lib.transfer.useTransaction
 import hiiragi283.lib.util.right
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.common.block.entity.storage.HTBaseStorageBlockEntity
@@ -18,13 +17,11 @@ import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.BlockPos
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
-import net.neoforged.neoforge.transfer.transaction.Transaction
 
 abstract class HTBaseTankBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : HTBaseStorageBlockEntity(type, pos, state) {
     abstract val tank: HTFluidTank
@@ -33,8 +30,10 @@ abstract class HTBaseTankBlockEntity(type: BlockEntityType<*>, pos: BlockPos, st
 
     protected fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(components(), RagiumConfig.SERVER.tankCapacity)
 
-    private lateinit var fillSlot: HTFluidItemSlot
-    private lateinit var drainSlot: HTFluidItemSlot
+    final override lateinit var fillSlot: HTFluidItemSlot
+        private set
+    final override lateinit var drainSlot: HTFluidItemSlot
+        private set
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
         fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.fill(tank, listener))
@@ -80,17 +79,6 @@ abstract class HTBaseTankBlockEntity(type: BlockEntityType<*>, pos: BlockPos, st
     }
 
     //    Ticking    //
-
-    override fun onUpdateServer(level: ServerLevel, pos: BlockPos, state: BlockState): Boolean = moveFluidInSlots() || updateScale()
-
-    // スロット内のアイテムとタンクのストレージ間で液体を移動する
-    protected fun moveFluidInSlots(): Boolean = useTransaction { transaction: Transaction ->
-        val hasFilled: Boolean = fillSlot.fillContainerFromSlot(transaction)
-        val hasDrained: Boolean = drainSlot.drainContainerToSlot(transaction)
-        val moved: Boolean = hasDrained || hasFilled
-        if (moved) transaction.commit()
-        moved
-    }
 
     final override fun getFilledLevel(): Float = tank.currentFilledLevel
 }
