@@ -39,7 +39,7 @@ jobs:
           files: |
             build/libs/*.jar
       - name: Publish to CurseForge and Modrinth
-        run: ./gradlew publishMods
+        run: ./gradlew publishMods --no-configuration-cache
         env:
           CURSEFORGE: ${{ secrets.CURSEFORGE }}
           MODRINTH: ${{ secrets.MODRINTH }}

@@ -1,5 +1,5 @@
-import com.vanniktech.maven.publish.MavenPublishBaseExtension
-import com.vanniktech.maven.publish.tasks.JavadocJar
+@file:Suppress("TaskMissingDescription")
+
 import me.modmuss50.mpp.ReleaseType
 import me.modmuss50.mpp.platforms.modrinth.ModrinthApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -16,7 +16,6 @@ plugins {
     alias(libs.plugins.spotless)
 
     alias(libs.plugins.axion.release)
-    alias(libs.plugins.maven.publish)
     alias(libs.plugins.mod.publish)
 }
 
@@ -24,7 +23,6 @@ val modId = "ragium"
 
 val generateModMetadata: TaskProvider<ProcessResources> =
     tasks.register<ProcessResources>("generateModMetadata") {
-        description = "Generate mod metadata"
         val mcVersion: String = libs.versions.minecraft.get()
         val neoVersion: String =
             libs.versions.neo.version
@@ -304,39 +302,6 @@ dependencies {
     "clientRuntimeOnly"(libs.jei)
 }
 
-// Example configuration to allow publishing using the maven-publish plugin
-pluginManager.withPlugin("com.vanniktech.maven.publish") {
-    extensions.configure<MavenPublishBaseExtension> {
-        publishToMavenCentral()
-        signAllPublications()
-        pom {
-            name = "Ragium"
-            description = "A simple tech mod for vanilla expansion and automation"
-            inceptionYear = "2026"
-            url = "https://github.com/Hiiragi283/ragium"
-            scm {
-                connection = "scm:git:git://github.com/Hiiragi283/ragium.git"
-                developerConnection = "scm:git:git://github.com/Hiiragi283/ragium.git"
-                url = "https://github.com/Hiiragi283/ragium"
-            }
-            licenses {
-                license {
-                    name = "MPL-2.0"
-                    url = "https://www.mozilla.org/en-US/MPL/2.0/"
-                }
-            }
-            developers {
-                developer {
-                    id = "hiiragi283"
-                    name = "Hiiragi Tsubasa"
-                    email = "silvengater@gmail.com"
-                    url = "https://github.com/Hiiragi283/"
-                }
-            }
-        }
-    }
-}
-
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
 idea {
     module {
@@ -403,6 +368,12 @@ spotless {
     }
 }
 
+val dokkaJavadocJar: TaskProvider<Jar> =
+    tasks.register<Jar>("dokkaJavadocJar") {
+        archiveClassifier.set("javadoc")
+        from(tasks.dokkaGeneratePublicationJavadoc.flatMap { it.outputDirectory })
+    }
+
 publishMods {
     val mcVersion: Provider<String> = libs.versions.minecraft
 
@@ -435,9 +406,7 @@ publishMods {
             type = ModrinthApi.AdditionalFileType.SOURCES_JAR
         }
         // Maven Publish registers the Dokka JAR task after project evaluation.
-        val javadocJar: RegularFileProperty = objects.fileProperty()
-        project.afterEvaluate { javadocJar.set(tasks.named<JavadocJar>("dokkaJavadocJar").flatMap { it.archiveFile }) }
-        additionalFile(javadocJar) {
+        additionalFile(dokkaJavadocJar.flatMap { it.archiveFile }) {
             type = ModrinthApi.AdditionalFileType.JAVADOC_JAR
         }
 

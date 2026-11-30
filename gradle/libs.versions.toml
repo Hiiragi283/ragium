@@ -10,7 +10,6 @@ dokka = "2.2.0"
 spotless = "8.10.4"
 
 axion-release = "1.21.4"
-maven-publish = "0.37.0"
 mod-publish = "2.2.1"
 
 ae2 = "26.1.13-beta"
@@ -49,5 +48,4 @@ dokka-javadoc = { id = "org.jetbrains.dokka-javadoc", version.ref = "dokka" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 
 axion-release = { id = "pl.allegro.tech.build.axion-release", version.ref = "axion-release" }
-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
 mod-publish = { id = "me.modmuss50.mod-publish-plugin", version.ref = "mod-publish" }
