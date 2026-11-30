@@ -15,6 +15,10 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
+/**
+ * @author codex
+ * @since 26.1.13
+ */
 class HTEnergyNetwork private constructor(private val level: ServerLevel) {
     companion object {
         @JvmField

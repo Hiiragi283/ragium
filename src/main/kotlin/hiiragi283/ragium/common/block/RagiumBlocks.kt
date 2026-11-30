@@ -32,7 +32,7 @@ import hiiragi283.ragium.common.block.generator.HTGeneratorBlock
 import hiiragi283.ragium.common.block.misc.HTBoilerBlock
 import hiiragi283.ragium.common.block.misc.HTEnchantmentAbsorberBlock
 import hiiragi283.ragium.common.block.misc.HTUpgradeStationBlock
-import hiiragi283.ragium.common.block.storage.battery.HTBatteryBlock
+import hiiragi283.ragium.common.block.storage.HTStorageBlock
 import hiiragi283.ragium.common.block.storage.tank.HTTankBlock
 import hiiragi283.ragium.common.block.storage.tank.HTVoidTankBlock
 import hiiragi283.ragium.common.item.block.HTBatteryBlockItem
@@ -476,12 +476,12 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val BATTERY: HTDeferredBlockAndItem<HTBatteryBlock, HTBatteryBlockItem> =
-        registerWithBE(RagiumBlockEntityTypes.BATTERY, ::HTBatteryBlock, ::HTBatteryBlockItem)
+    val BATTERY: HTDeferredBlockAndItem<HTStorageBlock, HTBatteryBlockItem> =
+        registerWithBE(RagiumBlockEntityTypes.BATTERY, ::HTStorageBlock, ::HTBatteryBlockItem)
 
     @JvmField
-    val CREATIVE_BATTERY: HTDeferredBlockAndItem<HTBatteryBlock, HTBatteryBlockItem> =
-        registerWithBE(RagiumBlockEntityTypes.CREATIVE_BATTERY, ::HTBatteryBlock, ::HTBatteryBlockItem)
+    val CREATIVE_BATTERY: HTDeferredBlockAndItem<HTStorageBlock, HTBatteryBlockItem> =
+        registerWithBE(RagiumBlockEntityTypes.CREATIVE_BATTERY, ::HTStorageBlock, ::HTBatteryBlockItem)
 
     @JvmField
     val BATTERIES: List<HTSimpleDeferredBlockAndItem> = listOf(BATTERY, CREATIVE_BATTERY)

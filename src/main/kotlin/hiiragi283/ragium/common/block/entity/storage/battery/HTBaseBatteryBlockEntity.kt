@@ -8,8 +8,7 @@ import hiiragi283.lib.transfer.energy.HTEnergyStorageUtil
 import hiiragi283.lib.transfer.item.HTEnergyItemSlot
 import hiiragi283.lib.transfer.useTransaction
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
-import hiiragi283.ragium.common.block.entity.HTBlockEntityWithMenu
-import hiiragi283.ragium.common.block.entity.HTConfigurableBlockEntity
+import hiiragi283.ragium.common.block.entity.storage.HTBaseStorageBlockEntity
 import hiiragi283.ragium.common.gui.widget.HTArrowWidget
 import hiiragi283.ragium.common.gui.widget.HTEnergySlotWidget
 import hiiragi283.ragium.common.gui.widget.HTItemWidget
@@ -26,9 +25,7 @@ import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.transfer.transaction.Transaction
 
-abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
-    HTConfigurableBlockEntity(type, pos, state),
-    HTBlockEntityWithMenu {
+abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : HTBaseStorageBlockEntity(type, pos, state) {
     abstract val storage: HTEnergyStorage
 
     abstract override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable)
@@ -65,11 +62,7 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         widgetHolder.track(drainSlot)
     }
 
-    override fun markDirtyComparator() {
-        level?.updateNeighbourForOutputSignal(blockPos, blockState.block)
-    }
-
-    override fun getComparatorOutput(state: BlockState, level: Level, pos: BlockPos): Int = HTEnergyStorageUtil.calculateRedstoneLevel(storage)
+    final override fun getComparatorOutput(state: BlockState, level: Level, pos: BlockPos): Int = HTEnergyStorageUtil.calculateRedstoneLevel(storage)
 
     //    Sync    //
 
@@ -85,8 +78,6 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
 
     //    Ticking    //
 
-    private var oldScale: Float = 0f
-
     override fun onUpdateServer(level: ServerLevel, pos: BlockPos, state: BlockState): Boolean = moveEnergyInSlots() || updateScale()
 
     // スロット内のアイテムとバッテリーのストレージ間でエネルギーを移動する
@@ -98,13 +89,5 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         moved
     }
 
-    // 保持する量の変化があれば更新させる
-    protected fun updateScale(): Boolean {
-        val scale: Float = storage.filledLevel
-        if (scale != this.oldScale) {
-            this.oldScale = scale
-            return true
-        }
-        return false
-    }
+    override fun getFilledLevel(): Float = storage.filledLevel
 }

@@ -29,6 +29,9 @@ class HTEnergyItemSlot(
     listener: Runnable?,
 ) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener) {
     companion object {
+        /**
+         * スロット内のアイテムに含まれるエネルギーを[storage]に移動する[HTEnergyItemSlot]を作成します。
+         */
         @JvmStatic
         fun fill(
             storage: HTEnergyStorage,
@@ -42,6 +45,9 @@ class HTEnergyItemSlot(
             listener,
         )
 
+        /**
+         * [storage]に含まれるエネルギーをスロット内のアイテムに移動する[HTEnergyItemSlot]を作成します。
+         */
         @JvmStatic
         fun drain(
             storage: HTEnergyStorage,
@@ -55,23 +61,43 @@ class HTEnergyItemSlot(
             listener,
         )
 
+        /**
+         * [storage]が保持するエネルギーを，[resource]が提供する[EnergyHandler]に移動できるか判定します。
+         * @return 移動できる場合は`true`
+         */
         @JvmStatic
         fun canDrain(storage: HTEnergyStorage, resource: ItemResource): Boolean {
-            val handler: EnergyHandler = resource.toStack().let(HTEnergyCapabilities::getCapability) ?: return false
+            val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
             return canDrain(storage, handler)
         }
 
+        /**
+         * [storage]が保持するエネルギーを，[handler]に移動できるか判定します。
+         * @return 移動できる場合は`true`
+         */
         @JvmStatic
-        private fun canDrain(storage: HTEnergyStorage, handler1: EnergyHandler): Boolean = if (storage.amount == 0) {
-            handler1.amountAsLong < handler1.capacityAsLong
+        private fun canDrain(storage: HTEnergyStorage, handler: EnergyHandler): Boolean = if (storage.amount == 0) {
+            handler.amountAsLong < handler.capacityAsLong
         } else {
-            useSafeTransaction { transaction: Transaction -> handler1.insert(storage.capacity, transaction) > 0 }
+            useSafeTransaction { transaction: Transaction -> handler.insert(storage.capacity, transaction) > 0 }
+        }
+
+        /**
+         * [resource]が提供する[EnergyHandler]が保持するエネルギーを移動できるか判定します。
+         * @return 移動できる場合は`true`
+         */
+        @JvmStatic
+        fun canFill(resource: ItemResource): Boolean {
+            val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
+            return useSafeTransaction { transaction: Transaction -> handler.extract(Int.MAX_VALUE, transaction) > 0 }
         }
 
         @JvmStatic
-        fun canFill(resource: ItemResource): Boolean {
-            val handler1: EnergyHandler = resource.toStack().let(HTEnergyCapabilities::getCapability) ?: return false
-            return useSafeTransaction { transaction: Transaction -> handler1.extract(Int.MAX_VALUE, transaction) > 0 }
+        private fun getHandlerForCheck(resource: ItemResource): EnergyHandler? {
+            if (resource.isEmpty) return null
+            val slot: HTBasicItemSlot = create(listener = null)
+            slot.setStack(resource.toStack())
+            return HTEnergyCapabilities.getCapability(slot.itemAccess)
         }
     }
 
