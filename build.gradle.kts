@@ -407,7 +407,7 @@ publishMods {
     val mcVersion: Provider<String> = libs.versions.minecraft
 
     file = tasks.jar.flatMap { it.archiveFile }
-    changelog = providers.gradleProperty("CHANGELOG").orElse("")
+    changelog = providers.gradleProperty("CHANGELOG.md").orElse("")
     type = ReleaseType.BETA
     modLoaders.add("neoforge")
 
