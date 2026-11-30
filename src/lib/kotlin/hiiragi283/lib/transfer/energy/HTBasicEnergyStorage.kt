@@ -60,7 +60,7 @@ open class HTBasicEnergyStorage(
         if (!this.canInsert.test(access)) return 0
         val inserted: Int = minOf(needed, amount)
         if (inserted > 0) {
-            setAmount(amount + inserted, transaction)
+            setAmount(this.amount + inserted, transaction)
             return inserted
         }
         return 0
@@ -71,7 +71,7 @@ open class HTBasicEnergyStorage(
         if (!this.canExtract.test(access)) return 0
         val extracted: Int = minOf(this.amount, amount)
         if (extracted > 0) {
-            setAmount(amount - extracted, transaction)
+            setAmount(this.amount - extracted, transaction)
             return extracted
         }
         return 0

@@ -39,8 +39,8 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
     private lateinit var drainSlot: HTEnergyItemSlot
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        fillSlot = builder.addSlot(HTSlotInfo.NONE, HTEnergyItemSlot.fill(storage, listener))
-        drainSlot = builder.addSlot(HTSlotInfo.NONE, HTEnergyItemSlot.drain(storage, listener))
+        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.fill(storage, listener))
+        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.drain(storage, listener))
     }
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {
@@ -53,14 +53,14 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
             fillSlot,
             HTSlotHelper.getSlotPosX(1),
             HTSlotHelper.getSlotPosY(1),
-            HTBackgroundType.NONE,
+            HTBackgroundType.BOTH,
         )
         widgetHolder.track(fillSlot)
         widgetHolder += HTItemWidget.Container(
             drainSlot,
             HTSlotHelper.getSlotPosX(7),
             HTSlotHelper.getSlotPosY(1),
-            HTBackgroundType.NONE,
+            HTBackgroundType.BOTH,
         )
         widgetHolder.track(drainSlot)
     }
