@@ -1,8 +1,8 @@
 package hiiragi283.ragium.common.block.entity.storage.battery
 
 import hiiragi283.lib.transfer.energy.HTEnergyStorageUtil
+import hiiragi283.lib.transfer.energy.HTVariableEnergyStorage
 import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
-import hiiragi283.ragium.common.transfer.energy.HTVariableEnergyStorage
 import hiiragi283.ragium.common.transfer.holder.HTBasicEnergyStorageHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import net.minecraft.core.BlockPos

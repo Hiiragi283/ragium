@@ -1,8 +1,7 @@
-package hiiragi283.ragium.common.transfer.energy
+package hiiragi283.lib.transfer.energy
 
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.HTTransferPredicates
-import hiiragi283.lib.transfer.energy.HTBasicEnergyStorage
 import java.util.function.IntSupplier
 import java.util.function.Predicate
 

@@ -7,7 +7,6 @@ import hiiragi283.lib.transfer.energy.HTEnergyStorage
 import hiiragi283.lib.transfer.useSafeTransaction
 import hiiragi283.lib.transfer.useTransaction
 import net.minecraft.world.item.Item
-import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.energy.EnergyHandler
 import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.transfer.transaction.Transaction
@@ -58,7 +57,7 @@ class HTEnergyItemSlot(
 
         @JvmStatic
         fun canDrain(storage: HTEnergyStorage, resource: ItemResource): Boolean {
-            val handler: EnergyHandler = resource.toStack().let(ItemAccess::forStack).let(HTEnergyCapabilities::getCapability) ?: return false
+            val handler: EnergyHandler = resource.toStack().let(HTEnergyCapabilities::getCapability) ?: return false
             return canDrain(storage, handler)
         }
 
@@ -71,7 +70,7 @@ class HTEnergyItemSlot(
 
         @JvmStatic
         fun canFill(resource: ItemResource): Boolean {
-            val handler1: EnergyHandler = resource.toStack().let(ItemAccess::forStack).let(HTEnergyCapabilities::getCapability) ?: return false
+            val handler1: EnergyHandler = resource.toStack().let(HTEnergyCapabilities::getCapability) ?: return false
             return useSafeTransaction { transaction: Transaction -> handler1.extract(Int.MAX_VALUE, transaction) > 0 }
         }
     }
@@ -107,7 +106,7 @@ class HTEnergyItemSlot(
             return false
         }
         val handlerInItem: EnergyHandler = HTEnergyCapabilities.getCapability(this.itemAccess) ?: return false
-        var maxInsert: Int
+        val maxInsert: Int
         useTransaction(parent) { transaction: Transaction ->
             maxInsert = this.storage.extract(this.storage.amount, transaction, HTTransferAccess.INTERNAL)
             if (maxInsert == 0) return false

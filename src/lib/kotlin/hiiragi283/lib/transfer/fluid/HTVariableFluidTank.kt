@@ -1,8 +1,7 @@
-package hiiragi283.ragium.common.transfer.fluid
+package hiiragi283.lib.transfer.fluid
 
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.HTTransferPredicates
-import hiiragi283.lib.transfer.fluid.HTBasicFluidTank
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import java.util.function.BiPredicate
 import java.util.function.IntSupplier

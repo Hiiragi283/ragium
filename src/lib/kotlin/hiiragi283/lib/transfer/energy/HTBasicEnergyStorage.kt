@@ -36,19 +36,18 @@ open class HTBasicEnergyStorage(
         ): HTBasicEnergyStorage = HTBasicEnergyStorage(HTTransferValidators.validateCapacity(capacity), canExtract, canInsert, listener)
     }
 
-    private var amountIn: Int = 0
-
-    final override val amount: Int get() = this.amountIn
+    final override var amount: Int = 0
+        private set
 
     fun setAmount(newAmount: Int, transaction: TransactionContext? = null) {
         TransferPreconditions.checkNonNegative(newAmount)
-        if (newAmount != this.amountIn) {
+        if (newAmount != this.amount) {
             transaction?.let {
                 updateSnapshots(it)
-                this.amountIn = newAmount
+                this.amount = newAmount
             } ?: run {
-                val oldAmount: Int = this.amountIn
-                this.amountIn = newAmount
+                val oldAmount: Int = this.amount
+                this.amount = newAmount
                 onRootCommit(oldAmount)
             }
         }
@@ -61,7 +60,7 @@ open class HTBasicEnergyStorage(
         if (!this.canInsert.test(access)) return 0
         val inserted: Int = minOf(needed, amount)
         if (inserted > 0) {
-            setAmount(amountIn + inserted, transaction)
+            setAmount(amount + inserted, transaction)
             return inserted
         }
         return 0
@@ -70,9 +69,9 @@ open class HTBasicEnergyStorage(
     override fun extract(amount: Int, transaction: TransactionContext, access: HTTransferAccess): Int {
         TransferPreconditions.checkNonNegative(amount)
         if (!this.canExtract.test(access)) return 0
-        val extracted: Int = minOf(this.amountIn, amount)
+        val extracted: Int = minOf(this.amount, amount)
         if (extracted > 0) {
-            setAmount(amountIn - extracted, transaction)
+            setAmount(amount - extracted, transaction)
             return extracted
         }
         return 0
@@ -81,7 +80,7 @@ open class HTBasicEnergyStorage(
     //    ValueIOSerializable    //
 
     override fun serialize(output: ValueOutput) {
-        output.putInt(HTConstants.AMOUNT, amountIn)
+        output.putInt(HTConstants.AMOUNT, amount)
     }
 
     override fun deserialize(input: ValueInput) {
@@ -90,17 +89,17 @@ open class HTBasicEnergyStorage(
 
     //    SnapshotJournal    //
 
-    override fun createSnapshot(): Int = amountIn
+    override fun createSnapshot(): Int = amount
 
     override fun revertToSnapshot(snapshot: Int) {
-        this.amountIn = snapshot
+        this.amount = snapshot
     }
 
     override fun onRootCommit(originalState: Int) {
-        if (this.amountIn != originalState) {
+        if (this.amount != originalState) {
             listener?.run()
         }
     }
 
-    override fun toString(): String = "HTBasicEnergyStorage(amount=$amountIn, capacity=$capacity)"
+    override fun toString(): String = "HTBasicEnergyStorage(amount=$amount, capacity=$capacity)"
 }
