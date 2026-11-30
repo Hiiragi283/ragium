@@ -6,7 +6,6 @@ import hiiragi283.lib.transfer.HTTransferPredicates
 import hiiragi283.lib.transfer.energy.HTEnergyStorage
 import hiiragi283.lib.transfer.useSafeTransaction
 import hiiragi283.lib.transfer.useTransaction
-import net.minecraft.world.item.Item
 import net.neoforged.neoforge.transfer.energy.EnergyHandler
 import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.transfer.transaction.Transaction
@@ -27,7 +26,7 @@ class HTEnergyItemSlot(
     canInsert: BiPredicate<ItemResource, HTTransferAccess>,
     filter: Predicate<ItemResource>,
     listener: Runnable?,
-) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener),
+) : HTBasicItemSlot(1, canExtract, canInsert, filter, listener),
     HTContainerInItemSlot {
     companion object {
         /**

@@ -8,7 +8,6 @@ import hiiragi283.lib.transfer.fluid.FluidResourceHandler
 import hiiragi283.lib.transfer.fluid.HTFluidTank
 import hiiragi283.lib.transfer.useSafeTransaction
 import hiiragi283.lib.transfer.useTransaction
-import net.minecraft.world.item.Item
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.item.ItemResource
@@ -29,7 +28,7 @@ class HTFluidItemSlot(
     canInsert: BiPredicate<ItemResource, HTTransferAccess>,
     filter: Predicate<ItemResource>,
     listener: Runnable?,
-) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener),
+) : HTBasicItemSlot(1, canExtract, canInsert, filter, listener),
     HTContainerInItemSlot {
     companion object {
         @JvmStatic

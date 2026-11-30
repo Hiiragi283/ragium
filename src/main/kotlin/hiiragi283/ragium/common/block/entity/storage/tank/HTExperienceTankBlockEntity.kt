@@ -9,9 +9,11 @@ import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.transfer.holder.HTBasicFluidTankHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
+import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.TransferPreconditions
 import net.neoforged.neoforge.transfer.fluid.FluidResource
@@ -33,8 +35,15 @@ class HTExperienceTankBlockEntity(pos: BlockPos, state: BlockState) :
         SnapshotJournal<Long>(),
         HTFluidTank,
         EmptyValueIOSerializable {
-        private val player: ServerPlayer?
-            get() = (this@HTExperienceTankBlockEntity.level as? ServerLevel)?.let(this@HTExperienceTankBlockEntity::getOwnerPlayer)
+        private val player: Player?
+            get() {
+                val level: Level = this@HTExperienceTankBlockEntity.level ?: return null
+                return if (level is ServerLevel) {
+                    getOwnerPlayer(level)
+                } else {
+                    Minecraft.getInstance().player?.takeIf { it.uuid == this@HTExperienceTankBlockEntity.ownerId }
+                }
+            }
         private val playerExp: Long get() = player?.let(HTExperienceHelper::getPlayerExp) ?: 0
 
         override fun createSnapshot(): Long = playerExp
