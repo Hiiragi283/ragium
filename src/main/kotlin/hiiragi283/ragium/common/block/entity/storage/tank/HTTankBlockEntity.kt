@@ -15,7 +15,7 @@ class HTTankBlockEntity(pos: BlockPos, state: BlockState) : HTBaseTankBlockEntit
         private set
 
     override fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable) {
-        tank = builder.addSlot(HTSlotInfo.INPUT, HTVariableFluidTank.create(::getTankCapacity, listener))
+        tank = builder.addSlot(HTSlotInfo.BOTH, HTVariableFluidTank.create(::getTankCapacity, listener))
     }
 
     //    Sync    //

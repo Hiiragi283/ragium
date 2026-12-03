@@ -50,6 +50,7 @@ import hiiragi283.ragium.common.block.entity.storage.battery.HTCreativeBatteryBl
 import hiiragi283.ragium.common.block.entity.storage.tank.HTCreativeTankBlockEntity
 import hiiragi283.ragium.common.block.entity.storage.tank.HTExperienceTankBlockEntity
 import hiiragi283.ragium.common.block.entity.storage.tank.HTTankBlockEntity
+import hiiragi283.ragium.common.block.entity.storage.tank.HTVoidTankBlockEntity
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.neoforged.bus.api.IEventBus
@@ -237,6 +238,10 @@ data object RagiumBlockEntityTypes {
         registerTick("experience_tank", ::HTExperienceTankBlockEntity)
 
     @JvmField
+    val VOID_TANK: HTDeferredBlockEntityType<HTVoidTankBlockEntity> =
+        registerTick("void_tank", ::HTVoidTankBlockEntity)
+
+    @JvmField
     val CREATIVE_TANK: HTDeferredBlockEntityType<HTCreativeTankBlockEntity> =
         registerTick("creative_tank", ::HTCreativeTankBlockEntity)
 
@@ -331,6 +336,7 @@ data object RagiumBlockEntityTypes {
         // Storage
         registerBlockEntity(TANK.get())
         registerBlockEntity(EXPERIENCE_TANK.get())
+        registerBlockEntity(VOID_TANK.get())
         registerBlockEntity(CREATIVE_TANK.get())
 
         registerBlockEntity(BATTERY.get())

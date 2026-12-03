@@ -3,11 +3,11 @@ package hiiragi283.lib.transfer.item
 import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.HTTransferPredicates
+import hiiragi283.lib.transfer.energy.HTEnergyHandler
 import hiiragi283.lib.transfer.energy.HTEnergyStorage
 import hiiragi283.lib.transfer.useSafeTransaction
-import hiiragi283.lib.transfer.useTransaction
-import net.minecraft.world.item.Item
 import net.neoforged.neoforge.transfer.energy.EnergyHandler
+import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil
 import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.transfer.transaction.Transaction
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
@@ -27,8 +27,12 @@ class HTEnergyItemSlot(
     canInsert: BiPredicate<ItemResource, HTTransferAccess>,
     filter: Predicate<ItemResource>,
     listener: Runnable?,
-) : HTBasicItemSlot(Item.ABSOLUTE_MAX_STACK_SIZE, canExtract, canInsert, filter, listener) {
+) : HTBasicItemSlot(1, canExtract, canInsert, filter, listener),
+    HTContainerInItemSlot {
     companion object {
+        /**
+         * スロット内のアイテムに含まれるエネルギーを[storage]に移動する[HTEnergyItemSlot]を作成します。
+         */
         @JvmStatic
         fun fill(
             storage: HTEnergyStorage,
@@ -42,6 +46,9 @@ class HTEnergyItemSlot(
             listener,
         )
 
+        /**
+         * [storage]に含まれるエネルギーをスロット内のアイテムに移動する[HTEnergyItemSlot]を作成します。
+         */
         @JvmStatic
         fun drain(
             storage: HTEnergyStorage,
@@ -55,69 +62,65 @@ class HTEnergyItemSlot(
             listener,
         )
 
+        /**
+         * [storage]が保持するエネルギーを，[resource]が提供する[EnergyHandler]に移動できるか判定します。
+         * @return 移動できる場合は`true`
+         */
         @JvmStatic
         fun canDrain(storage: HTEnergyStorage, resource: ItemResource): Boolean {
-            val handler: EnergyHandler = resource.toStack().let(HTEnergyCapabilities::getCapability) ?: return false
+            val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
             return canDrain(storage, handler)
         }
 
+        /**
+         * [storage]が保持するエネルギーを，[handler]に移動できるか判定します。
+         * @return 移動できる場合は`true`
+         */
         @JvmStatic
-        private fun canDrain(storage: HTEnergyStorage, handler1: EnergyHandler): Boolean = if (storage.amount == 0) {
-            handler1.amountAsLong < handler1.capacityAsLong
+        private fun canDrain(storage: HTEnergyStorage, handler: EnergyHandler): Boolean = if (storage.amount == 0) {
+            handler.amountAsLong < handler.capacityAsLong
         } else {
-            useSafeTransaction { transaction: Transaction -> handler1.insert(storage.capacity, transaction) > 0 }
+            useSafeTransaction { transaction: Transaction -> handler.insert(storage.capacity, transaction) > 0 }
+        }
+
+        /**
+         * [resource]が提供する[EnergyHandler]が保持するエネルギーを移動できるか判定します。
+         * @return 移動できる場合は`true`
+         */
+        @JvmStatic
+        fun canFill(resource: ItemResource): Boolean {
+            val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
+            return useSafeTransaction { transaction: Transaction -> handler.extract(Int.MAX_VALUE, transaction) > 0 }
         }
 
         @JvmStatic
-        fun canFill(resource: ItemResource): Boolean {
-            val handler1: EnergyHandler = resource.toStack().let(HTEnergyCapabilities::getCapability) ?: return false
-            return useSafeTransaction { transaction: Transaction -> handler1.extract(Int.MAX_VALUE, transaction) > 0 }
+        private fun getHandlerForCheck(resource: ItemResource): EnergyHandler? {
+            if (resource.isEmpty) return null
+            val slot: HTBasicItemSlot = create(listener = null)
+            slot.setStack(resource.toStack())
+            return HTEnergyCapabilities.getCapability(slot.itemAccess)
         }
     }
+
+    private val fakeHandler = HTEnergyHandler(storage)
 
     /**
      * スロット内のアイテムからエネルギーを移動します
      */
-    fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
-        if (this.isEmpty || this.storage.needed == 0) {
-            return false
-        }
-        val handlerInItem: EnergyHandler = HTEnergyCapabilities.getCapability(this.itemAccess) ?: return false
-        var maxExtract: Int
-        useTransaction(parent) { transaction: Transaction ->
-            maxExtract = this.storage.insert(this.storage.needed, transaction, HTTransferAccess.INTERNAL)
-            if (maxExtract == 0) return false
-        }
-        useTransaction(parent) { transaction: Transaction ->
-            val extracted: Int = handlerInItem.extract(maxExtract, transaction)
-            if (extracted > 0 && this.storage.insert(extracted, transaction, HTTransferAccess.INTERNAL) == extracted) {
-                transaction.commit()
-                return true
-            }
-        }
-        return false
+    override fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
+        if (isEmpty) return false
+        val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+
+        return EnergyHandlerUtil.move(handler, fakeHandler, Int.MAX_VALUE, parent) > 0
     }
 
     /**
      * スロット内のアイテムにエネルギーを移動します
      */
-    fun drainContainerToSlot(parent: TransactionContext?): Boolean {
-        if (this.isEmpty || this.storage.isEmpty) {
-            return false
-        }
-        val handlerInItem: EnergyHandler = HTEnergyCapabilities.getCapability(this.itemAccess) ?: return false
-        val maxInsert: Int
-        useTransaction(parent) { transaction: Transaction ->
-            maxInsert = this.storage.extract(this.storage.amount, transaction, HTTransferAccess.INTERNAL)
-            if (maxInsert == 0) return false
-        }
-        useTransaction(parent) { transaction: Transaction ->
-            val inserted: Int = handlerInItem.insert(maxInsert, transaction)
-            if (inserted > 0 && this.storage.extract(inserted, transaction, HTTransferAccess.INTERNAL) == inserted) {
-                transaction.commit()
-                return true
-            }
-        }
-        return false
+    override fun drainContainerToSlot(parent: TransactionContext?): Boolean {
+        if (this.isEmpty || this.storage.isEmpty) return false
+        val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+
+        return EnergyHandlerUtil.move(fakeHandler, handler, storage.amount, parent) > 0
     }
 }

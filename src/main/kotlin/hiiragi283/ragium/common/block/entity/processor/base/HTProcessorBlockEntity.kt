@@ -10,21 +10,24 @@ import hiiragi283.lib.transfer.energy.HTVariableEnergyStorage
 import hiiragi283.lib.transfer.useTransaction
 import hiiragi283.lib.util.fixedFraction
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
-import hiiragi283.ragium.common.block.entity.HTBaseMachineBlockEntity
+import hiiragi283.ragium.common.block.entity.HTElectricMachineBlockEntity
 import hiiragi283.ragium.common.gui.widget.HTArrowWidget
-import hiiragi283.ragium.common.gui.widget.HTEnergySlotWidget
 import hiiragi283.ragium.common.transfer.holder.HTBasicEnergyStorageHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
-import hiiragi283.ragium.config.HTEnergyConfig
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache
+import net.neoforged.neoforge.transfer.energy.EnergyHandler
+import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil
 import net.neoforged.neoforge.transfer.transaction.Transaction
 
 abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
-    HTBaseMachineBlockEntity(type, pos, state),
+    HTElectricMachineBlockEntity(type, pos, state),
     HTRecipeLookupHandler {
     // Progression
     protected var progress: Int = 0
@@ -63,29 +66,6 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
         input.getInt(HTConstants.PROGRESS).ifPresent(::progress::set)
     }
 
-    // Energy
-    protected lateinit var storage: HTVariableEnergyStorage
-        private set
-
-    final override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {
-        storage = builder.addStorage(
-            HTSlotInfo.INPUT,
-            HTVariableEnergyStorage.input({ HTMachineUpgradeHelper.modifyCapacity(components(), getConfig().capacity) }, listener),
-        )
-    }
-
-    protected abstract fun getConfig(): HTEnergyConfig
-
-    fun addEnergySlot(widgetHolder: HTWidgetHolder, x: Int, y: Int) {
-        widgetHolder += HTEnergySlotWidget(storage, x, y)
-        widgetHolder.track(storage)
-    }
-
-    protected val baseEnergyPerTick: Int
-        get() = getConfig().rate.asInt
-    protected val currentEnergyPerTick: Int
-        get() = HTMachineUpgradeHelper.modifySpeed(components(), this.baseEnergyPerTick)
-
     protected fun getRecipeProgress(): Int = useTransaction { transaction: Transaction ->
         val extracted: Int = storage.extract(currentEnergyPerTick, transaction, HTTransferAccess.INTERNAL)
         if (extracted > 0) {
@@ -95,4 +75,24 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
     }
 
     protected open fun getMaxRecipeProgress(time: Int): Int = HTMachineUpgradeHelper.modifyEnergy(components(), time * this.baseEnergyPerTick)
+
+    // Energy
+    final override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {
+        storage = builder.addStorage(
+            HTSlotInfo.INPUT,
+            HTVariableEnergyStorage.input({ HTMachineUpgradeHelper.modifyCapacity(components(), getConfig().capacity) }, listener),
+        )
+    }
+
+    protected fun importEnergy(level: ServerLevel, pos: BlockPos) {
+        for ((direction: Direction, cache: BlockCapabilityCache<EnergyHandler, Direction?>) in updateEnergyCache(level, pos)) {
+            val handler: EnergyHandler = cache.capability ?: continue
+            EnergyHandlerUtil.move(
+                handler,
+                getEnergyHandler(direction.opposite),
+                Int.MAX_VALUE,
+                null,
+            )
+        }
+    }
 }
