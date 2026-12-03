@@ -1,1 +1,11 @@
-# Changelog
+- refactor: add HTElectricMachineBlockEntity to unify HTProcessorBlockEntity and HTGeneratorBlockEntity (`71e06eac3`)
+- refactor: use capability cache for exporting energy from Dynamo or Creative Battery (`b641db924`)
+- feat: add block entity for Void Tank to support voiding container item (`2f80beab3`)
+- fix: rename item texture folder (`760921f29`)
+- fix: Experience Tank not shows fluid in gui (`94d0d6e67`)
+- refactor: refine Creative Tank behaviour (`9ef5dbb9e`)
+- refactor: add HTContainerInItemSlot (`c22d79eb8`)
+- feat: add gui for Tanks (`c39d7a513`)
+- fix: incorrect energy amount in HTBasicEnergyStorage.insert/extract feat: Batteries support item io (`c96e3a392`)
+- build!: remove publishing to Maven Central (`5b6916dee`)
+- build: add CHANGELOG.md and applies to publification (`8630866f1`)

@@ -35,7 +35,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
+          body_path: CHANGELOG.md
           files: |
             build/libs/*.jar
       - name: Publish to CurseForge and Modrinth
