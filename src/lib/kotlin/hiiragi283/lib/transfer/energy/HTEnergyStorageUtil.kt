@@ -4,20 +4,14 @@ import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.data.buildDataPatch
 import hiiragi283.lib.text.HTCommonTranslation
 import hiiragi283.lib.text.Text
-import hiiragi283.lib.transfer.HTTransferAccess
-import hiiragi283.lib.transfer.useTransaction
 import hiiragi283.ragium.api.data.RagiumDataComponents
-import net.minecraft.CrashReport
-import net.minecraft.ReportedException
 import net.minecraft.core.component.DataComponentGetter
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.core.component.DataComponentPatch
 import net.minecraft.util.Mth
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.redstone.Redstone
-import net.neoforged.neoforge.transfer.TransferPreconditions
 import net.neoforged.neoforge.transfer.access.ItemAccess
-import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import kotlin.math.roundToInt
 
 /**
@@ -29,15 +23,7 @@ data object HTEnergyStorageUtil {
     @JvmStatic
     fun calculateRedstoneLevel(view: HTEnergyView): Int = Mth.lerpDiscrete(view.filledLevel, Redstone.SIGNAL_NONE, Redstone.SIGNAL_MAX)
 
-    /**
-     * 2つのストレージ間でエネルギーを移動します。
-     * @param amount 移動するエネルギー量の上限
-     * @param parent 親トランザクション。`null`の場合は新しいルートトランザクションを開きます。
-     * @return 実際に移動したエネルギー量
-     * @see net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil.move
-     */
-    @JvmStatic
-    fun move(
+    /*fun move(
         from: HTEnergyStorage?,
         to: HTEnergyStorage?,
         amount: Int,
@@ -70,7 +56,7 @@ data object HTEnergyStorageUtil {
                 .setDetail("Transaction", parent.toString())
             throw ReportedException(report)
         }
-    }
+    }*/
 
     @JvmStatic
     fun getEnergy(container: DataComponentGetter): Int = container.getOrDefault(RagiumDataComponents.ENERGY, 0)
