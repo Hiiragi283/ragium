@@ -26,7 +26,7 @@ class HTExperienceTankBlockEntity(pos: BlockPos, state: BlockState) :
         private set
 
     override fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable) {
-        tank = builder.addSlot(HTSlotInfo.OUTPUT, ExpTank())
+        tank = builder.addSlot(HTSlotInfo.BOTH, ExpTank())
     }
 
     //    ExpTank    //

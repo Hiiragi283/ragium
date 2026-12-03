@@ -7,7 +7,6 @@ import hiiragi283.lib.transfer.HTTransferPredicates
 import hiiragi283.lib.transfer.fluid.FluidResourceHandler
 import hiiragi283.lib.transfer.fluid.HTFluidTank
 import hiiragi283.lib.transfer.useSafeTransaction
-import hiiragi283.lib.transfer.useTransaction
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.item.ItemResource
@@ -85,17 +84,13 @@ class HTFluidItemSlot(
         if (isEmpty) return false
         val handler: FluidResourceHandler = HTFluidCapabilities.getCapability(itemAccess) ?: return false
 
-        return useTransaction(parent) { transaction: Transaction ->
-            val moved: Boolean = ResourceHandlerUtil.moveFirst(
-                handler,
-                fakeHandler,
-                { fluid: FluidResource -> tank.getNeeded(fluid) > 0 },
-                Int.MAX_VALUE,
-                transaction,
-            ) != null
-            if (moved) transaction.commit()
-            moved
-        }
+        return ResourceHandlerUtil.moveFirst(
+            handler,
+            fakeHandler,
+            { fluid: FluidResource -> tank.getNeeded(fluid) > 0 },
+            Int.MAX_VALUE,
+            parent,
+        ) != null
     }
 
     /**

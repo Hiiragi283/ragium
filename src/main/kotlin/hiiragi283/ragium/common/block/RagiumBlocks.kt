@@ -34,7 +34,6 @@ import hiiragi283.ragium.common.block.misc.HTEnchantmentAbsorberBlock
 import hiiragi283.ragium.common.block.misc.HTUpgradeStationBlock
 import hiiragi283.ragium.common.block.storage.HTStorageBlock
 import hiiragi283.ragium.common.block.storage.tank.HTTankBlock
-import hiiragi283.ragium.common.block.storage.tank.HTVoidTankBlock
 import hiiragi283.ragium.common.item.block.HTBatteryBlockItem
 import hiiragi283.ragium.common.item.block.HTCreativeTankBlockItem
 import hiiragi283.ragium.config.RagiumConfig
@@ -50,6 +49,7 @@ import net.minecraft.world.level.material.MapColor
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.transfer.InfiniteResourceHandler
+import net.neoforged.neoforge.transfer.VoidingResourceHandler
 import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler
 import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
@@ -450,10 +450,10 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val VOID_TANK: HTBasicDeferredBlockAndItem<HTVoidTankBlock> = REGISTER.registerSimple(
-        "void_tank",
+    val VOID_TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
+        RagiumBlockEntityTypes.VOID_TANK,
+        ::HTTankBlock,
         tankProperty,
-        ::HTVoidTankBlock,
     )
 
     @JvmField
@@ -511,12 +511,6 @@ data object RagiumBlocks {
 
     @JvmStatic
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
-        // Block
-        event.registerBlock(
-            HTFluidCapabilities.block,
-            { _, _, _, _, _ -> HTVoidTankBlock.VOIDING_HANDLER },
-            VOID_TANK.getOrThrow(),
-        )
         // Item
         event.registerItem(
             HTFluidCapabilities.item,
@@ -525,7 +519,7 @@ data object RagiumBlocks {
             },
             TANK,
         )
-        event.registerItem(HTFluidCapabilities.item, { _, _ -> HTVoidTankBlock.VOIDING_HANDLER }, VOID_TANK)
+        event.registerItem(HTFluidCapabilities.item, { _, _ -> VoidingResourceHandler(FluidResource.EMPTY) }, VOID_TANK)
         event.registerItem(
             HTFluidCapabilities.item,
             { stack: ItemStack, _ ->

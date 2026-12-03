@@ -3,10 +3,11 @@ package hiiragi283.lib.transfer.item
 import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.HTTransferPredicates
+import hiiragi283.lib.transfer.energy.HTEnergyHandler
 import hiiragi283.lib.transfer.energy.HTEnergyStorage
 import hiiragi283.lib.transfer.useSafeTransaction
-import hiiragi283.lib.transfer.useTransaction
 import net.neoforged.neoforge.transfer.energy.EnergyHandler
+import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil
 import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.transfer.transaction.Transaction
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
@@ -101,49 +102,25 @@ class HTEnergyItemSlot(
         }
     }
 
+    private val fakeHandler = HTEnergyHandler(storage)
+
     /**
      * スロット内のアイテムからエネルギーを移動します
      */
     override fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
-        if (this.isEmpty || this.storage.needed == 0) {
-            return false
-        }
-        val handlerInItem: EnergyHandler = HTEnergyCapabilities.getCapability(this.itemAccess) ?: return false
-        var maxExtract: Int
-        useTransaction(parent) { transaction: Transaction ->
-            maxExtract = this.storage.insert(this.storage.needed, transaction, HTTransferAccess.INTERNAL)
-            if (maxExtract == 0) return false
-        }
-        useTransaction(parent) { transaction: Transaction ->
-            val extracted: Int = handlerInItem.extract(maxExtract, transaction)
-            if (extracted > 0 && this.storage.insert(extracted, transaction, HTTransferAccess.INTERNAL) == extracted) {
-                transaction.commit()
-                return true
-            }
-        }
-        return false
+        if (isEmpty) return false
+        val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+
+        return EnergyHandlerUtil.move(handler, fakeHandler, Int.MAX_VALUE, parent) > 0
     }
 
     /**
      * スロット内のアイテムにエネルギーを移動します
      */
     override fun drainContainerToSlot(parent: TransactionContext?): Boolean {
-        if (this.isEmpty || this.storage.isEmpty) {
-            return false
-        }
-        val handlerInItem: EnergyHandler = HTEnergyCapabilities.getCapability(this.itemAccess) ?: return false
-        val maxInsert: Int
-        useTransaction(parent) { transaction: Transaction ->
-            maxInsert = this.storage.extract(this.storage.amount, transaction, HTTransferAccess.INTERNAL)
-            if (maxInsert == 0) return false
-        }
-        useTransaction(parent) { transaction: Transaction ->
-            val inserted: Int = handlerInItem.insert(maxInsert, transaction)
-            if (inserted > 0 && this.storage.extract(inserted, transaction, HTTransferAccess.INTERNAL) == inserted) {
-                transaction.commit()
-                return true
-            }
-        }
-        return false
+        if (this.isEmpty || this.storage.isEmpty) return false
+        val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+
+        return EnergyHandlerUtil.move(fakeHandler, handler, storage.amount, parent) > 0
     }
 }

@@ -27,7 +27,7 @@ class HTCreativeTankBlockEntity(pos: BlockPos, state: BlockState) :
         private set
 
     override fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable) {
-        tank = builder.addSlot(HTSlotInfo.INPUT, CreativeFluidTank())
+        tank = builder.addSlot(HTSlotInfo.OUTPUT, CreativeFluidTank())
     }
 
     override fun createTankWidget(x: Int, y: Int): HTFluidWidget = HTFluidWidget.Tank(
