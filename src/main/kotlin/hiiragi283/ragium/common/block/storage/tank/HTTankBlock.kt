@@ -1,12 +1,8 @@
 package hiiragi283.ragium.common.block.storage.tank
 
 import hiiragi283.lib.registry.HTDeferredBlockEntityType
-import hiiragi283.lib.transfer.fluid.HTFluidTank
-import hiiragi283.lib.world.getTypedBlockEntity
-import hiiragi283.ragium.common.block.entity.storage.tank.HTBaseTankBlockEntity
 import hiiragi283.ragium.common.block.storage.HTStorageBlock
 import net.minecraft.core.BlockPos
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
@@ -36,29 +32,11 @@ open class HTTankBlock(type: HTDeferredBlockEntityType<*>, properties: Propertie
         hand: InteractionHand,
         hitResult: BlockHitResult,
     ): InteractionResult {
-        if (itemStack.isEmpty) return InteractionResult.TRY_WITH_EMPTY_HAND
-        if (level is ServerLevel) {
-            if (!player.isShiftKeyDown) {
-                val tank: HTFluidTank =
-                    level.getTypedBlockEntity<HTBaseTankBlockEntity>(pos)?.tank ?: return InteractionResult.FAIL
-                if (interactTank(itemStack, state, level, pos, player, hand, hitResult, tank)) {
-                    return InteractionResult.SUCCESS_SERVER
-                }
+        if (!itemStack.isEmpty && !player.isShiftKeyDown) {
+            if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.direction, null)) {
+                return InteractionResult.SUCCESS
             }
-            return InteractionResult.PASS
-        } else {
-            return InteractionResult.CONSUME
         }
+        return InteractionResult.TRY_WITH_EMPTY_HAND
     }
-
-    protected open fun interactTank(
-        itemStack: ItemStack,
-        state: BlockState,
-        level: Level,
-        pos: BlockPos,
-        player: Player,
-        hand: InteractionHand,
-        hitResult: BlockHitResult,
-        tank: HTFluidTank,
-    ): Boolean = FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.direction, null)
 }

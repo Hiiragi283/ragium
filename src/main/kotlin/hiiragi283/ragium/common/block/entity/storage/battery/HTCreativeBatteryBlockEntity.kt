@@ -3,7 +3,6 @@ package hiiragi283.ragium.common.block.entity.storage.battery
 import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.serialization.value.EmptyValueIOSerializable
 import hiiragi283.lib.transfer.HTTransferAccess
-import hiiragi283.lib.transfer.energy.HTEnergyHandler
 import hiiragi283.lib.transfer.energy.HTEnergyStorage
 import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.transfer.holder.HTBasicEnergyStorageHolder
@@ -21,7 +20,6 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext
 class HTCreativeBatteryBlockEntity(worldPosition: BlockPos, blockState: BlockState) :
     HTBaseBatteryBlockEntity(RagiumBlockEntityTypes.CREATIVE_BATTERY.get(), worldPosition, blockState) {
     override lateinit var storage: HTEnergyStorage
-    private lateinit var fakeHandler: HTEnergyHandler
 
     override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {
         storage = builder.addStorage(
@@ -41,10 +39,9 @@ class HTCreativeBatteryBlockEntity(worldPosition: BlockPos, blockState: BlockSta
                 override val capacity: Int = Int.MAX_VALUE
             },
         )
-        fakeHandler = HTEnergyHandler(storage)
     }
 
-    private var neighborEnergyCaches: List<BlockCapabilityCache<EnergyHandler, Direction?>>? = null
+    private var neighborEnergyCaches: Map<Direction, BlockCapabilityCache<EnergyHandler, Direction?>>? = null
 
     override fun setRemoved() {
         neighborEnergyCaches = null
@@ -52,14 +49,14 @@ class HTCreativeBatteryBlockEntity(worldPosition: BlockPos, blockState: BlockSta
     }
 
     override fun onUpdateServer(level: ServerLevel, pos: BlockPos, state: BlockState): Boolean {
-        val caches: List<BlockCapabilityCache<EnergyHandler, Direction?>> = neighborEnergyCaches ?: Direction.entries
-            .map { direction: Direction -> HTEnergyCapabilities.createCache(level, pos.relative(direction), direction.opposite) }
+        val caches: Map<Direction, BlockCapabilityCache<EnergyHandler, Direction?>> = neighborEnergyCaches ?: Direction.entries
+            .associateWith { direction: Direction -> HTEnergyCapabilities.createCache(level, pos.relative(direction), direction.opposite) }
             .also { neighborEnergyCaches = it }
 
-        for (cache: BlockCapabilityCache<EnergyHandler, Direction?> in caches) {
+        for ((direction: Direction, cache: BlockCapabilityCache<EnergyHandler, Direction?>) in caches) {
             val handler: EnergyHandler = cache.capability ?: continue
             EnergyHandlerUtil.move(
-                fakeHandler,
+                getEnergyHandler(direction.opposite),
                 handler,
                 Int.MAX_VALUE,
                 null,
