@@ -6,7 +6,6 @@ import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.fluid.HTVariableFluidTank
 import hiiragi283.lib.transfer.useTransaction
-import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.common.blockentity.HTBlockEntityWithMenu
 import hiiragi283.ragium.common.blockentity.HTConfigurableBlockEntity
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
@@ -60,7 +59,7 @@ class HTEnchantmentAbsorberBlockEntity(pos: BlockPos, state: BlockState) :
         outputTank = builder.addSlot(HTSlotInfo.OUTPUT, HTVariableFluidTank.output(::getTankCapacity, listener))
     }
 
-    private fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(components(), RagiumConfig.SERVER.enchantmentAbsorberTankCapacity)
+    private fun getTankCapacity(): Int = RagiumConfig.SERVER.enchantmentAbsorberTankCapacity.asInt
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {
         widgetHolder += HTEnchantmentWidget(

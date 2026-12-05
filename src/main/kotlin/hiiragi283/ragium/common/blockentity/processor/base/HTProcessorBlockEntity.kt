@@ -74,13 +74,13 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
         extracted
     }
 
-    protected open fun getMaxRecipeProgress(time: Int): Int = HTMachineUpgradeHelper.modifyEnergy(components(), time * this.baseEnergyPerTick)
+    protected open fun getMaxRecipeProgress(time: Int): Int = HTMachineUpgradeHelper.modifyEnergy(combinedUpgrade, time * this.baseEnergyPerTick)
 
     // Energy
     final override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {
         storage = builder.addStorage(
             HTSlotInfo.INPUT,
-            HTVariableEnergyStorage.input({ HTMachineUpgradeHelper.modifyCapacity(components(), getConfig().capacity) }, listener),
+            HTVariableEnergyStorage.input({ HTMachineUpgradeHelper.modifyCapacity(combinedUpgrade, getConfig().capacity) }, listener),
         )
     }
 

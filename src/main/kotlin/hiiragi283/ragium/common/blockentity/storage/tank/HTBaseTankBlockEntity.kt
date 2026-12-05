@@ -21,7 +21,7 @@ abstract class HTBaseTankBlockEntity(type: BlockEntityType<*>, pos: BlockPos, st
 
     abstract override fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable)
 
-    protected fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(components(), RagiumConfig.SERVER.tankCapacity)
+    protected fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(combinedUpgrade, RagiumConfig.SERVER.tankCapacity)
 
     protected open fun createTankWidget(x: Int, y: Int): HTFluidWidget = HTFluidWidget.Tank(tank, tank.right(), x, y, HTBackgroundType.BOTH)
 

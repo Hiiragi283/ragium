@@ -18,7 +18,7 @@ abstract class HTBaseBatteryBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
 
     abstract override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable)
 
-    protected fun getBatteryCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(components(), RagiumConfig.SERVER.batteryCapacity)
+    protected fun getBatteryCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(combinedUpgrade, RagiumConfig.SERVER.batteryCapacity)
 
     final override fun getComparatorOutput(state: BlockState, level: Level, pos: BlockPos): Int = HTEnergyStorageUtil.calculateRedstoneLevel(storage)
 

@@ -21,7 +21,7 @@ abstract class HTGeneratorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
     final override fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {
         storage = builder.addStorage(
             HTSlotInfo.OUTPUT,
-            HTVariableEnergyStorage.output({ HTMachineUpgradeHelper.modifyCapacity(components(), getConfig().capacity) }, listener),
+            HTVariableEnergyStorage.output({ HTMachineUpgradeHelper.modifyCapacity(combinedUpgrade, getConfig().capacity) }, listener),
         )
     }
 

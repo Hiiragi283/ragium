@@ -33,7 +33,7 @@ abstract class HTElectricMachineBlockEntity(type: BlockEntityType<*>, pos: Block
     protected val baseEnergyPerTick: Int
         get() = getConfig().rate.asInt
     protected val currentEnergyPerTick: Int
-        get() = HTMachineUpgradeHelper.modifySpeed(components(), this.baseEnergyPerTick)
+        get() = HTMachineUpgradeHelper.modifySpeed(combinedUpgrade, this.baseEnergyPerTick)
 
     // Energy Cache
     protected var neighborEnergyCaches: Map<Direction, BlockCapabilityCache<EnergyHandler, Direction?>>? = null

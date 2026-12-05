@@ -1,7 +1,6 @@
 package hiiragi283.ragium.common.blockentity
 
 import hiiragi283.lib.gui.widget.HTWidgetHolder
-import hiiragi283.ragium.api.machine.HTMachineUpgrade
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.common.block.RagiumBlockStateProperties
 import hiiragi283.ragium.config.RagiumConfig
@@ -11,25 +10,15 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 
 abstract class HTBaseMachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
-    HTConfigurableBlockEntity(type, pos, state),
+    HTUpgradableBlockEntity(type, pos, state),
     HTBlockEntityWithMenu {
-    protected fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(components(), RagiumConfig.SERVER.machineTankCapacity)
+    protected fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(combinedUpgrade, RagiumConfig.SERVER.machineTankCapacity)
 
     fun isActive(): Boolean = isActive(this.blockState)
 
     fun isActive(state: BlockState): Boolean = state.getValueOrElse(RagiumBlockStateProperties.IS_ACTIVE, false)
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {}
-
-    /**
-     * @since 26.1.9
-     */
-    val combinedUpgrade: HTMachineUpgrade get() = HTMachineUpgradeHelper.getCombinedUpgrade(this.components())
-
-    /**
-     * @since 26.1.9
-     */
-    val customKeys: Set<String> = combinedUpgrade.customKeys
 
     //    Ticking    //
 

@@ -2,7 +2,7 @@ package hiiragi283.ragium.common.blockentity.storage
 
 import hiiragi283.lib.transfer.useTransaction
 import hiiragi283.ragium.common.blockentity.HTBlockEntityWithMenu
-import hiiragi283.ragium.common.blockentity.HTConfigurableBlockEntity
+import hiiragi283.ragium.common.blockentity.HTUpgradableBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.transaction.Transaction
 
 abstract class HTBaseStorageBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
-    HTConfigurableBlockEntity(type, pos, state),
+    HTUpgradableBlockEntity(type, pos, state),
     HTBlockEntityWithMenu {
     override fun markDirtyComparator() {
         level?.updateNeighbourForOutputSignal(blockPos, blockState.block)
