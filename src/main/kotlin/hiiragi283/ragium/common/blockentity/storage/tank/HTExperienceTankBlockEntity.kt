@@ -1,6 +1,7 @@
 package hiiragi283.ragium.common.blockentity.storage.tank
 
 import com.google.common.primitives.Ints
+import hiiragi283.lib.HTPhysicalSideHelper
 import hiiragi283.lib.gui.HTBackgroundType
 import hiiragi283.lib.gui.HTSlotHelper
 import hiiragi283.lib.gui.widget.HTWidgetHolder
@@ -16,11 +17,8 @@ import hiiragi283.ragium.common.gui.widget.HTItemWidget
 import hiiragi283.ragium.common.transfer.holder.HTBasicFluidTankHolder
 import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
-import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.TransferPreconditions
 import net.neoforged.neoforge.transfer.fluid.FluidResource
@@ -77,15 +75,7 @@ class HTExperienceTankBlockEntity(pos: BlockPos, state: BlockState) :
         SnapshotJournal<Long>(),
         HTFluidTank,
         EmptyValueIOSerializable {
-        private val player: Player?
-            get() {
-                val level: Level = this@HTExperienceTankBlockEntity.level ?: return null
-                return if (level is ServerLevel) {
-                    getOwnerPlayer(level)
-                } else {
-                    Minecraft.getInstance().player?.takeIf { it.uuid == this@HTExperienceTankBlockEntity.ownerId }
-                }
-            }
+        private val player: Player? get() = this@HTExperienceTankBlockEntity.ownerId?.let(HTPhysicalSideHelper::findPlayer)
         private val playerExp: Long get() = player?.let(HTExperienceHelper::getPlayerExp) ?: 0
 
         override fun createSnapshot(): Long = playerExp
