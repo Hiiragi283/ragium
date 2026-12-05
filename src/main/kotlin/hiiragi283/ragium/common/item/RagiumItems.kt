@@ -32,6 +32,7 @@ import net.minecraft.world.damagesource.DamageTypes
 import net.minecraft.world.entity.EquipmentSlotGroup
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.food.Foods
 import net.minecraft.world.item.HoneycombItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
@@ -353,6 +354,17 @@ data object RagiumItems {
     val WITHER_TICKET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ticket/wither") { it.rarity(Rarity.RARE) }
 
     // Arcane
+
+    //    Foods    //
+
+    @JvmField
+    val MEAT_DUST: HTSimpleDeferredItem = REGISTER.registerSimpleItem("dust/meat")
+
+    @JvmField
+    val MEAT_INGOT: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ingot/meat") { it.food(Foods.BEEF) }
+
+    @JvmField
+    val COOKED_MEAT_INGOT: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ingot/cooked_meat") { it.food(Foods.COOKED_BEEF) }
 
     //    Tool    //
 

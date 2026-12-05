@@ -34,6 +34,7 @@
     "#c:dusts/silicon",
     "#c:dusts/silver",
     "#c:dusts/sulfur",
-    "#c:dusts/wood"
+    "#c:dusts/wood",
+    "ragium:dust/meat"
   ]
 }

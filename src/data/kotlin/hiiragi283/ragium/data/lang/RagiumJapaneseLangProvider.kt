@@ -194,6 +194,10 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.SCULK_TICKET, "スカルクのチケット")
         add(RagiumItems.WITHER_TICKET, "ウィザーのチケット")
 
+        add(RagiumItems.MEAT_DUST, "ひき肉")
+        add(RagiumItems.MEAT_INGOT, "肉インゴット")
+        add(RagiumItems.COOKED_MEAT_INGOT, "焼肉インゴット")
+
         add(RagiumItems.RAGIUM_SABER, "ラギウムセイバー")
         add(RagiumItems.POTATO_BATTERY, "ポテトバッテリー")
         add(RagiumItems.RAGI_CRYSTAL, "らぎクリスタル")

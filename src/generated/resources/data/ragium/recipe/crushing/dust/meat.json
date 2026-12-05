@@ -1,0 +1,18 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "type": "neoforge:or",
+      "values": [
+        "#c:foods/raw_fish",
+        "#c:foods/raw_meat"
+      ]
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/meat"
+  },
+  "time": 200
+}

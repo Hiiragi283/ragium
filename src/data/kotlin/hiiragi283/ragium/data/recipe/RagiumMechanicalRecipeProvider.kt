@@ -47,6 +47,8 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         sifting()
 
         filling()
+
+        meat()
     }
 
     val woodPulp: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.WOOD)
@@ -1118,6 +1120,36 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 amount = 250
             }
             result { +Items.MUD }
+        }.save(exporter)
+    }
+
+    private fun meat() {
+        // Meat -> Minced Meat
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(setOf(Tags.Items.FOODS_RAW_FISH, Tags.Items.FOODS_RAW_MEAT)) }
+            result { +RagiumItems.MEAT_DUST }
+        }.save(exporter)
+        // Mined Meat -> Meat Ingot
+        RagiumRecipeBuilders.compressing {
+            ingredient { items { +RagiumItems.MEAT_DUST } }
+            result { +RagiumItems.MEAT_INGOT }
+        }.save(exporter)
+        // Meat Ingot -> Cooked Meat Ingot
+        VanillaRecipeBuilders.smeltingAndSmoking(exporter) {
+            ingredient { items { +RagiumItems.MEAT_INGOT } }
+            result { +RagiumItems.COOKED_MEAT_INGOT }
+            exp = 0.35f
+        }
+
+        // Rotten Flesh + HCl -> Minced Meat
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.ROTTEN_FLESH } }
+            fluidIngredient {
+                +holderSet(RagiumFluids.HYDROCHLORIC_ACID)
+                amount /= 8
+            }
+            result { +RagiumItems.MEAT_DUST }
+            time /= 4
         }.save(exporter)
     }
 
