@@ -12,10 +12,10 @@ spotless = "8.10.4"
 axion-release = "1.21.4"
 mod-publish = "2.2.1"
 
-ae2 = "26.1.13-beta"
+ae2 = "26.1.14-beta"
 curios = "15.0.0+26.1.2"
 jade = "26.1.12+neoforge"
-jei = "29.53.0.114"
+jei = "29.54.0.123"
 
 [libraries]
 
