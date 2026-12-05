@@ -4,6 +4,7 @@ import hiiragi283.lib.gui.HTGuiRenderHelper
 import hiiragi283.lib.text.HTTextUtil
 import hiiragi283.lib.text.translatableText
 import mezz.jei.api.ingredients.IIngredientRenderer
+import mezz.jei.api.ingredients.rendering.IIngredientRenderContext
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -18,11 +19,20 @@ import net.neoforged.neoforge.fluids.FluidStack
  * @since 26.1.7
  */
 data object HTFluidSlotRenderer : IIngredientRenderer<FluidStack> {
+    @Deprecated(
+        "Deprecated in Java",
+        ReplaceWith(
+            "render(guiGraphics, ingredient, 0, 0, IIngredientRenderContext.INGREDIENT)",
+            "hiiragi283.lib.integration.jei.ingredient.HTFluidSlotRenderer.render",
+            "mezz.jei.api.ingredients.rendering.IIngredientRenderContext",
+        ),
+    )
+    @Suppress("removal")
     override fun render(guiGraphics: GuiGraphicsExtractor, ingredient: FluidStack) {
-        render(guiGraphics, ingredient, 0, 0)
+        render(guiGraphics, ingredient, 0, 0, IIngredientRenderContext.INGREDIENT)
     }
 
-    override fun render(guiGraphics: GuiGraphicsExtractor, ingredient: FluidStack, posX: Int, posY: Int) {
+    override fun render(guiGraphics: GuiGraphicsExtractor, ingredient: FluidStack, posX: Int, posY: Int, context: IIngredientRenderContext) {
         HTGuiRenderHelper.renderFluid(guiGraphics, ingredient, posX, posY, width, height)
     }
 

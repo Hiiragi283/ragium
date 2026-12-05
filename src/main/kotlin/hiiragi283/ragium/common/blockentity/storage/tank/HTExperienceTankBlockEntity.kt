@@ -1,13 +1,20 @@
 package hiiragi283.ragium.common.blockentity.storage.tank
 
 import com.google.common.primitives.Ints
+import hiiragi283.lib.gui.HTBackgroundType
+import hiiragi283.lib.gui.HTSlotHelper
+import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.player.HTExperienceHelper
 import hiiragi283.lib.serialization.value.EmptyValueIOSerializable
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.fluid.HTFluidTank
+import hiiragi283.lib.transfer.item.HTFluidItemSlot
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.gui.widget.HTArrowWidget
+import hiiragi283.ragium.common.gui.widget.HTItemWidget
 import hiiragi283.ragium.common.transfer.holder.HTBasicFluidTankHolder
+import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
@@ -18,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.TransferPreconditions
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal
+import net.neoforged.neoforge.transfer.transaction.Transaction
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
 class HTExperienceTankBlockEntity(pos: BlockPos, state: BlockState) :
@@ -28,6 +36,40 @@ class HTExperienceTankBlockEntity(pos: BlockPos, state: BlockState) :
     override fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable) {
         tank = builder.addSlot(HTSlotInfo.BOTH, ExpTank())
     }
+
+    private lateinit var fillSlot: HTFluidItemSlot
+    private lateinit var drainSlot: HTFluidItemSlot
+
+    override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
+        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.fill(tank, listener))
+        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.drain(tank, listener))
+    }
+
+    override fun setupMenu(widgetHolder: HTWidgetHolder) {
+        widgetHolder += createTankWidget(HTSlotHelper.getSlotPosX(4), HTSlotHelper.getSlotPosY(0))
+        // progress
+        widgetHolder += HTArrowWidget.Right({ 0f }, HTSlotHelper.getSlotPosX(2.25), HTSlotHelper.getSlotPosY(1))
+        widgetHolder += HTArrowWidget.Right({ 0f }, HTSlotHelper.getSlotPosX(5.25), HTSlotHelper.getSlotPosY(1))
+        // inputs
+        widgetHolder += HTItemWidget.Container(
+            fillSlot,
+            HTSlotHelper.getSlotPosX(1),
+            HTSlotHelper.getSlotPosY(1),
+            HTBackgroundType.BOTH,
+        )
+        widgetHolder.track(fillSlot)
+        widgetHolder += HTItemWidget.Container(
+            drainSlot,
+            HTSlotHelper.getSlotPosX(7),
+            HTSlotHelper.getSlotPosY(1),
+            HTBackgroundType.BOTH,
+        )
+        widgetHolder.track(drainSlot)
+    }
+
+    override fun fillContainerFromSlot(transaction: Transaction): Boolean = fillSlot.fillContainerFromSlot(transaction)
+
+    override fun drainContainerToSlot(transaction: Transaction): Boolean = drainSlot.drainContainerToSlot(transaction)
 
     //    ExpTank    //
 
