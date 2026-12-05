@@ -1,6 +1,6 @@
 package hiiragi283.ragium.common.transfer.codec
 
-import hiiragi283.ragium.common.block.entity.HTBlockEntity
+import hiiragi283.ragium.common.blockentity.HTBlockEntity
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 

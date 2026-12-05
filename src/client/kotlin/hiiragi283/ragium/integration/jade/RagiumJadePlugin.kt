@@ -1,7 +1,7 @@
 package hiiragi283.ragium.integration.jade
 
 import hiiragi283.ragium.common.block.HTBasicEntityBlock
-import hiiragi283.ragium.common.block.entity.HTBlockEntity
+import hiiragi283.ragium.common.blockentity.HTBlockEntity
 import snownee.jade.api.IWailaClientRegistration
 import snownee.jade.api.IWailaCommonRegistration
 import snownee.jade.api.IWailaPlugin
