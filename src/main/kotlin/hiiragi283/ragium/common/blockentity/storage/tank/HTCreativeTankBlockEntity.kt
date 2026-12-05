@@ -71,6 +71,16 @@ class HTCreativeTankBlockEntity(pos: BlockPos, state: BlockState) :
 
     //    Sync    //
 
+    override fun writeReducedUpdateTag(output: ValueOutput) {
+        super.writeReducedUpdateTag(output)
+        output.putChild(HTConstants.TANK, this.tank)
+    }
+
+    override fun readUpdateTag(input: ValueInput) {
+        super.readUpdateTag(input)
+        input.readChild(HTConstants.TANK, this.tank)
+    }
+
     override fun applyImplicitComponents(components: DataComponentGetter) {
         super.applyImplicitComponents(components)
         tank.resource = HTFluidTankUtil.getFluid(components).let(FluidResource::of)

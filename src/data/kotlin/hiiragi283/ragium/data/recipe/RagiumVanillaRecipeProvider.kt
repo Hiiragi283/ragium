@@ -344,6 +344,22 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +holderSet(Tags.Items.ENDER_PEARLS) }
             result { +RagiumBlocks.VOID_TANK }
         }.save(exporter)
+
+        // Battery
+        VanillaRecipeBuilders.shaped {
+            hollow8()
+            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
+            define('B') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Other.REDSTONE) }
+            result { +RagiumBlocks.BATTERY }
+            recipeId suffix "_by_sooty_iron"
+        }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            hollow4()
+            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            define('B') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Other.REDSTONE) }
+            result { +RagiumBlocks.BATTERY }
+            recipeId suffix "_by_black_steel"
+        }.save(exporter)
     }
 
     //    Upgrade    //
