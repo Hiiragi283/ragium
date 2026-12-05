@@ -13,6 +13,7 @@ import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.machine.HTMachineType
+import hiiragi283.ragium.client.renderer.HTBatteryItemRenderer
 import hiiragi283.ragium.client.renderer.HTTankItemRenderer
 import hiiragi283.ragium.common.block.RagiumBlockStateProperties
 import hiiragi283.ragium.common.block.RagiumBlocks
@@ -176,8 +177,16 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
                 ClientItem(CuboidItemModelWrapper.Unbaked(tank.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
             )
         }
-        for (battery: HTSimpleValueWithKey<Block> in RagiumBlocks.BATTERIES) {
-            generators.createTrivialCube(battery.getOrThrow()) // TODO
+        for (battery: HTSimpleDeferredBlockAndItem in RagiumBlocks.BATTERIES) {
+            generators.createSimple(battery, HTModelTemplates.Providers.BATTERY_TEMPLATE)
+            generators.itemModelOutput.accept(
+                battery.asItem(),
+                ItemModelUtils.specialModel(battery.blockId(), HTBatteryItemRenderer.Unbaked(battery.id().withSuffix("_for_body"))),
+            )
+            generators.itemModelOutput.register(
+                battery.id().withSuffix("_for_body"),
+                ClientItem(CuboidItemModelWrapper.Unbaked(battery.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
+            )
         }
         // Misc
         generators.createSimple(RagiumBlocks.UPGRADE_STATION, TexturedModel.CUBE_TOP_BOTTOM)

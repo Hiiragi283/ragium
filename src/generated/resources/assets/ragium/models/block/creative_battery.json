@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "ragium:block/battery_template",
   "textures": {
-    "all": "ragium:block/creative_battery"
+    "inner": "ragium:block/creative_battery_inner",
+    "outer": "ragium:block/creative_battery_outer"
   }
 }
