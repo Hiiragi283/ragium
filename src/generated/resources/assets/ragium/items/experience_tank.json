@@ -1,6 +1,10 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "ragium:block/experience_tank"
+    "type": "minecraft:special",
+    "base": "ragium:block/experience_tank",
+    "model": {
+      "type": "ragium:tank",
+      "model_id": "ragium:experience_tank_for_body"
+    }
   }
 }

@@ -1,6 +1,10 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "ragium:block/void_tank"
+    "type": "minecraft:special",
+    "base": "ragium:block/void_tank",
+    "model": {
+      "type": "ragium:tank",
+      "model_id": "ragium:void_tank_for_body"
+    }
   }
 }

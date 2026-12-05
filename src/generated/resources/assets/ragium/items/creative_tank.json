@@ -1,6 +1,10 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "ragium:block/creative_tank"
+    "type": "minecraft:special",
+    "base": "ragium:block/creative_tank",
+    "model": {
+      "type": "ragium:tank",
+      "model_id": "ragium:creative_tank_for_body"
+    }
   }
 }

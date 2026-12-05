@@ -64,7 +64,7 @@ interface HTMultiCapability<HANDLER : Any> {
      * 指定した引数から[HANDLER]を返します。
      * @return [HANDLER]が見つからない場合は`null`
      */
-    fun getCapability(stack: ItemStack): HANDLER? = ItemAccess.forStack(stack).let(::getCapability)
+    fun getCapability(stack: ItemStack): HANDLER? = if (stack.isEmpty) null else ItemAccess.forStack(stack).let(::getCapability)
 
     fun hasCapability(stack: ItemStack): Boolean = getCapability(stack) != null
 }

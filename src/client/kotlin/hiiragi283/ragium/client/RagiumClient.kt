@@ -30,6 +30,7 @@ import hiiragi283.ragium.client.gui.widget.HTSolarWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTSwitchWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTWidgetRendererManager
 import hiiragi283.ragium.client.renderer.HTTankBlockEntityRenderer
+import hiiragi283.ragium.client.renderer.HTTankItemRenderer
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.gui.factory.HTBlockWidgetHolderContext
@@ -53,6 +54,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent
 import net.neoforged.neoforge.common.tooltip.TooltipAppender
 import net.neoforged.neoforge.common.tooltip.TooltipLocation
@@ -69,6 +71,7 @@ data object RagiumClient : HTClientMod() {
             event.register(HTMemoryDiscTooltipComponent::class.java, ::HTMemoryDiscClientTooltipComponent)
         }
         eventBus.addListener(::registerTooltipAppenders)
+        eventBus.addListener(::registerSpecialModelRenderer)
 
         configScreen(container)
 
@@ -361,5 +364,10 @@ data object RagiumClient : HTClientMod() {
             TooltipLocation.PRE_ITEM_INFO,
             TooltipAppender.createComponentAppender(RagiumDataComponents.UPGRADES),
         )
+    }
+
+    @JvmStatic
+    private fun registerSpecialModelRenderer(event: RegisterSpecialModelRendererEvent) {
+        event.register(RagiumAPI.id("tank"), HTTankItemRenderer.Unbaked.CODEC)
     }
 }
