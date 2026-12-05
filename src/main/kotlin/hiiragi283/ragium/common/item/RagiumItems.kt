@@ -359,7 +359,10 @@ data object RagiumItems {
     }
 
     @JvmField
-    val POTATO_BATTERY: HTSimpleDeferredItem = REGISTER.registerSimpleItem("potato_battery")
+    val POTATO_BATTERY: HTSimpleDeferredItem = REGISTER.registerItem("potato_battery", ::HTBatteryItem)
+
+    @JvmField
+    val RAGI_CRYSTAL: HTSimpleDeferredItem = REGISTER.registerItem("ragi_crystal", ::HTBatteryItem) { it.rarity(Rarity.EPIC) }
 
     //    Upgrades    //
 
@@ -408,6 +411,11 @@ data object RagiumItems {
                 }
             },
             POTATO_BATTERY,
+        )
+        event.registerItem(
+            HTEnergyCapabilities.item,
+            { _, access: ItemAccess -> ItemAccessEnergyHandler(access, RagiumDataComponents.ENERGY, Int.MAX_VALUE) },
+            RAGI_CRYSTAL,
         )
         // Fluid
         event.registerItem(

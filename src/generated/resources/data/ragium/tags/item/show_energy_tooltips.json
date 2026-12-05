@@ -1,6 +1,8 @@
 {
   "values": [
     "ragium:battery",
-    "ragium:creative_battery"
+    "ragium:creative_battery",
+    "ragium:potato_battery",
+    "ragium:ragi_crystal"
   ]
 }

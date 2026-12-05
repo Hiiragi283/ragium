@@ -100,6 +100,9 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
 
         RagiumBlocks.TANKS.forEach { builder(RagiumTags.Items.SHOW_FLUID_TOOLTIPS).add(it) }
         RagiumBlocks.BATTERIES.forEach { builder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS).add(it) }
+        builder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS)
+            .add(RagiumItems.POTATO_BATTERY)
+            .add(RagiumItems.RAGI_CRYSTAL)
 
         builder(RagiumTags.Items.SUPPORT_UPGRADES)
             .add(RagiumBlocks.TANK)

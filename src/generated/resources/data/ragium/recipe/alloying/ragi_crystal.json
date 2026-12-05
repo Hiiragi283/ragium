@@ -1,0 +1,18 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 56,
+      "items": "#c:dusts/silicon"
+    },
+    {
+      "count": 8,
+      "items": "#c:dusts/ragium"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ragium:ragi_crystal"
+  },
+  "time": 3200
+}

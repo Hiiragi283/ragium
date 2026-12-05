@@ -195,6 +195,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.WITHER_TICKET, "ウィザーのチケット")
 
         add(RagiumItems.POTATO_BATTERY, "ポテトバッテリー")
+        add(RagiumItems.RAGI_CRYSTAL, "らぎクリスタル")
 
         add(RagiumItems.BASIC_UPGRADE, "基本アップグレード")
         add(RagiumItems.ADVANCED_UPGRADE, "発展アップグレード")
