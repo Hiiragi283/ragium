@@ -27,10 +27,16 @@ import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
+import net.minecraft.util.Unit
+import net.minecraft.world.damagesource.DamageTypes
+import net.minecraft.world.entity.EquipmentSlotGroup
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.item.HoneycombItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.Rarity
+import net.minecraft.world.item.component.ItemAttributeModifiers
 import net.minecraft.world.level.ItemLike
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
@@ -356,6 +362,27 @@ data object RagiumItems {
             toolType.createPath(RagiumMaterial.Alloy.SOOTY_IRON),
             { prop: Item.Properties -> toolType.createItem(prop, RagiumToolMaterials.SOOTY_IRON, 6f, -3.1f, -2f, -1f) },
         )
+    }
+
+    @JvmField
+    val RAGIUM_SABER: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ragium_saber") {
+        it
+            .attributes(
+                ItemAttributeModifiers.builder()
+                    .add(
+                        Attributes.ATTACK_DAMAGE,
+                        AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 19.0, AttributeModifier.Operation.ADD_VALUE),
+                        EquipmentSlotGroup.MAINHAND,
+                    ).add(
+                        Attributes.ATTACK_SPEED,
+                        AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 4.0, AttributeModifier.Operation.ADD_VALUE),
+                        EquipmentSlotGroup.MAINHAND,
+                    ).build(),
+            )
+            .enchantable(1109)
+            .rarity(Rarity.EPIC)
+            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+            .delayedHolderComponent(DataComponents.DAMAGE_TYPE, DamageTypes.FELL_OUT_OF_WORLD)
     }
 
     @JvmField

@@ -198,6 +198,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.SCULK_TICKET, "Sculk Ticket")
         add(RagiumItems.WITHER_TICKET, "Wither Ticket")
 
+        add(RagiumItems.RAGIUM_SABER, "Ragium Saber")
         add(RagiumItems.POTATO_BATTERY, "Potato Battery")
         add(RagiumItems.RAGI_CRYSTAL, "Ragi-Crystal")
 

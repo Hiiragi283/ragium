@@ -80,6 +80,15 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
 
         // XX Tools
         registerTools(RagiumItems.SOOTY_IRON_TOOLS, RagiumToolMaterials.SOOTY_IRON)
+        // Ragium Saber
+        VanillaRecipeBuilders.shaped {
+            +"A"
+            +"A"
+            +"B"
+            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.RAGIUM) }
+            define('B') { +holderSet(Tags.Items.OBSIDIANS_CRYING) }
+            result { +RagiumItems.RAGIUM_SABER }
+        }.save(exporter)
     }
 
     private fun registerTools(tools: HTToolCollection<HTSimpleDeferredItem>, material: ToolMaterial) {
