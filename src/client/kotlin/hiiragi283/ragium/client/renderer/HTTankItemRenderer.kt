@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec
 import hiiragi283.lib.capability.HTFluidCapabilities
 import hiiragi283.lib.renderer.state.HTFluidContentRenderState
 import hiiragi283.lib.serialization.codec.HTCodecs
-import hiiragi283.lib.transfer.fluid.HTFluidTank
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.item.ItemStackRenderState
@@ -43,9 +42,7 @@ class HTTankItemRenderer(val tankModelId: Identifier) : SpecialModelRenderer<HTF
 
     override fun getExtents(output: Consumer<Vector3fc>) {}
 
-    override fun extractArgument(stack: ItemStack): HTFluidContentRenderState.ForItemStack? {
-        val view: HTFluidTank = HTFluidCapabilities.getSlot(stack, 0) ?: return null
-
+    override fun extractArgument(stack: ItemStack): HTFluidContentRenderState.ForItemStack {
         val client: Minecraft = Minecraft.getInstance()
         val baseModelState = ItemStackRenderState()
         client.modelManager
@@ -53,7 +50,7 @@ class HTTankItemRenderer(val tankModelId: Identifier) : SpecialModelRenderer<HTF
             .update(baseModelState, stack, client.itemModelResolver, ItemDisplayContext.NONE, client.level, null, 0)
 
         val renderState = HTFluidContentRenderState.ForItemStack(baseModelState)
-        renderState.extractRenderState(view)
+        HTFluidCapabilities.getSlot(stack, 0)?.let(renderState::extractRenderState)
         return renderState
     }
 
