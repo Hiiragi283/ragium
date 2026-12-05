@@ -70,9 +70,6 @@ data object RagiumConfig {
 
         // Storage
         @JvmField
-        val energyBarColor: ModConfigSpec.IntValue
-
-        @JvmField
         val batteryCapacity: ModConfigSpec.IntValue
 
         @JvmField
@@ -80,6 +77,10 @@ data object RagiumConfig {
 
         @JvmField
         val tankCapacity: ModConfigSpec.IntValue
+
+        // Item
+        @JvmField
+        val potatoBatteryCapacity: ModConfigSpec.IntValue
 
         init {
             builder.push(RagiumConstants.GENERATOR)
@@ -93,10 +94,13 @@ data object RagiumConfig {
             builder.pop()
 
             builder.push("storage")
-            energyBarColor = builder.definePositiveInt("energyBarColor", 0xFF0033, 0)
             batteryCapacity = builder.definePositiveInt("batteryCapacity", 1_024_000)
             crateCapacity = builder.definePositiveInt("crateCapacity", 32 * 64)
             tankCapacity = builder.definePositiveInt("tankCapacity", 16000)
+            builder.pop()
+
+            builder.push(HTConstants.ITEM)
+            potatoBatteryCapacity = builder.definePositiveInt("potatoBatteryCapacity", 32000)
             builder.pop()
         }
 

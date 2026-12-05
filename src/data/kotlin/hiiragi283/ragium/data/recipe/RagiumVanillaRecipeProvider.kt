@@ -360,6 +360,14 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             result { +RagiumBlocks.BATTERY }
             recipeId suffix "_by_black_steel"
         }.save(exporter)
+
+        // Potato Battery
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +holderSet(Tags.Items.CROPS_POTATO) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
+            ingredient { +holderSet(CommonTagPrefixes.NUGGET, RagiumMaterial.Metal.COPPER) }
+            result { +RagiumItems.POTATO_BATTERY }
+        }.save(exporter)
     }
 
     //    Upgrade    //

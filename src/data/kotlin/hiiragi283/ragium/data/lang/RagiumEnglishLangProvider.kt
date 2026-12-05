@@ -198,6 +198,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.SCULK_TICKET, "Sculk Ticket")
         add(RagiumItems.WITHER_TICKET, "Wither Ticket")
 
+        add(RagiumItems.POTATO_BATTERY, "Potato Battery")
+
         add(RagiumItems.BASIC_UPGRADE, "Basic Upgrade")
         add(RagiumItems.ADVANCED_UPGRADE, "Advanced Upgrade")
         add(RagiumItems.ELITE_UPGRADE, "Elite Upgrade")

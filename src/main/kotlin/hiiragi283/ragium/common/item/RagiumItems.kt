@@ -1,5 +1,6 @@
 package hiiragi283.ragium.common.item
 
+import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.capability.HTFluidCapabilities
 import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildSetMultiMap
@@ -22,17 +23,21 @@ import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.component.RagiumToolMaterials
+import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.HoneycombItem
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.Items
 import net.minecraft.world.item.Rarity
 import net.minecraft.world.level.ItemLike
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent
 import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
+import net.neoforged.neoforge.transfer.item.ItemResource
 
 data object RagiumItems {
     @JvmField
@@ -353,6 +358,9 @@ data object RagiumItems {
         )
     }
 
+    @JvmField
+    val POTATO_BATTERY: HTSimpleDeferredItem = REGISTER.registerSimpleItem("potato_battery")
+
     //    Upgrades    //
 
     @JvmField
@@ -379,13 +387,34 @@ data object RagiumItems {
 
     @JvmStatic
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
+        // Energy
+        event.registerItem(
+            HTEnergyCapabilities.item,
+            { _, access: ItemAccess ->
+                val capacity: Int = RagiumConfig.SERVER.potatoBatteryCapacity.asInt
+                object : ItemAccessEnergyHandler(access, RagiumDataComponents.ENERGY, capacity, 0, capacity) {
+                    override fun getAmountFrom(accessResource: ItemResource): Int {
+                        if (!accessResource.`is`(this.validItem)) {
+                            return 0
+                        }
+                        return accessResource.getOrDefault(this.energyComponent, capacity)
+                    }
+
+                    override fun update(accessResource: ItemResource, newAmount: Int): ItemResource = when {
+                        newAmount <= 0 -> ItemResource.of(Items.BAKED_POTATO, accessResource.componentsPatch)
+                        newAmount == capacity -> accessResource.without(this.energyComponent)
+                        else -> accessResource.with(this.energyComponent, newAmount)
+                    }
+                }
+            },
+            POTATO_BATTERY,
+        )
         // Fluid
         event.registerItem(
             HTFluidCapabilities.item,
             { _, access: ItemAccess -> HTPotionBucketItem.BucketHandler(access) },
             RagiumFluids.POTION.bucketHolder,
         )
-        // Item
     }
 
     @JvmStatic

@@ -15,8 +15,10 @@ import hiiragi283.lib.registry.HTDeferredBlockRegister
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.ItemWithContextFactory
 import hiiragi283.lib.resource.vanillaId
+import hiiragi283.lib.transfer.energy.HTItemAccessEnergyHandler
 import hiiragi283.lib.transfer.fluid.HTFluidTankUtil
-import hiiragi283.lib.transfer.fluid.HTItemAccessFluidHandler
+import hiiragi283.lib.transfer.fluid.HTItemAccessFluidTank
+import hiiragi283.lib.transfer.fluid.HTVoidingFluidTank
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.data.RagiumDataComponents
@@ -48,10 +50,8 @@ import net.minecraft.world.level.material.MapColor
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.transfer.InfiniteResourceHandler
-import net.neoforged.neoforge.transfer.VoidingResourceHandler
 import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler
-import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 data object RagiumBlocks {
@@ -511,14 +511,14 @@ data object RagiumBlocks {
     @JvmStatic
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
         // Item
-        event.registerItem(
-            HTFluidCapabilities.item,
+        HTFluidCapabilities.registerItem(
+            event,
             { stack: ItemStack, access: ItemAccess ->
-                HTItemAccessFluidHandler.create(access, HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.tankCapacity))
+                HTItemAccessFluidTank.create(access, HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.tankCapacity))
             },
             TANK,
         )
-        event.registerItem(HTFluidCapabilities.item, { _, _ -> VoidingResourceHandler(FluidResource.EMPTY) }, VOID_TANK)
+        HTFluidCapabilities.registerItem(event, { _, _ -> HTVoidingFluidTank }, VOID_TANK)
         event.registerItem(
             HTFluidCapabilities.item,
             { stack: ItemStack, _ ->
@@ -533,7 +533,7 @@ data object RagiumBlocks {
         event.registerItem(
             HTEnergyCapabilities.item,
             { stack: ItemStack, access: ItemAccess ->
-                ItemAccessEnergyHandler(
+                HTItemAccessEnergyHandler(
                     access,
                     RagiumDataComponents.ENERGY,
                     HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.batteryCapacity),

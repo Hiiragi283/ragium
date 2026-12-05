@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:crops/potato",
+    "#c:dusts/redstone",
+    "#c:nuggets/copper"
+  ],
+  "result": {
+    "id": "ragium:potato_battery"
+  }
+}

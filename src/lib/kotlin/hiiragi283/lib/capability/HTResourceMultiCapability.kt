@@ -8,7 +8,10 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.Level
+import net.neoforged.neoforge.capabilities.ICapabilityProvider
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.transfer.ResourceHandler
 import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.resource.Resource
@@ -43,6 +46,21 @@ interface HTResourceMultiCapability<T : Resource> : HTMultiCapability<ResourceHa
                 override fun getCapacity(resource: T): Int = handler.getCapacityAsInt(index, resource)
             }
         }
+    }
+
+    /**
+     * @since 26.1.17
+     */
+    fun registerItem(
+        event: RegisterCapabilitiesEvent,
+        provider: ICapabilityProvider<ItemStack, ItemAccess, HTResourceSlot<T>>,
+        vararg items: ItemLike,
+    ) {
+        event.registerItem(
+            this.item,
+            { stack: ItemStack, access: ItemAccess -> provider.getCapability(stack, access)?.let(::listOf)?.let(::HTResourceHandler) },
+            *items,
+        )
     }
 
     //    Block    //
