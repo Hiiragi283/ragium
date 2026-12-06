@@ -226,6 +226,21 @@ sealed interface RagiumMaterial :
          * @since 26.1.8
          */
         GYPSUM("Gypsum", "石膏"), // CaSO4
+
+        /**
+         * @since 26.1.17
+         */
+        URANINITE("Uraninite", "閃ウラン鉱"), // UO2
+
+        /**
+         * @since 26.1.17
+         */
+        URANIUM_DIOXIDE("Uranium Dioxide", "二酸化ウラン"), // UO2
+
+        /**
+         * @since 26.1.17
+         */
+        MOX("MOX", "MOX"),
         ;
 
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))

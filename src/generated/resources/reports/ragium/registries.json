@@ -381,6 +381,7 @@
     "dust/lapis",
     "dust/lime",
     "dust/meat",
+    "dust/mox",
     "dust/netherite",
     "dust/nickel",
     "dust/niter",
@@ -394,6 +395,8 @@
     "dust/silicon",
     "dust/silver",
     "dust/sulfur",
+    "dust/uraninite",
+    "dust/uranium_dioxide",
     "dust/wood",
     "echo_block",
     "elder_heart",
@@ -409,6 +412,12 @@
     "fluorite_stairs",
     "fluorite_wall",
     "freezer",
+    "fuel_pellet/mox",
+    "fuel_pellet/ragium",
+    "fuel_pellet/uranium_dioxide",
+    "fuel_rod/mox",
+    "fuel_rod/ragium",
+    "fuel_rod/uranium_dioxide",
     "gear/copper",
     "gear/diamond",
     "gear/emerald",
@@ -460,6 +469,7 @@
     "pitch_coke",
     "planter",
     "plastic_plate",
+    "plutonium_scrap",
     "potato_battery",
     "press_die/blank",
     "press_die/gear",
@@ -539,7 +549,8 @@
     "water_mill",
     "wind_mill",
     "wither_doll",
-    "wither_star"
+    "wither_star",
+    "yellow_cake"
   ],
   "minecraft:loot_condition_type": [
     "block_set"

@@ -167,6 +167,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.BIO_CHAFF, "バイオチャフ")
         add(RagiumItems.SPLASH_BOTTLE, "スプラッシュ瓶")
         add(RagiumItems.LINGERING_BOTTLE, "残留瓶")
+        add(RagiumItems.YELLOW_CAKE, "イエローケーキ")
+        add(RagiumItems.PLUTONIUM_SCRAP, "プルトニウムの欠片")
         add(RagiumItems.CRUDE_SILICON, "粗製シリコン")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "空の回路基板")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "太陽電池セル")

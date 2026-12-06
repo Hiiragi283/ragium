@@ -171,6 +171,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.BIO_CHAFF, "Bio Chaff")
         add(RagiumItems.SPLASH_BOTTLE, "Splash Bottle")
         add(RagiumItems.LINGERING_BOTTLE, "Lingering Bottle")
+        add(RagiumItems.YELLOW_CAKE, "Yellow Cake")
+        add(RagiumItems.PLUTONIUM_SCRAP, "Plutonium Scrap")
         add(RagiumItems.CRUDE_SILICON, "Crude Silicon")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "Empty Circuit Board")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "Photovoltaic Cell")

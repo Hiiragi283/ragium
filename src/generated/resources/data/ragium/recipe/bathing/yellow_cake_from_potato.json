@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 500,
+      "fluids": "#c:eldritch_flux"
+    },
+    "item": {
+      "count": 1,
+      "items": "minecraft:poisonous_potato"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:yellow_cake"
+  },
+  "time": 200
+}

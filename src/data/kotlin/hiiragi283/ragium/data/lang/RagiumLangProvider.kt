@@ -51,13 +51,18 @@ interface RagiumLangProvider {
         // Item
         RagiumItems.MATERIAL_ITEMS
             .forEach { (part: HTItemPart, material: RagiumMaterial, item: HTHasTranslationKey) ->
+                var langName: HTLangName = material
                 var patternProvider: HTLangPatternProvider = part
                 if (part == HTItemPart.DUST) {
                     if (material is RagiumMaterial.Other && material.isPulp) {
                         patternProvider = HTLangPatternProvider("%s Pulp", "%sパルプ")
                     }
+                } else if (part == HTItemPart.FUEL_PELLET || part == HTItemPart.FUEL_ROD) {
+                    if (material == RagiumMaterial.Chemical.URANIUM_DIOXIDE) {
+                        langName = HTLangName("Uranium", "ウラン")
+                    }
                 }
-                provider.add(item, patternProvider, material)
+                provider.add(item, patternProvider, langName)
             }
         provider.add(RagiumItems.COAL_COKE, RagiumMaterial.Fuel.COAL_COKE)
         provider.add(RagiumItems.PITCH_COKE, RagiumMaterial.Fuel.PITCH_COKE)

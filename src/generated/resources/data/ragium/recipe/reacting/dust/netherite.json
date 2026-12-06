@@ -1,0 +1,24 @@
+{
+  "type": "ragium:reacting/item",
+  "ingredients": {
+    "fluid": {
+      "amount": 1000,
+      "fluids": "#c:hydrofluoric_acid"
+    },
+    "item": {
+      "count": 1,
+      "items": "minecraft:netherite_scrap"
+    }
+  },
+  "results": {
+    "fluid": {
+      "amount": 750,
+      "id": "ragium:hydrofluoric_acid"
+    },
+    "item": {
+      "count": 1,
+      "id": "ragium:dust/netherite"
+    }
+  },
+  "time": 200
+}

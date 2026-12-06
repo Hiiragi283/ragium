@@ -1,0 +1,18 @@
+{
+  "type": "ragium:assembling",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": "ragium:plutonium_scrap"
+    },
+    {
+      "count": 1,
+      "items": "#c:dusts/uranium_dioxide"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/mox"
+  },
+  "time": 200
+}

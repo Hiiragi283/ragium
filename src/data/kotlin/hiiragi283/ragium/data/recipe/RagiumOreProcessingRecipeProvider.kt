@@ -18,6 +18,7 @@ import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.recipe.RTCrushingRecipe
 import hiiragi283.ragium.api.recipe.RTSiftingRecipe
 import hiiragi283.ragium.api.tag.RagiumTags
+import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
@@ -25,6 +26,7 @@ import net.minecraft.data.PackOutput
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.ItemLike
+import net.neoforged.neoforge.common.Tags
 import java.util.concurrent.CompletableFuture
 
 class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -51,6 +53,25 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
                 recipeId suffix "_from_crushed"
             }
         }
+
+        // Ancient Debris -> Netherite Scrap
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.ORES_NETHERITE_SCRAP) }
+            result {
+                +Items.NETHERITE_SCRAP
+                count = 2
+            }
+        }.save(exporter)
+        // Netherite Scrap + 6x HF -> Netherite Dust
+        RagiumRecipeBuilders.itemReacting {
+            itemIngredient { items { +Items.NETHERITE_SCRAP } }
+            fluidIngredient { +holderSet(RagiumFluids.HYDROFLUORIC_ACID) }
+            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Alloy.NETHERITE) }
+            fluidResult {
+                +RagiumFluids.HYDROFLUORIC_ACID
+                amount = amount * 3 / 4
+            }
+        }.save(exporter)
     }
 
     override fun getName(): String = "Ore Processing Recipes"

@@ -1,0 +1,24 @@
+{
+  "type": "ragium:reacting/item",
+  "ingredients": {
+    "fluid": {
+      "amount": 6000,
+      "fluids": "#c:hydrofluoric_acid"
+    },
+    "item": {
+      "count": 1,
+      "items": "ragium:yellow_cake"
+    }
+  },
+  "results": {
+    "fluid": {
+      "amount": 4000,
+      "id": "ragium:hydrofluoric_acid"
+    },
+    "item": {
+      "count": 1,
+      "id": "ragium:dust/uranium_dioxide"
+    }
+  },
+  "time": 200
+}

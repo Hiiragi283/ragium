@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 250,
+      "fluids": "#c:sulfuric_acid"
+    },
+    "item": {
+      "count": 1,
+      "items": "#c:dusts/uraninite"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:yellow_cake"
+  },
+  "time": 200
+}

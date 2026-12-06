@@ -1,0 +1,12 @@
+{
+  "type": "ragium:compressing",
+  "ingredient": {
+    "count": 2,
+    "items": "#c:dusts/mox"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:fuel_pellet/mox"
+  },
+  "time": 200
+}

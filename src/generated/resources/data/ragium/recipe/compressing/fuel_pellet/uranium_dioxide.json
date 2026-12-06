@@ -1,0 +1,12 @@
+{
+  "type": "ragium:compressing",
+  "ingredient": {
+    "count": 2,
+    "items": "#c:dusts/uranium_dioxide"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:fuel_pellet/uranium_dioxide"
+  },
+  "time": 200
+}
