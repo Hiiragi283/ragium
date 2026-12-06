@@ -289,7 +289,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 key.identifier(),
                 recipe.itemIngredient.display(),
                 recipe.fluidIngredient.display(),
-                recipe.catalyst.display(),
                 recipe.result.itemDisplay(),
                 recipe.result.fluidDisplay(),
                 recipe.progressData,

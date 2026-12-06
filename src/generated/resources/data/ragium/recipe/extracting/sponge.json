@@ -4,7 +4,7 @@
     "count": 1,
     "items": "minecraft:wet_sponge"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 1000,
       "id": "minecraft:water"

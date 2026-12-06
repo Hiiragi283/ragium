@@ -4,7 +4,7 @@
     "count": 8,
     "items": "#c:seeds"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 1000,
       "id": "ragium:plant_oil"

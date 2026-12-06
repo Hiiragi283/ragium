@@ -4,6 +4,7 @@ import hiiragi283.lib.recipe.base.HTCatalysedFluidToItemRecipe
 import hiiragi283.lib.recipe.base.HTCatalysedItemToItemRecipe
 import hiiragi283.lib.recipe.base.HTFluidSeparatingRecipe
 import hiiragi283.lib.recipe.base.HTFluidToItemAndFluidRecipe
+import hiiragi283.lib.recipe.base.HTItemAndFluidRecipe
 import hiiragi283.lib.recipe.base.HTItemAndFluidToFluidRecipe
 import hiiragi283.lib.recipe.base.HTItemAndFluidToItemRecipe
 import hiiragi283.lib.recipe.base.HTItemCombineRecipe
@@ -91,7 +92,7 @@ data object RagiumRecipeLookups {
     val FLUID_REACTING: HTRecipeLookup<RTFluidReactingRecipe> = create(RagiumRecipeTypes.FLUID_REACTING)
 
     @JvmField
-    val ITEM_REACTING: HTRecipeLookup<RTItemReactingRecipe> = create(RagiumRecipeTypes.ITEM_REACTING)
+    val ITEM_REACTING: HTCompoundRecipeLookup<HTItemAndFluidRecipe> = create(RagiumConstants.ITEM_REACTING)
 
     // Resource
     @JvmField

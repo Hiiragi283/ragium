@@ -31,6 +31,19 @@ open class HTBasicSingleRecipe<out ING : Any, out RES : Any>(val ingredient: ING
         }
 
         @JvmStatic
+        fun <ING : Any, RES : Any, RECIPE : HTBasicSingleRecipe<ING, RES>> codec(
+            ingredient: Codec<ING>,
+            result: MapCodec<RES>,
+            factory: Factory<ING, RES, RECIPE>,
+        ): MapCodec<RECIPE> = HTCodecs.recordMap { instance ->
+            instance.group(
+                ingredient.fieldOf(HTConstants.INGREDIENT).forGetter { it.ingredient },
+                result.forGetter { it.result },
+                HTProgressRecipe.Holder.progressCodec(),
+            ).apply(instance, factory::create)
+        }
+
+        @JvmStatic
         fun <ING : Any, RES : Any, RECIPE : HTBasicSingleRecipe<ING, RES>> streamCodec(
             ingredient: StreamCodec<in RegistryFriendlyByteBuf, ING>,
             result: StreamCodec<in RegistryFriendlyByteBuf, RES>,

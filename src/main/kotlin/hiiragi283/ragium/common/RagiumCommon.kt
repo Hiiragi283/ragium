@@ -94,6 +94,7 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.AUTOCLAVING.fromRecipeType(RagiumRecipeTypes.AUTOCLAVING)
         RagiumRecipeLookups.BATHING.fromRecipeType(RagiumRecipeTypes.BATHING)
         RagiumRecipeLookups.MIXING.fromRecipeType(RagiumRecipeTypes.MIXING)
+        RagiumRecipeLookups.ITEM_REACTING.fromRecipeType(RagiumRecipeTypes.ITEM_REACTING)
 
         RagiumRecipeLookups.BREWING.fromRecipeType(RagiumRecipeTypes.BREWING)
         RagiumRecipeLookups.PLANTING.fromRecipeType(RagiumRecipeTypes.PLANTING)

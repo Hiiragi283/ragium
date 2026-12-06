@@ -23,7 +23,6 @@ import hiiragi283.ragium.common.blockentity.processor.HTAssemblerBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTAutoclaveBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTBreweryBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTChemicalBathBlockEntity
-import hiiragi283.ragium.common.blockentity.processor.HTChemicalLaboBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTCompressorBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTCrusherBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTCuttingMachineBlockEntity
@@ -32,6 +31,7 @@ import hiiragi283.ragium.common.blockentity.processor.HTElectrolyzerBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTEnchanterBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTExtractorBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTFreezerBlockEntity
+import hiiragi283.ragium.common.blockentity.processor.HTItemChemicalReactorBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTMelterBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTMixerBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTPlanterBlockEntity
@@ -66,6 +66,7 @@ data object RagiumBlockEntityTypes {
         REGISTER.addAlias("centrifuge", RagiumConstants.EXTRACTOR)
         REGISTER.addAlias("potion_tank", "tank")
         REGISTER.addAlias("engraver", RagiumConstants.RECONSTRUCTOR)
+        REGISTER.addAlias("chemical_labo", RagiumConstants.CHEMICAL_REACTOR)
 
         event.addListener(::addSupportedBlocks)
         event.addListener(::registerCapabilities)
@@ -184,8 +185,8 @@ data object RagiumBlockEntityTypes {
         registerTick(RagiumConstants.CHEMICAL_BATH, ::HTChemicalBathBlockEntity)
 
     @JvmField
-    val CHEMICAL_LABO: HTDeferredBlockEntityType<HTChemicalLaboBlockEntity> =
-        registerTick(RagiumConstants.CHEMICAL_LABO, ::HTChemicalLaboBlockEntity)
+    val CHEMICAL_REACTOR: HTDeferredBlockEntityType<HTItemChemicalReactorBlockEntity> =
+        registerTick(RagiumConstants.CHEMICAL_REACTOR, ::HTItemChemicalReactorBlockEntity)
 
     @JvmField
     val MIXER: HTDeferredBlockEntityType<HTMixerBlockEntity> =
@@ -320,7 +321,7 @@ data object RagiumBlockEntityTypes {
 
         registerBlockEntity(AUTOCLAVE.get())
         registerBlockEntity(CHEMICAL_BATH.get())
-        registerBlockEntity(CHEMICAL_LABO.get())
+        registerBlockEntity(CHEMICAL_REACTOR.get())
         registerBlockEntity(MIXER.get())
 
         registerBlockEntity(BREWERY.get())

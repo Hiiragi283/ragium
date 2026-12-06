@@ -4,7 +4,7 @@
     "count": 1,
     "items": "minecraft:bamboo"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 125,
       "id": "ragium:creosote"

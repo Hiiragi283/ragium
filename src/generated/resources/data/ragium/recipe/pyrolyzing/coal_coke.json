@@ -4,7 +4,7 @@
     "count": 1,
     "items": "minecraft:coal"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 500,
       "id": "ragium:creosote"

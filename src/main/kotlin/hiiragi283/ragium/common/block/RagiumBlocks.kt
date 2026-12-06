@@ -93,6 +93,7 @@ data object RagiumBlocks {
                 REGISTER.addAlias(oldName, newName)
             }
         }
+        REGISTER.addAlias("chemical_labo", RagiumConstants.CHEMICAL_REACTOR)
 
         eventBus.addListener(::registerCapabilities)
 
@@ -354,7 +355,7 @@ data object RagiumBlocks {
     val CHEMICAL_BATH: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_BATH)
 
     @JvmField
-    val CHEMICAL_LABO: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_LABO)
+    val CHEMICAL_REACTOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_REACTOR)
 
     @JvmField
     val MIXER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.MIXER)
@@ -408,7 +409,7 @@ data object RagiumBlocks {
 
             put(HTMachineType.CHEMICAL, AUTOCLAVE)
             put(HTMachineType.CHEMICAL, CHEMICAL_BATH)
-            put(HTMachineType.CHEMICAL, CHEMICAL_LABO)
+            put(HTMachineType.CHEMICAL, CHEMICAL_REACTOR)
             put(HTMachineType.CHEMICAL, MIXER)
 
             put(HTMachineType.RESOURCE, BREWERY)

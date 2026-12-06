@@ -4,7 +4,7 @@
     "amount": 250,
     "fluids": "#c:dyes/white"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 250,
       "id": "minecraft:water"

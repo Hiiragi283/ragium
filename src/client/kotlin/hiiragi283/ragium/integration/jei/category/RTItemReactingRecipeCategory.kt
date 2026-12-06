@@ -17,38 +17,33 @@ class RTItemReactingRecipeCategory(guiHelper: IGuiHelper) :
         RagiumTranslation.RECIPE_CATEGORY_ITEM_REACTING,
         guiHelper.createBlankDrawable(16, 16),
         18 * 8,
-        18 * 2,
+        18 * 1,
         RTItemReactingViewerRecipe.CODEC,
     ) {
     override fun setRecipe(builder: IRecipeLayoutBuilder, recipe: RTItemReactingViewerRecipe, focuses: IFocusGroup) {
         // inputs
         builder
-            .addInputSlot(getPosition(0), getPosition(1))
+            .addInputSlot(getPosition(0), getPosition(0))
             .add(recipe.fluidIngredient)
             .setSlotBackground(HTBackgroundType.INPUT)
         builder
-            .addInputSlot(getPosition(2), getPosition(1))
+            .addInputSlot(getPosition(2), getPosition(0))
             .add(recipe.itemIngredient)
             .setSlotBackground(HTBackgroundType.INPUT)
-        // catalyst
-        builder
-            .addInputSlot(getPosition(3.5), getPosition(0))
-            .addOptional(recipe.catalyst)
-            .setSlotBackground(HTBackgroundType.NONE)
         // outputs
         builder
-            .addOutputSlot(getPosition(5), getPosition(1))
+            .addOutputSlot(getPosition(5), getPosition(0))
             .addOptional(recipe.itemResult)
             .setSlotBackground(HTBackgroundType.OUTPUT)
         builder
-            .addOutputSlot(getPosition(7), getPosition(1))
+            .addOutputSlot(getPosition(7), getPosition(0))
             .addOptional(recipe.fluidResult)
             .setSlotBackground(HTBackgroundType.OUTPUT)
     }
 
     override fun createRecipeExtras(builder: IRecipeExtrasBuilder, recipe: RTItemReactingViewerRecipe, focuses: IFocusGroup) {
-        builder.addRecipePlus(getPosition(1), getPosition(1))
-        builder.addRecipeArrow(recipe).setPosition(getPosition(3.25), getPosition(1))
-        builder.addRecipePlus(getPosition(6), getPosition(1))
+        builder.addRecipePlus(getPosition(1))
+        builder.addRecipeArrow(recipe).setPosition(getPosition(3.25), getPosition(0))
+        builder.addRecipePlus(getPosition(6))
     }
 }

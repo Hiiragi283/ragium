@@ -4,7 +4,7 @@
     "count": 1,
     "items": "minecraft:blaze_powder"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 1000,
       "id": "ragium:sulfur_trioxide"

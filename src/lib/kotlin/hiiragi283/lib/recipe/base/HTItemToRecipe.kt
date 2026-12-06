@@ -1,6 +1,7 @@
 package hiiragi283.lib.recipe.base
 
 import com.mojang.serialization.MapCodec
+import hiiragi283.lib.HTConstants
 import hiiragi283.lib.recipe.ingredient.HTIngredient
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
 import hiiragi283.lib.recipe.result.HTFluidResult
@@ -117,7 +118,7 @@ interface HTItemToRecipe<OUTPUT : Any> : HTRecipeFactories.SingleInput<SingleRec
         companion object {
             @JvmStatic
             fun <RECIPE : BasicItemAndFluid> codec(factory: Factory<HTItemIngredient, HTItemOrFluidResult, RECIPE>): MapCodec<RECIPE> =
-                codec(HTItemIngredient.CODEC, HTItemOrFluidResult.CODEC, factory)
+                codec(HTItemIngredient.CODEC, HTItemOrFluidResult.CODEC.fieldOf(HTConstants.RESULTS), factory)
 
             @JvmStatic
             fun <RECIPE : BasicItemAndFluid> streamCodec(

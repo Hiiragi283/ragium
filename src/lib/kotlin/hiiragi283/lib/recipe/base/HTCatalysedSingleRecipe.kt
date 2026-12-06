@@ -37,6 +37,20 @@ open class HTCatalysedSingleRecipe<out ING : Any, out RES : Any>(
         }
 
         @JvmStatic
+        fun <ING : Any, RES : Any, R : HTCatalysedSingleRecipe<ING, RES>> codec(
+            ingredient: Codec<ING>,
+            result: MapCodec<RES>,
+            factory: Factory<ING, RES, R>,
+        ): MapCodec<R> = HTCodecs.recordMap { instance ->
+            instance.group(
+                ingredient.fieldOf(HTConstants.INGREDIENT).forGetter { it.ingredient },
+                HTItemCatalyst.CODEC.forGetter { it.catalyst },
+                result.forGetter { it.result },
+                HTProgressRecipe.Holder.progressCodec(),
+            ).apply(instance, factory::create)
+        }
+
+        @JvmStatic
         fun <ING : Any, RES : Any, R : HTCatalysedSingleRecipe<ING, RES>> streamCodec(
             ingredient: StreamCodec<in RegistryFriendlyByteBuf, ING>,
             result: StreamCodec<in RegistryFriendlyByteBuf, RES>,
