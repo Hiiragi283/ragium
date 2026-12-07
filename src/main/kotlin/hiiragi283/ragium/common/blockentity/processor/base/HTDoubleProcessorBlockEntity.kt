@@ -48,7 +48,7 @@ abstract class HTDoubleProcessorBlockEntity<IN_A : Any, IN_B : Any, OUT : Any, R
             shouldCheck = false
             firstInputCache = null
             secondInputCache = null
-            updateProgress(-1)
+            resetProgress()
             false
         }
         // アウトプットに完成品を搬出できるか判定する
@@ -61,19 +61,8 @@ abstract class HTDoubleProcessorBlockEntity<IN_A : Any, IN_B : Any, OUT : Any, R
                 return false
             }
         }
-        // レシピの最大進捗量を更新する
-        val maxProgress: Int = getMaxRecipeProgress(recipe, firstInput, secondInput)
-        if (this.maxProgress != maxProgress) {
-            updateProgress(maxProgress)
-        }
-        // 進捗を更新する
-        if (progress < maxProgress) {
-            progress += getRecipeProgress()
-        }
-        // 進捗が最大量を超えたらレシピを実行する
-        if (progress >= maxProgress) {
-            progress -= maxProgress
-            canProgress = false
+        // 進捗を更新し，最大量を超えたらレシピを実行する
+        updateProgress(recipe) {
             onComplete(recipe, firstInput, secondInput, output)
             firstInputCache = null
             secondInputCache = null
@@ -87,8 +76,6 @@ abstract class HTDoubleProcessorBlockEntity<IN_A : Any, IN_B : Any, OUT : Any, R
     protected abstract fun getSecondInput(): IN_B
 
     protected abstract fun canComplete(recipe: R, first: IN_A, second: IN_B, output: OUT): Boolean
-
-    protected abstract fun getMaxRecipeProgress(recipe: R, first: IN_A, second: IN_B): Int
 
     protected abstract fun onComplete(recipe: R, first: IN_A, second: IN_B, output: OUT)
 }

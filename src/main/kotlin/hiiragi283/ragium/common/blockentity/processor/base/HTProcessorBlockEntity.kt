@@ -43,9 +43,36 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
         widgetHolder += HTIntSyncSlot.create(::maxProgress)
     }
 
-    protected fun updateProgress(maxProgress: Int) {
-        this.maxProgress = maxProgress
+    protected fun resetProgress() {
+        this.maxProgress = -1
         progress = 0
+    }
+
+    protected inline fun updateProgress(recipe: HTProgressRecipe, onComplete: () -> Unit) {
+        updateProgress(recipe.progressData, onComplete)
+    }
+
+    protected inline fun updateProgress(data: HTProgressData, onComplete: () -> Unit) {
+        updateProgress(data.time, onComplete)
+    }
+
+    protected inline fun updateProgress(time: Int, onComplete: () -> Unit) {
+        // レシピの最大進捗量を更新する
+        val maxProgress: Int = getMaxRecipeProgress(time)
+        if (this.maxProgress != maxProgress) {
+            this.maxProgress = maxProgress
+            this.progress = 0
+        }
+        // 進捗を更新する
+        if (progress < maxProgress) {
+            progress += getRecipeProgress()
+        }
+        // 進捗が最大量を超えたらレシピを実行する
+        if (progress >= maxProgress) {
+            progress -= maxProgress
+            canProgress = false
+            onComplete()
+        }
     }
 
     protected var shouldCheck: Boolean = true
@@ -75,10 +102,6 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
         }
         extracted
     }
-
-    protected fun getMaxRecipeProgress(recipe: HTProgressRecipe): Int = getMaxRecipeProgress(recipe.progressData)
-
-    protected fun getMaxRecipeProgress(data: HTProgressData): Int = getMaxRecipeProgress(data.time)
 
     protected open fun getMaxRecipeProgress(time: Int): Int = HTMachineUpgradeHelper.modifyEnergy(combinedUpgrade, time * this.baseEnergyPerTick)
 
