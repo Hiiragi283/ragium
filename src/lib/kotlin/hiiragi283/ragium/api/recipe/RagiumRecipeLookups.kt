@@ -1,25 +1,9 @@
 package hiiragi283.ragium.api.recipe
 
-import hiiragi283.lib.recipe.base.HTCatalysedFluidToItemRecipe
-import hiiragi283.lib.recipe.base.HTCatalysedItemToItemRecipe
-import hiiragi283.lib.recipe.base.HTFluidSeparatingRecipe
-import hiiragi283.lib.recipe.base.HTFluidToItemAndFluidRecipe
-import hiiragi283.lib.recipe.base.HTItemAndFluidRecipe
-import hiiragi283.lib.recipe.base.HTItemAndFluidToFluidRecipe
-import hiiragi283.lib.recipe.base.HTItemAndFluidToItemRecipe
-import hiiragi283.lib.recipe.base.HTItemCombineRecipe
-import hiiragi283.lib.recipe.base.HTItemToFluidRecipe
-import hiiragi283.lib.recipe.base.HTItemToItemAndFluidRecipe
-import hiiragi283.lib.recipe.base.HTItemToItemRecipe
-import hiiragi283.lib.recipe.base.HTItemToMultiItemRecipe
 import hiiragi283.lib.recipe.lookup.HTCompoundRecipeLookup
 import hiiragi283.lib.recipe.lookup.HTRecipeLookup
-import hiiragi283.lib.recipe.lookup.HTVanillaRecipeLookup
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
-import net.minecraft.world.item.crafting.Recipe
-import net.minecraft.world.item.crafting.RecipeInput
-import net.minecraft.world.item.crafting.RecipeType
 
 /**
  * Ragiumで使用される[HTRecipeLookup]をまとめたクラスです。
@@ -30,89 +14,85 @@ data object RagiumRecipeLookups {
     @JvmStatic
     private fun <RECIPE : Any> create(path: String): HTCompoundRecipeLookup<RECIPE> = HTCompoundRecipeLookup.create(RagiumAPI.id(path))
 
-    @JvmStatic
-    private fun <INPUT : RecipeInput, RECIPE : Recipe<INPUT>> create(recipeType: RecipeType<RECIPE>): HTRecipeLookup<RECIPE> =
-        HTVanillaRecipeLookup(recipeType)
-
     // Mechanical
     @JvmField
-    val ASSEMBLING: HTCompoundRecipeLookup<HTItemCombineRecipe> = create(RagiumConstants.ASSEMBLING)
+    val ASSEMBLING: HTCompoundRecipeLookup<RTAssemblingRecipe> = create(RagiumConstants.ASSEMBLING)
 
     @JvmField
-    val COMPRESSING: HTCompoundRecipeLookup<HTItemToItemRecipe> = create(RagiumConstants.COMPRESSING)
+    val COMPRESSING: HTCompoundRecipeLookup<RTCompressingRecipe> = create(RagiumConstants.COMPRESSING)
 
     @JvmField
-    val CRUSHING: HTCompoundRecipeLookup<HTItemToMultiItemRecipe> = create(RagiumConstants.CRUSHING)
+    val CRUSHING: HTCompoundRecipeLookup<RTCrushingRecipe> = create(RagiumConstants.CRUSHING)
 
     @JvmField
-    val CUTTING: HTCompoundRecipeLookup<HTItemToMultiItemRecipe> = create(RagiumConstants.CUTTING)
+    val CUTTING: HTCompoundRecipeLookup<RTCuttingRecipe> = create(RagiumConstants.CUTTING)
 
     @JvmField
-    val EXTRACTING: HTCompoundRecipeLookup<HTItemToItemAndFluidRecipe> = create(RagiumConstants.EXTRACTING)
+    val EXTRACTING: HTCompoundRecipeLookup<RTExtractingRecipe> = create(RagiumConstants.EXTRACTING)
 
     @JvmField
-    val FILLING: HTCompoundRecipeLookup<HTItemAndFluidToItemRecipe> = create(RagiumConstants.FILLING)
+    val FILLING: HTCompoundRecipeLookup<RTFillingRecipe> = create(RagiumConstants.FILLING)
 
     @JvmField
-    val PRESSING: HTCompoundRecipeLookup<HTCatalysedItemToItemRecipe> = create(RagiumConstants.PRESSING)
+    val PRESSING: HTCompoundRecipeLookup<RTPressingRecipe> = create(RagiumConstants.PRESSING)
 
     @JvmField
-    val SIFTING: HTCompoundRecipeLookup<HTItemToMultiItemRecipe> = create(RagiumConstants.SIFTING)
+    val SIFTING: HTCompoundRecipeLookup<RTSiftingRecipe> = create(RagiumConstants.SIFTING)
 
     // Heat
     @JvmField
-    val ALLOYING: HTCompoundRecipeLookup<HTItemCombineRecipe> = create(RagiumConstants.ALLOYING)
+    val ALLOYING: HTCompoundRecipeLookup<RTAlloyingRecipe> = create(RagiumConstants.ALLOYING)
 
     @JvmField
-    val DRYING: HTCompoundRecipeLookup<HTFluidToItemAndFluidRecipe> = create(RagiumConstants.DRYING)
+    val DRYING: HTCompoundRecipeLookup<RTDryingRecipe> = create(RagiumConstants.DRYING)
 
     @JvmField
-    val FREEZING: HTCompoundRecipeLookup<HTCatalysedFluidToItemRecipe> = create(RagiumConstants.FREEZING)
+    val FREEZING: HTCompoundRecipeLookup<RTFreezingRecipe> = create(RagiumConstants.FREEZING)
 
     @JvmField
-    val MELTING: HTCompoundRecipeLookup<HTItemToFluidRecipe> = create(RagiumConstants.MELTING)
+    val MELTING: HTCompoundRecipeLookup<RTMeltingRecipe> = create(RagiumConstants.MELTING)
 
     @JvmField
-    val PYROLYZING: HTCompoundRecipeLookup<HTItemToItemAndFluidRecipe> = create(RagiumConstants.PYROLYZING)
+    val PYROLYZING: HTCompoundRecipeLookup<RTPyrolyzingRecipe> = create(RagiumConstants.PYROLYZING)
 
     @JvmField
-    val REFINING: HTCompoundRecipeLookup<HTFluidSeparatingRecipe> = create(RagiumConstants.REFINING)
+    val REFINING: HTCompoundRecipeLookup<RTRefiningRecipe> = create(RagiumConstants.REFINING)
 
     // Chemical
     @JvmField
-    val AUTOCLAVING: HTCompoundRecipeLookup<HTItemAndFluidToItemRecipe> = create(RagiumConstants.AUTOCLAVING)
+    val AUTOCLAVING: HTCompoundRecipeLookup<RTAutoclavingRecipe> = create(RagiumConstants.AUTOCLAVING)
 
     @JvmField
-    val BATHING: HTCompoundRecipeLookup<HTItemAndFluidToItemRecipe> = create(RagiumConstants.BATHING)
+    val BATHING: HTCompoundRecipeLookup<RTBathingRecipe> = create(RagiumConstants.BATHING)
 
     @JvmField
-    val MIXING: HTCompoundRecipeLookup<HTItemAndFluidToFluidRecipe> = create(RagiumConstants.MIXING)
+    val MIXING: HTCompoundRecipeLookup<RTMixingRecipe> = create(RagiumConstants.MIXING)
 
     @JvmField
-    val FLUID_REACTING: HTRecipeLookup<RTFluidReactingRecipe> = create(RagiumRecipeTypes.FLUID_REACTING)
+    val FLUID_REACTING: HTCompoundRecipeLookup<RTFluidReactingRecipe> = create(RagiumConstants.FLUID_REACTING)
 
     @JvmField
-    val ITEM_REACTING: HTCompoundRecipeLookup<HTItemAndFluidRecipe> = create(RagiumConstants.ITEM_REACTING)
+    val ITEM_REACTING: HTCompoundRecipeLookup<RTItemReactingRecipe> = create(RagiumConstants.ITEM_REACTING)
 
     // Resource
     @JvmField
-    val BREWING: HTCompoundRecipeLookup<HTItemAndFluidToFluidRecipe> = create(RagiumConstants.BREWING)
+    val BREWING: HTCompoundRecipeLookup<RTBrewingRecipe> = create(RagiumConstants.BREWING)
 
     @JvmField
-    val PLANTING: HTCompoundRecipeLookup<HTItemToMultiItemRecipe> = create(RagiumConstants.PLANTING)
+    val PLANTING: HTCompoundRecipeLookup<RTPlantingRecipe> = create(RagiumConstants.PLANTING)
 
     @JvmField
-    val RESOURCE_PUMPING: HTRecipeLookup<RTResourcePumpingRecipe> = create(RagiumRecipeTypes.RESOURCE_PUMPING)
+    val RESOURCE_PUMPING: HTCompoundRecipeLookup<RTResourcePumpingRecipe> = create(RagiumConstants.RESOURCE_PUMPING)
 
     // Electronics
     @JvmField
-    val ELECTROLYZING: HTCompoundRecipeLookup<HTFluidSeparatingRecipe> = create(RagiumConstants.ELECTROLYZING)
+    val ELECTROLYZING: HTCompoundRecipeLookup<RTElectrolyzingRecipe> = create(RagiumConstants.ELECTROLYZING)
 
     @JvmField
-    val PRINTING: HTRecipeLookup<RTPrintingRecipe> = create(RagiumRecipeTypes.PRINTING)
+    val PRINTING: HTCompoundRecipeLookup<RTPrintingRecipe> = create(RagiumConstants.PRINTING)
 
     @JvmField
-    val RECONSTRUCTING: HTCompoundRecipeLookup<HTCatalysedItemToItemRecipe> = create(RagiumConstants.RECONSTRUCTING)
+    val RECONSTRUCTING: HTCompoundRecipeLookup<RTReconstructingRecipe> = create(RagiumConstants.RECONSTRUCTING)
 
     // Arcane
     @JvmField
