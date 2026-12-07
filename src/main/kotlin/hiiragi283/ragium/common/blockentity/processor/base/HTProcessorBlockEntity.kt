@@ -4,6 +4,8 @@ import hiiragi283.lib.HTConstants
 import hiiragi283.lib.gui.HTSlotHelper
 import hiiragi283.lib.gui.sync.HTIntSyncSlot
 import hiiragi283.lib.gui.widget.HTWidgetHolder
+import hiiragi283.lib.recipe.base.HTProgressData
+import hiiragi283.lib.recipe.base.HTProgressRecipe
 import hiiragi283.lib.recipe.handler.lookup.HTRecipeLookupHandler
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.energy.HTVariableEnergyStorage
@@ -73,6 +75,10 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
         }
         extracted
     }
+
+    protected fun getMaxRecipeProgress(recipe: HTProgressRecipe): Int = getMaxRecipeProgress(recipe.progressData)
+
+    protected fun getMaxRecipeProgress(data: HTProgressData): Int = getMaxRecipeProgress(data.time)
 
     protected open fun getMaxRecipeProgress(time: Int): Int = HTMachineUpgradeHelper.modifyEnergy(combinedUpgrade, time * this.baseEnergyPerTick)
 

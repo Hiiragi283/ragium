@@ -85,11 +85,11 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
     }
 
     private fun wrapRecipe(recipe: AbstractCookingRecipe): HTItemToItemRecipe = object : HTItemToItemRecipe {
+        override val progressData: HTProgressData = HTProgressData(recipe.cookingTime())
+
         override val ingredient = HTItemIngredient(recipe.input(), 1)
 
         override fun apply(input: ItemInstance): ItemStack = recipe.assemble(FAKE_INPUT)
-
-        override fun getProgressData(input: ItemInstance): HTProgressData = HTProgressData.time(recipe.cookingTime())
     }
 
     override fun createOutputHandler(): HTOutputHandler<ItemStack> = HTOutputHandlerHelper.forItem(outputSlot)

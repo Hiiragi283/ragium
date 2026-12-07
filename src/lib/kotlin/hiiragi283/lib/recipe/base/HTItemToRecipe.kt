@@ -54,8 +54,6 @@ interface HTItemToRecipe<OUTPUT : Any> : HTRecipeFactories.SingleInput<SingleRec
 
     override fun getMatchingStack(input: ItemInstance): ItemInstance = ingredient.getMatchingStack(input)
 
-    override fun getProgressData(input: SingleRecipeInput): HTProgressData = getProgressData(input.item())
-
     /**
      * @author Hiiragi Tsubasa
      * @since 26.1.11
@@ -64,8 +62,6 @@ interface HTItemToRecipe<OUTPUT : Any> : HTRecipeFactories.SingleInput<SingleRec
         HTBasicSingleRecipe<HTItemIngredient, RESULT>(ingredient, result, progressData),
         HTItemToRecipe<OUTPUT> {
         override fun apply(input: ItemInstance): OUTPUT = result.create()
-
-        override fun getProgressData(input: ItemInstance): HTProgressData = progressData
     }
 
     /**

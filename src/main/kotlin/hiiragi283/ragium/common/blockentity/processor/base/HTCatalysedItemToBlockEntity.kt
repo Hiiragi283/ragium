@@ -51,8 +51,7 @@ abstract class HTCatalysedItemToBlockEntity<OUTPUT : Any, RECIPE : HTCatalysedIt
 
     override fun getSecondInput(): ItemInstance = catalystSlot.getStackCopy()
 
-    override fun getMaxRecipeProgress(recipe: RECIPE, first: ItemInstance, second: ItemInstance): Int =
-        getMaxRecipeProgress(recipe.getProgressData(first, second).time)
+    override fun getMaxRecipeProgress(recipe: RECIPE, first: ItemInstance, second: ItemInstance): Int = getMaxRecipeProgress(recipe)
 
     protected open fun onComplete() {}
 

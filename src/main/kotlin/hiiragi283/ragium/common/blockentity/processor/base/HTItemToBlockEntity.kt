@@ -37,7 +37,7 @@ abstract class HTItemToBlockEntity<OUTPUT : Any, RECIPE : HTItemToRecipe<OUTPUT>
 
     override fun getInput(): ItemInstance = inputHandler.getStoredInput()
 
-    override fun getMaxRecipeProgress(recipe: RECIPE, input: ItemInstance): Int = getMaxRecipeProgress(recipe.getProgressData(input).time)
+    override fun getMaxRecipeProgress(recipe: RECIPE, input: ItemInstance): Int = getMaxRecipeProgress(recipe)
 
     protected open fun onComplete() {}
 

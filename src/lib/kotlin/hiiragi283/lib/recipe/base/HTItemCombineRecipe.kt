@@ -33,8 +33,6 @@ interface HTItemCombineRecipe : HTRecipeFactories.DoubleInput<RecipeInput, ItemI
 
     override fun matches(input: RecipeInput): Boolean = test(input.getItemOrEmpty(0), input.getItemOrEmpty(1))
 
-    override fun getProgressData(input: RecipeInput): HTProgressData = getProgressData(input.getItemOrEmpty(0), input.getItemOrEmpty(1))
-
     /**
      * @author Hiiragi Tsubasa
      * @since 26.1.13
@@ -44,8 +42,7 @@ interface HTItemCombineRecipe : HTRecipeFactories.DoubleInput<RecipeInput, ItemI
         final override val secondIngredient: HTItemIngredient,
         val result: HTItemResult,
         final override val progressData: HTProgressData,
-    ) : HTItemCombineRecipe,
-        HTProgressRecipe.Holder {
+    ) : HTItemCombineRecipe {
         companion object {
             @JvmStatic
             fun <RECIPE : Basic> codec(factory: HTItemCombineRecipeBuilder.Factory<RECIPE>): MapCodec<RECIPE> = HTCodecs.recordMap { instance ->
@@ -55,7 +52,7 @@ interface HTItemCombineRecipe : HTRecipeFactories.DoubleInput<RecipeInput, ItemI
                         .fieldOf(HTConstants.INGREDIENTS)
                         .forGetter { listOf(it.firstIngredient, it.secondIngredient) },
                     HTItemResult.CODEC.fieldOf(HTConstants.RESULT).forGetter(Basic::result),
-                    HTProgressRecipe.Holder.progressCodec(),
+                    HTProgressRecipe.progressCodec(),
                 ).apply(instance, factory::create)
             }
 
@@ -71,8 +68,6 @@ interface HTItemCombineRecipe : HTRecipeFactories.DoubleInput<RecipeInput, ItemI
                     factory::create,
                 )
         }
-
-        final override fun getProgressData(first: ItemInstance, second: ItemInstance): HTProgressData = progressData
 
         final override fun apply(first: ItemInstance, second: ItemInstance): ItemStack = result.create()
     }

@@ -35,8 +35,6 @@ import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.client.gui.screen.HTWidgetContainerScreen
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
-import hiiragi283.ragium.integration.jei.advanced.HTFluidBucketRecipePlugin
-import hiiragi283.ragium.integration.jei.advanced.HTPotionFluidRecipePlugin
 import hiiragi283.ragium.integration.jei.category.RTFluidReactingRecipeCategory
 import hiiragi283.ragium.integration.jei.category.RTItemReactingRecipeCategory
 import hiiragi283.ragium.integration.jei.category.RTPlantingRecipeCategory
@@ -506,7 +504,7 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
     }
 
     override fun registerAdvanced(registration: IAdvancedRegistration) {
-        registration.addRecipeManagerPlugin(HTFluidBucketRecipePlugin)
-        registration.addRecipeManagerPlugin(HTPotionFluidRecipePlugin)
+        // registration.addRecipeManagerPlugin(HTFluidBucketRecipePlugin)
+        // registration.addRecipeManagerPlugin(HTPotionFluidRecipePlugin)
     }
 }

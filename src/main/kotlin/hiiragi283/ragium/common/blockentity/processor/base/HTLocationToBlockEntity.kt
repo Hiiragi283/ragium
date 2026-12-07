@@ -57,7 +57,7 @@ abstract class HTLocationToBlockEntity<OUTPUT : Any, RECIPE : HTLocationToRecipe
             }
         }
         // レシピの最大進捗量を更新する
-        val maxProgress: Int = getMaxRecipeProgress(recipe.getProgressData(level, pos).time)
+        val maxProgress: Int = getMaxRecipeProgress(recipe)
         if (this.maxProgress != maxProgress) {
             updateProgress(maxProgress)
         }

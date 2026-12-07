@@ -27,8 +27,7 @@ interface HTItemToMultiItemRecipe : HTItemToRecipe<List<ItemStack>> {
      * @since 26.1.11
      */
     open class Basic(override val ingredient: HTItemIngredient, val results: Nel<HTItemResult>, override val progressData: HTProgressData) :
-        HTItemToMultiItemRecipe,
-        HTProgressRecipe.Holder {
+        HTItemToMultiItemRecipe {
         companion object {
             @JvmStatic
             fun <RECIPE : Basic> codec(factory: HTItemToMultiItemRecipeBuilder.Factory<RECIPE>): MapCodec<RECIPE> = HTCodecs.recordMap { instance ->
@@ -37,7 +36,7 @@ interface HTItemToMultiItemRecipe : HTItemToRecipe<List<ItemStack>> {
                     HTItemResult.CODEC
                         .compactNelFieldOf(HTConstants.RESULT, HTConstants.RESULTS, 4)
                         .forGetter(Basic::results),
-                    HTProgressRecipe.Holder.progressCodec(),
+                    HTProgressRecipe.progressCodec(),
                 ).apply(instance, factory::create)
             }
 
@@ -55,8 +54,6 @@ interface HTItemToMultiItemRecipe : HTItemToRecipe<List<ItemStack>> {
         }
 
         override fun asSingleOutput(): HTItemToRecipe.BasicItem = HTItemToRecipe.BasicItem(ingredient, results.head, progressData)
-
-        override fun getProgressData(input: ItemInstance): HTProgressData = progressData
 
         override fun apply(input: ItemInstance): List<ItemStack> = results.map(HTItemResult::create)
     }
