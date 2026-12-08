@@ -19,6 +19,9 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
     CONFIG_ENERGY_RATE("config", "energy_rate"),
 
     // Recipe Category
+    RECIPE_CATEGORY_TANK_DRAINING(HTConstants.RECIPE_CATEGORY, RagiumConstants.TANK_DRAINING),
+    RECIPE_CATEGORY_TANK_FILLING(HTConstants.RECIPE_CATEGORY, RagiumConstants.TANK_FILLING),
+
     RECIPE_CATEGORY_ASSEMBLING(HTConstants.RECIPE_CATEGORY, RagiumConstants.ASSEMBLING),
     RECIPE_CATEGORY_COMPRESSING(HTConstants.RECIPE_CATEGORY, RagiumConstants.COMPRESSING),
     RECIPE_CATEGORY_CRUSHING(HTConstants.RECIPE_CATEGORY, RagiumConstants.CRUSHING),

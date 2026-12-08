@@ -14,10 +14,12 @@ import hiiragi283.lib.integration.jei.ingredient.HTIngredientTypes
 import hiiragi283.lib.item.HTPotionBasedItem
 import hiiragi283.lib.item.alchemy.HTPotionHelper
 import hiiragi283.lib.recipe.RecipeKey
+import hiiragi283.lib.recipe.base.HTProgressData
 import hiiragi283.lib.recipe.display.HTDisplayableContent
 import hiiragi283.lib.recipe.display.displayOrEmpty
 import hiiragi283.lib.recipe.viewer.HTCatalysedSingleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTDoubleToSingleViewerRecipe
+import hiiragi283.lib.recipe.viewer.HTSingleToItemAndFluidViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTSingleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTViewerRecipeHelper
 import hiiragi283.lib.registry.asHolderSequence
@@ -31,6 +33,8 @@ import hiiragi283.ragium.api.recipe.RTItemReactingRecipe
 import hiiragi283.ragium.api.recipe.RTPrintingRecipe
 import hiiragi283.ragium.api.recipe.RTResourcePumpingRecipe
 import hiiragi283.ragium.api.recipe.RagiumRecipeLookups
+import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
+import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
 import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.client.gui.screen.HTWidgetContainerScreen
 import hiiragi283.ragium.common.block.RagiumBlocks
@@ -58,6 +62,7 @@ import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Item
 import net.neoforged.neoforge.fluids.FluidStack
+import kotlin.jvm.optionals.getOrNull
 
 @JeiPlugin
 class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
@@ -110,6 +115,18 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         HTJeiDrawables.init(guiHelper)
 
         registration.addRecipeCategories(
+            // Tank Interaction
+            HTDoubleToSingleViewerRecipeCategory(
+                RagiumJeiRecipeTypes.TANK_DRAINING,
+                RagiumTranslation.RECIPE_CATEGORY_TANK_DRAINING,
+                guiHelper.createDrawableItemLike(RagiumBlocks.TANK),
+                HTBackgroundType.INPUT,
+            ),
+            HTSingleToItemAndFluidViewerRecipeCategory(
+                RagiumJeiRecipeTypes.TANK_FILLING,
+                RagiumTranslation.RECIPE_CATEGORY_TANK_FILLING,
+                guiHelper.createDrawableItemLike(RagiumBlocks.TANK),
+            ),
             // Mechanical
             HTDoubleToSingleViewerRecipeCategory(
                 RagiumJeiRecipeTypes.ASSEMBLING,
@@ -240,6 +257,39 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
     }
 
     override fun registerRecipes(registration: IRecipeRegistration) {
+        // Tank Interaction
+        registration.addRecipes(
+            RagiumJeiRecipeTypes.TANK_DRAINING,
+            RagiumRecipeLookups.TANK_DRAINING,
+        ) { (key: RecipeKey, recipe: HTTankDrainingRecipe) ->
+            when (recipe) {
+                is HTTankDrainingRecipe.Simple -> HTDoubleToSingleViewerRecipe(
+                    key.identifier(),
+                    recipe.itemIngredient.display(),
+                    recipe.fluidIngredient.display(),
+                    recipe.result.display(),
+                    HTProgressData.time(0),
+                )
+
+                else -> null
+            }
+        }
+        registration.addRecipes(
+            RagiumJeiRecipeTypes.TANK_FILLING,
+            RagiumRecipeLookups.TANK_FILLING,
+        ) { (key: RecipeKey, recipe: HTTankFillingRecipe) ->
+            when (recipe) {
+                is HTTankFillingRecipe.Simple -> HTSingleToItemAndFluidViewerRecipe(
+                    key.identifier(),
+                    recipe.ingredient.display(),
+                    recipe.remainder.getOrNull().displayOrEmpty(),
+                    recipe.result.displayOrEmpty(),
+                    HTProgressData.time(0),
+                )
+
+                else -> null
+            }
+        }
         // Mechanical
         registration.addRecipes(RagiumJeiRecipeTypes.ASSEMBLING, RagiumRecipeLookups.ASSEMBLING, HTViewerRecipeHelper::itemCombine)
         registration.addRecipes(RagiumJeiRecipeTypes.COMPRESSING, RagiumRecipeLookups.COMPRESSING, HTViewerRecipeHelper::singleToSingle)
@@ -457,6 +507,19 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
     }*/
 
     override fun registerRecipeCatalysts(registration: IRecipeCatalystRegistration) {
+        // Tank Interaction
+        registration.addCraftingStation(
+            RagiumJeiRecipeTypes.TANK_DRAINING,
+            RagiumBlocks.TANK,
+            RagiumBlocks.EXPERIENCE_TANK,
+            RagiumBlocks.CREATIVE_TANK,
+        )
+        registration.addCraftingStation(
+            RagiumJeiRecipeTypes.TANK_FILLING,
+            RagiumBlocks.TANK,
+            RagiumBlocks.EXPERIENCE_TANK,
+            RagiumBlocks.VOID_TANK,
+        )
         // Mechanical
         registration.addCraftingStation(RagiumJeiRecipeTypes.ASSEMBLING, RagiumBlocks.ASSEMBLER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.CRUSHING, RagiumBlocks.PULVERIZER, RagiumBlocks.CRUSHER)

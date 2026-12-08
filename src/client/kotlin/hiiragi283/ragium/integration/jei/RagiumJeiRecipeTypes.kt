@@ -17,6 +17,13 @@ data object RagiumJeiRecipeTypes {
     @JvmStatic
     private inline fun <reified T : Any> create(name: String): IRecipeType<T> = IRecipeType<T>(RagiumAPI.id(name))
 
+    // Tank Interaction
+    @JvmField
+    val TANK_DRAINING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.TANK_DRAINING)
+
+    @JvmField
+    val TANK_FILLING: IRecipeType<HTSingleToItemAndFluidViewerRecipe> = create(RagiumConstants.TANK_FILLING)
+
     // Mechanical
     @JvmField
     val ASSEMBLING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.ASSEMBLING)

@@ -2,7 +2,6 @@
   "type": "ragium:tank/filling",
   "ingredient": "#c:drinks/honey",
   "remainder": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "result": {

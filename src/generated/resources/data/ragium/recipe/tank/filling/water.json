@@ -2,7 +2,6 @@
   "type": "ragium:tank/filling",
   "ingredient": "minecraft:wet_sponge",
   "remainder": {
-    "count": 1,
     "id": "minecraft:sponge"
   },
   "result": {

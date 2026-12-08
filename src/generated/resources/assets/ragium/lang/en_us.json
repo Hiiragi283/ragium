@@ -468,6 +468,8 @@
   "recipe_category.ragium.refining": "Refining",
   "recipe_category.ragium.resource.pumping": "Resource Pumping",
   "recipe_category.ragium.sifting": "Sifting",
+  "recipe_category.ragium.tank.draining": "Tank Draining",
+  "recipe_category.ragium.tank.filling": "Tank Filling",
   "tag.fluid.c.alcohol": "Alcohol",
   "tag.fluid.c.aldehyde": "Aldehyde",
   "tag.fluid.c.alkali_hydroxide_solution": "Alkali Hydroxide Solution",
