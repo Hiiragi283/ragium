@@ -34,9 +34,6 @@ data object RagiumJeiRecipeTypes {
     val EXTRACTING: IRecipeType<HTSingleToItemAndFluidViewerRecipe> = create(RagiumConstants.EXTRACTING)
 
     @JvmField
-    val FILLING: IRecipeType<HTDoubleToSingleViewerRecipe> = create(RagiumConstants.FILLING)
-
-    @JvmField
     val PRESSING: IRecipeType<HTCatalysedSingleToSingleViewerRecipe> = create(RagiumConstants.PRESSING)
 
     @JvmField

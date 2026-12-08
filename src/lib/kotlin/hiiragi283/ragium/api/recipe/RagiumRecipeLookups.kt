@@ -1,9 +1,12 @@
 package hiiragi283.ragium.api.recipe
 
+import hiiragi283.lib.HTConstants
 import hiiragi283.lib.recipe.lookup.HTCompoundRecipeLookup
 import hiiragi283.lib.recipe.lookup.HTRecipeLookup
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
+import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
+import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
 
 /**
  * Ragiumで使用される[HTRecipeLookup]をまとめたクラスです。
@@ -13,6 +16,13 @@ import hiiragi283.ragium.api.RagiumConstants
 data object RagiumRecipeLookups {
     @JvmStatic
     private fun <RECIPE : Any> create(path: String): HTCompoundRecipeLookup<RECIPE> = HTCompoundRecipeLookup.create(RagiumAPI.id(path))
+
+    // Tank Interaction
+    @JvmField
+    val TANK_DRAINING: HTCompoundRecipeLookup<HTTankDrainingRecipe> = create("${HTConstants.TANK}/draining")
+
+    @JvmField
+    val TANK_FILLING: HTCompoundRecipeLookup<HTTankFillingRecipe> = create("${HTConstants.TANK}/filling")
 
     // Mechanical
     @JvmField
@@ -29,9 +39,6 @@ data object RagiumRecipeLookups {
 
     @JvmField
     val EXTRACTING: HTCompoundRecipeLookup<RTExtractingRecipe> = create(RagiumConstants.EXTRACTING)
-
-    @JvmField
-    val FILLING: HTCompoundRecipeLookup<RTFillingRecipe> = create(RagiumConstants.FILLING)
 
     @JvmField
     val PRESSING: HTCompoundRecipeLookup<RTPressingRecipe> = create(RagiumConstants.PRESSING)

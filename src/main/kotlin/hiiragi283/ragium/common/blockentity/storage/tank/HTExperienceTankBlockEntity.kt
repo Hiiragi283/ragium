@@ -35,12 +35,12 @@ class HTExperienceTankBlockEntity(pos: BlockPos, state: BlockState) :
         tank = builder.addSlot(HTSlotInfo.BOTH, ExpTank())
     }
 
-    private lateinit var fillSlot: HTFluidItemSlot
-    private lateinit var drainSlot: HTFluidItemSlot
+    private lateinit var fillSlot: HTFluidItemSlot.Fill
+    private lateinit var drainSlot: HTFluidItemSlot.Drain
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.fill(tank, listener))
-        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.drain(tank, listener))
+        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.Fill(tank, listener))
+        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.Drain(tank, listener))
     }
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {

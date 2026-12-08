@@ -24,7 +24,6 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
     RECIPE_CATEGORY_CRUSHING(HTConstants.RECIPE_CATEGORY, RagiumConstants.CRUSHING),
     RECIPE_CATEGORY_CUTTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.CUTTING),
     RECIPE_CATEGORY_EXTRACTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.EXTRACTING),
-    RECIPE_CATEGORY_FILLING(HTConstants.RECIPE_CATEGORY, RagiumConstants.FILLING),
     RECIPE_CATEGORY_PRESSING(HTConstants.RECIPE_CATEGORY, RagiumConstants.PRESSING),
     RECIPE_CATEGORY_SIFTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.SIFTING),
 

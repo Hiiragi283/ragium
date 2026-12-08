@@ -264,7 +264,6 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "破砕")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "切断")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "抽出")
-        add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "封入")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "プレス加工")
         add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "ふるい分け")
 

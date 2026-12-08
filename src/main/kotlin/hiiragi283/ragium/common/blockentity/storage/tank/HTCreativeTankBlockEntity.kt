@@ -45,10 +45,10 @@ class HTCreativeTankBlockEntity(pos: BlockPos, state: BlockState) :
         HTBackgroundType.BOTH,
     )
 
-    private lateinit var drainSlot: HTFluidItemSlot
+    private lateinit var drainSlot: HTFluidItemSlot.Drain
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.drain(tank, listener))
+        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.Drain(tank, listener))
     }
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {

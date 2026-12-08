@@ -2,10 +2,12 @@ package hiiragi283.lib.transfer.fluid
 
 import hiiragi283.lib.transfer.HTResourceSlot
 import hiiragi283.lib.transfer.HTResourceView
+import hiiragi283.lib.transfer.HTTransferAccess
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.FluidStackTemplate
 import net.neoforged.neoforge.transfer.ResourceHandler
 import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
 //    FluidResource    //
 
@@ -45,6 +47,26 @@ fun HTFluidView.getFluidStack(): FluidStack = this.resource.toStack(this.amount)
  * @since 26.1.0
  */
 typealias HTFluidTank = HTResourceSlot<FluidResource>
+
+/**
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
+fun HTFluidTank.insertStack(stack: FluidStack, transaction: TransactionContext, access: HTTransferAccess): Int {
+    if (stack.isEmpty) return 0
+    val (resource: FluidResource, amount: Int) = stack.toResourcePair()
+    return this.insert(resource, amount, transaction, access)
+}
+
+/**
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
+fun HTFluidTank.extractStack(stack: FluidStack, transaction: TransactionContext, access: HTTransferAccess): Int {
+    if (stack.isEmpty) return 0
+    val (resource: FluidResource, amount: Int) = stack.toResourcePair()
+    return this.extract(resource, amount, transaction, access)
+}
 
 /**
  * [FluidResource]向けの[ResourceHandler]のエイリアスです。

@@ -137,12 +137,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 RagiumTranslation.RECIPE_CATEGORY_EXTRACTING,
                 guiHelper.createDrawableItemLike(RagiumBlocks.EXTRACTOR),
             ),
-            HTDoubleToSingleViewerRecipeCategory(
-                RagiumJeiRecipeTypes.FILLING,
-                RagiumTranslation.RECIPE_CATEGORY_FILLING,
-                guiHelper.createBlankDrawable(16, 16),
-                HTBackgroundType.INPUT,
-            ),
             HTCatalysedSingleToSingleViewerRecipeCategory(
                 RagiumJeiRecipeTypes.PRESSING,
                 RagiumTranslation.RECIPE_CATEGORY_PRESSING,
@@ -252,7 +246,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         registration.addRecipes(RagiumJeiRecipeTypes.CRUSHING, RagiumRecipeLookups.CRUSHING, HTViewerRecipeHelper::singleToMultiItem)
         registration.addRecipes(RagiumJeiRecipeTypes.CUTTING, RagiumRecipeLookups.CUTTING, HTViewerRecipeHelper::singleToMultiItem)
         registration.addRecipes(RagiumJeiRecipeTypes.EXTRACTING, RagiumRecipeLookups.EXTRACTING, HTViewerRecipeHelper::singleToItemAndFluid)
-        registration.addRecipes(RagiumJeiRecipeTypes.FILLING, RagiumRecipeLookups.FILLING, HTViewerRecipeHelper::itemAndFluidToItem)
         registration.addRecipes(RagiumJeiRecipeTypes.PRESSING, RagiumRecipeLookups.PRESSING, HTViewerRecipeHelper::catalysedSingleToSingle)
         registration.addRecipes(RagiumJeiRecipeTypes.SIFTING, RagiumRecipeLookups.SIFTING, HTViewerRecipeHelper::singleToMultiItem)
         // Heat

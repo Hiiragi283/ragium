@@ -68,12 +68,14 @@ internal data object RagiumCommon {
 
     private fun initRecipeLookups() {
         // from recipe types
+        RagiumRecipeLookups.TANK_DRAINING.fromRecipeType(RagiumRecipeTypes.TANK_DRAINING)
+        RagiumRecipeLookups.TANK_FILLING.fromRecipeType(RagiumRecipeTypes.TANK_FILLING)
+
         RagiumRecipeLookups.ASSEMBLING.fromRecipeType(RagiumRecipeTypes.ASSEMBLING)
         RagiumRecipeLookups.COMPRESSING.fromRecipeType(RagiumRecipeTypes.COMPRESSING)
         RagiumRecipeLookups.CRUSHING.fromRecipeType(RagiumRecipeTypes.CRUSHING)
         RagiumRecipeLookups.CUTTING.fromRecipeType(RagiumRecipeTypes.CUTTING)
         RagiumRecipeLookups.EXTRACTING.fromRecipeType(RagiumRecipeTypes.EXTRACTING)
-        RagiumRecipeLookups.FILLING.fromRecipeType(RagiumRecipeTypes.FILLING)
         RagiumRecipeLookups.PRESSING.fromRecipeType(RagiumRecipeTypes.PRESSING)
         RagiumRecipeLookups.SIFTING.fromRecipeType(RagiumRecipeTypes.SIFTING)
 

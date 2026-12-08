@@ -6,7 +6,6 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext
  * @author Hiiragi Tsubasa
  * @since 26.1.16
  * @see HTEnergyItemSlot
- * @see HTFluidItemSlot
  */
 interface HTContainerInItemSlot : HTItemSlot {
     /**

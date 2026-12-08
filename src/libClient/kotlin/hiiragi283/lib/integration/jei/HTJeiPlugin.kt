@@ -26,10 +26,10 @@ abstract class HTJeiPlugin(protected val modId: String) : IModPlugin {
     protected fun <RECIPE_A : Any, VIEWER : Any> IRecipeRegistration.addRecipes(
         recipeType: IRecipeType<VIEWER>,
         lookup: HTRecipeLookup<RECIPE_A>,
-        transform: (HTRecipeHolder<RECIPE_A>) -> VIEWER,
+        transform: (HTRecipeHolder<RECIPE_A>) -> VIEWER?,
     ) {
         val viewers: List<VIEWER> = lookup.getAllRecipes(HTPhysicalSideHelper.createLookupContext())
-            .map(transform)
+            .mapNotNull(transform)
             .toList()
         if (viewers.isEmpty()) return
         this.addRecipes(recipeType, viewers)

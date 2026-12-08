@@ -46,8 +46,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         pressing()
         sifting()
 
-        filling()
-
         meat()
     }
 
@@ -864,12 +862,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
     private fun extracting() {
         extractingDyes()
 
-        // Wet Sponge -> Sponge + Water
-        RagiumRecipeBuilders.extracting {
-            ingredient { items { +Items.WET_SPONGE } }
-            itemResult { +Items.SPONGE }
-            fluidResult { water() }
-        }.save(exporter)
         // Mud -> Dirt + Water
         RagiumRecipeBuilders.extracting {
             ingredient { items { +Items.MUD } }
@@ -896,17 +888,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         RagiumRecipeBuilders.extracting {
             ingredient { items { +Items.ROTTEN_FLESH } }
             itemResult { +Items.LEATHER }
-        }.save(exporter)
-
-        // Exp Bottle -> Glass Bottle + Exp
-        RagiumRecipeBuilders.extracting {
-            ingredient { items { +Items.EXPERIENCE_BOTTLE } }
-            itemResult { +Items.GLASS_BOTTLE }
-            fluidResult {
-                +RagiumFluids.EXPERIENCE
-                amount = 250
-            }
-            recipeId replace id("experience_from_bottle")
         }.save(exporter)
     }
 
@@ -1099,27 +1080,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 count = 2
             }
             result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.NITER) }
-        }.save(exporter)
-    }
-
-    private fun filling() {
-        // Glass Bottle + Exp -> Exp Bottle
-        RagiumRecipeBuilders.filling {
-            itemIngredient { items { +Items.GLASS_BOTTLE } }
-            fluidIngredient {
-                +holderSet(RagiumFluids.EXPERIENCE)
-                amount = 250
-            }
-            result { +Items.EXPERIENCE_BOTTLE }
-        }.save(exporter)
-        // Dirt + Water -> Mud
-        RagiumRecipeBuilders.filling {
-            itemIngredient { items { +Items.DIRT } }
-            fluidIngredient {
-                +waterSet()
-                amount = 250
-            }
-            result { +Items.MUD }
         }.save(exporter)
     }
 

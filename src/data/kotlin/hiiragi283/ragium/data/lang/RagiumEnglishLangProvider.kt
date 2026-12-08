@@ -267,7 +267,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "Crushing")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "Cutting")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "Extracting")
-        add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "Filling")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "Pressing")
         add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "Sifting")
 
