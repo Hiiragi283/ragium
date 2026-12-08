@@ -37,8 +37,6 @@ abstract class HTFluidToBlockEntity<OUTPUT : Any, RECIPE : HTFluidToRecipe<OUTPU
 
     override fun getInput(): FluidInstance = inputHandler.getStoredInput()
 
-    override fun getMaxRecipeProgress(recipe: RECIPE, input: FluidInstance): Int = getMaxRecipeProgress(recipe.getProgressData(input).time)
-
     protected open fun onComplete() {}
 
     //    SingleOutput    //

@@ -78,13 +78,16 @@ data object RagiumConstants {
 
     //    Recipes    //
 
+    // Tank Interaction
+    const val TANK_DRAINING = "tank/draining"
+    const val TANK_FILLING = "tank/filling"
+
     // Mechanical
     const val ASSEMBLING = "assembling"
     const val COMPRESSING = "compressing"
     const val CRUSHING = "crushing"
     const val CUTTING = "cutting"
     const val EXTRACTING = "extracting"
-    const val FILLING = "filling"
     const val PRESSING = "pressing"
     const val SIFTING = "sifting"
 

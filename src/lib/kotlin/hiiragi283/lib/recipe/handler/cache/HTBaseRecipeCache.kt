@@ -33,6 +33,11 @@ abstract class HTBaseRecipeCache<RECIPE : Any>(protected val lookup: HTRecipeLoo
 
     protected fun getRecipeKey(): RecipeKey? = lastRecipe?.map(HTRecipeHolder<*>::key)?.unwrap()
 
+    /**
+     * @since 26.1.17
+     */
+    fun getAllRecipes(context: HTRecipeLookup.Context): Sequence<HTRecipeHolder<RECIPE>> = lookup.getAllRecipes(context)
+
     final override fun serialize(output: ValueOutput) {
         output.storeNullable(HTConstants.ID, Recipe.KEY_CODEC, getRecipeKey())
     }

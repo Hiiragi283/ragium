@@ -262,12 +262,14 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.CONFIG_ENERGY_CAPACITY, "Energy Capacity")
         add(RagiumTranslation.CONFIG_ENERGY_RATE, "Energy Rate")
 
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_DRAINING, "Tank Draining")
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_FILLING, "Tank Filling")
+
         add(RagiumTranslation.RECIPE_CATEGORY_ASSEMBLING, "Assembling")
         add(RagiumTranslation.RECIPE_CATEGORY_COMPRESSING, "Compressing")
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "Crushing")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "Cutting")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "Extracting")
-        add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "Filling")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "Pressing")
         add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "Sifting")
 

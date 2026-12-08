@@ -2,6 +2,8 @@ package hiiragi283.ragium.api.recipe
 
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
+import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
+import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.crafting.Recipe
@@ -34,6 +36,13 @@ data object RagiumRecipeTypes {
         event.sendRecipes(allTypes.values)
     }
 
+    // Tank Interaction
+    @JvmField
+    val TANK_DRAINING: RecipeType<HTTankDrainingRecipe> = create(RagiumConstants.TANK_DRAINING)
+
+    @JvmField
+    val TANK_FILLING: RecipeType<HTTankFillingRecipe> = create(RagiumConstants.TANK_FILLING)
+
     // Mechanical
     @JvmField
     val ASSEMBLING: RecipeType<RTAssemblingRecipe> = create(RagiumConstants.ASSEMBLING)
@@ -49,9 +58,6 @@ data object RagiumRecipeTypes {
 
     @JvmField
     val EXTRACTING: RecipeType<RTExtractingRecipe> = create(RagiumConstants.EXTRACTING)
-
-    @JvmField
-    val FILLING: RecipeType<RTFillingRecipe> = create(RagiumConstants.FILLING)
 
     @JvmField
     val PRESSING: RecipeType<RTPressingRecipe> = create(RagiumConstants.PRESSING)

@@ -93,9 +93,6 @@ abstract class HTItemCombineBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
             }
         }
 
-    override fun getMaxRecipeProgress(recipe: HTItemCombineRecipe, first: ItemInstance, second: ItemInstance): Int =
-        getMaxRecipeProgress(recipe.getProgressData(first, second).time)
-
     override fun onComplete(recipe: HTItemCombineRecipe, first: ItemInstance, second: ItemInstance, output: ItemStack) {
         useTransaction { transaction: Transaction ->
             val (target: ItemInstance, disc: ItemInstance) = recipe.getMatchingStack(first, second)

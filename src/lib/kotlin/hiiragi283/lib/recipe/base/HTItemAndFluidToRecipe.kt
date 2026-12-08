@@ -51,8 +51,6 @@ interface HTItemAndFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInput<H
 
     override fun produce(input: HTItemAndFluidRecipeInput): OUTPUT = apply(input.item, input.fluid)
 
-    override fun getProgressData(input: HTItemAndFluidRecipeInput): HTProgressData = getProgressData(input.item, input.fluid)
-
     /**
      * @author Hiiragi Tsubasa
      * @since 26.1.0
@@ -62,8 +60,7 @@ interface HTItemAndFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInput<H
         val fluidIngredient: HTFluidIngredient,
         val result: RESULT,
         final override val progressData: HTProgressData,
-    ) : HTItemAndFluidToRecipe<OUTPUT>,
-        HTProgressRecipe.Holder {
+    ) : HTItemAndFluidToRecipe<OUTPUT> {
         companion object {
             @JvmStatic
             fun <OUTPUT : Any, RESULT : HTRecipeResult<OUTPUT>, RECIPE : Basic<OUTPUT, RESULT>> codec(
@@ -76,7 +73,7 @@ interface HTItemAndFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInput<H
                         HTFluidIngredient.CODEC.fieldOf(HTConstants.FLUID),
                     ).fieldOf(HTConstants.INGREDIENTS).forGetter { it.itemIngredient to it.fluidIngredient },
                     resultCodec.fieldOf(HTConstants.RESULT).forGetter(Basic<OUTPUT, RESULT>::result),
-                    HTProgressRecipe.Holder.progressCodec(),
+                    HTProgressRecipe.progressCodec(),
                 ).apply(instance, factory::create)
             }
 
@@ -91,7 +88,7 @@ interface HTItemAndFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInput<H
                         HTFluidIngredient.CODEC.fieldOf(HTConstants.FLUID),
                     ).fieldOf(HTConstants.INGREDIENTS).forGetter { it.itemIngredient to it.fluidIngredient },
                     resultCodec.forGetter(Basic<OUTPUT, RESULT>::result),
-                    HTProgressRecipe.Holder.progressCodec(),
+                    HTProgressRecipe.progressCodec(),
                 ).apply(instance, factory::create)
             }
 
@@ -118,8 +115,6 @@ interface HTItemAndFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInput<H
 
         final override fun getMatchingStack(first: ItemInstance, second: FluidInstance): Pair<ItemInstance, FluidInstance> =
             itemIngredient.getMatchingStack(first) to fluidIngredient.getMatchingStack(second)
-
-        final override fun getProgressData(first: ItemInstance, second: FluidInstance): HTProgressData = progressData
     }
 
     /**

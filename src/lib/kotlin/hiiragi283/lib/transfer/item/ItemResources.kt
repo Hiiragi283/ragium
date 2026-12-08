@@ -2,10 +2,12 @@ package hiiragi283.lib.transfer.item
 
 import hiiragi283.lib.transfer.HTResourceSlot
 import hiiragi283.lib.transfer.HTResourceView
+import hiiragi283.lib.transfer.HTTransferAccess
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.ItemStackTemplate
 import net.neoforged.neoforge.transfer.ResourceHandler
 import net.neoforged.neoforge.transfer.item.ItemResource
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
 //    ItemResource    //
 
@@ -45,6 +47,26 @@ fun HTItemView.getItemStack(): ItemStack = this.resource.toStack(this.amount)
  * @since 26.1.0
  */
 typealias HTItemSlot = HTResourceSlot<ItemResource>
+
+/**
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
+fun HTItemSlot.insertStack(stack: ItemStack, transaction: TransactionContext, access: HTTransferAccess): Int {
+    if (stack.isEmpty) return 0
+    val (resource: ItemResource, amount: Int) = stack.toResourcePair()
+    return this.insert(resource, amount, transaction, access)
+}
+
+/**
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
+fun HTItemSlot.extractStack(stack: ItemStack, transaction: TransactionContext, access: HTTransferAccess): Int {
+    if (stack.isEmpty) return 0
+    val (resource: ItemResource, amount: Int) = stack.toResourcePair()
+    return this.extract(resource, amount, transaction, access)
+}
 
 /**
  * [ItemResource]向けの[ResourceHandler]のエイリアスです。

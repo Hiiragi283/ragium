@@ -50,9 +50,6 @@ abstract class HTCatalysedFluidToBlockEntity<OUTPUT : Any, RECIPE : HTCatalysedF
 
     override fun getSecondInput(): ItemInstance = catalystSlot.getStackCopy()
 
-    override fun getMaxRecipeProgress(recipe: RECIPE, first: FluidInstance, second: ItemInstance): Int =
-        getMaxRecipeProgress(recipe.getProgressData(first, second).time)
-
     protected open fun onComplete() {}
 
     //    SingleOutput    //

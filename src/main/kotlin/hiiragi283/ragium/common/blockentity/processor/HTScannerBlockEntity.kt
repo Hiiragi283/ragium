@@ -74,7 +74,7 @@ class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockE
         if (targetSlot.isEmpty || discSlot.isEmpty) {
             return run {
                 shouldCheck = false
-                updateProgress(-1)
+                resetProgress()
                 false
             }
         }
@@ -98,18 +98,7 @@ class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockE
             }
         }
         // レシピの最大進捗量を更新する
-        val maxProgress: Int = 20 * 30 * (targetStack.rarity.ordinal + 1)
-        if (this.maxProgress != maxProgress) {
-            updateProgress(maxProgress)
-        }
-        // 進捗を更新する
-        if (progress < maxProgress) {
-            progress += getRecipeProgress()
-        }
-        // 進捗が最大量を超えたらレシピを実行する
-        if (progress >= maxProgress) {
-            progress -= maxProgress
-            canProgress = false
+        updateProgress(20 * 30 * (targetStack.rarity.ordinal + 1)) {
             useTransaction { transaction: Transaction ->
                 targetSlot.extractSelf(1, transaction, HTTransferAccess.INTERNAL)
                 discSlot.extractSelf(1, transaction, HTTransferAccess.INTERNAL)

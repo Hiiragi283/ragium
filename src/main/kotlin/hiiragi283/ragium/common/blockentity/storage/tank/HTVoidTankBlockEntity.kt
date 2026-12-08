@@ -23,10 +23,10 @@ class HTVoidTankBlockEntity(pos: BlockPos, state: BlockState) : HTBaseTankBlockE
         tank = builder.addSlot(HTSlotInfo.INPUT, HTVoidingFluidTank)
     }
 
-    private lateinit var fillSlot: HTFluidItemSlot
+    private lateinit var fillSlot: HTFluidItemSlot.Fill
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.fill(tank, listener))
+        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTFluidItemSlot.Fill(tank, listener))
     }
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {

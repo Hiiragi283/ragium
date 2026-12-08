@@ -6,24 +6,17 @@ import hiiragi283.lib.collection.buildTable
 import hiiragi283.lib.collection.getOrPut
 import hiiragi283.lib.color.VanillaColoredCollections
 import hiiragi283.lib.data.recipe.builder.result
-import hiiragi283.lib.item.alchemy.HTBottleType
 import hiiragi283.lib.recipe.ingredient.HTPotionFluidIngredient
 import hiiragi283.lib.recipe.lookup.fromRecipeType
 import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.registry.getKeyOrThrow
 import hiiragi283.lib.registry.getOrNull
 import hiiragi283.lib.resource.modifyPath
-import hiiragi283.ragium.api.RagiumAPI
-import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.recipe.RagiumRecipeLookups
 import hiiragi283.ragium.api.recipe.RagiumRecipeTypes
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
-import hiiragi283.ragium.common.recipe.RTBucketExtractingRecipe
-import hiiragi283.ragium.common.recipe.RTBucketFillingRecipe
-import hiiragi283.ragium.common.recipe.RTPotionBottleExtractingRecipe
-import hiiragi283.ragium.common.recipe.RTPotionBottleFillingRecipe
 import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderGetter
@@ -75,12 +68,14 @@ internal data object RagiumCommon {
 
     private fun initRecipeLookups() {
         // from recipe types
+        RagiumRecipeLookups.TANK_DRAINING.fromRecipeType(RagiumRecipeTypes.TANK_DRAINING)
+        RagiumRecipeLookups.TANK_FILLING.fromRecipeType(RagiumRecipeTypes.TANK_FILLING)
+
         RagiumRecipeLookups.ASSEMBLING.fromRecipeType(RagiumRecipeTypes.ASSEMBLING)
         RagiumRecipeLookups.COMPRESSING.fromRecipeType(RagiumRecipeTypes.COMPRESSING)
         RagiumRecipeLookups.CRUSHING.fromRecipeType(RagiumRecipeTypes.CRUSHING)
         RagiumRecipeLookups.CUTTING.fromRecipeType(RagiumRecipeTypes.CUTTING)
         RagiumRecipeLookups.EXTRACTING.fromRecipeType(RagiumRecipeTypes.EXTRACTING)
-        RagiumRecipeLookups.FILLING.fromRecipeType(RagiumRecipeTypes.FILLING)
         RagiumRecipeLookups.PRESSING.fromRecipeType(RagiumRecipeTypes.PRESSING)
         RagiumRecipeLookups.SIFTING.fromRecipeType(RagiumRecipeTypes.SIFTING)
 
@@ -172,7 +167,7 @@ internal data object RagiumCommon {
                     }.buildSynthetic()
                 }
         }
-        RagiumRecipeLookups.EXTRACTING.addRecipes(
+        /*RagiumRecipeLookups.EXTRACTING.addRecipes(
             buildMap {
                 HTBottleType.entries.forEach { bottleType: HTBottleType ->
                     this[RagiumAPI.id("/${RagiumConstants.EXTRACTING}/potion_bottle/${bottleType.serializedName}")] =
@@ -189,7 +184,7 @@ internal data object RagiumCommon {
                 }
                 this[RagiumAPI.id("/${RagiumConstants.FILLING}/bucket")] = RTBucketFillingRecipe
             },
-        )
+        )*/
 
         RagiumRecipeLookups.BATHING.addSubLookup { (_, access: RegistryAccess) ->
             val oxygen: HolderSet<Fluid> = access.getOrNull(RagiumFluids.OXYGEN) ?: return@addSubLookup sequenceOf()

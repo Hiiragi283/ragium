@@ -583,7 +583,6 @@
     "electrolyzing",
     "enchanting",
     "extracting",
-    "filling",
     "freezing",
     "melting",
     "mixing",
@@ -596,7 +595,11 @@
     "reconstructing",
     "refining",
     "resource/pumping",
-    "sifting"
+    "sifting",
+    "tank/draining",
+    "tank/draining/potion",
+    "tank/filling",
+    "tank/filling/potion"
   ],
   "minecraft:recipe_type": [
     "alloying",
@@ -611,7 +614,6 @@
     "electrolyzing",
     "enchanting",
     "extracting",
-    "filling",
     "freezing",
     "melting",
     "mixing",
@@ -624,7 +626,9 @@
     "reconstructing",
     "refining",
     "resource/pumping",
-    "sifting"
+    "sifting",
+    "tank/draining",
+    "tank/filling"
   ],
   "minecraft:slot_display": [
     "memory_disc",

@@ -58,6 +58,18 @@ data class HTItemResult(val entry: Entry, val count: Int) :
         @JvmField
         val CODEC: Codec<HTItemResult> = Codec.withAlternative(MAP_CODEC.codec(), Entry.MAP_CODEC.codec()) { it.toResult() }
 
+        /**
+         * @since 26.1.17
+         */
+        @JvmField
+        val UNSIZED_MAP_CODEC: MapCodec<HTItemResult> = Entry.MAP_CODEC.xmap(Entry::toResult, HTItemResult::entry)
+
+        /**
+         * @since 26.1.17
+         */
+        @JvmField
+        val UNSIZED_CODEC: Codec<HTItemResult> = Codec.lazyInitialized(UNSIZED_MAP_CODEC::codec)
+
         @JvmField
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, HTItemResult> = StreamCodec.composite(
             Entry.STREAM_CODEC,

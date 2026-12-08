@@ -20,7 +20,7 @@ open class HTCatalysedSingleRecipe<out ING : Any, out RES : Any>(
     val catalyst: HTItemCatalyst,
     val result: RES,
     override val progressData: HTProgressData,
-) : HTProgressRecipe.Holder {
+) : HTProgressRecipe {
     companion object {
         @JvmStatic
         fun <ING : Any, RES : Any, R : HTCatalysedSingleRecipe<ING, RES>> codec(
@@ -32,7 +32,7 @@ open class HTCatalysedSingleRecipe<out ING : Any, out RES : Any>(
                 ingredient.fieldOf(HTConstants.INGREDIENT).forGetter { it.ingredient },
                 HTItemCatalyst.CODEC.forGetter { it.catalyst },
                 result.fieldOf(HTConstants.RESULT).forGetter { it.result },
-                HTProgressRecipe.Holder.progressCodec(),
+                HTProgressRecipe.progressCodec(),
             ).apply(instance, factory::create)
         }
 
@@ -46,7 +46,7 @@ open class HTCatalysedSingleRecipe<out ING : Any, out RES : Any>(
                 ingredient.fieldOf(HTConstants.INGREDIENT).forGetter { it.ingredient },
                 HTItemCatalyst.CODEC.forGetter { it.catalyst },
                 result.forGetter { it.result },
-                HTProgressRecipe.Holder.progressCodec(),
+                HTProgressRecipe.progressCodec(),
             ).apply(instance, factory::create)
         }
 

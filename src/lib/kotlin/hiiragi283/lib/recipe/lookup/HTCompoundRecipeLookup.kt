@@ -1,7 +1,6 @@
 package hiiragi283.lib.recipe.lookup
 
 import hiiragi283.lib.recipe.HTRecipeHolder
-import hiiragi283.lib.recipe.RecipeKey
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
 import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.resources.Identifier
@@ -78,20 +77,10 @@ class HTCompoundRecipeLookup<out RECIPE : Any> private constructor(private val i
  * バニラの[RecipeType]からレシピの一覧を追加します。
  * @param INPUT レシピの入力となるクラス
  * @param RECIPE [HTCompoundRecipeLookup]のレシピのクラス
- * @param VANILLA_RECIPE バニラの[Recipe]を継承したクラス
  * @param recipeType バニラの[RecipeType]
  * @author Hiiragi Tsubasa
  * @since 26.1.13
  */
-inline fun <INPUT : RecipeInput, reified RECIPE : Any, VANILLA_RECIPE : Recipe<INPUT>> HTCompoundRecipeLookup<RECIPE>.fromRecipeType(
-    recipeType: RecipeType<VANILLA_RECIPE>,
-) {
-    this.addSubLookup { context: HTRecipeLookup.Context ->
-        context
-            .byType(recipeType)
-            .mapNotNull { (key: RecipeKey, recipe: VANILLA_RECIPE) ->
-                val recipe1: RECIPE = recipe as? RECIPE ?: return@mapNotNull null
-                HTRecipeHolder(key, recipe1)
-            }
-    }
+fun <INPUT : RecipeInput, RECIPE : Recipe<INPUT>> HTCompoundRecipeLookup<RECIPE>.fromRecipeType(recipeType: RecipeType<RECIPE>) {
+    this.addSubLookup(HTVanillaRecipeLookup(recipeType))
 }

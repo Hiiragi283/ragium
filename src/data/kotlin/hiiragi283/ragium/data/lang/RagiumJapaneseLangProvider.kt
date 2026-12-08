@@ -259,12 +259,14 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.CONFIG_ENERGY_CAPACITY, "エネルギー容量")
         add(RagiumTranslation.CONFIG_ENERGY_RATE, "エネルギー使用速度")
 
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_DRAINING, "タンクからの搬出")
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_FILLING, "タンクへの搬入")
+
         add(RagiumTranslation.RECIPE_CATEGORY_ASSEMBLING, "組立")
         add(RagiumTranslation.RECIPE_CATEGORY_COMPRESSING, "圧縮")
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "破砕")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "切断")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "抽出")
-        add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "封入")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "プレス加工")
         add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "ふるい分け")
 

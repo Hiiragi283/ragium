@@ -54,9 +54,6 @@ abstract class HTItemAndFluidToBlockEntity<OUTPUT : Any, RECIPE : HTItemAndFluid
 
     override fun getSecondInput(): FluidInstance = inputFluidHandler.getStoredInput()
 
-    override fun getMaxRecipeProgress(recipe: RECIPE, first: ItemInstance, second: FluidInstance): Int =
-        getMaxRecipeProgress(recipe.getProgressData(first, second).time)
-
     protected open fun onComplete() {}
 
     //    SingleOutput    //

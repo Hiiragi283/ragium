@@ -43,7 +43,7 @@ abstract class HTLocationToBlockEntity<OUTPUT : Any, RECIPE : HTLocationToRecipe
         // インプットに一致するレシピを探索する
         val recipe: RECIPE = recipeCache.findFirstRecipe(level, pos, createLookupContext()) ?: return run {
             shouldCheck = false
-            updateProgress(-1)
+            resetProgress()
             false
         }
         // アウトプットに完成品を搬出できるか判定する
@@ -56,19 +56,8 @@ abstract class HTLocationToBlockEntity<OUTPUT : Any, RECIPE : HTLocationToRecipe
                 return false
             }
         }
-        // レシピの最大進捗量を更新する
-        val maxProgress: Int = getMaxRecipeProgress(recipe.getProgressData(level, pos).time)
-        if (this.maxProgress != maxProgress) {
-            updateProgress(maxProgress)
-        }
-        // 進捗を更新する
-        if (progress < maxProgress) {
-            progress += getRecipeProgress()
-        }
-        // 進捗が最大量を超えたらレシピを実行する
-        if (progress >= maxProgress) {
-            progress -= maxProgress
-            canProgress = false
+        // 進捗を更新し，最大量を超えたらレシピを実行する
+        updateProgress(recipe) {
             onComplete(recipe, level, pos, output)
             outputCache = null
         }

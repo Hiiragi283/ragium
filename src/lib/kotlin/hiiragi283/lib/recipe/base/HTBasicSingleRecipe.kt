@@ -15,7 +15,7 @@ import net.minecraft.network.codec.StreamCodec
  * @since 26.1.8
  */
 open class HTBasicSingleRecipe<out ING : Any, out RES : Any>(val ingredient: ING, val result: RES, override val progressData: HTProgressData) :
-    HTProgressRecipe.Holder {
+    HTProgressRecipe {
     companion object {
         @JvmStatic
         fun <ING : Any, RES : Any, RECIPE : HTBasicSingleRecipe<ING, RES>> codec(
@@ -26,7 +26,7 @@ open class HTBasicSingleRecipe<out ING : Any, out RES : Any>(val ingredient: ING
             instance.group(
                 ingredient.fieldOf(HTConstants.INGREDIENT).forGetter { it.ingredient },
                 result.fieldOf(HTConstants.RESULT).forGetter { it.result },
-                HTProgressRecipe.Holder.progressCodec(),
+                HTProgressRecipe.progressCodec(),
             ).apply(instance, factory::create)
         }
 
@@ -39,7 +39,7 @@ open class HTBasicSingleRecipe<out ING : Any, out RES : Any>(val ingredient: ING
             instance.group(
                 ingredient.fieldOf(HTConstants.INGREDIENT).forGetter { it.ingredient },
                 result.forGetter { it.result },
-                HTProgressRecipe.Holder.progressCodec(),
+                HTProgressRecipe.progressCodec(),
             ).apply(instance, factory::create)
         }
 

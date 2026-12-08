@@ -1,0 +1,11 @@
+{
+  "type": "ragium:tank/filling",
+  "ingredient": "minecraft:experience_bottle",
+  "remainder": {
+    "id": "minecraft:glass_bottle"
+  },
+  "result": {
+    "amount": 250,
+    "id": "ragium:experience"
+  }
+}
