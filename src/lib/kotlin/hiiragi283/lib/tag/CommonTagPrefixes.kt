@@ -34,18 +34,6 @@ data object CommonTagPrefixes {
     @JvmField
     val DUST = HTTagPrefix("dusts", "dusts/%s")
 
-    /**
-     * @since 26.1.17
-     */
-    @JvmField
-    val FUEL_PELLET = HTTagPrefix("fuel_pellets", "fuel_pellets/%s")
-
-    /**
-     * @since 26.1.17
-     */
-    @JvmField
-    val FUEL_ROD = HTTagPrefix("fuel_rods", "fuel_rods/%s")
-
     @JvmField
     val GEAR = HTTagPrefix("gears", "gears/%s")
 

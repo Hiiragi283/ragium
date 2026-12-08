@@ -129,7 +129,7 @@ data object RagiumItems {
                 putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.DUST, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.SILVER, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.FUEL_PELLET, HTItemPart.FUEL_ROD)
+                putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
                 // Alloy
                 putAll(RagiumMaterial.Alloy.NETHERITE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
@@ -143,8 +143,6 @@ data object RagiumItems {
                 }
                 put(RagiumMaterial.Chemical.SALT, HTItemPart.SMALL_DUST)
                 put(RagiumMaterial.Chemical.NITER, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Chemical.URANIUM_DIOXIDE, HTItemPart.FUEL_PELLET, HTItemPart.FUEL_ROD)
-                putAll(RagiumMaterial.Chemical.MOX, HTItemPart.FUEL_PELLET, HTItemPart.FUEL_ROD)
 
                 putAll(RagiumMaterial.Other.WOOD, HTItemPart.GEAR)
                 put(RagiumMaterial.Other.RAGINITE, HTItemPart.SMALL_DUST)
@@ -251,7 +249,10 @@ data object RagiumItems {
     val YELLOW_CAKE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("yellow_cake")
 
     @JvmField
-    val PLUTONIUM_SCRAP: HTSimpleDeferredItem = REGISTER.registerSimpleItem("plutonium_scrap")
+    val URANIUM_FUEL_PELLET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_pellet/uranium")
+
+    @JvmField
+    val URANIUM_FUEL_ROD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_rod/uranium")
 
     // Electronics
     @JvmField

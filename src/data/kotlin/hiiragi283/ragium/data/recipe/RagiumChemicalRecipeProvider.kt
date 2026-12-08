@@ -173,7 +173,6 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         }.save(exporter)
 
         uranium()
-        plutonium()
     }
 
     private fun saltAndSolution(fluid: HTFluidContent, item: HTSimpleDeferredItem) {
@@ -697,36 +696,13 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.URANIUM_DIOXIDE)
                 count = 2
             }
-            result { +RagiumItems.getOrThrow(HTItemPart.FUEL_PELLET, RagiumMaterial.Chemical.URANIUM_DIOXIDE) }
+            result { +RagiumItems.URANIUM_FUEL_PELLET }
         }.save(exporter)
         // Fuel Pellet -> Fuel Rod
         RagiumRecipeBuilders.assembling {
-            ingredient { +holderSet(CommonTagPrefixes.FUEL_PELLET, RagiumMaterial.Chemical.URANIUM_DIOXIDE) }
+            ingredient { items { +RagiumItems.URANIUM_FUEL_PELLET } }
             ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
-            result { +RagiumItems.getOrThrow(HTItemPart.FUEL_ROD, RagiumMaterial.Chemical.URANIUM_DIOXIDE) }
-        }.save(exporter)
-    }
-
-    private fun plutonium() {
-        // Plutonium Scrap + UO2 -> MOX
-        RagiumRecipeBuilders.assembling {
-            ingredient { items { +RagiumItems.PLUTONIUM_SCRAP } }
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.URANIUM_DIOXIDE) }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.MOX) }
-        }.save(exporter)
-        // MOX -> Fuel Pellet
-        RagiumRecipeBuilders.compressing {
-            ingredient {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.MOX)
-                count = 2
-            }
-            result { +RagiumItems.getOrThrow(HTItemPart.FUEL_PELLET, RagiumMaterial.Chemical.MOX) }
-        }.save(exporter)
-        // Fuel Pellet -> Fuel Rod
-        RagiumRecipeBuilders.assembling {
-            ingredient { +holderSet(CommonTagPrefixes.FUEL_PELLET, RagiumMaterial.Chemical.MOX) }
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
-            result { +RagiumItems.getOrThrow(HTItemPart.FUEL_ROD, RagiumMaterial.Chemical.MOX) }
+            result { +RagiumItems.URANIUM_FUEL_ROD }
         }.save(exporter)
     }
 }

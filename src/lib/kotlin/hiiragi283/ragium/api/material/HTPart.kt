@@ -125,17 +125,6 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
     NUGGET("%s_nugget", CommonTagPrefixes.NUGGET, "%s Nugget", "%sナゲット"),
 
     // Part
-
-    /**
-     * @since 26.1.17
-     */
-    FUEL_PELLET("%s_fuel_pellet", CommonTagPrefixes.FUEL_PELLET, "%s Fuel Pellet", "%s燃料ペレット"),
-
-    /**
-     * @since 26.1.17
-     */
-    FUEL_ROD("%s_fuel_rod", CommonTagPrefixes.FUEL_ROD, "%s Fuel Rod", "%s燃料棒"),
-
     GEAR("%s_gear", CommonTagPrefixes.GEAR, "%s Gear", "%sの歯車"),
     ;
 
