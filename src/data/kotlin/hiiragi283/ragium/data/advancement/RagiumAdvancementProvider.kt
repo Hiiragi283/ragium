@@ -1,9 +1,10 @@
 package hiiragi283.ragium.data.advancement
 
 import hiiragi283.lib.HTConstants
-import hiiragi283.lib.advancment.AdvancementKey
+import hiiragi283.lib.advancement.AdvancementKey
 import hiiragi283.lib.data.advancement.HTAdvancementBuilder
 import hiiragi283.lib.data.advancement.HTAdvancementProvider
+import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.vanillaId
@@ -13,6 +14,7 @@ import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
+import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.advancements.AdvancementType
 import net.minecraft.core.ClientAsset
@@ -52,6 +54,17 @@ class RagiumAdvancementProvider(packOutput: PackOutput, future: CompletableFutur
                 this.type = type
             }
             inventory(getHasName(item)) { predicate { items { +item } } }
+        }.save(exporter)
+    }
+
+    private fun createSimple(key: AdvancementKey, parentKey: AdvancementKey, fluid: HTFluidContent, type: AdvancementType = AdvancementType.TASK) {
+        HTAdvancementBuilder.create(key) {
+            +parentKey
+            display {
+                +fluid.bucketHolder
+                this.type = type
+            }
+            fluid(getHasName(fluid)) { predicate { fluids { +fluid } } }
         }.save(exporter)
     }
 
@@ -145,6 +158,11 @@ class RagiumAdvancementProvider(packOutput: PackOutput, future: CompletableFutur
             RagiumAdvancementKeys.CHEMICAL_BATH,
             RagiumAdvancementKeys.CHEMICAL_MACHINE_PARTS,
             RagiumBlocks.CHEMICAL_BATH,
+        )
+        createSimple(
+            RagiumAdvancementKeys.SULFURIC_ACID,
+            RagiumAdvancementKeys.CHEMICAL_BATH,
+            RagiumFluids.SULFURIC_ACID,
         )
     }
 

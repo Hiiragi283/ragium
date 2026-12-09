@@ -1,6 +1,7 @@
 package hiiragi283.ragium.common
 
 import hiiragi283.lib.HTConstants
+import hiiragi283.lib.advancement.criterion.HTFluidChangedTrigger
 import hiiragi283.lib.data.loot.predicates.HTBlockSetLootCondition
 import hiiragi283.lib.gui.sync.HTBoolSyncPayload
 import hiiragi283.lib.gui.sync.HTFloatSyncPayload
@@ -120,6 +121,9 @@ data object Ragium : HTCommonMod() {
         event.register(Registries.SLOT_DISPLAY) { helper ->
             helper.register(RagiumAPI.id("memory_disc"), HTMemoryDiscSlotDisplay.TYPE)
             helper.register(RagiumAPI.id("sized"), HTSizedSlotDisplay.TYPE)
+        }
+        event.register(Registries.TRIGGER_TYPE) { helper ->
+            helper.register(RagiumAPI.id("fluid_changed"), HTFluidChangedTrigger)
         }
         event.register(Registries.LOOT_CONDITION_TYPE) { helper ->
             helper.register(RagiumAPI.id("block_set"), HTBlockSetLootCondition.CODEC)

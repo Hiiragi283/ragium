@@ -14,14 +14,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.ragium.chemical_machine_parts.desc"
+      "translate": "advancement.ragium.machine_parts.chemical.desc"
     },
     "frame": "goal",
     "icon": {
       "id": "ragium:machine_parts/chemical"
     },
     "title": {
-      "translate": "advancement.ragium.chemical_machine_parts.title"
+      "translate": "advancement.ragium.machine_parts.chemical.title"
     }
   },
   "requirements": [

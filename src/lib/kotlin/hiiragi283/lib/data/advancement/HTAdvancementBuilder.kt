@@ -2,10 +2,12 @@
 
 package hiiragi283.lib.data.advancement
 
-import hiiragi283.lib.advancment.AdvancementKey
+import hiiragi283.lib.advancement.AdvancementKey
+import hiiragi283.lib.advancement.criterion.HTFluidChangedTrigger
 import hiiragi283.lib.data.ConditionBuilder
 import hiiragi283.lib.data.ConditionalExporter
 import hiiragi283.lib.data.advancement.criterion.HTConsumeItemBuilder
+import hiiragi283.lib.data.advancement.criterion.HTFluidChangeBuilder
 import hiiragi283.lib.data.advancement.criterion.HTInventoryChangeBuilder
 import hiiragi283.lib.util.HTBuilderMarker
 import hiiragi283.lib.util.HTDelegates
@@ -90,6 +92,13 @@ class HTAdvancementBuilder(val key: AdvancementKey) {
 
     inline fun consumeItem(key: String, builderAction: HTConsumeItemBuilder.() -> Unit) {
         define(key, CriteriaTriggers.CONSUME_ITEM, HTConsumeItemBuilder.build(builderAction))
+    }
+
+    /**
+     * @since 26.1.17
+     */
+    inline fun fluid(key: String, builderAction: HTFluidChangeBuilder.() -> Unit) {
+        define(key, HTFluidChangedTrigger, HTFluidChangeBuilder.build(builderAction))
     }
 
     //    Save    //

@@ -1,6 +1,6 @@
 package hiiragi283.ragium.common.advancment
 
-import hiiragi283.lib.advancment.AdvancementKey
+import hiiragi283.lib.advancement.AdvancementKey
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 
@@ -19,7 +19,7 @@ data object RagiumAdvancementKeys {
 
     // Mechanical
     @JvmField
-    val MECHANICAL_MACHINE_PARTS: AdvancementKey = create("mechanical_machine_parts")
+    val MECHANICAL_MACHINE_PARTS: AdvancementKey = create("machine_parts", "mechanical")
 
     @JvmField
     val ASSEMBLER: AdvancementKey = create(RagiumConstants.ASSEMBLER)
@@ -32,7 +32,7 @@ data object RagiumAdvancementKeys {
 
     // Heat
     @JvmField
-    val HEAT_MACHINE_PARTS: AdvancementKey = create("heat_machine_parts")
+    val HEAT_MACHINE_PARTS: AdvancementKey = create("machine_parts", "heat")
 
     @JvmField
     val ALLOY_SMELTER: AdvancementKey = create(RagiumConstants.ALLOY_SMELTER)
@@ -48,8 +48,11 @@ data object RagiumAdvancementKeys {
 
     // Chemical
     @JvmField
-    val CHEMICAL_MACHINE_PARTS: AdvancementKey = create("chemical_machine_parts")
+    val CHEMICAL_MACHINE_PARTS: AdvancementKey = create("machine_parts", "chemical")
 
     @JvmField
     val CHEMICAL_BATH: AdvancementKey = create(RagiumConstants.CHEMICAL_BATH)
+
+    @JvmField
+    val SULFURIC_ACID: AdvancementKey = create("sulfuric_acid")
 }

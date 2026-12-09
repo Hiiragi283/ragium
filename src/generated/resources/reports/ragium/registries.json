@@ -635,6 +635,9 @@
   "minecraft:test_function": [
     "assembler_accepts_energy"
   ],
+  "minecraft:trigger_type": [
+    "fluid_changed"
+  ],
   "minecraft:worldgen/configured_feature": [
     "lake/crude_oil"
   ],

@@ -1,4 +1,4 @@
-package hiiragi283.lib.advancment
+package hiiragi283.lib.advancement
 
 import hiiragi283.lib.registry.createKey
 import hiiragi283.lib.resource.toLanguageKey

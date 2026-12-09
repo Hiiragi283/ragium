@@ -25,9 +25,7 @@ class HTItemPredicateBuilder {
 
     @PublishedApi internal var count: MinMaxBounds.Ints by HTDelegates.onceInitialize { MinMaxBounds.Ints.ANY }
 
-    @PublishedApi internal var components: DataComponentMatchers by HTDelegates.onceInitialize {
-        DataComponentMatchers.ANY
-    }
+    @PublishedApi internal var components: DataComponentMatchers by HTDelegates.onceInitialize { DataComponentMatchers.ANY }
 
     // items
     operator fun HolderSet<Item>.unaryPlus() {

@@ -1,5 +1,5 @@
 {
-  "parent": "ragium:chemical_machine_parts",
+  "parent": "ragium:machine_parts/chemical",
   "criteria": {
     "has_chemical_bath": {
       "conditions": {

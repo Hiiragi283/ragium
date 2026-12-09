@@ -1,0 +1,30 @@
+{
+  "parent": "ragium:chemical_bath",
+  "criteria": {
+    "has_sulfuric_acid": {
+      "conditions": {
+        "fluids": {
+          "fluids": "ragium:sulfuric_acid"
+        }
+      },
+      "trigger": "ragium:fluid_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.sulfuric_acid.desc"
+    },
+    "icon": {
+      "id": "ragium:bucket/sulfuric_acid"
+    },
+    "title": {
+      "translate": "advancement.ragium.sulfuric_acid.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sulfuric_acid"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

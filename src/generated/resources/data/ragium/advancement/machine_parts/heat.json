@@ -14,14 +14,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.ragium.heat_machine_parts.desc"
+      "translate": "advancement.ragium.machine_parts.heat.desc"
     },
     "frame": "goal",
     "icon": {
       "id": "ragium:machine_parts/heat"
     },
     "title": {
-      "translate": "advancement.ragium.heat_machine_parts.title"
+      "translate": "advancement.ragium.machine_parts.heat.title"
     }
   },
   "requirements": [

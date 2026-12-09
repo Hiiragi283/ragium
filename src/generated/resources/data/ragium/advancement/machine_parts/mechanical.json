@@ -14,14 +14,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.ragium.mechanical_machine_parts.desc"
+      "translate": "advancement.ragium.machine_parts.mechanical.desc"
     },
     "frame": "goal",
     "icon": {
       "id": "ragium:machine_parts/mechanical"
     },
     "title": {
-      "translate": "advancement.ragium.mechanical_machine_parts.title"
+      "translate": "advancement.ragium.machine_parts.mechanical.title"
     }
   },
   "requirements": [
