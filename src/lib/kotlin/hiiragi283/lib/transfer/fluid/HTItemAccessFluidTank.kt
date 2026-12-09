@@ -64,7 +64,7 @@ open class HTItemAccessFluidTank(
     fun isValidItem(resource: ItemResource): Boolean = resource.`is`(validItem)
 
     protected open fun getResourceFrom(resource: ItemResource): Pair<FluidResource, Int> = when {
-        isValidItem(resource) -> FluidResource.EMPTY to 0
+        !isValidItem(resource) -> FluidResource.EMPTY to 0
         else -> HTFluidTankUtil.getFluid(resource).toResourcePair()
     }
 
