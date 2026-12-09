@@ -175,7 +175,7 @@ sealed interface RagiumMaterial :
         }
     }
 
-    enum class Chemical(langName: HTLangName) :
+    enum class Chemical(langName: HTLangName, customName: String?) :
         DustLike,
         HTLangName by langName {
         // Common
@@ -230,17 +230,17 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.17
          */
-        URANINITE("Uraninite", "閃ウラン鉱"), // UO2
+        ENRICHED_URANIUM("Enriched Uranium", "濃縮ウラン", "uranium/enriched"),
 
         /**
          * @since 26.1.17
          */
-        URANIUM_DIOXIDE("Uranium Dioxide", "二酸化ウラン"), // UO2
+        DEPLETED_URANIUM("Depleted Uranium", "劣化ウラン", "uranium/depleted"),
         ;
 
-        constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
+        constructor(enName: String, jaName: String, customName: String? = null) : this(HTLangName(enName, jaName), customName)
 
-        override val materialName: String = name.lowercase()
+        override val materialName: String = customName ?: name.lowercase()
     }
 
     enum class Other(langName: HTLangName) :

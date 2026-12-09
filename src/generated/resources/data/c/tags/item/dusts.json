@@ -34,8 +34,8 @@
     "#c:dusts/silicon",
     "#c:dusts/silver",
     "#c:dusts/sulfur",
-    "#c:dusts/uraninite",
-    "#c:dusts/uranium_dioxide",
+    "#c:dusts/uranium/depleted",
+    "#c:dusts/uranium/enriched",
     "#c:dusts/wood",
     "ragium:dust/meat"
   ]

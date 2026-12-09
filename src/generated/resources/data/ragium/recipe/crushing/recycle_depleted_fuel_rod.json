@@ -7,11 +7,11 @@
   "results": [
     {
       "count": 1,
-      "id": "ragium:dust/iron"
+      "id": "ragium:dust/uranium/depleted"
     },
     {
       "count": 1,
-      "id": "ragium:dust/raginite"
+      "id": "ragium:small_dust/raginite"
     }
   ],
   "time": 200

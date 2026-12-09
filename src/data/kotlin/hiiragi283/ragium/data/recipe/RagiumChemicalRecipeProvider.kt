@@ -657,9 +657,9 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
     }
 
     private fun uranium() {
-        // Uraninite + H2SO4 -> Yellow Cake
+        // Depleted Uranium + H2SO4 -> Yellow Cake
         RagiumRecipeBuilders.bathing {
-            itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.URANINITE) }
+            itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.DEPLETED_URANIUM) }
             fluidIngredient {
                 +holderSet(RagiumFluids.SULFURIC_ACID)
                 amount /= 4
@@ -677,23 +677,23 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             recipeId suffix "_from_potato"
         }.save(exporter)
 
-        // Yellow Cake + 6x HF -> UO2
+        // Yellow Cake + 6x HF -> Enriched Uranium
         RagiumRecipeBuilders.itemReacting {
             itemIngredient { items { +RagiumItems.YELLOW_CAKE } }
             fluidIngredient {
                 +holderSet(RagiumFluids.HYDROFLUORIC_ACID)
                 amount *= 6
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.URANIUM_DIOXIDE) }
+            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ENRICHED_URANIUM) }
             fluidResult {
                 +RagiumFluids.HYDROFLUORIC_ACID
                 amount *= 4
             }
         }.save(exporter)
-        // UO2 -> Fuel Pellet
+        // Enriched Uranium -> Fuel Pellet
         RagiumRecipeBuilders.compressing {
             ingredient {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.URANIUM_DIOXIDE)
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ENRICHED_URANIUM)
                 count = 2
             }
             result { +RagiumItems.URANIUM_FUEL_PELLET }
@@ -709,10 +709,10 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.crushing {
             ingredient { items { +RagiumItems.DEPLETED_URANIUM_FUEL_ROD } }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.IRON)
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.DEPLETED_URANIUM)
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.RAGINITE)
+                +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.RAGINITE)
             }
             recipeId replace id("recycle_depleted_fuel_rod")
         }.save(exporter)

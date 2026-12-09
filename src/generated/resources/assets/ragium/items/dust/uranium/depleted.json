@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ragium:item/dust/uraninite"
+    "model": "ragium:item/dust/uranium/depleted"
   }
 }

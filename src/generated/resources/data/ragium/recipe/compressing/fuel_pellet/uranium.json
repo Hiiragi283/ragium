@@ -2,7 +2,7 @@
   "type": "ragium:compressing",
   "ingredient": {
     "count": 2,
-    "items": "#c:dusts/uranium_dioxide"
+    "items": "#c:dusts/uranium/enriched"
   },
   "result": {
     "count": 1,

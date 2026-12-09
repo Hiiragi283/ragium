@@ -282,7 +282,7 @@ data object RagiumBlocks {
     val NUCLEAR_REACTOR: HTBasicDeferredBlockAndItem<HTBoilerBlock> = registerWithBE(
         RagiumBlockEntityTypes.NUCLEAR_REACTOR,
         ::HTBoilerBlock,
-        machine()
+        machine(),
     )
 
     @JvmField
