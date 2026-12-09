@@ -277,6 +277,14 @@ data object RagiumBlocks {
     @JvmField
     val COMBUSTION_DYNAMO: HTBasicDeferredBlockAndItem<HTDynamoBlock> = registerDynamo(RagiumBlockEntityTypes.COMBUSTION_DYNAMO)
 
+    // Resource
+    @JvmField
+    val NUCLEAR_REACTOR: HTBasicDeferredBlockAndItem<HTBoilerBlock> = registerWithBE(
+        RagiumBlockEntityTypes.NUCLEAR_REACTOR,
+        ::HTBoilerBlock,
+        machine()
+    )
+
     @JvmField
     val GENERATORS: Map<HTMachineType, List<HTSimpleDeferredBlockAndItem>> = buildListMultiMap(
         sortedMapOf(HTMachineType.COMPARATOR),
@@ -289,6 +297,8 @@ data object RagiumBlocks {
             put(HTMachineType.HEAT, STEAM_DYNAMO)
 
             put(HTMachineType.CHEMICAL, COMBUSTION_DYNAMO)
+
+            put(HTMachineType.RESOURCE, NUCLEAR_REACTOR)
         },
     )
 

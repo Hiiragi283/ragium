@@ -17,6 +17,7 @@ import hiiragi283.ragium.common.blockentity.generator.dynamo.HTCombustionDynamoB
 import hiiragi283.ragium.common.blockentity.generator.dynamo.HTSteamDynamoBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTBoilerBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTEnchantmentAbsorberBlockEntity
+import hiiragi283.ragium.common.blockentity.misc.HTNuclearReactorBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTUpgradeStationBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTAlloySmelterBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTAssemblerBlockEntity
@@ -108,6 +109,10 @@ data object RagiumBlockEntityTypes {
         registerTick(RagiumConstants.COMBUSTION_DYNAMO, ::HTCombustionDynamoBlockEntity)
 
     // Resource
+    @JvmField
+    val NUCLEAR_REACTOR: HTDeferredBlockEntityType<HTNuclearReactorBlockEntity> =
+        registerTick(RagiumConstants.NUCLEAR_REACTOR, ::HTNuclearReactorBlockEntity)
+
     // Electronics
     // Arcane
 
@@ -300,6 +305,8 @@ data object RagiumBlockEntityTypes {
         registerBlockEntity(STEAM_DYNAMO.get())
 
         registerBlockEntity(COMBUSTION_DYNAMO.get())
+
+        registerBlockEntity(NUCLEAR_REACTOR.get())
 
         // Processor
         registerBlockEntity(ASSEMBLER.get())

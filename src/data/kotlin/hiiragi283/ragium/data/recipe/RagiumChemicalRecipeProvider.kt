@@ -704,5 +704,17 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
             result { +RagiumItems.URANIUM_FUEL_ROD }
         }.save(exporter)
+
+        // Depleted Rod -> Iron + Raginite
+        RagiumRecipeBuilders.crushing {
+            ingredient { items { +RagiumItems.DEPLETED_URANIUM_FUEL_ROD } }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.IRON)
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.RAGINITE)
+            }
+            recipeId replace id("recycle_depleted_fuel_rod")
+        }.save(exporter)
     }
 }

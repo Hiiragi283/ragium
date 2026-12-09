@@ -79,6 +79,8 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             // yield(RagiumBlocks.CRYOLITE_BLOCK)
 
             yieldAll(RagiumBlocks.MACHINE_CASINGS)
+
+            yield(RagiumBlocks.NUCLEAR_REACTOR) // TODO
         }.forEach { generators.createTrivialCube(it.getOrThrow()) }
 
         createEnergyPipe(generators)

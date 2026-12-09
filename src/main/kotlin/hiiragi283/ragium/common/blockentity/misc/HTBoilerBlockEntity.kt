@@ -58,20 +58,27 @@ abstract class HTBoilerBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
 
         val waterToConsume: Int = RagiumConfig.SERVER.generator.boilerWaterPerTick.get()
         val waterExtracted: Int = waterTank.extract(WATER_RESOURCE, waterToConsume, transaction, HTTransferAccess.INTERNAL)
-        if (waterExtracted <= 0) return false
+        if (waterExtracted <= 0) {
+            onWaterInsufficient(level)
+            return false
+        }
 
         val steamToGenerate: Int = RagiumConfig.SERVER.generator.boilerSteamRate.get() * waterExtracted
-        if (steamToGenerate <= 0) return false
         val steamInserted: Int = steamTank.insert(STEAM_RESOURCE, steamToGenerate, transaction, HTTransferAccess.INTERNAL)
         if (steamInserted > 0) {
             transaction.commit()
             true
         } else {
+            onWaterNotBoiled(level)
             false
         }
     }
 
     protected abstract fun isBurning(level: ServerLevel, transaction: Transaction): Boolean
+
+    protected open fun onWaterInsufficient(level: ServerLevel) {}
+
+    protected open fun onWaterNotBoiled(level: ServerLevel) {}
 
     //    Solid    //
 

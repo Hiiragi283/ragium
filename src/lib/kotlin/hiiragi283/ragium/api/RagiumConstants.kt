@@ -54,6 +54,7 @@ data object RagiumConstants {
     // Resource
     const val SOLAR_PANEL = "solar_generator"
     const val THERMAL_GENERATOR = "thermal_generator"
+    const val NUCLEAR_REACTOR = "nuclear_reactor"
 
     const val BREWERY = "brewery"
     const val PLANTER = "planter"
@@ -62,8 +63,6 @@ data object RagiumConstants {
     const val RESOURCE_PUMP = "resource_pump"
 
     // Electronics
-    const val NUCLEAR_REACTOR = "nuclear_reactor"
-
     const val ELECTROLYZER = "electrolyzer"
     const val PRINTER = "printer"
     const val RECONSTRUCTOR = "reconstructor"

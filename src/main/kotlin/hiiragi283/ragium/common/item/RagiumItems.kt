@@ -251,8 +251,12 @@ data object RagiumItems {
     @JvmField
     val URANIUM_FUEL_PELLET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_pellet/uranium")
 
+    // ゲーム内時間で1週間もつと想定
     @JvmField
-    val URANIUM_FUEL_ROD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_rod/uranium")
+    val URANIUM_FUEL_ROD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_rod/uranium") { it.durability(20 * 60 * 20 * 7) }
+
+    @JvmField
+    val DEPLETED_URANIUM_FUEL_ROD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_rod/uranium/depleted")
 
     // Electronics
     @JvmField

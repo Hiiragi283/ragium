@@ -48,6 +48,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.SOLAR_BOILER, "Solar Boiler")
         add(RagiumBlocks.STEAM_DYNAMO, "Steam Dynamo")
         add(RagiumBlocks.COMBUSTION_DYNAMO, "Combustion Dynamo")
+        add(RagiumBlocks.NUCLEAR_REACTOR, "Nuclear Reactor")
 
         add(RagiumBlocks.ASSEMBLER, "Assembler")
         add(RagiumBlocks.CRUSHER, "Crusher")
@@ -174,6 +175,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.YELLOW_CAKE, "Yellow Cake")
         add(RagiumItems.URANIUM_FUEL_PELLET, "Uranium Fuel Pellet")
         add(RagiumItems.URANIUM_FUEL_ROD, "Uranium Fuel Rod")
+        add(RagiumItems.DEPLETED_URANIUM_FUEL_ROD, "Depleted Uranium Fuel Rod")
         add(RagiumItems.CRUDE_SILICON, "Crude Silicon")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "Empty Circuit Board")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "Photovoltaic Cell")

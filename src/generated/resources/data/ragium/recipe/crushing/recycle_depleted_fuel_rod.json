@@ -1,0 +1,18 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "ragium:fuel_rod/uranium/depleted"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "ragium:dust/iron"
+    },
+    {
+      "count": 1,
+      "id": "ragium:dust/raginite"
+    }
+  ],
+  "time": 200
+}

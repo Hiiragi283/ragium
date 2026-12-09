@@ -44,6 +44,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.SOLAR_BOILER, "太陽熱ボイラー")
         add(RagiumBlocks.STEAM_DYNAMO, "蒸気ダイナモ")
         add(RagiumBlocks.COMBUSTION_DYNAMO, "燃焼ダイナモ")
+        add(RagiumBlocks.NUCLEAR_REACTOR, "原子炉")
 
         add(RagiumBlocks.ASSEMBLER, "組立機")
         add(RagiumBlocks.CRUSHER, "破砕機")
@@ -170,6 +171,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.YELLOW_CAKE, "イエローケーキ")
         add(RagiumItems.URANIUM_FUEL_PELLET, "ウラン燃料ペレット")
         add(RagiumItems.URANIUM_FUEL_ROD, "ウラン燃料棒")
+        add(RagiumItems.DEPLETED_URANIUM_FUEL_ROD, "使用済みウラン燃料棒")
         add(RagiumItems.CRUDE_SILICON, "粗製シリコン")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "空の回路基板")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "太陽電池セル")
