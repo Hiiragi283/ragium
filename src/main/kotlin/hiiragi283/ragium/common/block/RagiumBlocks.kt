@@ -30,7 +30,6 @@ import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.common.block.generator.HTDynamoBlock
 import hiiragi283.ragium.common.block.generator.HTGeneratorBlock
 import hiiragi283.ragium.common.block.misc.HTBoilerBlock
-import hiiragi283.ragium.common.block.misc.HTEnchantmentAbsorberBlock
 import hiiragi283.ragium.common.block.misc.HTUpgradeStationBlock
 import hiiragi283.ragium.common.block.storage.HTStorageBlock
 import hiiragi283.ragium.common.block.storage.tank.HTTankBlock
@@ -513,10 +512,6 @@ data object RagiumBlocks {
     @JvmField
     val UPGRADE_STATION: HTBasicDeferredBlockAndItem<HTUpgradeStationBlock> =
         registerWithBE(RagiumBlockEntityTypes.UPGRADE_STATION, ::HTUpgradeStationBlock)
-
-    @JvmField
-    val ENCHANTMENT_ABSORBER: HTBasicDeferredBlockAndItem<HTEnchantmentAbsorberBlock> =
-        registerWithBE(RagiumBlockEntityTypes.ENCHANTMENT_ABSORBER, ::HTEnchantmentAbsorberBlock)
 
     //    Decoration    //
 

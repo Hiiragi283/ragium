@@ -192,7 +192,6 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         }
         // Misc
         generators.createSimple(RagiumBlocks.UPGRADE_STATION, TexturedModel.CUBE_TOP_BOTTOM)
-        generators.createSimple(RagiumBlocks.ENCHANTMENT_ABSORBER, TexturedModel.CUBE_TOP_BOTTOM)
     }
 
     private fun createEnergyPipe(generators: BlockModelGenerators) {

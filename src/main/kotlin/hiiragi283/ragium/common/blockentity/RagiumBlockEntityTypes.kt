@@ -16,7 +16,6 @@ import hiiragi283.ragium.common.blockentity.generator.HTWindMillBlockEntity
 import hiiragi283.ragium.common.blockentity.generator.dynamo.HTCombustionDynamoBlockEntity
 import hiiragi283.ragium.common.blockentity.generator.dynamo.HTSteamDynamoBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTBoilerBlockEntity
-import hiiragi283.ragium.common.blockentity.misc.HTEnchantmentAbsorberBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTNuclearReactorBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTUpgradeStationBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTAlloySmelterBlockEntity
@@ -270,10 +269,6 @@ data object RagiumBlockEntityTypes {
     val UPGRADE_STATION: HTDeferredBlockEntityType<HTUpgradeStationBlockEntity> =
         registerTick("upgrade_station", ::HTUpgradeStationBlockEntity)
 
-    @JvmField
-    val ENCHANTMENT_ABSORBER: HTDeferredBlockEntityType<HTEnchantmentAbsorberBlockEntity> =
-        registerTick("enchantment_absorber", ::HTEnchantmentAbsorberBlockEntity)
-
     //    Events    //
 
     @JvmStatic
@@ -351,6 +346,5 @@ data object RagiumBlockEntityTypes {
         registerBlockEntity(CREATIVE_BATTERY.get())
         // Misc
         registerBlockEntity(UPGRADE_STATION.get())
-        registerBlockEntity(ENCHANTMENT_ABSORBER.get())
     }
 }

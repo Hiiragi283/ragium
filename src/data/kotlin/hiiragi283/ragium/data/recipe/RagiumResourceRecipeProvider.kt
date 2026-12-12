@@ -341,13 +341,13 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(Tags.Items.SEEDS)
                 count *= 8
             }
-            itemResult { +RagiumItems.BIO_CHAFF }
+            itemResult { +RagiumItems.BIOMASS }
             fluidResult { +RagiumFluids.PLANT_OIL }
         }.save(exporter)
         // Bio Chaff -> Dirt
         RagiumRecipeBuilders.compressing {
             ingredient {
-                items { +RagiumItems.BIO_CHAFF }
+                items { +RagiumItems.BIOMASS }
                 count *= 4
             }
             result { +Items.DIRT }

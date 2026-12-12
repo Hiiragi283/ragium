@@ -93,7 +93,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.CREATIVE_BATTERY, "Creative Battery")
 
         add(RagiumBlocks.UPGRADE_STATION, "Upgrade Station")
-        add(RagiumBlocks.ENCHANTMENT_ABSORBER, "Enchantment Absorber")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$s was injured chemical burn")
         add("death.attack.chemicalBurn.player", $$"%1$s was injured chemical burn while fighting %2$s")
@@ -169,7 +168,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "Synthetic Resin Clump")
         // add(RagiumItems.ALCLAD_PLATE, "Alclad Plate")
         add(RagiumItems.BEESWAX, "Beeswax")
-        add(RagiumItems.BIO_CHAFF, "Bio Chaff")
+        add(RagiumItems.BIOMASS, "Biomass")
         add(RagiumItems.SPLASH_BOTTLE, "Splash Bottle")
         add(RagiumItems.LINGERING_BOTTLE, "Lingering Bottle")
         add(RagiumItems.YELLOW_CAKE, "Yellow Cake")

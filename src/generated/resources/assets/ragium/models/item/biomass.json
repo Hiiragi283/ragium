@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ragium:item/bio_chaff"
+    "layer0": "ragium:item/biomass"
   }
 }

@@ -93,6 +93,7 @@ data object RagiumItems {
         REGISTER.addAlias("advanced_upgrade", "upgrade/advanced")
         REGISTER.addAlias("elite_upgrade", "upgrade/elite")
         REGISTER.addAlias("ultimate_upgrade", "upgrade/ultimate")
+        REGISTER.addAlias("bio_chaff", "biomass")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -237,7 +238,7 @@ data object RagiumItems {
     val BEESWAX: HTSimpleDeferredItem = REGISTER.registerItem("beeswax", ::HoneycombItem)
 
     @JvmField
-    val BIO_CHAFF: HTSimpleDeferredItem = REGISTER.registerSimpleItem("bio_chaff")
+    val BIOMASS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("biomass")
 
     @JvmField
     val SPLASH_BOTTLE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("splash_bottle")
