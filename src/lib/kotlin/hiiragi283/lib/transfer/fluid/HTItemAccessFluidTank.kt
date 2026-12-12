@@ -1,15 +1,16 @@
 package hiiragi283.lib.transfer.fluid
 
-import com.google.common.primitives.Ints
 import hiiragi283.lib.serialization.value.EmptyValueIOSerializable
+import hiiragi283.lib.transfer.HTStackResourceHelper
+import hiiragi283.lib.transfer.HTStackSlot
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.HTTransferPredicates
 import hiiragi283.lib.transfer.HTTransferValidators
+import hiiragi283.lib.transfer.access.exchangeWithEmpty
 import hiiragi283.ragium.api.data.RagiumDataComponents
 import net.minecraft.world.item.Item
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
-import net.neoforged.neoforge.transfer.TransferPreconditions
 import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.item.ItemResource
@@ -24,11 +25,11 @@ import java.util.function.Predicate
  */
 open class HTItemAccessFluidTank(
     val itemAccess: ItemAccess,
-    private val capacityIn: Int,
+    private val capacity: Int,
     protected val canExtract: BiPredicate<FluidResource, HTTransferAccess>,
     protected val canInsert: BiPredicate<FluidResource, HTTransferAccess>,
     protected val filter: Predicate<FluidResource>,
-) : HTFluidTank,
+) : HTStackSlot<FluidStack, FluidResource>,
     EmptyValueIOSerializable {
     companion object {
         @JvmStatic
@@ -63,82 +64,45 @@ open class HTItemAccessFluidTank(
 
     fun isValidItem(resource: ItemResource): Boolean = resource.`is`(validItem)
 
-    protected open fun getResourceFrom(resource: ItemResource): Pair<FluidResource, Int> = when {
-        !isValidItem(resource) -> FluidResource.EMPTY to 0
-        else -> HTFluidTankUtil.getFluid(resource).toResourcePair()
-    }
-
-    protected open fun updateResource(resource: ItemResource, newResource: FluidResource, newAmount: Int): ItemResource? =
-        updateResource(resource, newResource.toStack(newAmount))
-
-    protected open fun updateResource(resource: ItemResource, newStack: FluidStack): ItemResource? = when {
+    protected fun updateResource(resource: ItemResource, newStack: FluidStack): ItemResource = when {
         newStack.isEmpty -> resource.without(RagiumDataComponents.FLUID).let(::modifyEmptyContainer)
         else -> resource.with(RagiumDataComponents.FLUID, SimpleFluidContent.copyOf(newStack))
     }
 
     protected open fun modifyEmptyContainer(resource: ItemResource): ItemResource = resource
 
-    override fun isValid(resource: FluidResource): Boolean = isValidItem(itemAccess.resource) && this.filter.test(resource)
+    //    HTStackSlot    //
 
-    override fun insert(resource: FluidResource, amount: Int, transaction: TransactionContext, access: HTTransferAccess): Int {
-        TransferPreconditions.checkNonEmptyNonNegative(resource, amount)
+    override fun getHelper(): HTStackResourceHelper.Fluid = HTStackResourceHelper.Fluid
 
-        val accessAmount: Int = itemAccess.amount
-        if (accessAmount == 0) return 0
-        val amountPerItem: Int = amount / accessAmount
-
+    override fun getStackCopy(): FluidStack {
         val accessResource: ItemResource = itemAccess.resource
-        val (currentResource: FluidResource, currentAmountPerItem: Int) = getResourceFrom(itemAccess.resource)
-
-        if ((currentAmountPerItem == 0 || resource == currentResource) && isValidForInsert(resource, access)) {
-            val insertedPerItem: Int = minOf(amountPerItem, getCapacity(resource) - currentAmountPerItem)
-
-            if (insertedPerItem > 0) {
-                val filledResource: ItemResource? = updateResource(accessResource, resource, insertedPerItem + currentAmountPerItem)
-
-                if (filledResource == null) {
-                    return insertedPerItem * itemAccess.extract(itemAccess.resource, accessAmount, transaction)
-                } else if (!filledResource.isEmpty) {
-                    return insertedPerItem * itemAccess.exchange(filledResource, accessAmount, transaction)
-                }
-            }
+        return when {
+            !isValidItem(accessResource) -> FluidStack.EMPTY
+            else -> HTFluidTankUtil.getFluid(accessResource)
         }
-
-        return 0
     }
 
-    override fun extract(resource: FluidResource, amount: Int, transaction: TransactionContext, access: HTTransferAccess): Int {
-        TransferPreconditions.checkNonEmptyNonNegative(resource, amount)
-
-        val accessAmount: Int = itemAccess.amount
-        if (accessAmount == 0) return 0
-
-        val accessResource: ItemResource = itemAccess.resource
-        val (currentResource: FluidResource, currentAmountPerItem: Int) = getResourceFrom(itemAccess.resource)
-
-        if (resource == currentResource && canResourceExtract(resource, access)) {
-            val extractedPerItem: Int = minOf(amount / accessAmount, currentAmountPerItem)
-            if (extractedPerItem > 0) {
-                val emptiedResource: ItemResource? = updateResource(accessResource, resource, currentAmountPerItem - extractedPerItem)
-
-                if (emptiedResource == null) {
-                    return extractedPerItem * itemAccess.extract(itemAccess.resource, accessAmount, transaction)
-                } else if (!emptiedResource.isEmpty) {
-                    return extractedPerItem * itemAccess.exchange(emptiedResource, accessAmount, transaction)
-                }
-            }
+    override fun setStack(stack: FluidStack, transaction: TransactionContext?) {
+        if (!getHelper().isSame(getStackCopy(), stack)) {
+            val newResource: ItemResource = updateResource(itemAccess.resource, stack)
+            itemAccess.exchangeWithEmpty(newResource, 1, transaction)
         }
-        return 0
     }
 
-    override val resource: FluidResource get() = getResourceFrom(itemAccess.resource).first
-    override val amount: Int get() = getResourceFrom(itemAccess.resource).second
+    final override fun isValid(resource: FluidResource): Boolean = isValidItem(itemAccess.resource) && this.filter.test(resource)
+
+    final override fun isValidForInsert(resource: FluidResource, access: HTTransferAccess): Boolean =
+        super.isValidForInsert(resource, access) && this.canInsert.test(resource, access)
+
+    final override fun canResourceExtract(resource: FluidResource, access: HTTransferAccess): Boolean =
+        super.canResourceExtract(resource, access) && this.canExtract.test(resource, access)
 
     override fun getCapacity(resource: FluidResource): Int {
-        val resource: ItemResource = itemAccess.resource
+        val accessResource: ItemResource = itemAccess.resource
         return when {
-            !isValidItem(resource) -> 0
-            else -> Ints.saturatedCast(itemAccess.amount * this.capacityIn.toLong())
+            !isValidItem(accessResource) -> 0
+            else -> this.capacity
         }
     }
 }

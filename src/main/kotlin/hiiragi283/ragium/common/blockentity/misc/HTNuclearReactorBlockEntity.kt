@@ -3,6 +3,7 @@ package hiiragi283.ragium.common.blockentity.misc
 import hiiragi283.lib.gui.HTBackgroundType
 import hiiragi283.lib.gui.HTSlotHelper
 import hiiragi283.lib.gui.widget.HTWidgetHolder
+import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.item.HTBasicItemSlot
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.gui.widget.HTFluidWidget
@@ -36,7 +37,13 @@ class HTNuclearReactorBlockEntity(pos: BlockPos, state: BlockState) : HTBoilerBl
                 listener,
                 limit = 1,
                 canInsert = { resource: ItemResource, _ -> RagiumItems.URANIUM_FUEL_ROD.isOf(resource) },
-                canExtract = { resource: ItemResource, _ -> RagiumItems.DEPLETED_URANIUM_FUEL_ROD.isOf(resource) },
+                canExtract = { resource: ItemResource, access ->
+                    if (access == HTTransferAccess.EXTERNAL) {
+                        RagiumItems.DEPLETED_URANIUM_FUEL_ROD.isOf(resource)
+                    } else {
+                        true
+                    }
+                },
             ),
         )
     }
@@ -100,7 +107,7 @@ class HTNuclearReactorBlockEntity(pos: BlockPos, state: BlockState) : HTBoilerBl
                 Explosion.getDefaultDamageSource(level, owner),
                 null,
                 Vec3.atCenterOf(this.blockPos),
-                overheat / 20f,
+                overheat / 5f,
                 true,
                 Level.ExplosionInteraction.BLOCK,
             )

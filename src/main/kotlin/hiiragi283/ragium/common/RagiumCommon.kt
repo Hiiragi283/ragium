@@ -95,6 +95,7 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.PLANTING.fromRecipeType(RagiumRecipeTypes.PLANTING)
 
         RagiumRecipeLookups.ELECTROLYZING.fromRecipeType(RagiumRecipeTypes.ELECTROLYZING)
+        RagiumRecipeLookups.PRINTING.fromRecipeType(RagiumRecipeTypes.PRINTING)
         RagiumRecipeLookups.RECONSTRUCTING.fromRecipeType(RagiumRecipeTypes.RECONSTRUCTING)
 
         RagiumRecipeLookups.ENCHANTING.fromRecipeType(RagiumRecipeTypes.ENCHANTING)
