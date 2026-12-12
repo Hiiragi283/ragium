@@ -38,6 +38,7 @@ import hiiragi283.ragium.common.block.storage.tank.HTTankBlock
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.item.block.HTBatteryBlockItem
 import hiiragi283.ragium.common.item.block.HTCreativeTankBlockItem
+import hiiragi283.ragium.common.item.block.HTTankBlockItem
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -447,23 +448,26 @@ data object RagiumBlocks {
         .noOcclusion()
 
     @JvmField
-    val TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
+    val TANK: HTDeferredBlockAndItem<HTTankBlock, HTTankBlockItem> = registerWithBE(
         RagiumBlockEntityTypes.TANK,
         ::HTTankBlock,
+        ::HTTankBlockItem,
         tankProperty,
     )
 
     @JvmField
-    val EXPERIENCE_TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
+    val EXPERIENCE_TANK: HTDeferredBlockAndItem<HTTankBlock, HTTankBlockItem> = registerWithBE(
         RagiumBlockEntityTypes.EXPERIENCE_TANK,
         ::HTTankBlock,
+        ::HTTankBlockItem,
         tankProperty,
     )
 
     @JvmField
-    val VOID_TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
+    val VOID_TANK: HTDeferredBlockAndItem<HTTankBlock, HTTankBlockItem> = registerWithBE(
         RagiumBlockEntityTypes.VOID_TANK,
         ::HTTankBlock,
+        ::HTTankBlockItem,
         tankProperty,
     )
 
