@@ -21,78 +21,14 @@ import java.util.function.Predicate
  * @author Hiiragi Tsubasa
  * @since 26.1.9
  */
-class HTEnergyItemSlot(
-    private val storage: HTEnergyStorage,
+sealed class HTEnergyItemSlot(
+    protected val storage: HTEnergyStorage,
     canExtract: BiPredicate<ItemResource, HTTransferAccess>,
     canInsert: BiPredicate<ItemResource, HTTransferAccess>,
     filter: Predicate<ItemResource>,
     listener: Runnable?,
-) : HTBasicItemSlot(1, canExtract, canInsert, filter, listener),
-    HTContainerInItemSlot {
+) : HTBasicItemSlot(1, canExtract, canInsert, filter, listener) {
     companion object {
-        /**
-         * スロット内のアイテムに含まれるエネルギーを[storage]に移動する[HTEnergyItemSlot]を作成します。
-         */
-        @JvmStatic
-        fun fill(
-            storage: HTEnergyStorage,
-            listener: Runnable?,
-            filter: Predicate<ItemResource> = HTTransferPredicates.alwaysTrue(),
-        ): HTEnergyItemSlot = HTEnergyItemSlot(
-            storage,
-            HTTransferPredicates.notExternal<ItemResource>().or { resource: ItemResource, _ -> !canFill(resource) },
-            HTTransferPredicates.internalOnly<ItemResource>().or { resource: ItemResource, _ -> canFill(resource) },
-            filter,
-            listener,
-        )
-
-        /**
-         * [storage]に含まれるエネルギーをスロット内のアイテムに移動する[HTEnergyItemSlot]を作成します。
-         */
-        @JvmStatic
-        fun drain(
-            storage: HTEnergyStorage,
-            listener: Runnable?,
-            filter: Predicate<ItemResource> = HTTransferPredicates.alwaysTrue(),
-        ): HTEnergyItemSlot = HTEnergyItemSlot(
-            storage,
-            HTTransferPredicates.notExternal<ItemResource>().or { resource: ItemResource, _ -> !canDrain(storage, resource) },
-            HTTransferPredicates.internalOnly<ItemResource>().or { resource: ItemResource, _ -> canDrain(storage, resource) },
-            filter,
-            listener,
-        )
-
-        /**
-         * [storage]が保持するエネルギーを，[resource]が提供する[EnergyHandler]に移動できるか判定します。
-         * @return 移動できる場合は`true`
-         */
-        @JvmStatic
-        fun canDrain(storage: HTEnergyStorage, resource: ItemResource): Boolean {
-            val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
-            return canDrain(storage, handler)
-        }
-
-        /**
-         * [storage]が保持するエネルギーを，[handler]に移動できるか判定します。
-         * @return 移動できる場合は`true`
-         */
-        @JvmStatic
-        private fun canDrain(storage: HTEnergyStorage, handler: EnergyHandler): Boolean = if (storage.amount == 0) {
-            handler.amountAsLong < handler.capacityAsLong
-        } else {
-            useSafeTransaction { transaction: Transaction -> handler.insert(storage.capacity, transaction) > 0 }
-        }
-
-        /**
-         * [resource]が提供する[EnergyHandler]が保持するエネルギーを移動できるか判定します。
-         * @return 移動できる場合は`true`
-         */
-        @JvmStatic
-        fun canFill(resource: ItemResource): Boolean {
-            val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
-            return useSafeTransaction { transaction: Transaction -> handler.extract(Int.MAX_VALUE, transaction) > 0 }
-        }
-
         @JvmStatic
         private fun getHandlerForCheck(resource: ItemResource): EnergyHandler? {
             if (resource.isEmpty) return null
@@ -102,25 +38,90 @@ class HTEnergyItemSlot(
         }
     }
 
-    private val fakeHandler = HTEnergyHandler(storage)
+    protected val fakeHandler = HTEnergyHandler(storage)
+
+    //    Drain    //
 
     /**
-     * スロット内のアイテムからエネルギーを移動します
+     * @author Hiriagi Tsubasa
+     * @since 26.1.17
      */
-    override fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
-        if (isEmpty) return false
-        val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+    class Drain(storage: HTEnergyStorage, listener: Runnable?, filter: Predicate<ItemResource> = HTTransferPredicates.alwaysTrue()) :
+        HTEnergyItemSlot(
+            storage,
+            HTTransferPredicates.notExternal<ItemResource>().or { resource: ItemResource, _ -> !canDrain(storage, resource) },
+            HTTransferPredicates.internalOnly<ItemResource>().or { resource: ItemResource, _ -> canDrain(storage, resource) },
+            filter,
+            listener,
+        ) {
+        companion object {
+            /**
+             * [storage]が保持するエネルギーを，[resource]が提供する[EnergyHandler]に移動できるか判定します。
+             * @return 移動できる場合は`true`
+             */
+            @JvmStatic
+            fun canDrain(storage: HTEnergyStorage, resource: ItemResource): Boolean {
+                val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
+                return canDrain(storage, handler)
+            }
 
-        return EnergyHandlerUtil.move(handler, fakeHandler, Int.MAX_VALUE, parent) > 0
+            /**
+             * [storage]が保持するエネルギーを，[handler]に移動できるか判定します。
+             * @return 移動できる場合は`true`
+             */
+            @JvmStatic
+            private fun canDrain(storage: HTEnergyStorage, handler: EnergyHandler): Boolean = if (storage.amount == 0) {
+                handler.amountAsLong < handler.capacityAsLong
+            } else {
+                useSafeTransaction { transaction: Transaction -> handler.insert(storage.capacity, transaction) > 0 }
+            }
+        }
+
+        /**
+         * スロット内のアイテムにエネルギーを移動します
+         */
+        fun drainContainerToSlot(parent: TransactionContext?): Boolean {
+            if (this.isEmpty || this.storage.isEmpty) return false
+            val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+
+            return EnergyHandlerUtil.move(fakeHandler, handler, storage.amount, parent) > 0
+        }
     }
 
-    /**
-     * スロット内のアイテムにエネルギーを移動します
-     */
-    override fun drainContainerToSlot(parent: TransactionContext?): Boolean {
-        if (this.isEmpty || this.storage.isEmpty) return false
-        val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+    //    Fill    //
 
-        return EnergyHandlerUtil.move(fakeHandler, handler, storage.amount, parent) > 0
+    /**
+     * @author Hiriagi Tsubasa
+     * @since 26.1.17
+     */
+    class Fill(storage: HTEnergyStorage, listener: Runnable?, filter: Predicate<ItemResource> = HTTransferPredicates.alwaysTrue()) :
+        HTEnergyItemSlot(
+            storage,
+            HTTransferPredicates.notExternal<ItemResource>().or { resource: ItemResource, _ -> !canFill(resource) },
+            HTTransferPredicates.internalOnly<ItemResource>().or { resource: ItemResource, _ -> canFill(resource) },
+            filter,
+            listener,
+        ) {
+        companion object {
+            /**
+             * [resource]が提供する[EnergyHandler]が保持するエネルギーを移動できるか判定します。
+             * @return 移動できる場合は`true`
+             */
+            @JvmStatic
+            fun canFill(resource: ItemResource): Boolean {
+                val handler: EnergyHandler = getHandlerForCheck(resource) ?: return false
+                return useSafeTransaction { transaction: Transaction -> handler.extract(Int.MAX_VALUE, transaction) > 0 }
+            }
+        }
+
+        /**
+         * スロット内のアイテムからエネルギーを移動します
+         */
+        fun fillContainerFromSlot(parent: TransactionContext?): Boolean {
+            if (isEmpty) return false
+            val handler: EnergyHandler = HTEnergyCapabilities.getCapability(itemAccess) ?: return false
+
+            return EnergyHandlerUtil.move(handler, fakeHandler, Int.MAX_VALUE, parent) > 0
+        }
     }
 }

@@ -15,13 +15,12 @@ import hiiragi283.lib.registry.HTDeferredBlockRegister
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.ItemWithContextFactory
 import hiiragi283.lib.resource.vanillaId
-import hiiragi283.lib.transfer.energy.HTItemAccessEnergyHandler
+import hiiragi283.lib.transfer.energy.HTItemAccessEnergyStorage
 import hiiragi283.lib.transfer.fluid.HTFluidTankUtil
 import hiiragi283.lib.transfer.fluid.HTItemAccessFluidTank
 import hiiragi283.lib.transfer.fluid.HTVoidingFluidTank
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
-import hiiragi283.ragium.api.data.RagiumDataComponents
 import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.api.material.HTBlockPart
@@ -554,14 +553,10 @@ data object RagiumBlocks {
             CREATIVE_TANK,
         )
 
-        event.registerItem(
-            HTEnergyCapabilities.item,
-            { stack: ItemStack, access: ItemAccess ->
-                HTItemAccessEnergyHandler(
-                    access,
-                    RagiumDataComponents.ENERGY,
-                    HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.batteryCapacity),
-                )
+        HTEnergyCapabilities.registerItem(
+            event,
+            { stack, access ->
+                HTItemAccessEnergyStorage.create(access, HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.batteryCapacity))
             },
             BATTERY,
         )

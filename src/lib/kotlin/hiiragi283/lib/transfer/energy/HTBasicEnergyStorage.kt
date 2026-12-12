@@ -11,13 +11,18 @@ import net.neoforged.neoforge.transfer.transaction.SnapshotJournal
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import java.util.function.Predicate
 
+/**
+ * [HTEnergyStorage]の実装クラスです。
+ * @author Hiiragi Tsubasa
+ * @since 26.1.0
+ */
 open class HTBasicEnergyStorage(
     private val capacityIn: Int,
     protected val canExtract: Predicate<HTTransferAccess>,
     protected val canInsert: Predicate<HTTransferAccess>,
     private val listener: Runnable?,
 ) : SnapshotJournal<Int>(),
-    HTEnergyStorage {
+    HTEnergyStorage.Mutable {
     companion object {
         @JvmStatic
         fun input(capacity: Int, listener: Runnable?): HTBasicEnergyStorage =
@@ -36,10 +41,7 @@ open class HTBasicEnergyStorage(
         ): HTBasicEnergyStorage = HTBasicEnergyStorage(HTTransferValidators.validateCapacity(capacity), canExtract, canInsert, listener)
     }
 
-    final override var amount: Int = 0
-        private set
-
-    fun setAmount(newAmount: Int, transaction: TransactionContext? = null) {
+    override fun setAmount(newAmount: Int, transaction: TransactionContext?) {
         TransferPreconditions.checkNonNegative(newAmount)
         if (newAmount != this.amount) {
             transaction?.let {
@@ -53,29 +55,13 @@ open class HTBasicEnergyStorage(
         }
     }
 
+    final override fun canInsert(access: HTTransferAccess): Boolean = this.canInsert.test(access)
+
+    final override fun canExtract(access: HTTransferAccess): Boolean = this.canExtract.test(access)
+
+    final override var amount: Int = 0
+        private set
     override val capacity: Int get() = this.capacityIn
-
-    override fun insert(amount: Int, transaction: TransactionContext, access: HTTransferAccess): Int {
-        TransferPreconditions.checkNonNegative(amount)
-        if (!this.canInsert.test(access)) return 0
-        val inserted: Int = minOf(needed, amount)
-        if (inserted > 0) {
-            setAmount(this.amount + inserted, transaction)
-            return inserted
-        }
-        return 0
-    }
-
-    override fun extract(amount: Int, transaction: TransactionContext, access: HTTransferAccess): Int {
-        TransferPreconditions.checkNonNegative(amount)
-        if (!this.canExtract.test(access)) return 0
-        val extracted: Int = minOf(this.amount, amount)
-        if (extracted > 0) {
-            setAmount(this.amount - extracted, transaction)
-            return extracted
-        }
-        return 0
-    }
 
     //    ValueIOSerializable    //
 

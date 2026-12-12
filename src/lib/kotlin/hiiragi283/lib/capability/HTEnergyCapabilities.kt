@@ -8,11 +8,14 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.capabilities.BlockCapability
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.EntityCapability
+import net.neoforged.neoforge.capabilities.ICapabilityProvider
 import net.neoforged.neoforge.capabilities.ItemCapability
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.energy.EnergyHandler
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
@@ -41,6 +44,21 @@ data object HTEnergyCapabilities : HTMultiCapability<EnergyHandler> {
             override val amount: Int get() = handler.amountAsInt
             override val capacity: Int get() = handler.capacityAsInt
         }
+    }
+
+    /**
+     * @since 26.1.17
+     */
+    fun registerItem(
+        event: RegisterCapabilitiesEvent,
+        provider: ICapabilityProvider<ItemStack, ItemAccess, HTEnergyStorage>,
+        vararg items: ItemLike,
+    ) {
+        event.registerItem(
+            this.item,
+            { stack: ItemStack, access: ItemAccess -> provider.getCapability(stack, access)?.let(::HTEnergyHandler) },
+            *items,
+        )
     }
 
     //    Block    //

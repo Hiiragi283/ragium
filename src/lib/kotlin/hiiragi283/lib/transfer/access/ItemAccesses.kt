@@ -10,7 +10,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext
  * @author Hiiragi Tsubasa
  * @since 26.1.17
  */
-fun ItemAccess.extractSelf(newAmount: Int, transaction: TransactionContext): Int = this.extract(this.resource, newAmount, transaction)
+fun ItemAccess.extractSelf(amount: Int, transaction: TransactionContext): Int = this.extract(this.resource, amount, transaction)
 
 /**
  * @author Hiiragi Tsubasa

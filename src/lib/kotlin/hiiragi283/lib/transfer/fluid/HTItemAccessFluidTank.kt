@@ -19,7 +19,7 @@ import java.util.function.BiPredicate
 import java.util.function.Predicate
 
 /**
- * 参照 [NeoForge - ItemAccessFluidHandler][net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler]
+ * [ItemAccess]に基づいた[HTFluidTank]の実装クラスです。
  * @author Hiiragi Tsubasa
  * @since 26.1.17
  */

@@ -26,12 +26,12 @@ class HTBatteryBlockEntity(pos: BlockPos, state: BlockState) : HTBaseBatteryBloc
         storage = builder.addStorage(HTSlotInfo.BOTH, HTVariableEnergyStorage.create(::getBatteryCapacity, listener))
     }
 
-    private lateinit var fillSlot: HTEnergyItemSlot
-    private lateinit var drainSlot: HTEnergyItemSlot
+    private lateinit var fillSlot: HTEnergyItemSlot.Fill
+    private lateinit var drainSlot: HTEnergyItemSlot.Drain
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.fill(storage, listener))
-        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.drain(storage, listener))
+        fillSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.Fill(storage, listener))
+        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.Drain(storage, listener))
     }
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {

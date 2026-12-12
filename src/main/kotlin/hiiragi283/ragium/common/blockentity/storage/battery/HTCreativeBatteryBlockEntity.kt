@@ -50,10 +50,10 @@ class HTCreativeBatteryBlockEntity(worldPosition: BlockPos, blockState: BlockSta
         )
     }
 
-    private lateinit var drainSlot: HTEnergyItemSlot
+    private lateinit var drainSlot: HTEnergyItemSlot.Drain
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
-        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.drain(storage, listener))
+        drainSlot = builder.addSlot(HTSlotInfo.BOTH, HTEnergyItemSlot.Drain(storage, listener))
     }
 
     override fun setupMenu(widgetHolder: HTWidgetHolder) {

@@ -49,6 +49,10 @@ fun HTFluidView.getFluidStack(): FluidStack = this.resource.toStack(this.amount)
 typealias HTFluidTank = HTResourceSlot<FluidResource>
 
 /**
+ * この[HTFluidTank][this]に液体を搬入します。
+ * @param stack 搬入する液体のスタック
+ * @param transaction 現在のトランザクション
+ * @return 搬入される量
  * @author Hiiragi Tsubasa
  * @since 26.1.17
  */
@@ -59,6 +63,10 @@ fun HTFluidTank.insertStack(stack: FluidStack, transaction: TransactionContext, 
 }
 
 /**
+ * この[HTFluidTank][this]から液体を搬出します。
+ * @param stack 搬出する液体のスタック
+ * @param transaction 現在のトランザクション
+ * @return 搬出される量
  * @author Hiiragi Tsubasa
  * @since 26.1.17
  */

@@ -49,6 +49,10 @@ fun HTItemView.getItemStack(): ItemStack = this.resource.toStack(this.amount)
 typealias HTItemSlot = HTResourceSlot<ItemResource>
 
 /**
+ * この[HTItemSlot][this]にアイテムを搬入します。
+ * @param stack 搬入するアイテムのスタック
+ * @param transaction 現在のトランザクション
+ * @return 搬入される量
  * @author Hiiragi Tsubasa
  * @since 26.1.17
  */
@@ -59,6 +63,10 @@ fun HTItemSlot.insertStack(stack: ItemStack, transaction: TransactionContext, ac
 }
 
 /**
+ * この[HTItemSlot][this]からアイテムを搬出します。
+ * @param stack 搬出するアイテムのスタック
+ * @param transaction 現在のトランザクション
+ * @return 搬出される量
  * @author Hiiragi Tsubasa
  * @since 26.1.17
  */
