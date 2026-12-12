@@ -17,13 +17,31 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.item.ItemResource
 
+/**
+ * Ragiumのタンクから液体を搬出するレシピを表すインターフェースです。
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
 interface HTTankDrainingRecipe : HTTankInteractingRecipe {
+    /**
+     * 指定した引数から、搬出する液体と容器を取得します。
+     * @param container 空の容器
+     * @param fluid タンクの液体
+     * @param amount タンクの液体の量
+     */
     fun drainContainerToSlot(container: ItemResource, fluid: FluidResource, amount: Int): DrainedResult
 
     override fun getType(): RecipeType<HTTankDrainingRecipe> = RagiumRecipeTypes.TANK_DRAINING
 
     //    DrainedResult    //
 
+    /**
+     * [HTTankDrainingRecipe.drainContainerToSlot]の結果をまとめたクラスです。
+     * @param container タンクのスロットに残る液体入りの容器
+     * @param drained タンクから搬出する液体のスタック
+     * @author Hiiragi Tsubasa
+     * @since 26.1.17
+     */
     @JvmRecord
     data class DrainedResult(val container: ItemResource, val drained: FluidStack) {
         companion object {
@@ -36,6 +54,11 @@ interface HTTankDrainingRecipe : HTTankInteractingRecipe {
 
     //    Simple    //
 
+    /**
+     * [HTTankDrainingRecipe]を実装したクラスです。
+     * @author Hiiragi Tsubasa
+     * @since 26.1.17
+     */
     @JvmRecord
     data class Simple(val itemIngredient: Ingredient, val fluidIngredient: HTFluidIngredient, val result: HTItemResult) :
         HTTankDrainingRecipe {

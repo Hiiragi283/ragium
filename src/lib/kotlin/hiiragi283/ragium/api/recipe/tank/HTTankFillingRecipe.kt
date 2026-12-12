@@ -18,13 +18,29 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.transfer.item.ItemResource
 import java.util.Optional
 
+/**
+ * Ragiumのタンクに液体を搬入するレシピを表すインターフェースです。
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
 interface HTTankFillingRecipe : HTTankInteractingRecipe {
+    /**
+     * 指定した[container]から、搬入する液体と空の容器を取得します。
+     * @param container 液体入りの容器
+     */
     fun fillContainerFromSlot(container: ItemResource): FilledResult
 
     override fun getType(): RecipeType<HTTankFillingRecipe> = RagiumRecipeTypes.TANK_FILLING
 
     //    FilledResult    //
 
+    /**
+     * [HTTankFillingRecipe.fillContainerFromSlot]の結果をまとめたクラスです。
+     * @param fluid タンクに搬入する液体のスタック
+     * @param remainder タンクのスロットに残る空の容器
+     * @author Hiiragi Tsubasa
+     * @since 26.1.17
+     */
     @JvmRecord
     data class FilledResult(val fluid: FluidStack, val remainder: ItemResource) {
         companion object {
@@ -37,6 +53,11 @@ interface HTTankFillingRecipe : HTTankInteractingRecipe {
 
     //    Simple    //
 
+    /**
+     * [HTTankFillingRecipe]を実装したクラスです。
+     * @author Hiiragi Tsubasa
+     * @since 26.1.17
+     */
     @JvmRecord
     data class Simple(val ingredient: Ingredient, val result: HTFluidResult, val remainder: Optional<HTItemResult>) : HTTankFillingRecipe {
         companion object {

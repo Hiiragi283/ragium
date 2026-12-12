@@ -8,6 +8,10 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.FluidStackTemplate
 import net.neoforged.neoforge.transfer.item.ItemResource
 
+/**
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
 @JvmRecord
 data class RTPotionFillingRecipe(val bottleType: HTBottleType) : HTTankFillingRecipe {
     companion object {

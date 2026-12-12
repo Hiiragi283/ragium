@@ -7,6 +7,10 @@ import net.minecraft.world.item.crafting.RecipeSerializer
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.item.ItemResource
 
+/**
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
 @JvmRecord
 data class RTPotionDrainingRecipe(val bottleType: HTBottleType) : HTTankDrainingRecipe {
     companion object {
