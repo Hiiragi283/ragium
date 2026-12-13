@@ -1,11 +1,11 @@
 {
-  "parent": "ragium:machine_parts/heat",
+  "parent": "ragium:sooty_iron",
   "criteria": {
-    "has_freezer": {
+    "has_ingot_invar": {
       "conditions": {
         "items": [
           {
-            "items": "ragium:freezer"
+            "items": "#c:ingots/invar"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.ragium.freezer.desc"
+      "translate": "advancement.ragium.invar.desc"
     },
     "icon": {
-      "id": "ragium:freezer"
+      "id": "ragium:ingot/invar"
     },
     "title": {
-      "translate": "advancement.ragium.freezer.title"
+      "translate": "advancement.ragium.invar.title"
     }
   },
   "requirements": [
     [
-      "has_freezer"
+      "has_ingot_invar"
     ]
   ],
   "sends_telemetry_event": true

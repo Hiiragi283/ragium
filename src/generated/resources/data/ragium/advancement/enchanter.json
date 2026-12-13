@@ -1,11 +1,11 @@
 {
-  "parent": "ragium:machine_parts/chemical",
+  "parent": "ragium:machine_parts/arcane",
   "criteria": {
-    "has_chemical_bath": {
+    "has_enchanter": {
       "conditions": {
         "items": [
           {
-            "items": "ragium:chemical_bath"
+            "items": "ragium:enchanter"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.ragium.chemical_bath.desc"
+      "translate": "advancement.ragium.enchanter.desc"
     },
     "icon": {
-      "id": "ragium:chemical_bath"
+      "id": "ragium:enchanter"
     },
     "title": {
-      "translate": "advancement.ragium.chemical_bath.title"
+      "translate": "advancement.ragium.enchanter.title"
     }
   },
   "requirements": [
     [
-      "has_chemical_bath"
+      "has_enchanter"
     ]
   ],
   "sends_telemetry_event": true

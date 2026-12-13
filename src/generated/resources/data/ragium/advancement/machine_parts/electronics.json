@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:assembler",
+  "criteria": {
+    "has_machine_parts_electronics": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:machine_parts/electronics"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.machine_parts.electronics.desc"
+    },
+    "icon": {
+      "id": "ragium:machine_parts/electronics"
+    },
+    "title": {
+      "translate": "advancement.ragium.machine_parts.electronics.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_machine_parts_electronics"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

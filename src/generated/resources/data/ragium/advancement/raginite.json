@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:root",
+  "criteria": {
+    "has_dust_raginite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/raginite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.raginite.desc"
+    },
+    "icon": {
+      "id": "ragium:dust/raginite"
+    },
+    "title": {
+      "translate": "advancement.ragium.raginite.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_dust_raginite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

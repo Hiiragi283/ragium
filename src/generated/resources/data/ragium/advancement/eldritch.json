@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:reconstructor",
+  "criteria": {
+    "has_eldritch_pearl": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:eldritch_pearl"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.eldritch.desc"
+    },
+    "icon": {
+      "id": "ragium:eldritch_pearl"
+    },
+    "title": {
+      "translate": "advancement.ragium.eldritch.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_eldritch_pearl"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

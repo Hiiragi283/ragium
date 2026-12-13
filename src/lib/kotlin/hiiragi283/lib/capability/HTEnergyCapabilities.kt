@@ -52,11 +52,13 @@ data object HTEnergyCapabilities : HTMultiCapability<EnergyHandler> {
     fun registerItem(
         event: RegisterCapabilitiesEvent,
         provider: ICapabilityProvider<ItemStack, ItemAccess, HTEnergyStorage>,
+        item: ItemLike,
         vararg items: ItemLike,
     ) {
         event.registerItem(
             this.item,
             { stack: ItemStack, access: ItemAccess -> provider.getCapability(stack, access)?.let(::HTEnergyHandler) },
+            item,
             *items,
         )
     }

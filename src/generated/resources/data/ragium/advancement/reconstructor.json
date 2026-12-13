@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:scanner",
+  "criteria": {
+    "has_reconstructor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:reconstructor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.reconstructor.desc"
+    },
+    "icon": {
+      "id": "ragium:reconstructor"
+    },
+    "title": {
+      "translate": "advancement.ragium.reconstructor.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_reconstructor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

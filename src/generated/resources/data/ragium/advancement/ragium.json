@@ -1,11 +1,11 @@
 {
-  "parent": "ragium:machine_parts/heat",
+  "parent": "ragium:raginite",
   "criteria": {
-    "has_melter": {
+    "has_ingot_ragium": {
       "conditions": {
         "items": [
           {
-            "items": "ragium:melter"
+            "items": "#c:ingots/ragium"
           }
         ]
       },
@@ -14,18 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancement.ragium.melter.desc"
+      "translate": "advancement.ragium.ragium.desc"
     },
+    "frame": "goal",
     "icon": {
-      "id": "ragium:melter"
+      "id": "ragium:ingot/ragium"
     },
     "title": {
-      "translate": "advancement.ragium.melter.title"
+      "translate": "advancement.ragium.ragium.title"
     }
   },
   "requirements": [
     [
-      "has_melter"
+      "has_ingot_ragium"
     ]
   ],
   "sends_telemetry_event": true

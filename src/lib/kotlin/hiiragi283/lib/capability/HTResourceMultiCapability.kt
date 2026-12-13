@@ -54,11 +54,13 @@ interface HTResourceMultiCapability<T : Resource> : HTMultiCapability<ResourceHa
     fun registerItem(
         event: RegisterCapabilitiesEvent,
         provider: ICapabilityProvider<ItemStack, ItemAccess, HTResourceSlot<T>>,
+        item: ItemLike,
         vararg items: ItemLike,
     ) {
         event.registerItem(
             this.item,
             { stack: ItemStack, access: ItemAccess -> provider.getCapability(stack, access)?.let(::listOf)?.let(::HTResourceHandler) },
+            item,
             *items,
         )
     }

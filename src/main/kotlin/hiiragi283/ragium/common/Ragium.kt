@@ -46,7 +46,9 @@ import net.neoforged.fml.ModContainer
 import net.neoforged.fml.common.Mod
 import net.neoforged.fml.config.ModConfig
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
+import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension
+import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.network.registration.PayloadRegistrar
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import net.neoforged.neoforge.registries.RegisterEvent
@@ -55,6 +57,8 @@ import net.neoforged.neoforge.registries.RegisterEvent
 data object Ragium : HTCommonMod() {
     override fun initialize(eventBus: IEventBus, container: ModContainer) {
         eventBus.addListener(::register)
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Load -> HTEnergyNetwork.onChunkChanged(event) }
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> HTEnergyNetwork.onChunkChanged(event) }
 
         RagiumFluids.register(eventBus)
         RagiumBlocks.register(eventBus)

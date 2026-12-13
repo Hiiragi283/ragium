@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:machine_parts/mechanical",
+  "criteria": {
+    "has_pulverizer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:pulverizer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.pulverizer.desc"
+    },
+    "icon": {
+      "id": "ragium:pulverizer"
+    },
+    "title": {
+      "translate": "advancement.ragium.pulverizer.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_pulverizer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

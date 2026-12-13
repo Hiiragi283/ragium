@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:machine_parts/electronics",
+  "criteria": {
+    "has_scanner": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:scanner"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.scanner.desc"
+    },
+    "icon": {
+      "id": "ragium:scanner"
+    },
+    "title": {
+      "translate": "advancement.ragium.scanner.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_scanner"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

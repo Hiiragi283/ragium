@@ -1,5 +1,5 @@
 {
-  "parent": "ragium:machine_parts/mechanical",
+  "parent": "ragium:pulverizer",
   "criteria": {
     "has_crusher": {
       "conditions": {

@@ -1,0 +1,30 @@
+{
+  "parent": "ragium:chemical_reactor",
+  "criteria": {
+    "has_molten_plastic": {
+      "conditions": {
+        "fluids": {
+          "fluids": "ragium:molten_plastic"
+        }
+      },
+      "trigger": "ragium:fluid_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.plastic.desc"
+    },
+    "icon": {
+      "id": "ragium:bucket/molten_plastic"
+    },
+    "title": {
+      "translate": "advancement.ragium.plastic.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_molten_plastic"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

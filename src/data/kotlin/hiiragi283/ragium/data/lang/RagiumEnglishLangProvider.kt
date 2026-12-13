@@ -22,22 +22,34 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addPatternTranslations(this)
 
         // Advancement
-        addAdvancement(RagiumAdvancementKeys.ROOT, "Ragium", "Welcome to Ragium!")
-        addAdvancement(RagiumAdvancementKeys.SOOTY_IRON, "Acquire Blackware", "Craft a Sooty Iron Ingot")
+        add(RagiumAdvancementKeys.ROOT, "Ragium", "Welcome to Ragium!")
+        add(RagiumAdvancementKeys.UPGRADE_STATION, "Build Up", "Craft Upgrade Station")
 
-        addAdvancement(
-            RagiumAdvancementKeys.MECHANICAL_MACHINE_PARTS,
-            "Mechanical Machines",
-            "Craft a Machine Casing (Mechanical)",
-        )
-        addAdvancement(RagiumAdvancementKeys.ASSEMBLER, "Rava(n)gers, assemble!", "Acquire Assembler")
-        addAdvancement(RagiumAdvancementKeys.CRUSHER, "Macerator, Pulverizer, or Crusher?", "Acquire Crusher")
-        addAdvancement(RagiumAdvancementKeys.UPGRADE_STATION, "Build Up", "Acquire Upgrade Station")
+        add(RagiumAdvancementKeys.SOOTY_IRON, "Like a Marble", "Craft Sooty Iron Ingot")
+        add(RagiumAdvancementKeys.INVAR, "Invariable", "Craft Invar Ingot")
+        add(RagiumAdvancementKeys.BLACK_STEEL, "Not like TFC...", "Craft Black Steel Ingot")
 
-        addAdvancement(RagiumAdvancementKeys.HEAT_MACHINE_PARTS, "Heat And Cool", "Craft a Machine Casing (Heat)")
-        addAdvancement(RagiumAdvancementKeys.BLACK_STEEL, "Black Roaring", "Craft a Black Steel Ingot")
-        addAdvancement(RagiumAdvancementKeys.FREEZER, "My power is 530,000.", "Acquire Freezer")
-        addAdvancement(RagiumAdvancementKeys.MELTER, "(S)melter(y)", "Acquire Melter")
+        add(RagiumAdvancementKeys.ASSEMBLER, "Gotcha!", "Craft Assembler")
+        add(RagiumAdvancementKeys.CRUSHER, "Catastrom Crusher", "Craft Crusher")
+        add(RagiumAdvancementKeys.PULVERIZER, "Pulverize!", "Craft Pulverizer")
+
+        add(RagiumAdvancementKeys.SMELTER, "Electric Furnace", "Craft Smelter")
+        add(RagiumAdvancementKeys.ALLOY_SMELTER, "Gotcha! Fire!", "Craft Alloy Smelter")
+
+        add(RagiumAdvancementKeys.CHEMICAL_REACTOR, "Best Match!", "Craft Chemical Reactor")
+        add(RagiumAdvancementKeys.PLASTIC, "Plas-Tic", "Acquire Molten Plastic")
+
+        add(RagiumAdvancementKeys.BREWERY, "Industrial Brewery", "Craft Brewery")
+
+        add(RagiumAdvancementKeys.SCANNER, "Scanning Charge!", "Craft Laser Scanner")
+        add(RagiumAdvancementKeys.RECONSTRUCTOR, "Not like a Atomic...", "Craft Reconstructor")
+        add(RagiumAdvancementKeys.ELDRITCH, "bEyoNd ThE woRld", "Acquire Eldritch Pearl")
+
+        add(RagiumAdvancementKeys.ENCHANTER, "Selective Enchanting", "Craft Enchanter")
+
+        add(RagiumAdvancementKeys.RAGINITE, "Like a Redstone", "Acquire Raginite Dust")
+        add(RagiumAdvancementKeys.RAGIUM, "Ragium, Again", "Craft Ragium Ingot")
+        add(RagiumAdvancementKeys.RAGIUM_SABER, "Almighty Saber", "Craft Ragium Saber")
         // Block
         add(RagiumBlocks.QUARTZ_GLASS, "Quartz Glass")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "Quartz Glass Pane")

@@ -22,18 +22,34 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addPatternTranslations(this)
 
         // Advancement
-        addAdvancement(RagiumAdvancementKeys.ROOT, "ラギウム", "ラギウムへようこそ!")
-        addAdvancement(RagiumAdvancementKeys.SOOTY_IRON, "黒鉄（くろがね）を手に入れる", "煤鉄をつくる")
+        add(RagiumAdvancementKeys.ROOT, "ラギウム", "ラギウムへようこそ!")
+        add(RagiumAdvancementKeys.UPGRADE_STATION, "ビルドアップ", "強化ステーションを作る")
 
-        addAdvancement(RagiumAdvancementKeys.MECHANICAL_MACHINE_PARTS, "機械・加工・機械", "マシンケーシング（機械加工）を作る")
-        addAdvancement(RagiumAdvancementKeys.ASSEMBLER, "ラヴェ（ン）ジャーズ，アッセンブル！", "組立機を手に入れる")
-        addAdvancement(RagiumAdvancementKeys.CRUSHER, "Macerator, Pulverizer, or Crusher?", "粉砕機を手に入れる")
-        addAdvancement(RagiumAdvancementKeys.UPGRADE_STATION, "ビルドアップ", "強化ステーションを手に入れる")
+        add(RagiumAdvancementKeys.SOOTY_IRON, "大理石のように", "煤鉄インゴットを作る")
+        add(RagiumAdvancementKeys.INVAR, "不変", "インバーインゴットを作る")
+        add(RagiumAdvancementKeys.BLACK_STEEL, "TFCではない…", "黒鋼インゴットを作る")
 
-        addAdvancement(RagiumAdvancementKeys.HEAT_MACHINE_PARTS, "Heat And Cool", "マシンケーシング（熱）を作る")
-        addAdvancement(RagiumAdvancementKeys.BLACK_STEEL, "黒い咆哮", "黒鋼をつくる")
-        addAdvancement(RagiumAdvancementKeys.FREEZER, "私の消費電力は53万です", "冷凍機を手に入れる")
-        addAdvancement(RagiumAdvancementKeys.MELTER, "融けてしまいそう", "溶融炉を手に入れる")
+        add(RagiumAdvancementKeys.ASSEMBLER, "ガッチャーンコ！", "組立機を作る")
+        add(RagiumAdvancementKeys.CRUSHER, "カタストロム・クラッシャー", "破砕機を作る")
+        add(RagiumAdvancementKeys.PULVERIZER, "パルバライズ！", "粉砕機を作る")
+
+        add(RagiumAdvancementKeys.SMELTER, "電動かまど", "製錬炉を作る")
+        add(RagiumAdvancementKeys.ALLOY_SMELTER, "ガッチャーンコ！ファイヤー！", "合金炉を作る")
+
+        add(RagiumAdvancementKeys.CHEMICAL_REACTOR, "ベストマッチ！", "化学反応室を作る")
+        add(RagiumAdvancementKeys.PLASTIC, "Plas-Tic", "溶融プラスチックを手に入れる")
+
+        add(RagiumAdvancementKeys.BREWERY, "工場のお薬屋さん", "醸造機を作る")
+
+        add(RagiumAdvancementKeys.SCANNER, "スキャニングチャージ！", "レーザースキャナを作る")
+        add(RagiumAdvancementKeys.RECONSTRUCTOR, "原子ではない…", "再構築機を作る")
+        add(RagiumAdvancementKeys.ELDRITCH, "せかいのそとへ", "異質な真珠を手に入れる")
+
+        add(RagiumAdvancementKeys.ENCHANTER, "選択的エンチャント", "エンチャンターを作る")
+
+        add(RagiumAdvancementKeys.RAGINITE, "レッドストーンのように", "ラギナイトの粉を手に入れる")
+        add(RagiumAdvancementKeys.RAGIUM, "ラギウム、再び", "ラギウムインゴットを作る")
+        add(RagiumAdvancementKeys.RAGIUM_SABER, "オールマイティセイバー", "ラギウムセイバーを作る")
         // Block
         add(RagiumBlocks.QUARTZ_GLASS, "クォーツガラス")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "クォーツガラス板")
