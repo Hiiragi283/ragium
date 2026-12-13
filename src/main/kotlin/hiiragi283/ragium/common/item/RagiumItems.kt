@@ -147,6 +147,7 @@ data object RagiumItems {
 
                 putAll(RagiumMaterial.Other.WOOD, HTItemPart.GEAR)
                 put(RagiumMaterial.Other.RAGINITE, HTItemPart.SMALL_DUST)
+
                 // Raws
                 setOf(
                     RagiumMaterial.Fuel.COAL,
@@ -156,6 +157,17 @@ data object RagiumItems {
                     RagiumMaterial.Gem.EMERALD,
                     RagiumMaterial.Other.REDSTONE,
                 ).forEach { putAll(it, HTItemPart.CRUSHED_ORE, HTItemPart.RAW) }
+                // Mining Drills
+                setOf(
+                    RagiumMaterial.Gem.DIAMOND,
+                    RagiumMaterial.Metal.IRON,
+                    RagiumMaterial.Metal.GOLD,
+                    RagiumMaterial.Metal.RAGIUM,
+                    RagiumMaterial.Alloy.NETHERITE,
+                    RagiumMaterial.Alloy.INVAR,
+                    RagiumMaterial.Alloy.SOOTY_IRON,
+                    RagiumMaterial.Alloy.BLACK_STEEL,
+                ).forEach { put(it, HTItemPart.MINING_DRILL) }
             },
             ::sortedSetOf,
         ).flatMapTable { (material: RagiumMaterial, parts: Collection<HTItemPart>) ->
