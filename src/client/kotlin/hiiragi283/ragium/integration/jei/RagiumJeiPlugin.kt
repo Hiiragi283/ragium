@@ -20,7 +20,6 @@ import hiiragi283.lib.recipe.display.displayOrEmpty
 import hiiragi283.lib.recipe.viewer.HTCatalysedSingleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTDoubleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTSingleToItemAndFluidViewerRecipe
-import hiiragi283.lib.recipe.viewer.HTSingleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTViewerRecipeHelper
 import hiiragi283.lib.registry.asHolderSequence
 import hiiragi283.lib.util.getLeftList
@@ -31,7 +30,6 @@ import hiiragi283.ragium.api.recipe.RTEnchantingRecipe
 import hiiragi283.ragium.api.recipe.RTFluidReactingRecipe
 import hiiragi283.ragium.api.recipe.RTItemReactingRecipe
 import hiiragi283.ragium.api.recipe.RTPrintingRecipe
-import hiiragi283.ragium.api.recipe.RTResourcePumpingRecipe
 import hiiragi283.ragium.api.recipe.RagiumRecipeLookups
 import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
@@ -225,10 +223,10 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 HTBackgroundType.INPUT,
             ),
             RTPlantingRecipeCategory(guiHelper),
-            HTSingleToSingleViewerRecipeCategory(
-                RagiumJeiRecipeTypes.RESOURCE_PUMPING,
-                RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING,
-                guiHelper.createDrawableItemLike(RagiumBlocks.RESOURCE_PUMP),
+            HTSingleToMultiViewerRecipeCategory(
+                RagiumJeiRecipeTypes.ITEM_MINING,
+                RagiumTranslation.RECIPE_CATEGORY_ITEM_MINING,
+                guiHelper.createDrawableItemLike(RagiumBlocks.CRUSHER),
             ),
             // Electronics
             HTFluidSeparatingRecipeCategory(
@@ -338,17 +336,7 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         // Resource
         registration.addRecipes(RagiumJeiRecipeTypes.BREWING, RagiumRecipeLookups.BREWING, HTViewerRecipeHelper::itemAndFluidToFluid)
         registration.addRecipes(RagiumJeiRecipeTypes.PLANTING, RagiumRecipeLookups.PLANTING, HTViewerRecipeHelper::singleToSingle)
-        registration.addRecipes(
-            RagiumJeiRecipeTypes.RESOURCE_PUMPING,
-            RagiumRecipeLookups.RESOURCE_PUMPING,
-        ) { (key: RecipeKey, recipe: RTResourcePumpingRecipe) ->
-            HTSingleToSingleViewerRecipe(
-                key.identifier(),
-                recipe.condition.display(),
-                recipe.result.display(),
-                recipe.progressData,
-            )
-        }
+        registration.addRecipes(RagiumJeiRecipeTypes.ITEM_MINING, RagiumRecipeLookups.ITEM_MINING, HTViewerRecipeHelper::singleToMultiItem)
         // Electronics
         registration.addRecipes(RagiumJeiRecipeTypes.ELECTROLYZING, RagiumRecipeLookups.ELECTROLYZING, HTViewerRecipeHelper::fluidSeparating)
         registration.addRecipes(
@@ -546,7 +534,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         // Resource
         registration.addCraftingStation(RagiumJeiRecipeTypes.BREWING, RagiumBlocks.BREWERY)
         registration.addCraftingStation(RagiumJeiRecipeTypes.PLANTING, RagiumBlocks.PLANTER)
-        registration.addCraftingStation(RagiumJeiRecipeTypes.RESOURCE_PUMPING, RagiumBlocks.RESOURCE_PUMP)
         // Electronics
         registration.addCraftingStation(RagiumJeiRecipeTypes.ELECTROLYZING, RagiumBlocks.ELECTROLYZER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.PRINTING, RagiumBlocks.PRINTER)

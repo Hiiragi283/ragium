@@ -89,7 +89,7 @@ data object RagiumJeiRecipeTypes {
     val PLANTING: IRecipeType<HTSingleToSingleViewerRecipe> = create(RagiumConstants.PLANTING)
 
     @JvmField
-    val RESOURCE_PUMPING: IRecipeType<HTSingleToSingleViewerRecipe> = create(RagiumConstants.RESOURCE_PUMPING)
+    val ITEM_MINING: IRecipeType<HTSingleToMultiViewerRecipe> = create(RagiumConstants.ITEM_MINING)
 
     // Electronics
     @JvmField

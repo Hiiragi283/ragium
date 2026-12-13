@@ -1,0 +1,18 @@
+{
+  "type": "ragium:mining/item",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/sooty_iron"
+  },
+  "results": [
+    {
+      "count": 32,
+      "id": "ragium:dust/nickel"
+    },
+    {
+      "count": 16,
+      "id": "ragium:dust/silver"
+    }
+  ],
+  "time": 1200
+}

@@ -1,0 +1,18 @@
+{
+  "type": "ragium:mining/item",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/ragium"
+  },
+  "results": [
+    {
+      "count": 64,
+      "id": "ragium:dust/raginite"
+    },
+    {
+      "count": 4,
+      "id": "ragium:dust/ragium"
+    }
+  ],
+  "time": 1200
+}

@@ -86,7 +86,6 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.BREWERY, "醸造機")
         add(RagiumBlocks.PLANTER, "栽培機")
-        add(RagiumBlocks.RESOURCE_PUMP, "資源ポンプ")
 
         add(RagiumBlocks.ELECTROLYZER, "電解機")
         add(RagiumBlocks.PRINTER, "レーザー印刷機")
@@ -298,12 +297,13 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_AUTOCLAVING, "オートクレーブ")
         add(RagiumTranslation.RECIPE_CATEGORY_BATHING, "化学洗浄")
         add(RagiumTranslation.RECIPE_CATEGORY_MIXING, "混合")
-        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_REACTING, "化学反応 - 液体")
+        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_REACTING, "化学反応 - 流体")
         add(RagiumTranslation.RECIPE_CATEGORY_ITEM_REACTING, "化学反応 - アイテム")
 
         add(RagiumTranslation.RECIPE_CATEGORY_BREWING, "醸造")
         add(RagiumTranslation.RECIPE_CATEGORY_PLANTING, "栽培")
-        add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "資源汲み上げ")
+        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_MINING, "資源採掘 - 流体")
+        add(RagiumTranslation.RECIPE_CATEGORY_ITEM_MINING, "資源採掘 - アイテム")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "電気分解")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "レーザー印刷")

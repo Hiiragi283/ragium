@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ragium:item/mining_drill/diamond"
+    "model": "ragium:item/mining_drill/copper"
   }
 }

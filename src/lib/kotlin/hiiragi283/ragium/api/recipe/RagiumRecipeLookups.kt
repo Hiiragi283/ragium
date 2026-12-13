@@ -89,7 +89,7 @@ data object RagiumRecipeLookups {
     val PLANTING: HTCompoundRecipeLookup<RTPlantingRecipe> = create(RagiumConstants.PLANTING)
 
     @JvmField
-    val RESOURCE_PUMPING: HTCompoundRecipeLookup<RTResourcePumpingRecipe> = create(RagiumConstants.RESOURCE_PUMPING)
+    val ITEM_MINING: HTCompoundRecipeLookup<RTItemMiningRecipe> = create(RagiumConstants.ITEM_MINING)
 
     // Electronics
     @JvmField

@@ -108,7 +108,7 @@ data object RagiumRecipeTypes {
     val PLANTING: RecipeType<RTPlantingRecipe> = create(RagiumConstants.PLANTING)
 
     @JvmField
-    val RESOURCE_PUMPING: RecipeType<RTResourcePumpingRecipe> = create(RagiumConstants.RESOURCE_PUMPING)
+    val ITEM_MINING: RecipeType<RTItemMiningRecipe> = create(RagiumConstants.ITEM_MINING)
 
     // Electronics
     @JvmField

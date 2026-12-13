@@ -139,8 +139,8 @@ data object RagiumRecipeSerializers {
         register(RagiumConstants.PLANTING, RTPlantingRecipe.SERIALIZER)
 
     @JvmField
-    val RESOURCE_PUMPING: RecipeSerializer<RTResourcePumpingRecipe> =
-        register(RagiumConstants.RESOURCE_PUMPING, RTResourcePumpingRecipe.SERIALIZER)
+    val ITEM_MINING: RecipeSerializer<RTItemMiningRecipe> =
+        register(RagiumConstants.ITEM_MINING, RTItemMiningRecipe.SERIALIZER)
 
     // Electronics
     @JvmField

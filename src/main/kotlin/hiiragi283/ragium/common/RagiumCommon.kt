@@ -93,6 +93,7 @@ internal data object RagiumCommon {
 
         RagiumRecipeLookups.BREWING.fromRecipeType(RagiumRecipeTypes.BREWING)
         RagiumRecipeLookups.PLANTING.fromRecipeType(RagiumRecipeTypes.PLANTING)
+        RagiumRecipeLookups.ITEM_MINING.fromRecipeType(RagiumRecipeTypes.ITEM_MINING)
 
         RagiumRecipeLookups.ELECTROLYZING.fromRecipeType(RagiumRecipeTypes.ELECTROLYZING)
         RagiumRecipeLookups.PRINTING.fromRecipeType(RagiumRecipeTypes.PRINTING)

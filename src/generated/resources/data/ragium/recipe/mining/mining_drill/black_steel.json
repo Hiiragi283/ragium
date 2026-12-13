@@ -1,0 +1,22 @@
+{
+  "type": "ragium:mining/item",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/black_steel"
+  },
+  "results": [
+    {
+      "count": 32,
+      "id": "ragium:gem/fluorite"
+    },
+    {
+      "count": 16,
+      "id": "ragium:gem/apatite"
+    },
+    {
+      "count": 8,
+      "id": "ragium:gem/cinnabar"
+    }
+  ],
+  "time": 1200
+}

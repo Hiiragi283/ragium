@@ -86,7 +86,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.BREWERY, "Brewery")
         add(RagiumBlocks.PLANTER, "Planter")
-        add(RagiumBlocks.RESOURCE_PUMP, "Resource Pump")
 
         add(RagiumBlocks.ELECTROLYZER, "Electrolyzer")
         add(RagiumBlocks.PRINTER, "Laser Printer")
@@ -302,7 +301,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumTranslation.RECIPE_CATEGORY_BREWING, "Brewing")
         add(RagiumTranslation.RECIPE_CATEGORY_PLANTING, "Planting")
-        add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "Resource Pumping")
+        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_MINING, "Resource Mining - Fluid")
+        add(RagiumTranslation.RECIPE_CATEGORY_ITEM_MINING, "Resource Mining - Item")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "Electrolyzing")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "Laser Printing")

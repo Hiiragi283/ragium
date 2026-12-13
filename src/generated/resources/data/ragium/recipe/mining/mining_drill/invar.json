@@ -1,0 +1,22 @@
+{
+  "type": "ragium:mining/item",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/invar"
+  },
+  "results": [
+    {
+      "count": 32,
+      "id": "ragium:raw/redstone"
+    },
+    {
+      "count": 32,
+      "id": "ragium:raw/emerald"
+    },
+    {
+      "count": 16,
+      "id": "ragium:raw/diamond"
+    }
+  ],
+  "time": 1200
+}

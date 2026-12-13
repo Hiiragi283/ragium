@@ -159,7 +159,7 @@ data object RagiumItems {
                 ).forEach { putAll(it, HTItemPart.CRUSHED_ORE, HTItemPart.RAW) }
                 // Mining Drills
                 setOf(
-                    RagiumMaterial.Gem.DIAMOND,
+                    RagiumMaterial.Metal.COPPER,
                     RagiumMaterial.Metal.IRON,
                     RagiumMaterial.Metal.GOLD,
                     RagiumMaterial.Metal.RAGIUM,
