@@ -226,12 +226,12 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
             HTSingleToSingleViewerRecipeCategory(
                 RagiumJeiRecipeTypes.FLUID_MINING,
                 RagiumTranslation.RECIPE_CATEGORY_FLUID_MINING,
-                guiHelper.createDrawableItemLike(RagiumBlocks.CRUSHER),
+                guiHelper.createDrawableItemLike(RagiumBlocks.RESOURCE_PUMP),
             ),
             HTSingleToMultiViewerRecipeCategory(
                 RagiumJeiRecipeTypes.ITEM_MINING,
                 RagiumTranslation.RECIPE_CATEGORY_ITEM_MINING,
-                guiHelper.createDrawableItemLike(RagiumBlocks.CRUSHER),
+                guiHelper.createDrawableItemLike(RagiumBlocks.RESOURCE_MINER),
             ),
             // Electronics
             HTFluidSeparatingRecipeCategory(
@@ -540,6 +540,8 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         // Resource
         registration.addCraftingStation(RagiumJeiRecipeTypes.BREWING, RagiumBlocks.BREWERY)
         registration.addCraftingStation(RagiumJeiRecipeTypes.PLANTING, RagiumBlocks.PLANTER)
+        registration.addCraftingStation(RagiumJeiRecipeTypes.FLUID_MINING, RagiumBlocks.RESOURCE_PUMP)
+        registration.addCraftingStation(RagiumJeiRecipeTypes.ITEM_MINING, RagiumBlocks.RESOURCE_MINER)
         // Electronics
         registration.addCraftingStation(RagiumJeiRecipeTypes.ELECTROLYZING, RagiumBlocks.ELECTROLYZER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.PRINTING, RagiumBlocks.PRINTER)

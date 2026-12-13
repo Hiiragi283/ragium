@@ -86,6 +86,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.BREWERY, "Brewery")
         add(RagiumBlocks.PLANTER, "Planter")
+        add(RagiumBlocks.RESOURCE_MINER, "Resource Miner")
+        add(RagiumBlocks.RESOURCE_PUMP, "Resource Pump")
 
         add(RagiumBlocks.ELECTROLYZER, "Electrolyzer")
         add(RagiumBlocks.PRINTER, "Laser Printer")

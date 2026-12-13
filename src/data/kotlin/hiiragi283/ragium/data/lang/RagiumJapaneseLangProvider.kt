@@ -86,6 +86,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.BREWERY, "醸造機")
         add(RagiumBlocks.PLANTER, "栽培機")
+        add(RagiumBlocks.RESOURCE_MINER, "資源採掘機")
+        add(RagiumBlocks.RESOURCE_PUMP, "資源ポンプ")
 
         add(RagiumBlocks.ELECTROLYZER, "電解機")
         add(RagiumBlocks.PRINTER, "レーザー印刷機")

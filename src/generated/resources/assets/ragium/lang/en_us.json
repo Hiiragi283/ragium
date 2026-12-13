@@ -144,6 +144,8 @@
   "block.ragium.reconstructor": "Reconstructor",
   "block.ragium.red_dye": "Red Dye",
   "block.ragium.refinery": "Refinery",
+  "block.ragium.resource_miner": "Resource Miner",
+  "block.ragium.resource_pump": "Resource Pump",
   "block.ragium.scanner": "Laser Scanner",
   "block.ragium.sifting_machine": "Sifting Machine",
   "block.ragium.smelter": "Smelter",

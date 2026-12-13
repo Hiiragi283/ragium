@@ -376,6 +376,12 @@ data object RagiumBlocks {
     @JvmField
     val PLANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.PLANTER)
 
+    @JvmField
+    val RESOURCE_MINER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.RESOURCE_MINER)
+
+    @JvmField
+    val RESOURCE_PUMP: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.RESOURCE_PUMP)
+
     // Electronics
     @JvmField
     val ELECTROLYZER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ELECTROLYZER)
@@ -420,6 +426,8 @@ data object RagiumBlocks {
 
             put(HTMachineType.RESOURCE, BREWERY)
             put(HTMachineType.RESOURCE, PLANTER)
+            put(HTMachineType.RESOURCE, RESOURCE_MINER)
+            put(HTMachineType.RESOURCE, RESOURCE_PUMP)
 
             put(HTMachineType.ELECTRONICS, ELECTROLYZER)
             put(HTMachineType.ELECTRONICS, PRINTER)
