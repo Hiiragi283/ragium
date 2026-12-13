@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#c:nuggets/sooty_iron",
+    "B": "#c:ingots/sooty_iron",
+    "C": "#c:gears/iron",
+    "D": "#c:storage_blocks/sooty_iron",
+    "E": "#c:circuits/basic"
+  },
+  "pattern": [
+    " AB",
+    "CDA",
+    "EC "
+  ],
+  "result": {
+    "id": "ragium:mining_drill/sooty_iron"
+  }
+}

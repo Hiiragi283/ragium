@@ -361,6 +361,23 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { items { +MachineParts.RESOURCE } }
             result { +RagiumBlocks.PLANTER }
         }.save(exporter)
+
+        VanillaRecipeBuilders.shaped {
+            crossLayered()
+            define('A') { items { +Items.DIAMOND_PICKAXE } }
+            define('B') { items { +MachineParts.RESOURCE } }
+            define('C') { items { +RagiumBlocks.EXTRACTOR } }
+            define('D') { items { +MachineCasing.INDUSTRIAL } }
+            result { +RagiumBlocks.RESOURCE_MINER }
+        }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            crossLayered()
+            define('A') { items { +RagiumBlocks.TANK } }
+            define('B') { items { +MachineParts.RESOURCE } }
+            define('C') { items { +RagiumBlocks.EXTRACTOR } }
+            define('D') { items { +MachineCasing.INDUSTRIAL } }
+            result { +RagiumBlocks.RESOURCE_PUMP }
+        }.save(exporter)
         // Electronics
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +MachineCasing.ADVANCED } }

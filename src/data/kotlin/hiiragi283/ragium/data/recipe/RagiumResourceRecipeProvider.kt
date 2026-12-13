@@ -7,10 +7,12 @@ import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.item.component.PotionContents
 import hiiragi283.lib.recipe.ingredient.HTPotionFluidIngredient
 import hiiragi283.lib.tag.CommonTagPrefixes
+import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.api.tag.RagiumTagPrefixes
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
@@ -35,6 +37,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
     override fun exportValues() {
         brewing()
         planting()
+        miningDrill()
         itemMining()
         fluidMining()
 
@@ -255,6 +258,34 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 }
             }.save(exporter)
         }
+    }
+
+    private fun miningDrill() {
+        fun register(material: RagiumMaterial, gear: HTMaterialLike, circuit: HTMaterialLike) {
+            VanillaRecipeBuilders.shaped {
+                +" AB"
+                +"CDA"
+                +"EC "
+                define('A') { +holderSet(CommonTagPrefixes.NUGGET, material) }
+                define('B') { +holderSet(CommonTagPrefixes.INGOT, material) }
+                define('C') { +holderSet(CommonTagPrefixes.GEAR, gear) }
+                define('D') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, material) }
+                define('E') { +holderSet(CommonTagPrefixes.CIRCUITS, circuit) }
+                result { +RagiumItems.getOrThrow(HTItemPart.MINING_DRILL, material) }
+            }.save(exporter)
+        }
+
+        // Basic
+        register(RagiumMaterial.Metal.COPPER, RagiumMaterial.Other.WOOD, HTTieredContents.MATERIAL.basic)
+        register(RagiumMaterial.Metal.IRON, RagiumMaterial.Metal.COPPER, HTTieredContents.MATERIAL.basic)
+        register(RagiumMaterial.Alloy.SOOTY_IRON, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.basic)
+        // Advanced
+        register(RagiumMaterial.Metal.GOLD, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.advanced)
+        register(RagiumMaterial.Alloy.INVAR, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.advanced)
+        register(RagiumMaterial.Alloy.BLACK_STEEL, RagiumMaterial.Metal.GOLD, HTTieredContents.MATERIAL.advanced)
+        // Industrial
+        register(RagiumMaterial.Alloy.NETHERITE, RagiumMaterial.Gem.DIAMOND, HTTieredContents.MATERIAL.industrial)
+        register(RagiumMaterial.Metal.RAGIUM, RagiumMaterial.Alloy.NETHERITE, HTTieredContents.MATERIAL.industrial)
     }
 
     private fun itemMining() {
