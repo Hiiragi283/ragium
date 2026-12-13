@@ -604,6 +604,8 @@
     "refining",
     "sifting",
     "tank/draining",
+    "tank/draining/eldritch",
+    "tank/draining/memding",
     "tank/draining/potion",
     "tank/filling",
     "tank/filling/potion"

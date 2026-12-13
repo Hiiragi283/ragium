@@ -6,12 +6,15 @@ import hiiragi283.lib.recipe.RecipeKey
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
+import hiiragi283.ragium.api.recipe.tank.RTEldritchDrainingRecipe
+import hiiragi283.ragium.api.recipe.tank.RTMendingDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.RTPotionDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.RTPotionFillingRecipe
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.enchantment.Enchantments
 import net.neoforged.neoforge.common.Tags
 import java.util.concurrent.CompletableFuture
 
@@ -32,6 +35,15 @@ class RagiumTankInteractionRecipeProvider(packOutput: PackOutput, future: Comple
                 RTPotionFillingRecipe(bottleType),
             )
         }
+        // Repairing
+        exporter.accept(
+            RecipeKey(id(RagiumConstants.TANK_DRAINING, "mending", "experience")),
+            RTMendingDrainingRecipe(registries.getOrThrow(Enchantments.MENDING)),
+        )
+        exporter.accept(
+            RecipeKey(id(RagiumConstants.TANK_DRAINING, "mending", "eldritch")),
+            RTEldritchDrainingRecipe,
+        )
     }
 
     override fun getName(): String = "Tank Interaction Recipes"
