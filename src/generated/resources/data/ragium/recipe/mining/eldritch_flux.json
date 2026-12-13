@@ -1,0 +1,12 @@
+{
+  "type": "ragium:mining/fluid",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/ragium"
+  },
+  "result": {
+    "amount": 16000,
+    "id": "ragium:eldritch_flux"
+  },
+  "time": 200
+}

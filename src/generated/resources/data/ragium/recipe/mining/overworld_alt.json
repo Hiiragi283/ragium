@@ -7,15 +7,11 @@
   "results": [
     {
       "count": 32,
-      "id": "ragium:raw/redstone"
-    },
-    {
-      "count": 32,
-      "id": "ragium:raw/emerald"
+      "id": "ragium:dust/nickel"
     },
     {
       "count": 16,
-      "id": "ragium:raw/diamond"
+      "id": "ragium:dust/silver"
     }
   ],
   "time": 1200

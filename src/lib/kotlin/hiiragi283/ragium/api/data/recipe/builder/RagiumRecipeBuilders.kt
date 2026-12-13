@@ -28,6 +28,7 @@ import hiiragi283.ragium.api.recipe.RTDryingRecipe
 import hiiragi283.ragium.api.recipe.RTElectrolyzingRecipe
 import hiiragi283.ragium.api.recipe.RTEnchantingRecipe
 import hiiragi283.ragium.api.recipe.RTExtractingRecipe
+import hiiragi283.ragium.api.recipe.RTFluidMiningRecipe
 import hiiragi283.ragium.api.recipe.RTFreezingRecipe
 import hiiragi283.ragium.api.recipe.RTItemMiningRecipe
 import hiiragi283.ragium.api.recipe.RTMeltingRecipe
@@ -249,6 +250,16 @@ data object RagiumRecipeBuilders {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
         return HTSingleRecipeBuilder.Basic(RagiumConstants.PLANTING, ::RTPlantingRecipe).apply(builderAction)
+    }
+
+    @JvmStatic
+    inline fun fluidMining(
+        builderAction: HTItemToFluidRecipeBuilder<RTFluidMiningRecipe>.() -> Unit,
+    ): HTItemToFluidRecipeBuilder<RTFluidMiningRecipe> {
+        contract {
+            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
+        }
+        return HTSingleRecipeBuilder.Basic(RagiumConstants.MINING, ::RTFluidMiningRecipe).apply(builderAction)
     }
 
     @JvmStatic

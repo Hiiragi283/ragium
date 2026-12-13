@@ -1,0 +1,12 @@
+{
+  "type": "ragium:mining/fluid",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/gold"
+  },
+  "result": {
+    "amount": 32000,
+    "id": "minecraft:lava"
+  },
+  "time": 200
+}

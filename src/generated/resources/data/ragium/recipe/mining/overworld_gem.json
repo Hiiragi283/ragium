@@ -1,0 +1,26 @@
+{
+  "type": "ragium:mining/item",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/sooty_iron"
+  },
+  "results": [
+    {
+      "count": 16,
+      "id": "ragium:raw/redstone"
+    },
+    {
+      "count": 16,
+      "id": "ragium:raw/lapis"
+    },
+    {
+      "count": 16,
+      "id": "ragium:raw/emerald"
+    },
+    {
+      "count": 16,
+      "id": "ragium:raw/diamond"
+    }
+  ],
+  "time": 1200
+}

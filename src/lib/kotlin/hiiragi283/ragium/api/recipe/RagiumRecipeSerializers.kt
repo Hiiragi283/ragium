@@ -139,6 +139,10 @@ data object RagiumRecipeSerializers {
         register(RagiumConstants.PLANTING, RTPlantingRecipe.SERIALIZER)
 
     @JvmField
+    val FLUID_MINING: RecipeSerializer<RTFluidMiningRecipe> =
+        register(RagiumConstants.FLUID_MINING, RTFluidMiningRecipe.SERIALIZER)
+
+    @JvmField
     val ITEM_MINING: RecipeSerializer<RTItemMiningRecipe> =
         register(RagiumConstants.ITEM_MINING, RTItemMiningRecipe.SERIALIZER)
 

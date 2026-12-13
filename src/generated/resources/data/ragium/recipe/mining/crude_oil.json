@@ -1,0 +1,12 @@
+{
+  "type": "ragium:mining/fluid",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/black_steel"
+  },
+  "result": {
+    "amount": 16000,
+    "id": "ragium:crude_oil"
+  },
+  "time": 200
+}

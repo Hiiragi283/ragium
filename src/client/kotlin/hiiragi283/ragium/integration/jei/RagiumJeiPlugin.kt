@@ -223,6 +223,11 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 HTBackgroundType.INPUT,
             ),
             RTPlantingRecipeCategory(guiHelper),
+            HTSingleToSingleViewerRecipeCategory(
+                RagiumJeiRecipeTypes.FLUID_MINING,
+                RagiumTranslation.RECIPE_CATEGORY_FLUID_MINING,
+                guiHelper.createDrawableItemLike(RagiumBlocks.CRUSHER),
+            ),
             HTSingleToMultiViewerRecipeCategory(
                 RagiumJeiRecipeTypes.ITEM_MINING,
                 RagiumTranslation.RECIPE_CATEGORY_ITEM_MINING,
@@ -336,6 +341,7 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         // Resource
         registration.addRecipes(RagiumJeiRecipeTypes.BREWING, RagiumRecipeLookups.BREWING, HTViewerRecipeHelper::itemAndFluidToFluid)
         registration.addRecipes(RagiumJeiRecipeTypes.PLANTING, RagiumRecipeLookups.PLANTING, HTViewerRecipeHelper::singleToSingle)
+        registration.addRecipes(RagiumJeiRecipeTypes.FLUID_MINING, RagiumRecipeLookups.FLUID_MINING, HTViewerRecipeHelper::singleToSingle)
         registration.addRecipes(RagiumJeiRecipeTypes.ITEM_MINING, RagiumRecipeLookups.ITEM_MINING, HTViewerRecipeHelper::singleToMultiItem)
         // Electronics
         registration.addRecipes(RagiumJeiRecipeTypes.ELECTROLYZING, RagiumRecipeLookups.ELECTROLYZING, HTViewerRecipeHelper::fluidSeparating)
