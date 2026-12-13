@@ -1,8 +1,10 @@
 package hiiragi283.lib.recipe.ingredient
 
-import hiiragi283.lib.data.HTDataComponentHelper
+import com.mojang.serialization.DataResult
 import hiiragi283.lib.registry.isAir
 import hiiragi283.lib.registry.isEmpty
+import hiiragi283.lib.util.dataResult
+import hiiragi283.ragium.api.RagiumAPI
 import net.minecraft.core.TypedInstance
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemInstance
@@ -15,6 +17,7 @@ import net.neoforged.neoforge.fluids.FluidStackTemplate
 import net.neoforged.neoforge.fluids.FluidType
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.item.ItemResource
+import kotlin.jvm.optionals.getOrDefault
 
 /**
  * [TypedInstance]の変換を補助するクラスです。
@@ -30,16 +33,25 @@ data object HTIngredientHelper {
      */
     @JvmName("unwrapFluid")
     @JvmStatic
-    fun unwrap(instance: TypedInstance<Fluid>): FluidStack = when (instance) {
+    fun unwrap(instance: TypedInstance<Fluid>): FluidStack =
+        unwrapData(instance).resultOrPartial(RagiumAPI.LOGGER::error).getOrDefault(FluidStack.EMPTY)
+
+    /**
+     * [FluidInstance]を[FluidStack]に変換します。
+     * @since 26.1.17
+     */
+    @JvmName("unwrapDataFluid")
+    @JvmStatic
+    fun unwrapData(instance: TypedInstance<Fluid>): DataResult<FluidStack> = when (instance) {
         is FluidInstance -> when (instance) {
-            is FluidStack -> instance.copy()
-            is FluidStackTemplate -> instance.create()
-            else -> FluidStack(instance.typeHolder(), instance.amount(), HTDataComponentHelper.createPatch(instance))
+            is FluidStack -> instance.copy().dataResult()
+            is FluidStackTemplate -> instance.create().dataResult()
+            else -> DataResult.error({ "Unknown to unwrap fluid instance: $instance" }, FluidStack(instance.typeHolder(), instance.amount()))
         }
 
-        is FluidResource -> instance.toStack(FluidType.BUCKET_VOLUME)
+        is FluidResource -> instance.toStack(FluidType.BUCKET_VOLUME).dataResult()
 
-        else -> FluidStack(instance.typeHolder(), FluidType.BUCKET_VOLUME)
+        else -> DataResult.error({ "Unknown to unwrap fluid instance: $instance" }, FluidStack(instance.typeHolder(), FluidType.BUCKET_VOLUME))
     }
 
     /**
@@ -70,10 +82,17 @@ data object HTIngredientHelper {
      * @since 26.1.7
      */
     @JvmStatic
-    fun copyWithAmount(instance: FluidInstance, newAmount: Int): FluidInstance = when (instance) {
-        is FluidStack -> instance.copyWithAmount(newAmount)
-        is FluidStackTemplate -> instance.withAmount(newAmount)
-        else -> FluidStackTemplate(instance.typeHolder(), newAmount, HTDataComponentHelper.createPatch(instance))
+    fun copyWithAmount(instance: FluidInstance, newAmount: Int): FluidInstance =
+        copyWithAmountData(instance, newAmount).resultOrPartial(RagiumAPI.LOGGER::error).getOrDefault(FluidStack.EMPTY)
+
+    /**
+     * @since 26.1.17
+     */
+    @JvmStatic
+    fun copyWithAmountData(instance: FluidInstance, newAmount: Int): DataResult<FluidInstance> = when (instance) {
+        is FluidStack -> instance.copyWithAmount(newAmount).dataResult()
+        is FluidStackTemplate -> instance.withAmount(newAmount).dataResult()
+        else -> DataResult.error({ "Unknown to copy fluid instance: $instance" }, FluidStackTemplate(instance.typeHolder(), newAmount))
     }
 
     /*/**
@@ -142,16 +161,24 @@ data object HTIngredientHelper {
      */
     @JvmName("unwrapItem")
     @JvmStatic
-    fun unwrap(instance: TypedInstance<Item>): ItemStack = when (instance) {
+    fun unwrap(instance: TypedInstance<Item>): ItemStack = unwrapData(instance).resultOrPartial(RagiumAPI.LOGGER::error).getOrDefault(ItemStack.EMPTY)
+
+    /**
+     * [ItemInstance]を[ItemStack]に変換します。
+     * @since 26.1.17
+     */
+    @JvmName("unwrapDataItem")
+    @JvmStatic
+    fun unwrapData(instance: TypedInstance<Item>): DataResult<ItemStack> = when (instance) {
         is ItemInstance -> when (instance) {
-            is ItemStack -> instance.copy()
-            is ItemStackTemplate -> instance.create()
-            else -> ItemStack(instance.typeHolder(), instance.count(), HTDataComponentHelper.createPatch(instance))
+            is ItemStack -> instance.copy().dataResult()
+            is ItemStackTemplate -> instance.create().dataResult()
+            else -> DataResult.error({ "Unknown to unwrap item instance: $instance" }, ItemStack(instance.typeHolder(), instance.count()))
         }
 
-        is ItemResource -> instance.toStack()
+        is ItemResource -> instance.toStack().dataResult()
 
-        else -> ItemStack(instance.typeHolder())
+        else -> DataResult.error({ "Unknown to unwrap item instance: $instance" }, ItemStack(instance.typeHolder()))
     }
 
     /**
@@ -182,10 +209,17 @@ data object HTIngredientHelper {
      * @since 26.1.7
      */
     @JvmStatic
-    fun copyWithCount(instance: ItemInstance, newCount: Int): ItemInstance = when (instance) {
-        is ItemStack -> instance.copyWithCount(newCount)
-        is ItemStackTemplate -> instance.withCount(newCount)
-        else -> ItemStackTemplate(instance.typeHolder(), newCount, HTDataComponentHelper.createPatch(instance))
+    fun copyWithCount(instance: ItemInstance, newCount: Int): ItemInstance =
+        copyWithCountData(instance, newCount).resultOrPartial(RagiumAPI.LOGGER::error).getOrDefault(ItemStack.EMPTY)
+
+    /**
+     * @since 26.1.17
+     */
+    @JvmStatic
+    fun copyWithCountData(instance: ItemInstance, newCount: Int): DataResult<ItemInstance> = when (instance) {
+        is ItemStack -> instance.copyWithCount(newCount).dataResult()
+        is ItemStackTemplate -> instance.withCount(newCount).dataResult()
+        else -> DataResult.error({ "Unknown to copy item instance: $instance" }, ItemStackTemplate(instance.typeHolder(), newCount))
     }
 
     /*/**

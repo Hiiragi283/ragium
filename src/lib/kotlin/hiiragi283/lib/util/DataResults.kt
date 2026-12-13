@@ -1,6 +1,7 @@
 package hiiragi283.lib.util
 
 import com.mojang.serialization.DataResult
+import org.slf4j.Logger
 import kotlin.jvm.optionals.getOrElse
 import kotlin.jvm.optionals.getOrNull
 
@@ -27,6 +28,12 @@ fun <R : Any> DataResult<R>.getOrNull(): R? = this.result().getOrNull()
  * @since 26.1.12
  */
 inline fun <R : Any> DataResult<R>.getOrElse(defaultValue: () -> R): R = this.result().getOrElse(defaultValue)
+
+/**
+ * @author Hiiragi Tsubasa
+ * @since 26.1.17
+ */
+fun <R : Any> DataResult<R>.printError(logger: Logger): DataResult<R> = ifError { logger.error(it.message()) }
 
 //    DataResult <-> Either    //
 
