@@ -30,8 +30,7 @@ interface HTLocationToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInputLike<H
      * @since 26.1.11
      */
     open class BasicFluid(val condition: HTBiomeCondition, val result: HTFluidResult, override val progressData: HTProgressData) :
-        HTLocationToRecipe<FluidStack>,
-        HTProgressRecipe.Holder {
+        HTLocationToRecipe<FluidStack> {
         companion object {
             @JvmStatic
             fun <RECIPE : BasicFluid> codec(factory: HTLocationToFluidRecipeBuilder.Factory<RECIPE>): MapCodec<RECIPE> =
@@ -39,7 +38,7 @@ interface HTLocationToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInputLike<H
                     instance.group(
                         HTBiomeCondition.CODEC.fieldOf("condition").forGetter(BasicFluid::condition),
                         HTFluidResult.CODEC.fieldOf(HTConstants.RESULT).forGetter(BasicFluid::result),
-                        HTProgressRecipe.Holder.progressCodec(),
+                        HTProgressRecipe.progressCodec(),
                     ).apply(instance, factory::create)
                 }
 
@@ -64,9 +63,5 @@ interface HTLocationToRecipe<OUTPUT : Any> : HTRecipeFactories.DoubleInputLike<H
         override fun produce(input: HTLocationRecipeInput): FluidStack = result.create()
 
         override fun apply(first: ServerLevel, second: BlockPos): FluidStack = result.create()
-
-        override fun getProgressData(input: HTLocationRecipeInput): HTProgressData = progressData
-
-        override fun getProgressData(first: ServerLevel, second: BlockPos): HTProgressData = progressData
     }
 }

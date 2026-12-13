@@ -3,7 +3,7 @@
 	"credit": "Made by Hiiragi Russell Tsubasa",
 	"textures": {
     "particle": "#side",
-		"bottom": "ragium:block/machine_casing"
+		"bottom": "ragium:block/machine_casing/basic"
 	},
 	"elements": [
 		{

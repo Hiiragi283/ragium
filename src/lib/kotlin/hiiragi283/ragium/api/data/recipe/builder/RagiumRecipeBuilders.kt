@@ -29,7 +29,6 @@ import hiiragi283.ragium.api.recipe.RTDryingRecipe
 import hiiragi283.ragium.api.recipe.RTElectrolyzingRecipe
 import hiiragi283.ragium.api.recipe.RTEnchantingRecipe
 import hiiragi283.ragium.api.recipe.RTExtractingRecipe
-import hiiragi283.ragium.api.recipe.RTFillingRecipe
 import hiiragi283.ragium.api.recipe.RTFreezingRecipe
 import hiiragi283.ragium.api.recipe.RTMeltingRecipe
 import hiiragi283.ragium.api.recipe.RTMixingRecipe
@@ -50,6 +49,23 @@ import kotlin.contracts.contract
  * @since 26.1.0
  */
 data object RagiumRecipeBuilders {
+    // Tank Interaction
+    @JvmStatic
+    inline fun tankDraining(builderAction: HTTankDrainingRecipeBuilder.() -> Unit): HTTankDrainingRecipeBuilder {
+        contract {
+            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
+        }
+        return HTTankDrainingRecipeBuilder().apply(builderAction)
+    }
+
+    @JvmStatic
+    inline fun tankFilling(builderAction: HTTankFillingRecipeBuilder.() -> Unit): HTTankFillingRecipeBuilder {
+        contract {
+            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
+        }
+        return HTTankFillingRecipeBuilder().apply(builderAction)
+    }
+
     // Mechanical
     @JvmStatic
     inline fun assembling(builderAction: HTItemCombineRecipeBuilder<RTAssemblingRecipe>.() -> Unit): HTItemCombineRecipeBuilder<RTAssemblingRecipe> {
@@ -93,16 +109,6 @@ data object RagiumRecipeBuilders {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
         return HTItemToItemAndFluidRecipeBuilder(RagiumConstants.EXTRACTING, ::RTExtractingRecipe).apply(builderAction)
-    }
-
-    @JvmStatic
-    inline fun filling(
-        builderAction: HTItemAndFluidToItemRecipeBuilder<RTFillingRecipe>.() -> Unit,
-    ): HTItemAndFluidToItemRecipeBuilder<RTFillingRecipe> {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        return HTItemAndFluidToItemRecipeBuilder(RagiumConstants.FILLING, ::RTFillingRecipe).apply(builderAction)
     }
 
     @JvmStatic

@@ -81,15 +81,14 @@ interface HTFluidSeparatingRecipe : HTFluidToRecipe<HTFluidSeparatingRecipe.Outp
      * @since 26.1.13
      */
     open class Basic(override val ingredient: HTFluidIngredient, val result: Result, override val progressData: HTProgressData) :
-        HTFluidSeparatingRecipe,
-        HTProgressRecipe.Holder {
+        HTFluidSeparatingRecipe {
         companion object {
             @JvmStatic
             fun <RECIPE : Basic> codec(factory: HTFluidSeparatingRecipeBuilder.Factory<RECIPE>): MapCodec<RECIPE> = HTCodecs.recordMap { instance ->
                 instance.group(
                     HTFluidIngredient.CODEC.fieldOf(HTConstants.INGREDIENT).forGetter(Basic::ingredient),
                     Result.CODEC.fieldOf(HTConstants.RESULT).forGetter(Basic::result),
-                    HTProgressRecipe.Holder.progressCodec(),
+                    HTProgressRecipe.progressCodec(),
                 ).apply(instance, factory::create)
             }
 
@@ -105,8 +104,6 @@ interface HTFluidSeparatingRecipe : HTFluidToRecipe<HTFluidSeparatingRecipe.Outp
                     factory::create,
                 )
         }
-
-        override fun getProgressData(input: FluidInstance): HTProgressData = progressData
 
         override fun apply(input: FluidInstance): Output = result.create()
     }

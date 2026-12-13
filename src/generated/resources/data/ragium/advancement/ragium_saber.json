@@ -1,0 +1,33 @@
+{
+  "parent": "ragium:ragium",
+  "criteria": {
+    "has_ragium_saber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:ragium_saber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.ragium_saber.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "ragium:ragium_saber"
+    },
+    "title": {
+      "translate": "advancement.ragium.ragium_saber.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_ragium_saber"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

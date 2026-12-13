@@ -13,6 +13,8 @@ import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.machine.HTMachineType
+import hiiragi283.ragium.client.renderer.HTBatteryItemRenderer
+import hiiragi283.ragium.client.renderer.HTTankItemRenderer
 import hiiragi283.ragium.common.block.RagiumBlockStateProperties
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
@@ -23,10 +25,13 @@ import net.minecraft.client.data.models.blockstates.ConditionBuilder
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator
 import net.minecraft.client.data.models.blockstates.PropertyDispatch
+import net.minecraft.client.data.models.model.ItemModelUtils
 import net.minecraft.client.data.models.model.ModelTemplates
 import net.minecraft.client.data.models.model.TextureMapping
 import net.minecraft.client.data.models.model.TextureSlot
 import net.minecraft.client.data.models.model.TexturedModel
+import net.minecraft.client.renderer.item.ClientItem
+import net.minecraft.client.renderer.item.CuboidItemModelWrapper
 import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.core.Direction
 import net.minecraft.data.PackOutput
@@ -34,6 +39,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.PipeBlock
+import java.util.Optional
 
 class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAPI.MOD_ID) {
     override fun registerModels(blockModels: BlockModelGenerators, itemModels: ItemModelGenerators) {
@@ -63,6 +69,8 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         registerItemModels(itemModels)
     }
 
+    //    Block    //
+
     private fun registerBlockModels(generators: BlockModelGenerators) {
         sequence {
             yieldAll(RagiumBlocks.MATERIAL_BLOCKS.values)
@@ -71,6 +79,8 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             // yield(RagiumBlocks.CRYOLITE_BLOCK)
 
             yieldAll(RagiumBlocks.MACHINE_CASINGS)
+
+            yield(RagiumBlocks.NUCLEAR_REACTOR) // TODO
         }.forEach { generators.createTrivialCube(it.getOrThrow()) }
 
         createEnergyPipe(generators)
@@ -158,15 +168,30 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             generators.createSimple(block, ModelTemplates.CUBE_TOP, textureMapping(machineType))
         }
         // Storage
-        for (tank: HTSimpleValueWithKey<Block> in RagiumBlocks.TANKS) {
+        for (tank: HTSimpleDeferredBlockAndItem in RagiumBlocks.TANKS) {
             generators.createSimple(tank, HTModelTemplates.Providers.TANK_TEMPLATE)
+            generators.itemModelOutput.accept(
+                tank.asItem(),
+                ItemModelUtils.specialModel(tank.blockId(), HTTankItemRenderer.Unbaked(tank.id().withSuffix("_for_body"))),
+            )
+            generators.itemModelOutput.register(
+                tank.id().withSuffix("_for_body"),
+                ClientItem(CuboidItemModelWrapper.Unbaked(tank.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
+            )
         }
-        for (battery: HTSimpleValueWithKey<Block> in RagiumBlocks.BATTERIES) {
-            generators.createTrivialCube(battery.getOrThrow()) // TODO
+        for (battery: HTSimpleDeferredBlockAndItem in RagiumBlocks.BATTERIES) {
+            generators.createSimple(battery, HTModelTemplates.Providers.BATTERY_TEMPLATE)
+            generators.itemModelOutput.accept(
+                battery.asItem(),
+                ItemModelUtils.specialModel(battery.blockId(), HTBatteryItemRenderer.Unbaked(battery.id().withSuffix("_for_body"))),
+            )
+            generators.itemModelOutput.register(
+                battery.id().withSuffix("_for_body"),
+                ClientItem(CuboidItemModelWrapper.Unbaked(battery.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
+            )
         }
         // Misc
         generators.createSimple(RagiumBlocks.UPGRADE_STATION, TexturedModel.CUBE_TOP_BOTTOM)
-        generators.createSimple(RagiumBlocks.ENCHANTMENT_ABSORBER, TexturedModel.CUBE_TOP_BOTTOM)
     }
 
     private fun createEnergyPipe(generators: BlockModelGenerators) {
@@ -227,12 +252,15 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         put(TextureSlot.SIDE, Material(RagiumAPI.id(HTConstants.BLOCK, RagiumConstants.MACHINE, "${machineType.materialName}_side")))
     }
 
+    //    Item    //
+
     private fun registerItemModels(generators: ItemModelGenerators) {
         val handheld: Set<HTSimpleValueWithKey<Item>> = buildSet {
             add(RagiumItems.BAMBOO_CHARCOAL)
             add(RagiumItems.WITHER_DOLL)
 
             addAll(RagiumItems.SOOTY_IRON_TOOLS)
+            add(RagiumItems.RAGIUM_SABER)
         }.onEach { generators.generateFlatItem(it, template = ModelTemplates.FLAT_HANDHELD_ITEM) }
 
         buildSet {

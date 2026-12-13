@@ -97,8 +97,10 @@ abstract class HTBasicRecipeCategory<RECIPE : Any>(
     protected fun IRecipeExtrasBuilder.addRecipePlus(x: Int, y: Int = getPosition(0)): IDrawableWidget =
         this.addRecipePlusSignWidget().setPosition(x + 2, y + 2)
 
-    protected fun IRecipeExtrasBuilder.addRecipeArrow(progressData: HTProgressData): IDrawableWidget =
-        this.addAnimatedRecipeArrowWidget(progressData.time).setTooltip(progressData.getText())
+    protected fun IRecipeExtrasBuilder.addRecipeArrow(progressData: HTProgressData): IDrawableWidget = when {
+        progressData.time <= 0 -> this.addRecipeArrowWidget()
+        else -> this.addAnimatedRecipeArrowWidget(progressData.time).setTooltip(progressData.getText())
+    }
 
-    protected fun IRecipeExtrasBuilder.addRecipeArrow(recipe: HTProgressRecipe.Holder): IDrawableWidget = this.addRecipeArrow(recipe.progressData)
+    protected fun IRecipeExtrasBuilder.addRecipeArrow(recipe: HTProgressRecipe): IDrawableWidget = this.addRecipeArrow(recipe.progressData)
 }

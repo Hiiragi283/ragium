@@ -4,7 +4,7 @@
     "count": 1,
     "items": "#c:dusts/lime"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 1000,
       "id": "ragium:carbon_dioxide"

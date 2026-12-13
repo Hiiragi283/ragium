@@ -1,5 +1,6 @@
 package hiiragi283.ragium.common.item
 
+import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.capability.HTFluidCapabilities
 import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildSetMultiMap
@@ -22,17 +23,28 @@ import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.component.RagiumToolMaterials
+import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
+import net.minecraft.util.Unit
+import net.minecraft.world.damagesource.DamageTypes
+import net.minecraft.world.entity.EquipmentSlotGroup
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.food.Foods
 import net.minecraft.world.item.HoneycombItem
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.Items
 import net.minecraft.world.item.Rarity
+import net.minecraft.world.item.component.ItemAttributeModifiers
 import net.minecraft.world.level.ItemLike
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent
 import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
+import net.neoforged.neoforge.transfer.item.ItemResource
 
 data object RagiumItems {
     @JvmField
@@ -81,6 +93,7 @@ data object RagiumItems {
         REGISTER.addAlias("advanced_upgrade", "upgrade/advanced")
         REGISTER.addAlias("elite_upgrade", "upgrade/elite")
         REGISTER.addAlias("ultimate_upgrade", "upgrade/ultimate")
+        REGISTER.addAlias("bio_chaff", "biomass")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -225,13 +238,26 @@ data object RagiumItems {
     val BEESWAX: HTSimpleDeferredItem = REGISTER.registerItem("beeswax", ::HoneycombItem)
 
     @JvmField
-    val BIO_CHAFF: HTSimpleDeferredItem = REGISTER.registerSimpleItem("bio_chaff")
+    val BIOMASS: HTSimpleDeferredItem = REGISTER.registerSimpleItem("biomass")
 
     @JvmField
     val SPLASH_BOTTLE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("splash_bottle")
 
     @JvmField
     val LINGERING_BOTTLE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("lingering_bottle")
+
+    @JvmField
+    val YELLOW_CAKE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("yellow_cake")
+
+    @JvmField
+    val URANIUM_FUEL_PELLET: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_pellet/uranium")
+
+    // ゲーム内時間で1週間もつと想定
+    @JvmField
+    val URANIUM_FUEL_ROD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_rod/uranium") { it.durability(20 * 60 * 20 * 7) }
+
+    @JvmField
+    val DEPLETED_URANIUM_FUEL_ROD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("fuel_rod/uranium/depleted")
 
     // Electronics
     @JvmField
@@ -343,6 +369,17 @@ data object RagiumItems {
 
     // Arcane
 
+    //    Foods    //
+
+    @JvmField
+    val MEAT_DUST: HTSimpleDeferredItem = REGISTER.registerSimpleItem("dust/meat")
+
+    @JvmField
+    val MEAT_INGOT: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ingot/meat") { it.food(Foods.BEEF) }
+
+    @JvmField
+    val COOKED_MEAT_INGOT: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ingot/cooked_meat") { it.food(Foods.COOKED_BEEF) }
+
     //    Tool    //
 
     @JvmField
@@ -352,6 +389,33 @@ data object RagiumItems {
             { prop: Item.Properties -> toolType.createItem(prop, RagiumToolMaterials.SOOTY_IRON, 6f, -3.1f, -2f, -1f) },
         )
     }
+
+    @JvmField
+    val RAGIUM_SABER: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ragium_saber") {
+        it
+            .attributes(
+                ItemAttributeModifiers.builder()
+                    .add(
+                        Attributes.ATTACK_DAMAGE,
+                        AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 19.0, AttributeModifier.Operation.ADD_VALUE),
+                        EquipmentSlotGroup.MAINHAND,
+                    ).add(
+                        Attributes.ATTACK_SPEED,
+                        AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 4.0, AttributeModifier.Operation.ADD_VALUE),
+                        EquipmentSlotGroup.MAINHAND,
+                    ).build(),
+            )
+            .enchantable(1109)
+            .rarity(Rarity.EPIC)
+            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+            .delayedHolderComponent(DataComponents.DAMAGE_TYPE, DamageTypes.FELL_OUT_OF_WORLD)
+    }
+
+    @JvmField
+    val POTATO_BATTERY: HTSimpleDeferredItem = REGISTER.registerItem("potato_battery", ::HTBatteryItem)
+
+    @JvmField
+    val RAGI_CRYSTAL: HTSimpleDeferredItem = REGISTER.registerItem("ragi_crystal", ::HTBatteryItem) { it.rarity(Rarity.EPIC) }
 
     //    Upgrades    //
 
@@ -379,13 +443,39 @@ data object RagiumItems {
 
     @JvmStatic
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
+        // Energy
+        event.registerItem(
+            HTEnergyCapabilities.item,
+            { _, access: ItemAccess ->
+                val capacity: Int = RagiumConfig.SERVER.potatoBatteryCapacity.asInt
+                object : ItemAccessEnergyHandler(access, RagiumDataComponents.ENERGY, capacity, 0, capacity) {
+                    override fun getAmountFrom(accessResource: ItemResource): Int {
+                        if (!accessResource.`is`(this.validItem)) {
+                            return 0
+                        }
+                        return accessResource.getOrDefault(this.energyComponent, capacity)
+                    }
+
+                    override fun update(accessResource: ItemResource, newAmount: Int): ItemResource = when {
+                        newAmount <= 0 -> ItemResource.of(Items.BAKED_POTATO, accessResource.componentsPatch)
+                        newAmount == capacity -> accessResource.without(this.energyComponent)
+                        else -> accessResource.with(this.energyComponent, newAmount)
+                    }
+                }
+            },
+            POTATO_BATTERY,
+        )
+        event.registerItem(
+            HTEnergyCapabilities.item,
+            { _, access: ItemAccess -> ItemAccessEnergyHandler(access, RagiumDataComponents.ENERGY, Int.MAX_VALUE) },
+            RAGI_CRYSTAL,
+        )
         // Fluid
         event.registerItem(
             HTFluidCapabilities.item,
             { _, access: ItemAccess -> HTPotionBucketItem.BucketHandler(access) },
             RagiumFluids.POTION.bucketHolder,
         )
-        // Item
     }
 
     @JvmStatic

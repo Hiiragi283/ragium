@@ -1,5 +1,6 @@
 package hiiragi283.ragium.data.lang
 
+import hiiragi283.lib.advancement.AdvancementKey
 import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.color.HTColoredCollection
 import hiiragi283.lib.data.lang.HTLangName
@@ -14,6 +15,7 @@ import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.registry.HTTieredContents
+import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
@@ -22,6 +24,16 @@ import net.minecraft.world.item.DyeColor
 interface RagiumLangProvider {
     fun addPatternTranslations(provider: HTLangProvider) {
         val langType: HTLangType = provider.langType
+        val partsPattern = HTLangPatternProvider("Machine Parts (%s)", "機械部品 (%s)")
+        // Advancement
+        val partsDescPattern = HTLangPatternProvider("Craft Machine Parts (%s)", "機械部品 (%s)を作る")
+        for ((machineType: HTLangName, key: AdvancementKey) in RagiumAdvancementKeys.MACHINE_PARTS) {
+            provider.add(
+                key,
+                partsPattern.translate(langType, machineType),
+                partsDescPattern.translate(langType, machineType),
+            )
+        }
         // Block
         val waxedCopper = HTLangPatternProvider("Waxed %s", "錆止めされた%s")
         RagiumBlocks.MATERIAL_BLOCKS
@@ -65,7 +77,6 @@ interface RagiumLangProvider {
         translateTiered(provider, RagiumItems.CIRCUIT_BOARDS, HTLangName("Circuit Board", "回路基板"))
         translateTiered(provider, RagiumItems.CIRCUITS, HTLangName("Circuit", "回路"))
 
-        val partsPattern = HTLangPatternProvider("Machine Parts (%s)", "機械部品 (%s)")
         for ((machineType: HTLangName, parts: HTHasTranslationKey) in RagiumItems.MACHINE_PARTS) {
             provider.add(parts, partsPattern, machineType)
         }

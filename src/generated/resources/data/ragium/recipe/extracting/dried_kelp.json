@@ -4,7 +4,7 @@
     "count": 1,
     "items": "minecraft:kelp"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 125,
       "id": "minecraft:water"

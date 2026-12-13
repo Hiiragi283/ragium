@@ -46,7 +46,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         pressing()
         sifting()
 
-        filling()
+        meat()
     }
 
     val woodPulp: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.WOOD)
@@ -862,12 +862,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
     private fun extracting() {
         extractingDyes()
 
-        // Wet Sponge -> Sponge + Water
-        RagiumRecipeBuilders.extracting {
-            ingredient { items { +Items.WET_SPONGE } }
-            itemResult { +Items.SPONGE }
-            fluidResult { water() }
-        }.save(exporter)
         // Mud -> Dirt + Water
         RagiumRecipeBuilders.extracting {
             ingredient { items { +Items.MUD } }
@@ -894,17 +888,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         RagiumRecipeBuilders.extracting {
             ingredient { items { +Items.ROTTEN_FLESH } }
             itemResult { +Items.LEATHER }
-        }.save(exporter)
-
-        // Exp Bottle -> Glass Bottle + Exp
-        RagiumRecipeBuilders.extracting {
-            ingredient { items { +Items.EXPERIENCE_BOTTLE } }
-            itemResult { +Items.GLASS_BOTTLE }
-            fluidResult {
-                +RagiumFluids.EXPERIENCE
-                amount = 250
-            }
-            recipeId replace id("experience_from_bottle")
         }.save(exporter)
     }
 
@@ -1100,24 +1083,33 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         }.save(exporter)
     }
 
-    private fun filling() {
-        // Glass Bottle + Exp -> Exp Bottle
-        RagiumRecipeBuilders.filling {
-            itemIngredient { items { +Items.GLASS_BOTTLE } }
-            fluidIngredient {
-                +holderSet(RagiumFluids.EXPERIENCE)
-                amount = 250
-            }
-            result { +Items.EXPERIENCE_BOTTLE }
+    private fun meat() {
+        // Meat -> Minced Meat
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(setOf(Tags.Items.FOODS_RAW_FISH, Tags.Items.FOODS_RAW_MEAT)) }
+            result { +RagiumItems.MEAT_DUST }
         }.save(exporter)
-        // Dirt + Water -> Mud
-        RagiumRecipeBuilders.filling {
-            itemIngredient { items { +Items.DIRT } }
+        // Mined Meat -> Meat Ingot
+        RagiumRecipeBuilders.compressing {
+            ingredient { items { +RagiumItems.MEAT_DUST } }
+            result { +RagiumItems.MEAT_INGOT }
+        }.save(exporter)
+        // Meat Ingot -> Cooked Meat Ingot
+        VanillaRecipeBuilders.smeltingAndSmoking(exporter) {
+            ingredient { items { +RagiumItems.MEAT_INGOT } }
+            result { +RagiumItems.COOKED_MEAT_INGOT }
+            exp = 0.35f
+        }
+
+        // Rotten Flesh + HCl -> Minced Meat
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.ROTTEN_FLESH } }
             fluidIngredient {
-                +waterSet()
-                amount = 250
+                +holderSet(RagiumFluids.HYDROCHLORIC_ACID)
+                amount /= 8
             }
-            result { +Items.MUD }
+            result { +RagiumItems.MEAT_DUST }
+            time /= 4
         }.save(exporter)
     }
 

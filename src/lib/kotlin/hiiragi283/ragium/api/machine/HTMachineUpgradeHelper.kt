@@ -41,4 +41,22 @@ data object HTMachineUpgradeHelper {
         val multiplier: Long = maxOf(1, 100L + getCombinedUpgrade(getter).capacity)
         return Ints.saturatedCast(base.asInt * multiplier / 100)
     }
+
+    @JvmStatic
+    fun modifySpeed(upgrade: HTMachineUpgrade, base: Int): Int {
+        val multiplier: Long = maxOf(1, 100L + upgrade.speed)
+        return Ints.saturatedCast(base * multiplier / 100)
+    }
+
+    @JvmStatic
+    fun modifyEnergy(upgrade: HTMachineUpgrade, base: Int): Int {
+        val multiplier: Long = maxOf(1, 100L + upgrade.efficiency)
+        return Ints.saturatedCast(base * 100 / multiplier)
+    }
+
+    @JvmStatic
+    fun modifyCapacity(upgrade: HTMachineUpgrade, base: IntSupplier): Int {
+        val multiplier: Long = maxOf(1, 100L + upgrade.capacity)
+        return Ints.saturatedCast(base.asInt * multiplier / 100)
+    }
 }

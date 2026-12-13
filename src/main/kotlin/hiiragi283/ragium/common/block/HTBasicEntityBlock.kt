@@ -2,8 +2,8 @@ package hiiragi283.ragium.common.block
 
 import hiiragi283.lib.registry.HTDeferredBlockEntityType
 import hiiragi283.lib.world.getTypedBlockEntity
-import hiiragi283.ragium.common.block.entity.HTBlockEntity
-import hiiragi283.ragium.common.block.entity.HTExtendedBlockEntity
+import hiiragi283.ragium.common.blockentity.HTBlockEntity
+import hiiragi283.ragium.common.blockentity.HTExtendedBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack

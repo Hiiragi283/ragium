@@ -20,7 +20,7 @@ data object HTRecipeFactories {
 
     interface SingleInput<INPUT : RecipeInput, INPUT_A : Any, OUTPUT : Any> :
         HTRecipeFactory<INPUT, OUTPUT>,
-        HTProgressRecipe.Single<INPUT, INPUT_A>,
+        HTProgressRecipe,
         Predicate<INPUT_A>,
         Function<INPUT_A, OUTPUT> {
         override fun test(input: INPUT_A): Boolean
@@ -37,7 +37,7 @@ data object HTRecipeFactories {
 
     interface DoubleInputLike<INPUT : RecipeInput, INPUT_A : Any, INPUT_B : Any, OUTPUT : Any> :
         HTRecipeFactory<INPUT, OUTPUT>,
-        HTProgressRecipe.Double<INPUT, INPUT_A, INPUT_B>,
+        HTProgressRecipe,
         BiPredicate<INPUT_A, INPUT_B>,
         BiFunction<INPUT_A, INPUT_B, OUTPUT>
 
@@ -71,7 +71,7 @@ data object HTRecipeFactories {
 
     interface TripleInputLike<INPUT : RecipeInput, INPUT_A : Any, INPUT_B : Any, INPUT_C : Any, OUTPUT : Any> :
         HTRecipeFactory<INPUT, OUTPUT>,
-        HTProgressRecipe.Triple<INPUT, INPUT_A, INPUT_B, INPUT_C>,
+        HTProgressRecipe,
         TriPredicate<INPUT_A, INPUT_B, INPUT_C>,
         TriFunction<INPUT_A, INPUT_B, INPUT_C, OUTPUT>
 

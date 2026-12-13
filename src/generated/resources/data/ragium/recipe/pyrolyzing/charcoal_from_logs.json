@@ -4,7 +4,7 @@
     "count": 1,
     "items": "#minecraft:logs_that_burn"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 250,
       "id": "ragium:creosote"

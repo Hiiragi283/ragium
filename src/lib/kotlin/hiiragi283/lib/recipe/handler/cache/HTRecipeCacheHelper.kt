@@ -8,12 +8,14 @@ import hiiragi283.lib.recipe.base.HTItemCombineRecipe
 import hiiragi283.lib.recipe.base.HTItemToRecipe
 import hiiragi283.lib.recipe.ingredient.HTIngredientHelper
 import hiiragi283.lib.recipe.lookup.HTRecipeLookup
+import hiiragi283.ragium.api.recipe.tank.HTTankInteractingRecipe
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemInstance
 import net.minecraft.world.level.material.Fluid
 import net.neoforged.neoforge.fluids.FluidInstance
+import net.neoforged.neoforge.transfer.item.ItemResource
 import java.util.function.BiPredicate
 
 /**
@@ -38,6 +40,15 @@ data object HTRecipeCacheHelper {
     class SingleItem<RECIPE : HTItemToRecipe<*>>(lookup: HTRecipeLookup<RECIPE>) :
         HTSingleRecipeCache.Typed<Item, ItemInstance, RECIPE>(lookup, HTItemToRecipe<*>::ingredient) {
         override fun isEmpty(input: ItemInstance): Boolean = HTIngredientHelper.isEmpty(input)
+    }
+
+    /**
+     * @since 26.1.17
+     */
+    class TankInteraction<RECIPE : HTTankInteractingRecipe>(lookup: HTRecipeLookup<RECIPE>) : HTSingleRecipeCache<ItemResource, RECIPE>(lookup) {
+        override fun isEmpty(input: ItemResource): Boolean = input.isEmpty
+
+        override fun matches(recipe: RECIPE, input: ItemResource): Boolean = recipe.isValidContainer(input)
     }
 
     //    Double    //

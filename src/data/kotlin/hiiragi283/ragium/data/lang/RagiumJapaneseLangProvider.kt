@@ -22,18 +22,34 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addPatternTranslations(this)
 
         // Advancement
-        addAdvancement(RagiumAdvancementKeys.ROOT, "ラギウム", "ラギウムへようこそ!")
-        addAdvancement(RagiumAdvancementKeys.SOOTY_IRON, "黒鉄（くろがね）を手に入れる", "煤鉄をつくる")
+        add(RagiumAdvancementKeys.ROOT, "ラギウム", "ラギウムへようこそ!")
+        add(RagiumAdvancementKeys.UPGRADE_STATION, "ビルドアップ", "強化ステーションを作る")
 
-        addAdvancement(RagiumAdvancementKeys.MECHANICAL_MACHINE_PARTS, "機械・加工・機械", "マシンケーシング（機械加工）を作る")
-        addAdvancement(RagiumAdvancementKeys.ASSEMBLER, "ラヴェ（ン）ジャーズ，アッセンブル！", "組立機を手に入れる")
-        addAdvancement(RagiumAdvancementKeys.CRUSHER, "Macerator, Pulverizer, or Crusher?", "粉砕機を手に入れる")
-        addAdvancement(RagiumAdvancementKeys.UPGRADE_STATION, "ビルドアップ", "強化ステーションを手に入れる")
+        add(RagiumAdvancementKeys.SOOTY_IRON, "大理石のように", "煤鉄インゴットを作る")
+        add(RagiumAdvancementKeys.INVAR, "不変", "インバーインゴットを作る")
+        add(RagiumAdvancementKeys.BLACK_STEEL, "TFCではない…", "黒鋼インゴットを作る")
 
-        addAdvancement(RagiumAdvancementKeys.HEAT_MACHINE_PARTS, "Heat And Cool", "マシンケーシング（熱）を作る")
-        addAdvancement(RagiumAdvancementKeys.BLACK_STEEL, "黒い咆哮", "黒鋼をつくる")
-        addAdvancement(RagiumAdvancementKeys.FREEZER, "私の消費電力は53万です", "冷凍機を手に入れる")
-        addAdvancement(RagiumAdvancementKeys.MELTER, "融けてしまいそう", "溶融炉を手に入れる")
+        add(RagiumAdvancementKeys.ASSEMBLER, "ガッチャーンコ！", "組立機を作る")
+        add(RagiumAdvancementKeys.CRUSHER, "カタストロム・クラッシャー", "破砕機を作る")
+        add(RagiumAdvancementKeys.PULVERIZER, "パルバライズ！", "粉砕機を作る")
+
+        add(RagiumAdvancementKeys.SMELTER, "電動かまど", "製錬炉を作る")
+        add(RagiumAdvancementKeys.ALLOY_SMELTER, "ガッチャーンコ！ファイヤー！", "合金炉を作る")
+
+        add(RagiumAdvancementKeys.CHEMICAL_REACTOR, "ベストマッチ！", "化学反応室を作る")
+        add(RagiumAdvancementKeys.PLASTIC, "Plas-Tic", "溶融プラスチックを手に入れる")
+
+        add(RagiumAdvancementKeys.BREWERY, "工場のお薬屋さん", "醸造機を作る")
+
+        add(RagiumAdvancementKeys.SCANNER, "スキャニングチャージ！", "レーザースキャナを作る")
+        add(RagiumAdvancementKeys.RECONSTRUCTOR, "原子ではない…", "再構築機を作る")
+        add(RagiumAdvancementKeys.ELDRITCH, "せかいのそとへ", "異質な真珠を手に入れる")
+
+        add(RagiumAdvancementKeys.ENCHANTER, "選択的エンチャント", "エンチャンターを作る")
+
+        add(RagiumAdvancementKeys.RAGINITE, "レッドストーンのように", "ラギナイトの粉を手に入れる")
+        add(RagiumAdvancementKeys.RAGIUM, "ラギウム、再び", "ラギウムインゴットを作る")
+        add(RagiumAdvancementKeys.RAGIUM_SABER, "オールマイティセイバー", "ラギウムセイバーを作る")
         // Block
         add(RagiumBlocks.QUARTZ_GLASS, "クォーツガラス")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "クォーツガラス板")
@@ -44,6 +60,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.SOLAR_BOILER, "太陽熱ボイラー")
         add(RagiumBlocks.STEAM_DYNAMO, "蒸気ダイナモ")
         add(RagiumBlocks.COMBUSTION_DYNAMO, "燃焼ダイナモ")
+        add(RagiumBlocks.NUCLEAR_REACTOR, "原子炉")
 
         add(RagiumBlocks.ASSEMBLER, "組立機")
         add(RagiumBlocks.CRUSHER, "破砕機")
@@ -64,7 +81,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.AUTOCLAVE, "オートクレーブ")
         add(RagiumBlocks.CHEMICAL_BATH, "化学浴槽")
-        add(RagiumBlocks.CHEMICAL_LABO, "化学実験室")
+        add(RagiumBlocks.CHEMICAL_REACTOR, "化学反応室")
         add(RagiumBlocks.MIXER, "混合機")
 
         add(RagiumBlocks.BREWERY, "醸造機")
@@ -88,7 +105,6 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.CREATIVE_BATTERY, "クリエイティブ用バッテリー")
 
         add(RagiumBlocks.UPGRADE_STATION, "強化ステーション")
-        add(RagiumBlocks.ENCHANTMENT_ABSORBER, "エンチャントパワー吸収器")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$sは化学火傷を負った")
         add("death.attack.chemicalBurn.player", $$"%1$sは%2$sと戦いながら化学火傷を負った")
@@ -164,9 +180,13 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "合成樹脂")
         // add(RagiumItems.ALCLAD_PLATE, "アルクラッド板")
         add(RagiumItems.BEESWAX, "蜜蠟")
-        add(RagiumItems.BIO_CHAFF, "バイオチャフ")
+        add(RagiumItems.BIOMASS, "バイオマス")
         add(RagiumItems.SPLASH_BOTTLE, "スプラッシュ瓶")
         add(RagiumItems.LINGERING_BOTTLE, "残留瓶")
+        add(RagiumItems.YELLOW_CAKE, "イエローケーキ")
+        add(RagiumItems.URANIUM_FUEL_PELLET, "ウラン燃料ペレット")
+        add(RagiumItems.URANIUM_FUEL_ROD, "ウラン燃料棒")
+        add(RagiumItems.DEPLETED_URANIUM_FUEL_ROD, "使用済みウラン燃料棒")
         add(RagiumItems.CRUDE_SILICON, "粗製シリコン")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "空の回路基板")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "太陽電池セル")
@@ -193,6 +213,14 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.PALE_TICKET, "ペールのチケット")
         add(RagiumItems.SCULK_TICKET, "スカルクのチケット")
         add(RagiumItems.WITHER_TICKET, "ウィザーのチケット")
+
+        add(RagiumItems.MEAT_DUST, "ひき肉")
+        add(RagiumItems.MEAT_INGOT, "肉インゴット")
+        add(RagiumItems.COOKED_MEAT_INGOT, "焼肉インゴット")
+
+        add(RagiumItems.RAGIUM_SABER, "ラギウムセイバー")
+        add(RagiumItems.POTATO_BATTERY, "ポテトバッテリー")
+        add(RagiumItems.RAGI_CRYSTAL, "らぎクリスタル")
 
         add(RagiumItems.BASIC_UPGRADE, "基本アップグレード")
         add(RagiumItems.ADVANCED_UPGRADE, "発展アップグレード")
@@ -249,12 +277,14 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.CONFIG_ENERGY_CAPACITY, "エネルギー容量")
         add(RagiumTranslation.CONFIG_ENERGY_RATE, "エネルギー使用速度")
 
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_DRAINING, "タンクからの搬出")
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_FILLING, "タンクへの搬入")
+
         add(RagiumTranslation.RECIPE_CATEGORY_ASSEMBLING, "組立")
         add(RagiumTranslation.RECIPE_CATEGORY_COMPRESSING, "圧縮")
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "破砕")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "切断")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "抽出")
-        add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "封入")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "プレス加工")
         add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "ふるい分け")
 

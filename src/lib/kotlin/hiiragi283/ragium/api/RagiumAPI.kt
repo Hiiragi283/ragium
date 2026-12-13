@@ -29,7 +29,7 @@ data object RagiumAPI {
      * 名前空間が[ragium][MOD_ID]となる[Identifier]を返します。
      */
     @JvmStatic
-    fun id(vararg path: String): Identifier = MOD_ID.toId(*path)
+    fun id(path: String, vararg path1: String): Identifier = MOD_ID.toId(path, *path1)
 
     @JvmStatic
     inline fun <reified T : Any> getService(): T = ServiceLoader.load(T::class.java, RagiumAPI::class.java.classLoader).single()

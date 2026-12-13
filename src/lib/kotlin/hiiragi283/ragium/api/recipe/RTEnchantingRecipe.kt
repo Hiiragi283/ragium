@@ -35,8 +35,6 @@ class RTEnchantingRecipe(ingredient: HTItemIngredient, result: HTItemResult, pro
     override val firstIngredient: HTIngredient<Item, ItemInstance> get() = ingredient
     override val secondIngredient: HTIngredient<Item, ItemInstance> get() = BOOK_INGREDIENT
 
-    override fun getProgressData(first: ItemInstance, second: ItemInstance): HTProgressData = progressData
-
     override fun apply(first: ItemInstance, second: ItemInstance): ItemStack = result.create()
 
     override fun getSerializer(): RecipeSerializer<RTEnchantingRecipe> = RagiumRecipeSerializers.ENCHANTING

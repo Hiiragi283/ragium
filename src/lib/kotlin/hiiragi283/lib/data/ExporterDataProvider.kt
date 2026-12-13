@@ -106,7 +106,7 @@ abstract class ExporterDataProvider<R : Any>(
      * 指定した[パス][path]から[ID][Identifier]を作成します。
      * @return [modId]を[名前空間][Identifier.getNamespace]とする[ID][Identifier]
      */
-    protected fun id(vararg path: String): Identifier = modId.toId(*path)
+    protected fun id(path: String, vararg path1: String): Identifier = modId.toId(path, *path1)
 
     protected fun getHasName(id: Identifier): String = "has_${id.debugPath}"
 

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:tank/draining",
+  "ingredients": {
+    "fluid": {
+      "amount": 250,
+      "fluids": "#c:honey"
+    },
+    "item": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "minecraft:honey_bottle"
+  }
+}

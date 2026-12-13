@@ -5,7 +5,7 @@ import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.registry.HTDeferredHolder
 import hiiragi283.lib.text.Text
 import hiiragi283.ragium.api.RagiumAPI
-import hiiragi283.ragium.common.block.entity.HTBlockEntityWithMenu
+import hiiragi283.ragium.common.blockentity.HTBlockEntityWithMenu
 import hiiragi283.ragium.common.gui.menu.HTWidgetContainerMenu
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries

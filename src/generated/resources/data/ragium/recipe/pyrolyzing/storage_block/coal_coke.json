@@ -4,7 +4,7 @@
     "count": 1,
     "items": "#c:storage_blocks/coal"
   },
-  "result": {
+  "results": {
     "fluid": {
       "amount": 4500,
       "id": "ragium:creosote"

@@ -132,6 +132,20 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
             }
             result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
         }.save(exporter)
+
+        // Silicon + Ragium -> ragi-Crystal
+        RagiumRecipeBuilders.alloying {
+            ingredient {
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICON)
+                count = 56
+            }
+            ingredient {
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.RAGIUM)
+                count = 8
+            }
+            result { +RagiumItems.RAGI_CRYSTAL }
+            time *= 16
+        }.save(exporter)
     }
 
     private fun iceAndFire() {

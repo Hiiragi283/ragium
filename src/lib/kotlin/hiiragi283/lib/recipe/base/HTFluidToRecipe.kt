@@ -1,6 +1,7 @@
 package hiiragi283.lib.recipe.base
 
 import com.mojang.serialization.MapCodec
+import hiiragi283.lib.HTConstants
 import hiiragi283.lib.recipe.ingredient.HTFluidIngredient
 import hiiragi283.lib.recipe.ingredient.HTIngredient
 import hiiragi283.lib.recipe.input.HTSingleFluidRecipeInput
@@ -53,8 +54,6 @@ interface HTFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.SingleInput<HTSingle
 
     override fun getMatchingStack(input: FluidInstance): FluidInstance = ingredient.getMatchingStack(input)
 
-    override fun getProgressData(input: HTSingleFluidRecipeInput): HTProgressData = getProgressData(input.fluid)
-
     /**
      * @author Hiiragi Tsubasa
      * @since 26.1.11
@@ -63,8 +62,6 @@ interface HTFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.SingleInput<HTSingle
         HTBasicSingleRecipe<HTFluidIngredient, RESULT>(ingredient, result, progressData),
         HTFluidToRecipe<OUTPUT> {
         override fun apply(input: FluidInstance): OUTPUT = result.create()
-
-        override fun getProgressData(input: FluidInstance): HTProgressData = progressData
     }
 
     /**
@@ -124,7 +121,7 @@ interface HTFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.SingleInput<HTSingle
         companion object {
             @JvmStatic
             fun <RECIPE : BasicItemAndFluid> codec(factory: Factory<HTFluidIngredient, HTItemOrFluidResult, RECIPE>): MapCodec<RECIPE> =
-                codec(HTFluidIngredient.CODEC, HTItemOrFluidResult.CODEC, factory)
+                codec(HTFluidIngredient.CODEC, HTItemOrFluidResult.CODEC.fieldOf(HTConstants.RESULTS), factory)
 
             @JvmStatic
             fun <RECIPE : BasicItemAndFluid> streamCodec(

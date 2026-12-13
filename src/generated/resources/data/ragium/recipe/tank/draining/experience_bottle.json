@@ -1,0 +1,13 @@
+{
+  "type": "ragium:tank/draining",
+  "ingredients": {
+    "fluid": {
+      "amount": 250,
+      "fluids": "#c:experience"
+    },
+    "item": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "minecraft:experience_bottle"
+  }
+}

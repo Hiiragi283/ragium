@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:black_steel",
+  "criteria": {
+    "has_machine_parts_chemical": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:machine_parts/chemical"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.machine_parts.chemical.desc"
+    },
+    "icon": {
+      "id": "ragium:machine_parts/chemical"
+    },
+    "title": {
+      "translate": "advancement.ragium.machine_parts.chemical.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_machine_parts_chemical"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:tank/draining",
+  "ingredients": {
+    "fluid": {
+      "amount": 250,
+      "fluids": "#c:water"
+    },
+    "item": "minecraft:dirt"
+  },
+  "result": {
+    "id": "minecraft:mud"
+  }
+}

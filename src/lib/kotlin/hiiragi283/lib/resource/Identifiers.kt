@@ -23,7 +23,7 @@ inline fun String.toId(path: String): Identifier = Identifier.fromNamespaceAndPa
  * @author Hiiragi Tsubasa
  * @since 26.1.0
  */
-fun String.toId(vararg path: String): Identifier = this.toId(path.joinToString(separator = "/"))
+fun String.toId(path: String, vararg path1: String): Identifier = this.toId(sequenceOf(path, *path1).joinToString(separator = "/"))
 
 /**
  * 名前空間が`minecraft`となる[ID][Identifier]を作成します。
@@ -39,7 +39,7 @@ inline fun vanillaId(path: String): Identifier = Identifier.withDefaultNamespace
  * @author Hiiragi Tsubasa
  * @since 26.1.0
  */
-fun vanillaId(vararg path: String): Identifier = Identifier.withDefaultNamespace(path.joinToString(separator = "/"))
+fun vanillaId(path: String, vararg path1: String): Identifier = Identifier.DEFAULT_NAMESPACE.toId(path, *path1)
 
 inline fun Identifier.modifyPath(operator: Identity<String>): Identifier {
     val oldPath: String = this.path

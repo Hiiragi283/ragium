@@ -3,7 +3,7 @@ package hiiragi283.ragium.common.transfer.codec
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.transfer.fluid.HTFluidTank
 import hiiragi283.lib.transfer.item.HTItemSlot
-import hiiragi283.ragium.common.block.entity.HTBlockEntity
+import hiiragi283.ragium.common.blockentity.HTBlockEntity
 import net.minecraft.core.Direction
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput

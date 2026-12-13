@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "ragium:ingot/meat",
+  "result": {
+    "id": "ragium:ingot/cooked_meat"
+  }
+}

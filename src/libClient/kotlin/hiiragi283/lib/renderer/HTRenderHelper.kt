@@ -31,10 +31,7 @@ data object HTRenderHelper {
         color: Int,
         light: Int,
     ) {
-        submitNodeCollector.submitCustomGeometry(poseStack, renderType) {
-                pose: PoseStack.Pose,
-                consumer: VertexConsumer,
-            ->
+        submitNodeCollector.submitCustomGeometry(poseStack, renderType) { pose: PoseStack.Pose, consumer: VertexConsumer ->
             for (direction: Direction in Direction.entries) {
                 val faceInfo: FaceInfo = FaceInfo.fromFacing(direction)
                 val positions: List<Vector3f> = listOf(

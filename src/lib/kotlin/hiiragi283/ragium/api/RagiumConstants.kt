@@ -47,13 +47,14 @@ data object RagiumConstants {
 
     const val AUTOCLAVE = "autoclave"
     const val CHEMICAL_BATH = "chemical_bath"
-    const val CHEMICAL_LABO = "chemical_labo"
     const val CHEMICAL_REACTOR = "chemical_reactor"
+    const val CHEMICAL_MIXER = "chemical_mixer"
     const val MIXER = "mixer"
 
     // Resource
     const val SOLAR_PANEL = "solar_generator"
     const val THERMAL_GENERATOR = "thermal_generator"
+    const val NUCLEAR_REACTOR = "nuclear_reactor"
 
     const val BREWERY = "brewery"
     const val PLANTER = "planter"
@@ -62,8 +63,6 @@ data object RagiumConstants {
     const val RESOURCE_PUMP = "resource_pump"
 
     // Electronics
-    const val NUCLEAR_REACTOR = "nuclear_reactor"
-
     const val ELECTROLYZER = "electrolyzer"
     const val PRINTER = "printer"
     const val RECONSTRUCTOR = "reconstructor"
@@ -78,13 +77,16 @@ data object RagiumConstants {
 
     //    Recipes    //
 
+    // Tank Interaction
+    const val TANK_DRAINING = "tank/draining"
+    const val TANK_FILLING = "tank/filling"
+
     // Mechanical
     const val ASSEMBLING = "assembling"
     const val COMPRESSING = "compressing"
     const val CRUSHING = "crushing"
     const val CUTTING = "cutting"
     const val EXTRACTING = "extracting"
-    const val FILLING = "filling"
     const val PRESSING = "pressing"
     const val SIFTING = "sifting"
 

@@ -35,7 +35,7 @@ data object RagiumTags {
         val STORAGES_CREATIVE: BlockItemTag = create("storages", "creative")
 
         @JvmStatic
-        private fun create(vararg path: String): BlockItemTag = BlockItemTag(RagiumAPI.id(*path))
+        private fun create(path: String, vararg path1: String): BlockItemTag = BlockItemTag(RagiumAPI.id(path, *path1))
     }
 
     /**
@@ -56,7 +56,7 @@ data object RagiumTags {
         val ALDEHYDES: TagKey<Fluid> = create("aldehydes")
 
         @JvmStatic
-        private fun create(vararg path: String): TagKey<Fluid> = FluidTags.create(RagiumAPI.id(*path))
+        private fun create(path: String, vararg path1: String): TagKey<Fluid> = FluidTags.create(RagiumAPI.id(path, *path1))
     }
 
     /**
@@ -122,6 +122,6 @@ data object RagiumTags {
         val WAXES: TagKey<Item> = create("waxes")
 
         @JvmStatic
-        private fun create(vararg path: String): TagKey<Item> = ItemTags.create(RagiumAPI.id(*path))
+        private fun create(path: String, vararg path1: String): TagKey<Item> = ItemTags.create(RagiumAPI.id(path, *path1))
     }
 }

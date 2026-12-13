@@ -1,6 +1,7 @@
 package hiiragi283.ragium.common
 
 import hiiragi283.lib.HTConstants
+import hiiragi283.lib.advancement.criterion.HTFluidChangedTrigger
 import hiiragi283.lib.data.loot.predicates.HTBlockSetLootCondition
 import hiiragi283.lib.gui.sync.HTBoolSyncPayload
 import hiiragi283.lib.gui.sync.HTFloatSyncPayload
@@ -26,7 +27,7 @@ import hiiragi283.ragium.api.recipe.RagiumRecipeSerializers
 import hiiragi283.ragium.api.recipe.RagiumRecipeTypes
 import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.block.RagiumBlocks
-import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
+import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.effect.RagiumMobEffects
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.gui.factory.HTBlockWidgetHolderContext
@@ -45,7 +46,9 @@ import net.neoforged.fml.ModContainer
 import net.neoforged.fml.common.Mod
 import net.neoforged.fml.config.ModConfig
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
+import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension
+import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.network.registration.PayloadRegistrar
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import net.neoforged.neoforge.registries.RegisterEvent
@@ -54,6 +57,8 @@ import net.neoforged.neoforge.registries.RegisterEvent
 data object Ragium : HTCommonMod() {
     override fun initialize(eventBus: IEventBus, container: ModContainer) {
         eventBus.addListener(::register)
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Load -> HTEnergyNetwork.onChunkChanged(event) }
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> HTEnergyNetwork.onChunkChanged(event) }
 
         RagiumFluids.register(eventBus)
         RagiumBlocks.register(eventBus)
@@ -120,6 +125,9 @@ data object Ragium : HTCommonMod() {
         event.register(Registries.SLOT_DISPLAY) { helper ->
             helper.register(RagiumAPI.id("memory_disc"), HTMemoryDiscSlotDisplay.TYPE)
             helper.register(RagiumAPI.id("sized"), HTSizedSlotDisplay.TYPE)
+        }
+        event.register(Registries.TRIGGER_TYPE) { helper ->
+            helper.register(RagiumAPI.id("fluid_changed"), HTFluidChangedTrigger)
         }
         event.register(Registries.LOOT_CONDITION_TYPE) { helper ->
             helper.register(RagiumAPI.id("block_set"), HTBlockSetLootCondition.CODEC)

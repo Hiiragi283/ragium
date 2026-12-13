@@ -171,6 +171,8 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             }
             recipeId suffix "_from_wind_charge"
         }.save(exporter)
+
+        uranium()
     }
 
     private fun saltAndSolution(fluid: HTFluidContent, item: HTSimpleDeferredItem) {
@@ -651,6 +653,68 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             fluidResult { +RagiumFluids.SULFUR_TRIOXIDE }
             time *= 4
             recipeId suffix "_from_gypsum"
+        }.save(exporter)
+    }
+
+    private fun uranium() {
+        // Depleted Uranium + H2SO4 -> Yellow Cake
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.DEPLETED_URANIUM) }
+            fluidIngredient {
+                +holderSet(RagiumFluids.SULFURIC_ACID)
+                amount /= 4
+            }
+            result { +RagiumItems.YELLOW_CAKE }
+        }.save(exporter)
+        // Poisonous Potato + Eldritch Flux -> Yellow Cake
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +Items.POISONOUS_POTATO } }
+            fluidIngredient {
+                +holderSet(RagiumFluids.ELDRITCH_FLUX)
+                amount /= 2
+            }
+            result { +RagiumItems.YELLOW_CAKE }
+            recipeId suffix "_from_potato"
+        }.save(exporter)
+
+        // Yellow Cake + 6x HF -> Enriched Uranium
+        RagiumRecipeBuilders.itemReacting {
+            itemIngredient { items { +RagiumItems.YELLOW_CAKE } }
+            fluidIngredient {
+                +holderSet(RagiumFluids.HYDROFLUORIC_ACID)
+                amount *= 6
+            }
+            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ENRICHED_URANIUM) }
+            fluidResult {
+                +RagiumFluids.HYDROFLUORIC_ACID
+                amount *= 4
+            }
+        }.save(exporter)
+        // Enriched Uranium -> Fuel Pellet
+        RagiumRecipeBuilders.compressing {
+            ingredient {
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ENRICHED_URANIUM)
+                count = 2
+            }
+            result { +RagiumItems.URANIUM_FUEL_PELLET }
+        }.save(exporter)
+        // Fuel Pellet -> Fuel Rod
+        RagiumRecipeBuilders.assembling {
+            ingredient { items { +RagiumItems.URANIUM_FUEL_PELLET } }
+            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            result { +RagiumItems.URANIUM_FUEL_ROD }
+        }.save(exporter)
+
+        // Depleted Rod -> Iron + Raginite
+        RagiumRecipeBuilders.crushing {
+            ingredient { items { +RagiumItems.DEPLETED_URANIUM_FUEL_ROD } }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.DEPLETED_URANIUM)
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.RAGINITE)
+            }
+            recipeId replace id("recycle_depleted_fuel_rod")
         }.save(exporter)
     }
 }

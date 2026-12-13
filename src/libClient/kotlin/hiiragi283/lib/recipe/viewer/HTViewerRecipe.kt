@@ -28,10 +28,10 @@ interface HTViewerRecipe {
      */
     interface Progressed :
         HTViewerRecipe,
-        HTProgressRecipe.Holder {
+        HTProgressRecipe {
         companion object {
             @JvmStatic
-            fun <T : HTProgressRecipe.Holder> progressCodec(): RecordCodecBuilder<T, HTProgressData> = HTProgressRecipe.Holder.progressCodec()
+            fun <T : HTProgressRecipe> progressCodec(): RecordCodecBuilder<T, HTProgressData> = HTProgressRecipe.progressCodec()
         }
     }
 }

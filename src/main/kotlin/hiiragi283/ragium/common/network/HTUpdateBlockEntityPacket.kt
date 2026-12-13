@@ -3,7 +3,7 @@ package hiiragi283.ragium.common.network
 import hiiragi283.lib.network.HTCustomPayload
 import hiiragi283.lib.world.getTypedBlockEntity
 import hiiragi283.ragium.api.RagiumAPI
-import hiiragi283.ragium.common.block.entity.HTExtendedBlockEntity
+import hiiragi283.ragium.common.blockentity.HTExtendedBlockEntity
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag

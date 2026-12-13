@@ -313,26 +313,6 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
             result { +Items.HONEY_BLOCK }
         }.save(exporter)
 
-        // Honey Bottle -> Glass Bottle + Liquid
-        RagiumRecipeBuilders.extracting {
-            ingredient { +holderSet(Tags.Items.DRINKS_HONEY) }
-            itemResult { +Items.GLASS_BOTTLE }
-            fluidResult {
-                +RagiumFluids.HONEY
-                amount = 250
-            }
-            recipeId replace id("honey_from_bottle")
-        }.save(exporter)
-        // Glass Bottle + Liquid -> Honey Bottle
-        RagiumRecipeBuilders.filling {
-            itemIngredient { items { +Items.GLASS_BOTTLE } }
-            fluidIngredient {
-                +holderSet(RagiumFluids.HONEY)
-                amount = 250
-            }
-            result { +Items.HONEY_BOTTLE }
-        }.save(exporter)
-
         // Honeycomb -> Beeswax + Liquid
         RagiumRecipeBuilders.extracting {
             ingredient { items { +Items.HONEYCOMB } }
@@ -361,13 +341,13 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(Tags.Items.SEEDS)
                 count *= 8
             }
-            itemResult { +RagiumItems.BIO_CHAFF }
+            itemResult { +RagiumItems.BIOMASS }
             fluidResult { +RagiumFluids.PLANT_OIL }
         }.save(exporter)
         // Bio Chaff -> Dirt
         RagiumRecipeBuilders.compressing {
             ingredient {
-                items { +RagiumItems.BIO_CHAFF }
+                items { +RagiumItems.BIOMASS }
                 count *= 4
             }
             result { +Items.DIRT }

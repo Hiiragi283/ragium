@@ -30,7 +30,6 @@ data class RTFluidReactingRecipe(
     val result: HTFluidSeparatingRecipe.Result,
     override val progressData: HTProgressData,
 ) : HTRecipeFactories.CatalysedSingleInput<RTFluidReactingRecipe.Input, List<FluidInstance>, HTFluidSeparatingRecipe.Output>,
-    HTProgressRecipe.Holder,
     HTSerializableRecipe<RTFluidReactingRecipe.Input> {
     companion object {
         @JvmField
@@ -41,7 +40,7 @@ data class RTFluidReactingRecipe(
                     .forGetter(RTFluidReactingRecipe::ingredients),
                 HTItemCatalyst.CODEC.forGetter(RTFluidReactingRecipe::catalyst),
                 HTFluidSeparatingRecipe.Result.CODEC.fieldOf(HTConstants.RESULTS).forGetter(RTFluidReactingRecipe::result),
-                HTProgressRecipe.Holder.progressCodec(),
+                HTProgressRecipe.progressCodec(),
             ).apply(instance, ::RTFluidReactingRecipe)
         }
 
@@ -73,10 +72,6 @@ data class RTFluidReactingRecipe(
     override fun produce(input: Input): HTFluidSeparatingRecipe.Output = apply(input.fluids, input.catalyst)
 
     override fun matches(input: Input): Boolean = test(input.fluids, input.catalyst)
-
-    override fun getProgressData(first: List<FluidInstance>, second: ItemInstance): HTProgressData = progressData
-
-    override fun getProgressData(input: Input): HTProgressData = getProgressData(input.fluids, input.catalyst)
 
     override fun getSerializer(): RecipeSerializer<RTFluidReactingRecipe> = RagiumRecipeSerializers.FLUID_REACTING
 

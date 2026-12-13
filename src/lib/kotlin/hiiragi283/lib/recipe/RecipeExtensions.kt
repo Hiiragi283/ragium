@@ -28,7 +28,7 @@ fun RecipeKey(namespace: String, path: String): RecipeKey = RecipeKey(namespace.
  * @author Hiiragi Tsubasa
  * @since 26.1.0
  */
-fun RecipeKey(namespace: String, vararg path: String): RecipeKey = RecipeKey(namespace.toId(*path))
+fun RecipeKey(namespace: String, path: String, vararg path1: String): RecipeKey = RecipeKey(namespace.toId(path, *path1))
 
 /**
  * 新しい[RecipeKey]のインスタンスを作成します。

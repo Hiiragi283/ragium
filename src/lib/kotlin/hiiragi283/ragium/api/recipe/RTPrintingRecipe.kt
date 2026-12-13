@@ -21,7 +21,6 @@ import net.minecraft.world.item.crafting.RecipeType
 @JvmRecord
 data class RTPrintingRecipe(val ingredient: HTItemIngredient, val catalyst: HTItemCatalyst, override val progressData: HTProgressData) :
     HTCatalysedItemToItemRecipe,
-    HTProgressRecipe.Holder,
     HTSerializableRecipe<HTItemWithCatalystRecipeInput> {
     companion object {
         @JvmField
@@ -29,7 +28,7 @@ data class RTPrintingRecipe(val ingredient: HTItemIngredient, val catalyst: HTIt
             instance.group(
                 HTItemIngredient.CODEC.fieldOf(HTConstants.INGREDIENT).forGetter(RTPrintingRecipe::ingredient),
                 HTItemCatalyst.CODEC.forGetter(RTPrintingRecipe::catalyst),
-                HTProgressRecipe.Holder.progressCodec(),
+                HTProgressRecipe.progressCodec(),
             ).apply(instance, ::RTPrintingRecipe)
         }
 
@@ -47,8 +46,6 @@ data class RTPrintingRecipe(val ingredient: HTItemIngredient, val catalyst: HTIt
         @JvmField
         val SERIALIZER: RecipeSerializer<RTPrintingRecipe> = RecipeSerializer(CODEC, STREAM_CODEC)
     }
-
-    override fun getProgressData(first: ItemInstance, second: ItemInstance): HTProgressData = progressData
 
     override fun test(input: ItemInstance, catalyst: ItemInstance): Boolean = ingredient.test(input) && this.catalyst.test(catalyst)
 

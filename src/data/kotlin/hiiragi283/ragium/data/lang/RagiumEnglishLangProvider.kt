@@ -22,22 +22,34 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addPatternTranslations(this)
 
         // Advancement
-        addAdvancement(RagiumAdvancementKeys.ROOT, "Ragium", "Welcome to Ragium!")
-        addAdvancement(RagiumAdvancementKeys.SOOTY_IRON, "Acquire Blackware", "Craft a Sooty Iron Ingot")
+        add(RagiumAdvancementKeys.ROOT, "Ragium", "Welcome to Ragium!")
+        add(RagiumAdvancementKeys.UPGRADE_STATION, "Build Up", "Craft Upgrade Station")
 
-        addAdvancement(
-            RagiumAdvancementKeys.MECHANICAL_MACHINE_PARTS,
-            "Mechanical Machines",
-            "Craft a Machine Casing (Mechanical)",
-        )
-        addAdvancement(RagiumAdvancementKeys.ASSEMBLER, "Rava(n)gers, assemble!", "Acquire Assembler")
-        addAdvancement(RagiumAdvancementKeys.CRUSHER, "Macerator, Pulverizer, or Crusher?", "Acquire Crusher")
-        addAdvancement(RagiumAdvancementKeys.UPGRADE_STATION, "Build Up", "Acquire Upgrade Station")
+        add(RagiumAdvancementKeys.SOOTY_IRON, "Like a Marble", "Craft Sooty Iron Ingot")
+        add(RagiumAdvancementKeys.INVAR, "Invariable", "Craft Invar Ingot")
+        add(RagiumAdvancementKeys.BLACK_STEEL, "Not like TFC...", "Craft Black Steel Ingot")
 
-        addAdvancement(RagiumAdvancementKeys.HEAT_MACHINE_PARTS, "Heat And Cool", "Craft a Machine Casing (Heat)")
-        addAdvancement(RagiumAdvancementKeys.BLACK_STEEL, "Black Roaring", "Craft a Black Steel Ingot")
-        addAdvancement(RagiumAdvancementKeys.FREEZER, "My power is 530,000.", "Acquire Freezer")
-        addAdvancement(RagiumAdvancementKeys.MELTER, "(S)melter(y)", "Acquire Melter")
+        add(RagiumAdvancementKeys.ASSEMBLER, "Gotcha!", "Craft Assembler")
+        add(RagiumAdvancementKeys.CRUSHER, "Catastrom Crusher", "Craft Crusher")
+        add(RagiumAdvancementKeys.PULVERIZER, "Pulverize!", "Craft Pulverizer")
+
+        add(RagiumAdvancementKeys.SMELTER, "Electric Furnace", "Craft Smelter")
+        add(RagiumAdvancementKeys.ALLOY_SMELTER, "Gotcha! Fire!", "Craft Alloy Smelter")
+
+        add(RagiumAdvancementKeys.CHEMICAL_REACTOR, "Best Match!", "Craft Chemical Reactor")
+        add(RagiumAdvancementKeys.PLASTIC, "Plas-Tic", "Acquire Molten Plastic")
+
+        add(RagiumAdvancementKeys.BREWERY, "Industrial Brewery", "Craft Brewery")
+
+        add(RagiumAdvancementKeys.SCANNER, "Scanning Charge!", "Craft Laser Scanner")
+        add(RagiumAdvancementKeys.RECONSTRUCTOR, "Not like a Atomic...", "Craft Reconstructor")
+        add(RagiumAdvancementKeys.ELDRITCH, "bEyoNd ThE woRld", "Acquire Eldritch Pearl")
+
+        add(RagiumAdvancementKeys.ENCHANTER, "Selective Enchanting", "Craft Enchanter")
+
+        add(RagiumAdvancementKeys.RAGINITE, "Like a Redstone", "Acquire Raginite Dust")
+        add(RagiumAdvancementKeys.RAGIUM, "Ragium, Again", "Craft Ragium Ingot")
+        add(RagiumAdvancementKeys.RAGIUM_SABER, "Almighty Saber", "Craft Ragium Saber")
         // Block
         add(RagiumBlocks.QUARTZ_GLASS, "Quartz Glass")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "Quartz Glass Pane")
@@ -48,6 +60,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.SOLAR_BOILER, "Solar Boiler")
         add(RagiumBlocks.STEAM_DYNAMO, "Steam Dynamo")
         add(RagiumBlocks.COMBUSTION_DYNAMO, "Combustion Dynamo")
+        add(RagiumBlocks.NUCLEAR_REACTOR, "Nuclear Reactor")
 
         add(RagiumBlocks.ASSEMBLER, "Assembler")
         add(RagiumBlocks.CRUSHER, "Crusher")
@@ -68,7 +81,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.AUTOCLAVE, "Autoclave")
         add(RagiumBlocks.CHEMICAL_BATH, "Chemical Bath")
-        add(RagiumBlocks.CHEMICAL_LABO, "Chemical Labo")
+        add(RagiumBlocks.CHEMICAL_REACTOR, "Chemical Reactor")
         add(RagiumBlocks.MIXER, "Mixer")
 
         add(RagiumBlocks.BREWERY, "Brewery")
@@ -92,7 +105,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.CREATIVE_BATTERY, "Creative Battery")
 
         add(RagiumBlocks.UPGRADE_STATION, "Upgrade Station")
-        add(RagiumBlocks.ENCHANTMENT_ABSORBER, "Enchantment Absorber")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$s was injured chemical burn")
         add("death.attack.chemicalBurn.player", $$"%1$s was injured chemical burn while fighting %2$s")
@@ -168,9 +180,13 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "Synthetic Resin Clump")
         // add(RagiumItems.ALCLAD_PLATE, "Alclad Plate")
         add(RagiumItems.BEESWAX, "Beeswax")
-        add(RagiumItems.BIO_CHAFF, "Bio Chaff")
+        add(RagiumItems.BIOMASS, "Biomass")
         add(RagiumItems.SPLASH_BOTTLE, "Splash Bottle")
         add(RagiumItems.LINGERING_BOTTLE, "Lingering Bottle")
+        add(RagiumItems.YELLOW_CAKE, "Yellow Cake")
+        add(RagiumItems.URANIUM_FUEL_PELLET, "Uranium Fuel Pellet")
+        add(RagiumItems.URANIUM_FUEL_ROD, "Uranium Fuel Rod")
+        add(RagiumItems.DEPLETED_URANIUM_FUEL_ROD, "Depleted Uranium Fuel Rod")
         add(RagiumItems.CRUDE_SILICON, "Crude Silicon")
         add(RagiumItems.BLANK_CIRCUIT_BOARD, "Empty Circuit Board")
         add(RagiumItems.PHOTOVOLTAIC_CELL, "Photovoltaic Cell")
@@ -197,6 +213,14 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.PALE_TICKET, "Pale Ticket")
         add(RagiumItems.SCULK_TICKET, "Sculk Ticket")
         add(RagiumItems.WITHER_TICKET, "Wither Ticket")
+
+        add(RagiumItems.MEAT_DUST, "Minced Meat")
+        add(RagiumItems.MEAT_INGOT, "Meat Ingot")
+        add(RagiumItems.COOKED_MEAT_INGOT, "Cooked Meat Ingot")
+
+        add(RagiumItems.RAGIUM_SABER, "Ragium Saber")
+        add(RagiumItems.POTATO_BATTERY, "Potato Battery")
+        add(RagiumItems.RAGI_CRYSTAL, "Ragi-Crystal")
 
         add(RagiumItems.BASIC_UPGRADE, "Basic Upgrade")
         add(RagiumItems.ADVANCED_UPGRADE, "Advanced Upgrade")
@@ -252,12 +276,14 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.CONFIG_ENERGY_CAPACITY, "Energy Capacity")
         add(RagiumTranslation.CONFIG_ENERGY_RATE, "Energy Rate")
 
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_DRAINING, "Tank Draining")
+        add(RagiumTranslation.RECIPE_CATEGORY_TANK_FILLING, "Tank Filling")
+
         add(RagiumTranslation.RECIPE_CATEGORY_ASSEMBLING, "Assembling")
         add(RagiumTranslation.RECIPE_CATEGORY_COMPRESSING, "Compressing")
         add(RagiumTranslation.RECIPE_CATEGORY_CRUSHING, "Crushing")
         add(RagiumTranslation.RECIPE_CATEGORY_CUTTING, "Cutting")
         add(RagiumTranslation.RECIPE_CATEGORY_EXTRACTING, "Extracting")
-        add(RagiumTranslation.RECIPE_CATEGORY_FILLING, "Filling")
         add(RagiumTranslation.RECIPE_CATEGORY_PRESSING, "Pressing")
         add(RagiumTranslation.RECIPE_CATEGORY_SIFTING, "Sifting")
 

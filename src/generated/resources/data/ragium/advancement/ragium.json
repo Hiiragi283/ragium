@@ -1,0 +1,33 @@
+{
+  "parent": "ragium:raginite",
+  "criteria": {
+    "has_ingot_ragium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/ragium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.ragium.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "ragium:ingot/ragium"
+    },
+    "title": {
+      "translate": "advancement.ragium.ragium.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_ingot_ragium"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

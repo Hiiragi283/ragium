@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:machine_parts/resource",
+  "criteria": {
+    "has_brewery": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:brewery"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.brewery.desc"
+    },
+    "icon": {
+      "id": "ragium:brewery"
+    },
+    "title": {
+      "translate": "advancement.ragium.brewery.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_brewery"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

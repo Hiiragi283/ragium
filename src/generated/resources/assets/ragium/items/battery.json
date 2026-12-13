@@ -1,6 +1,10 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "ragium:block/battery"
+    "type": "minecraft:special",
+    "base": "ragium:block/battery",
+    "model": {
+      "type": "ragium:battery",
+      "model_id": "ragium:battery_for_body"
+    }
   }
 }

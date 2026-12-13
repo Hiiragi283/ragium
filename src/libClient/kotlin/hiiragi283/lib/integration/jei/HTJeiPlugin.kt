@@ -2,7 +2,6 @@ package hiiragi283.lib.integration.jei
 
 import hiiragi283.lib.HTPhysicalSideHelper
 import hiiragi283.lib.recipe.HTRecipeHolder
-import hiiragi283.lib.recipe.RecipeKey
 import hiiragi283.lib.recipe.lookup.HTRecipeLookup
 import hiiragi283.lib.resource.toId
 import mezz.jei.api.IModPlugin
@@ -24,18 +23,13 @@ abstract class HTJeiPlugin(protected val modId: String) : IModPlugin {
     /**
      * @since 26.1.12
      */
-    protected inline fun <RECIPE_A : Any, reified RECIPE_B : Any, VIEWER : Any> IRecipeRegistration.addRecipes(
+    protected fun <RECIPE_A : Any, VIEWER : Any> IRecipeRegistration.addRecipes(
         recipeType: IRecipeType<VIEWER>,
         lookup: HTRecipeLookup<RECIPE_A>,
-        crossinline transform: (HTRecipeHolder<RECIPE_B>) -> VIEWER,
+        transform: (HTRecipeHolder<RECIPE_A>) -> VIEWER?,
     ) {
         val viewers: List<VIEWER> = lookup.getAllRecipes(HTPhysicalSideHelper.createLookupContext())
-            .mapNotNull { (key: RecipeKey, recipe: RECIPE_A) ->
-                when (recipe) {
-                    is RECIPE_B -> HTRecipeHolder(key, recipe).let(transform)
-                    else -> null
-                }
-            }
+            .mapNotNull(transform)
             .toList()
         if (viewers.isEmpty()) return
         this.addRecipes(recipeType, viewers)

@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:invar",
+  "criteria": {
+    "has_machine_parts_heat": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ragium:machine_parts/heat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.machine_parts.heat.desc"
+    },
+    "icon": {
+      "id": "ragium:machine_parts/heat"
+    },
+    "title": {
+      "translate": "advancement.ragium.machine_parts.heat.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_machine_parts_heat"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

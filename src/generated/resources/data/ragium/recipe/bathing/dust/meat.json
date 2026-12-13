@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 125,
+      "fluids": "#c:hydrochloric_acid"
+    },
+    "item": {
+      "count": 1,
+      "items": "minecraft:rotten_flesh"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/meat"
+  },
+  "time": 50
+}

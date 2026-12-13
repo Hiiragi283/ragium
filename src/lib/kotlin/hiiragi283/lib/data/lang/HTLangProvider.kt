@@ -1,8 +1,8 @@
 package hiiragi283.lib.data.lang
 
-import hiiragi283.lib.advancment.AdvancementKey
-import hiiragi283.lib.advancment.descKey
-import hiiragi283.lib.advancment.titleKey
+import hiiragi283.lib.advancement.AdvancementKey
+import hiiragi283.lib.advancement.descKey
+import hiiragi283.lib.advancement.titleKey
 import hiiragi283.lib.registry.HTDecorationContent
 import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.registry.HTPotionContent
@@ -78,7 +78,7 @@ abstract class HTLangProvider(output: PackOutput, modId: String, val langType: H
      * @param value エンチャントの翻訳名
      * @param desc エンチャントの説明
      */
-    protected fun addEnchantment(key: ResourceKey<Enchantment>, value: String, desc: String) {
+    fun addEnchantment(key: ResourceKey<Enchantment>, value: String, desc: String) {
         addFromKey(key, value)
         addFromKey(key, "desc", desc)
     }
@@ -89,7 +89,8 @@ abstract class HTLangProvider(output: PackOutput, modId: String, val langType: H
      * @param desc 進捗の説明
      * @since 26.1.3
      */
-    protected fun addAdvancement(key: AdvancementKey, title: String, desc: String) {
+    @JvmName("addAdvancement")
+    fun add(key: AdvancementKey, title: String, desc: String) {
         add(key.titleKey, title)
         add(key.descKey, desc)
     }

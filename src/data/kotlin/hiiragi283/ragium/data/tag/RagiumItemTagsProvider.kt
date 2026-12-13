@@ -50,6 +50,11 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
                 }
             }
 
+        builder(Tags.Items.DUSTS).add(RagiumItems.MEAT_DUST)
+        builder(Tags.Items.INGOTS)
+            .add(RagiumItems.MEAT_INGOT)
+            .add(RagiumItems.COOKED_MEAT_INGOT)
+
         RagiumItems.CIRCUITS.zip(HTTieredContents.MATERIAL) { circuit: HTSimpleValueWithKey<Item>, key: HTMaterialKey ->
             builder(CommonTagPrefixes.CIRCUITS, key).add(circuit)
         }
@@ -61,21 +66,29 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         for (toolType: HTToolType in HTToolType.entries) {
             builder(toolType.toolTag).add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
         }
+        builder(ItemTags.SWORDS).add(RagiumItems.RAGIUM_SABER)
 
         builder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS)
             .addTag(CommonTagPrefixes.INGOT.itemTagKey(RagiumMaterial.Alloy.SOOTY_IRON))
         // Other
+        builder(ItemTags.MEAT)
+            .add(RagiumItems.MEAT_INGOT)
+            .add(RagiumItems.COOKED_MEAT_INGOT)
         builder(ItemTags.PLANKS).add(RagiumItems.PARTICLE_BOARD)
 
         builder(Tags.Items.CLUMPS_RESIN).add(RagiumItems.SYNTHETIC_RESIN_CLUMP)
         builder(Tags.Items.FEATHERS).add(RagiumItems.SYNTHETIC_FEATHER)
         builder(Tags.Items.LEATHERS).add(RagiumItems.SYNTHETIC_LEATHER)
         builder(Tags.Items.STRINGS).add(RagiumItems.SYNTHETIC_FIBER)
+
         builder(Tags.Items.SLIME_BALLS).add(RagiumItems.STICKY_BALL)
         builder(Tags.Items.FERTILIZERS).add(RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.APATITE))
         for (color: DyeColor in DyeColor.entries) {
             builder(color.dyedTag).add(VanillaColoredCollections.HARNESS[color])
         }
+
+        builder(Tags.Items.FOODS_RAW_MEAT).add(RagiumItems.MEAT_INGOT)
+        builder(Tags.Items.FOODS_COOKED_MEAT).add(RagiumItems.COOKED_MEAT_INGOT)
 
         builder(HTCommonTags.Items.COAL_COKE).add(RagiumItems.COAL_COKE)
         builder(HTCommonTags.Items.PAPER).add(vanillaId("paper"))
@@ -100,6 +113,9 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
 
         RagiumBlocks.TANKS.forEach { builder(RagiumTags.Items.SHOW_FLUID_TOOLTIPS).add(it) }
         RagiumBlocks.BATTERIES.forEach { builder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS).add(it) }
+        builder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS)
+            .add(RagiumItems.POTATO_BATTERY)
+            .add(RagiumItems.RAGI_CRYSTAL)
 
         builder(RagiumTags.Items.SUPPORT_UPGRADES)
             .add(RagiumBlocks.TANK)

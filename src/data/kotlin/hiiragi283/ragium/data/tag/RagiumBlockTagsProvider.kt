@@ -42,7 +42,6 @@ class RagiumBlockTagsProvider(output: PackOutput, lookupProvider: CompletableFut
             yield(RagiumBlocks.ENERGY_PIPE)
 
             yield(RagiumBlocks.UPGRADE_STATION)
-            yield(RagiumBlocks.ENCHANTMENT_ABSORBER)
         }.forEach(pickaxe::add)
     }
 }

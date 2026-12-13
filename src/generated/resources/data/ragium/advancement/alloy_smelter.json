@@ -1,5 +1,5 @@
 {
-  "parent": "ragium:heat_machine_parts",
+  "parent": "ragium:smelter",
   "criteria": {
     "has_alloy_smelter": {
       "conditions": {

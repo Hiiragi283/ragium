@@ -15,27 +15,28 @@ import hiiragi283.lib.registry.HTDeferredBlockRegister
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.ItemWithContextFactory
 import hiiragi283.lib.resource.vanillaId
+import hiiragi283.lib.transfer.energy.HTItemAccessEnergyStorage
 import hiiragi283.lib.transfer.fluid.HTFluidTankUtil
-import hiiragi283.lib.transfer.fluid.HTItemAccessFluidHandler
+import hiiragi283.lib.transfer.fluid.HTItemAccessFluidTank
+import hiiragi283.lib.transfer.fluid.HTVoidingFluidTank
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
-import hiiragi283.ragium.api.data.RagiumDataComponents
 import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.api.material.HTBlockPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.registry.HTTieredContents
-import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.block.generator.HTDynamoBlock
 import hiiragi283.ragium.common.block.generator.HTGeneratorBlock
 import hiiragi283.ragium.common.block.misc.HTBoilerBlock
-import hiiragi283.ragium.common.block.misc.HTEnchantmentAbsorberBlock
 import hiiragi283.ragium.common.block.misc.HTUpgradeStationBlock
 import hiiragi283.ragium.common.block.storage.HTStorageBlock
 import hiiragi283.ragium.common.block.storage.tank.HTTankBlock
+import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.item.block.HTBatteryBlockItem
 import hiiragi283.ragium.common.item.block.HTCreativeTankBlockItem
+import hiiragi283.ragium.common.item.block.HTTankBlockItem
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -49,10 +50,8 @@ import net.minecraft.world.level.material.MapColor
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.transfer.InfiniteResourceHandler
-import net.neoforged.neoforge.transfer.VoidingResourceHandler
 import net.neoforged.neoforge.transfer.access.ItemAccess
 import net.neoforged.neoforge.transfer.energy.InfiniteEnergyHandler
-import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 data object RagiumBlocks {
@@ -93,6 +92,7 @@ data object RagiumBlocks {
                 REGISTER.addAlias(oldName, newName)
             }
         }
+        REGISTER.addAlias("chemical_labo", RagiumConstants.CHEMICAL_REACTOR)
 
         eventBus.addListener(::registerCapabilities)
 
@@ -276,6 +276,14 @@ data object RagiumBlocks {
     @JvmField
     val COMBUSTION_DYNAMO: HTBasicDeferredBlockAndItem<HTDynamoBlock> = registerDynamo(RagiumBlockEntityTypes.COMBUSTION_DYNAMO)
 
+    // Resource
+    @JvmField
+    val NUCLEAR_REACTOR: HTBasicDeferredBlockAndItem<HTBoilerBlock> = registerWithBE(
+        RagiumBlockEntityTypes.NUCLEAR_REACTOR,
+        ::HTBoilerBlock,
+        machine(),
+    )
+
     @JvmField
     val GENERATORS: Map<HTMachineType, List<HTSimpleDeferredBlockAndItem>> = buildListMultiMap(
         sortedMapOf(HTMachineType.COMPARATOR),
@@ -288,6 +296,8 @@ data object RagiumBlocks {
             put(HTMachineType.HEAT, STEAM_DYNAMO)
 
             put(HTMachineType.CHEMICAL, COMBUSTION_DYNAMO)
+
+            put(HTMachineType.RESOURCE, NUCLEAR_REACTOR)
         },
     )
 
@@ -354,7 +364,7 @@ data object RagiumBlocks {
     val CHEMICAL_BATH: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_BATH)
 
     @JvmField
-    val CHEMICAL_LABO: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_LABO)
+    val CHEMICAL_REACTOR: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.CHEMICAL_REACTOR)
 
     @JvmField
     val MIXER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.MIXER)
@@ -408,7 +418,7 @@ data object RagiumBlocks {
 
             put(HTMachineType.CHEMICAL, AUTOCLAVE)
             put(HTMachineType.CHEMICAL, CHEMICAL_BATH)
-            put(HTMachineType.CHEMICAL, CHEMICAL_LABO)
+            put(HTMachineType.CHEMICAL, CHEMICAL_REACTOR)
             put(HTMachineType.CHEMICAL, MIXER)
 
             put(HTMachineType.RESOURCE, BREWERY)
@@ -436,23 +446,26 @@ data object RagiumBlocks {
         .noOcclusion()
 
     @JvmField
-    val TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
+    val TANK: HTDeferredBlockAndItem<HTTankBlock, HTTankBlockItem> = registerWithBE(
         RagiumBlockEntityTypes.TANK,
         ::HTTankBlock,
+        ::HTTankBlockItem,
         tankProperty,
     )
 
     @JvmField
-    val EXPERIENCE_TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
+    val EXPERIENCE_TANK: HTDeferredBlockAndItem<HTTankBlock, HTTankBlockItem> = registerWithBE(
         RagiumBlockEntityTypes.EXPERIENCE_TANK,
         ::HTTankBlock,
+        ::HTTankBlockItem,
         tankProperty,
     )
 
     @JvmField
-    val VOID_TANK: HTBasicDeferredBlockAndItem<HTTankBlock> = registerWithBE(
+    val VOID_TANK: HTDeferredBlockAndItem<HTTankBlock, HTTankBlockItem> = registerWithBE(
         RagiumBlockEntityTypes.VOID_TANK,
         ::HTTankBlock,
+        ::HTTankBlockItem,
         tankProperty,
     )
 
@@ -476,12 +489,20 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val BATTERY: HTDeferredBlockAndItem<HTStorageBlock, HTBatteryBlockItem> =
-        registerWithBE(RagiumBlockEntityTypes.BATTERY, ::HTStorageBlock, ::HTBatteryBlockItem)
+    val BATTERY: HTDeferredBlockAndItem<HTStorageBlock, HTBatteryBlockItem> = registerWithBE(
+        RagiumBlockEntityTypes.BATTERY,
+        ::HTStorageBlock,
+        ::HTBatteryBlockItem,
+        machine().noOcclusion(),
+    )
 
     @JvmField
-    val CREATIVE_BATTERY: HTDeferredBlockAndItem<HTStorageBlock, HTBatteryBlockItem> =
-        registerWithBE(RagiumBlockEntityTypes.CREATIVE_BATTERY, ::HTStorageBlock, ::HTBatteryBlockItem)
+    val CREATIVE_BATTERY: HTDeferredBlockAndItem<HTStorageBlock, HTBatteryBlockItem> = registerWithBE(
+        RagiumBlockEntityTypes.CREATIVE_BATTERY,
+        ::HTStorageBlock,
+        ::HTBatteryBlockItem,
+        machine().noOcclusion(),
+    )
 
     @JvmField
     val BATTERIES: List<HTSimpleDeferredBlockAndItem> = listOf(BATTERY, CREATIVE_BATTERY)
@@ -491,10 +512,6 @@ data object RagiumBlocks {
     @JvmField
     val UPGRADE_STATION: HTBasicDeferredBlockAndItem<HTUpgradeStationBlock> =
         registerWithBE(RagiumBlockEntityTypes.UPGRADE_STATION, ::HTUpgradeStationBlock)
-
-    @JvmField
-    val ENCHANTMENT_ABSORBER: HTBasicDeferredBlockAndItem<HTEnchantmentAbsorberBlock> =
-        registerWithBE(RagiumBlockEntityTypes.ENCHANTMENT_ABSORBER, ::HTEnchantmentAbsorberBlock)
 
     //    Decoration    //
 
@@ -512,14 +529,14 @@ data object RagiumBlocks {
     @JvmStatic
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
         // Item
-        event.registerItem(
-            HTFluidCapabilities.item,
+        HTFluidCapabilities.registerItem(
+            event,
             { stack: ItemStack, access: ItemAccess ->
-                HTItemAccessFluidHandler.create(access, HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.tankCapacity))
+                HTItemAccessFluidTank.create(access, HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.tankCapacity))
             },
             TANK,
         )
-        event.registerItem(HTFluidCapabilities.item, { _, _ -> VoidingResourceHandler(FluidResource.EMPTY) }, VOID_TANK)
+        HTFluidCapabilities.registerItem(event, { _, _ -> HTVoidingFluidTank }, VOID_TANK)
         event.registerItem(
             HTFluidCapabilities.item,
             { stack: ItemStack, _ ->
@@ -531,14 +548,10 @@ data object RagiumBlocks {
             CREATIVE_TANK,
         )
 
-        event.registerItem(
-            HTEnergyCapabilities.item,
-            { stack: ItemStack, access: ItemAccess ->
-                ItemAccessEnergyHandler(
-                    access,
-                    RagiumDataComponents.ENERGY,
-                    HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.batteryCapacity),
-                )
+        HTEnergyCapabilities.registerItem(
+            event,
+            { stack, access ->
+                HTItemAccessEnergyStorage.create(access, HTMachineUpgradeHelper.modifyCapacity(stack, RagiumConfig.SERVER.batteryCapacity))
             },
             BATTERY,
         )

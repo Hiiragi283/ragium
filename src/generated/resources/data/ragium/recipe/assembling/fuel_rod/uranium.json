@@ -1,0 +1,18 @@
+{
+  "type": "ragium:assembling",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": "ragium:fuel_pellet/uranium"
+    },
+    {
+      "count": 1,
+      "items": "#c:ingots/black_steel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ragium:fuel_rod/uranium"
+  },
+  "time": 200
+}

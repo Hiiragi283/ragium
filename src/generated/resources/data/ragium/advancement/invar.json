@@ -1,0 +1,32 @@
+{
+  "parent": "ragium:sooty_iron",
+  "criteria": {
+    "has_ingot_invar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/invar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.ragium.invar.desc"
+    },
+    "icon": {
+      "id": "ragium:ingot/invar"
+    },
+    "title": {
+      "translate": "advancement.ragium.invar.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_ingot_invar"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -44,8 +44,6 @@ interface HTCatalysedItemToRecipe<OUTPUT : Any> : HTRecipeFactories.CatalysedSin
 
     override fun produce(input: HTItemWithCatalystRecipeInput): OUTPUT = apply(input.item, input.catalyst)
 
-    override fun getProgressData(input: HTItemWithCatalystRecipeInput): HTProgressData = getProgressData(input.item, input.catalyst)
-
     /**
      * @author Hiiragi Tsubasa
      * @since 26.1.13
@@ -57,8 +55,6 @@ interface HTCatalysedItemToRecipe<OUTPUT : Any> : HTRecipeFactories.CatalysedSin
         progressData: HTProgressData,
     ) : HTCatalysedSingleRecipe<HTItemIngredient, RESULT>(ingredient, catalyst, result, progressData),
         HTCatalysedItemToRecipe<OUTPUT> {
-        final override fun getProgressData(first: ItemInstance, second: ItemInstance): HTProgressData = progressData
-
         final override fun test(input: ItemInstance, catalyst: ItemInstance): Boolean = ingredient.test(input) && this.catalyst.test(catalyst)
 
         final override fun apply(input: ItemInstance, catalyst: ItemInstance): OUTPUT = result.create()

@@ -1,5 +1,5 @@
 {
-  "parent": "ragium:alloy_smelter",
+  "parent": "ragium:invar",
   "criteria": {
     "has_ingot_black_steel": {
       "conditions": {
@@ -16,6 +16,7 @@
     "description": {
       "translate": "advancement.ragium.black_steel.desc"
     },
+    "frame": "goal",
     "icon": {
       "id": "ragium:ingot/black_steel"
     },

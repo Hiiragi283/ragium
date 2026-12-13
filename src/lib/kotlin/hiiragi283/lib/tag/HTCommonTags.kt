@@ -28,17 +28,17 @@ data object HTCommonTags {
         val GLASS_PANES_QUARTZ: BlockItemTag = create("glass_panes", "quartz")
 
         @JvmStatic
-        private fun create(vararg path: String): BlockItemTag = BlockItemTag(HTConstants.COMMON.toId(*path))
+        private fun create(path: String, vararg path1: String): BlockItemTag = BlockItemTag(HTConstants.COMMON.toId(path, *path1))
     }
 
     data object Blocks {
         @JvmStatic
-        private fun create(vararg path: String): TagKey<Block> = BlockTags.create(HTConstants.COMMON.toId(*path))
+        private fun create(path: String, vararg path1: String): TagKey<Block> = BlockTags.create(HTConstants.COMMON.toId(path, *path1))
     }
 
     data object Fluids {
         @JvmStatic
-        private fun create(vararg path: String): TagKey<Fluid> = FluidTags.create(HTConstants.COMMON.toId(*path))
+        private fun create(path: String, vararg path1: String): TagKey<Fluid> = FluidTags.create(HTConstants.COMMON.toId(path, *path1))
     }
 
     data object Items {
@@ -73,6 +73,6 @@ data object HTCommonTags {
         val SILICON: TagKey<Item> = create("silicon")
 
         @JvmStatic
-        private fun create(vararg path: String): TagKey<Item> = ItemTags.create(HTConstants.COMMON.toId(*path))
+        private fun create(path: String, vararg path1: String): TagKey<Item> = ItemTags.create(HTConstants.COMMON.toId(path, *path1))
     }
 }

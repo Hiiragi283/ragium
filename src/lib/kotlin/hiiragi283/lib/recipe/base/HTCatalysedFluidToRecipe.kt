@@ -45,8 +45,6 @@ interface HTCatalysedFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.CatalysedSi
 
     override fun produce(input: HTFluidWithCatalystRecipeInput): OUTPUT = apply(input.fluid, input.catalyst)
 
-    override fun getProgressData(input: HTFluidWithCatalystRecipeInput): HTProgressData = getProgressData(input.fluid, input.catalyst)
-
     /**
      * @author Hiiragi Tsubasa
      * @since 26.1.13
@@ -58,8 +56,6 @@ interface HTCatalysedFluidToRecipe<OUTPUT : Any> : HTRecipeFactories.CatalysedSi
         progressData: HTProgressData,
     ) : HTCatalysedSingleRecipe<HTFluidIngredient, RESULT>(ingredient, catalyst, result, progressData),
         HTCatalysedFluidToRecipe<OUTPUT> {
-        final override fun getProgressData(first: FluidInstance, second: ItemInstance): HTProgressData = progressData
-
         final override fun test(input: FluidInstance, catalyst: ItemInstance): Boolean = ingredient.test(input) && this.catalyst.test(catalyst)
 
         final override fun apply(input: FluidInstance, catalyst: ItemInstance): OUTPUT = result.create()

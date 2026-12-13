@@ -29,8 +29,11 @@ import hiiragi283.ragium.client.gui.widget.HTItemWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTSolarWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTSwitchWidgetRenderer
 import hiiragi283.ragium.client.gui.widget.HTWidgetRendererManager
+import hiiragi283.ragium.client.renderer.HTBatteryBlockEntityRenderer
+import hiiragi283.ragium.client.renderer.HTBatteryItemRenderer
 import hiiragi283.ragium.client.renderer.HTTankBlockEntityRenderer
-import hiiragi283.ragium.common.block.entity.RagiumBlockEntityTypes
+import hiiragi283.ragium.client.renderer.HTTankItemRenderer
+import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.gui.factory.HTBlockWidgetHolderContext
 import hiiragi283.ragium.common.gui.widget.HTTextureWidget
@@ -53,6 +56,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent
 import net.neoforged.neoforge.common.tooltip.TooltipAppender
 import net.neoforged.neoforge.common.tooltip.TooltipLocation
@@ -69,6 +73,7 @@ data object RagiumClient : HTClientMod() {
             event.register(HTMemoryDiscTooltipComponent::class.java, ::HTMemoryDiscClientTooltipComponent)
         }
         eventBus.addListener(::registerTooltipAppenders)
+        eventBus.addListener(::registerSpecialModelRenderer)
 
         configScreen(container)
 
@@ -294,6 +299,9 @@ data object RagiumClient : HTClientMod() {
         event.registerBlockEntityRenderer(RagiumBlockEntityTypes.TANK.get(), ::HTTankBlockEntityRenderer)
         event.registerBlockEntityRenderer(RagiumBlockEntityTypes.EXPERIENCE_TANK.get(), ::HTTankBlockEntityRenderer)
         event.registerBlockEntityRenderer(RagiumBlockEntityTypes.CREATIVE_TANK.get(), ::HTTankBlockEntityRenderer)
+
+        event.registerBlockEntityRenderer(RagiumBlockEntityTypes.BATTERY.get(), ::HTBatteryBlockEntityRenderer)
+        event.registerBlockEntityRenderer(RagiumBlockEntityTypes.CREATIVE_BATTERY.get(), ::HTBatteryBlockEntityRenderer)
     }
 
     @JvmStatic
@@ -361,5 +369,11 @@ data object RagiumClient : HTClientMod() {
             TooltipLocation.PRE_ITEM_INFO,
             TooltipAppender.createComponentAppender(RagiumDataComponents.UPGRADES),
         )
+    }
+
+    @JvmStatic
+    private fun registerSpecialModelRenderer(event: RegisterSpecialModelRendererEvent) {
+        event.register(RagiumAPI.id("battery"), HTBatteryItemRenderer.Unbaked.CODEC)
+        event.register(RagiumAPI.id("tank"), HTTankItemRenderer.Unbaked.CODEC)
     }
 }
