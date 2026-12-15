@@ -9,6 +9,7 @@ import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.effect.RagiumMobEffects
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.item.RagiumCreativeModeTabs
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import hiiragi283.ragium.integration.jade.HTMachineOwnerProvider
@@ -106,6 +107,10 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.CREATIVE_BATTERY, "クリエイティブ用バッテリー")
 
         add(RagiumBlocks.UPGRADE_STATION, "強化ステーション")
+        // Creative Mode Tab
+        addFromKey(RagiumCreativeModeTabs.COMMON, "ラギウム - 共通")
+        addFromKey(RagiumCreativeModeTabs.FLUID, "ラギウム - 液体")
+        addFromKey(RagiumCreativeModeTabs.POTION, "ラギウム - ポーション")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$sは化学火傷を負った")
         add("death.attack.chemicalBurn.player", $$"%1$sは%2$sと戦いながら化学火傷を負った")

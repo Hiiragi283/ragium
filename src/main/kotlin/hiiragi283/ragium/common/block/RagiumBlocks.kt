@@ -35,7 +35,6 @@ import hiiragi283.ragium.common.block.storage.HTStorageBlock
 import hiiragi283.ragium.common.block.storage.tank.HTTankBlock
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.item.block.HTBatteryBlockItem
-import hiiragi283.ragium.common.item.block.HTCreativeTankBlockItem
 import hiiragi283.ragium.common.item.block.HTTankBlockItem
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.world.item.Item
@@ -474,10 +473,10 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val CREATIVE_TANK: HTDeferredBlockAndItem<HTTankBlock, HTCreativeTankBlockItem> = registerWithBE(
+    val CREATIVE_TANK: HTDeferredBlockAndItem<HTTankBlock, HTTankBlockItem> = registerWithBE(
         RagiumBlockEntityTypes.CREATIVE_TANK,
         ::HTTankBlock,
-        ::HTCreativeTankBlockItem,
+        ::HTTankBlockItem,
         tankProperty,
     )
 

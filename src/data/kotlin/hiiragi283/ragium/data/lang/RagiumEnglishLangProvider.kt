@@ -9,6 +9,7 @@ import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.effect.RagiumMobEffects
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.item.RagiumCreativeModeTabs
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import hiiragi283.ragium.integration.jade.HTMachineOwnerProvider
@@ -106,6 +107,10 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.CREATIVE_BATTERY, "Creative Battery")
 
         add(RagiumBlocks.UPGRADE_STATION, "Upgrade Station")
+        // Creative Mode Tab
+        addFromKey(RagiumCreativeModeTabs.COMMON, "Ragium - Common")
+        addFromKey(RagiumCreativeModeTabs.FLUID, "Ragium - Fluid")
+        addFromKey(RagiumCreativeModeTabs.POTION, "Ragium - Potion")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$s was injured chemical burn")
         add("death.attack.chemicalBurn.player", $$"%1$s was injured chemical burn while fighting %2$s")
