@@ -5,6 +5,8 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
+import hiiragi283.ragium.api.recipe.tank.RTEldritchDrainingRecipe
+import hiiragi283.ragium.api.recipe.tank.RTMendingDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.RTPotionDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.RTPotionFillingRecipe
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
@@ -53,6 +55,14 @@ data object RagiumRecipeSerializers {
     @JvmField
     val POTION_FILLING: RecipeSerializer<RTPotionFillingRecipe> =
         register("${RagiumConstants.TANK_FILLING}/potion", RTPotionFillingRecipe.SERIALIZER)
+
+    @JvmField
+    val MENDING_DRAINING: RecipeSerializer<RTMendingDrainingRecipe> =
+        register("${RagiumConstants.TANK_DRAINING}/memding", RTMendingDrainingRecipe.SERIALIZER)
+
+    @JvmField
+    val ELDRITCH_DRAINING: RecipeSerializer<RTEldritchDrainingRecipe> =
+        register("${RagiumConstants.TANK_DRAINING}/eldritch", RTEldritchDrainingRecipe.SERIALIZER)
 
     // Mechanical
     @JvmField
@@ -139,8 +149,12 @@ data object RagiumRecipeSerializers {
         register(RagiumConstants.PLANTING, RTPlantingRecipe.SERIALIZER)
 
     @JvmField
-    val RESOURCE_PUMPING: RecipeSerializer<RTResourcePumpingRecipe> =
-        register(RagiumConstants.RESOURCE_PUMPING, RTResourcePumpingRecipe.SERIALIZER)
+    val FLUID_MINING: RecipeSerializer<RTFluidMiningRecipe> =
+        register(RagiumConstants.FLUID_MINING, RTFluidMiningRecipe.SERIALIZER)
+
+    @JvmField
+    val ITEM_MINING: RecipeSerializer<RTItemMiningRecipe> =
+        register(RagiumConstants.ITEM_MINING, RTItemMiningRecipe.SERIALIZER)
 
     // Electronics
     @JvmField

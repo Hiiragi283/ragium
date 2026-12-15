@@ -89,10 +89,13 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.AUTOCLAVING.fromRecipeType(RagiumRecipeTypes.AUTOCLAVING)
         RagiumRecipeLookups.BATHING.fromRecipeType(RagiumRecipeTypes.BATHING)
         RagiumRecipeLookups.MIXING.fromRecipeType(RagiumRecipeTypes.MIXING)
+        RagiumRecipeLookups.FLUID_REACTING.fromRecipeType(RagiumRecipeTypes.FLUID_REACTING)
         RagiumRecipeLookups.ITEM_REACTING.fromRecipeType(RagiumRecipeTypes.ITEM_REACTING)
 
         RagiumRecipeLookups.BREWING.fromRecipeType(RagiumRecipeTypes.BREWING)
         RagiumRecipeLookups.PLANTING.fromRecipeType(RagiumRecipeTypes.PLANTING)
+        RagiumRecipeLookups.FLUID_MINING.fromRecipeType(RagiumRecipeTypes.FLUID_MINING)
+        RagiumRecipeLookups.ITEM_MINING.fromRecipeType(RagiumRecipeTypes.ITEM_MINING)
 
         RagiumRecipeLookups.ELECTROLYZING.fromRecipeType(RagiumRecipeTypes.ELECTROLYZING)
         RagiumRecipeLookups.PRINTING.fromRecipeType(RagiumRecipeTypes.PRINTING)

@@ -9,7 +9,6 @@ import hiiragi283.lib.gui.sync.HTFluidSyncPayload
 import hiiragi283.lib.gui.sync.HTIntSyncPayload
 import hiiragi283.lib.gui.sync.HTItemSyncPayload
 import hiiragi283.lib.gui.sync.HTLongSyncPayload
-import hiiragi283.lib.item.HTCreativeModeTabHelper
 import hiiragi283.lib.mod.HTCommonMod
 import hiiragi283.lib.network.HTPayloadHandlers
 import hiiragi283.lib.recipe.display.HTMemoryDiscSlotDisplay
@@ -21,17 +20,15 @@ import hiiragi283.lib.recipe.result.HTItemResult
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumRegistries
 import hiiragi283.ragium.api.data.RagiumDataComponents
-import hiiragi283.ragium.api.material.HTItemPart
-import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.recipe.RagiumRecipeSerializers
 import hiiragi283.ragium.api.recipe.RagiumRecipeTypes
-import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.effect.RagiumMobEffects
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.gui.factory.HTBlockWidgetHolderContext
 import hiiragi283.ragium.common.gui.widget.RagiumWidgetTypes
+import hiiragi283.ragium.common.item.RagiumCreativeModeTabs
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import hiiragi283.ragium.common.network.HTInteractWithCursorPayload
@@ -40,7 +37,6 @@ import hiiragi283.ragium.common.network.HTUpdateMenuPacket
 import hiiragi283.ragium.common.transfer.energy.HTEnergyNetwork
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.registries.Registries
-import net.minecraft.world.item.CreativeModeTab
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.ModContainer
 import net.neoforged.fml.common.Mod
@@ -52,6 +48,7 @@ import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.network.registration.PayloadRegistrar
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import net.neoforged.neoforge.registries.RegisterEvent
+import kotlin.sequences.forEach
 
 @Mod(RagiumAPI.MOD_ID)
 data object Ragium : HTCommonMod() {
@@ -77,30 +74,7 @@ data object Ragium : HTCommonMod() {
     }
 
     private fun register(event: RegisterEvent) {
-        event.register(Registries.CREATIVE_MODE_TAB) { helper ->
-            helper.register(
-                RagiumAPI.id("common"),
-                HTCreativeModeTabHelper.createSimpleTab(
-                    RagiumTranslation.RAGIUM,
-                    RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Metal.RAGIUM),
-                ) { parameters: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output ->
-                    // Items
-                    HTCreativeModeTabHelper.addToDisplay(parameters, output, items = RagiumItems.REGISTER.asSequence())
-                    // Blocks
-                    HTCreativeModeTabHelper.addToDisplay(
-                        parameters,
-                        output,
-                        items = RagiumBlocks.REGISTER.asItemSequence(),
-                    )
-                    // Fluids
-                    HTCreativeModeTabHelper.addToDisplay(
-                        parameters,
-                        output,
-                        items = RagiumFluids.REGISTER.asItemSequence(),
-                    )
-                },
-            )
-        }
+        event.register(Registries.CREATIVE_MODE_TAB, RagiumCreativeModeTabs::register)
         event.register(Registries.DATA_COMPONENT_TYPE) { helper ->
             helper.register(RagiumAPI.id(HTConstants.ENERGY), RagiumDataComponents.ENERGY)
             helper.register(RagiumAPI.id(HTConstants.FLUID), RagiumDataComponents.FLUID)

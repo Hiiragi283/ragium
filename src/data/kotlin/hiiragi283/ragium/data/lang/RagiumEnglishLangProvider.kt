@@ -9,6 +9,7 @@ import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.effect.RagiumMobEffects
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.item.RagiumCreativeModeTabs
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import hiiragi283.ragium.integration.jade.HTMachineOwnerProvider
@@ -86,6 +87,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.BREWERY, "Brewery")
         add(RagiumBlocks.PLANTER, "Planter")
+        add(RagiumBlocks.RESOURCE_MINER, "Resource Miner")
         add(RagiumBlocks.RESOURCE_PUMP, "Resource Pump")
 
         add(RagiumBlocks.ELECTROLYZER, "Electrolyzer")
@@ -105,6 +107,10 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.CREATIVE_BATTERY, "Creative Battery")
 
         add(RagiumBlocks.UPGRADE_STATION, "Upgrade Station")
+        // Creative Mode Tab
+        addFromKey(RagiumCreativeModeTabs.COMMON, "Ragium - Common")
+        addFromKey(RagiumCreativeModeTabs.FLUID, "Ragium - Fluid")
+        addFromKey(RagiumCreativeModeTabs.POTION, "Ragium - Potion")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$s was injured chemical burn")
         add("death.attack.chemicalBurn.player", $$"%1$s was injured chemical burn while fighting %2$s")
@@ -302,7 +308,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumTranslation.RECIPE_CATEGORY_BREWING, "Brewing")
         add(RagiumTranslation.RECIPE_CATEGORY_PLANTING, "Planting")
-        add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "Resource Pumping")
+        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_MINING, "Resource Mining - Fluid")
+        add(RagiumTranslation.RECIPE_CATEGORY_ITEM_MINING, "Resource Mining - Item")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "Electrolyzing")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "Laser Printing")
@@ -315,6 +322,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.TOOLTIPS_APATITE, "Dropped from Lapis Lazuri Ores")
         add(RagiumTranslation.TOOLTIPS_CARBON, "Dropped from Diamond Ores")
         add(RagiumTranslation.TOOLTIPS_FLUORITE, "Dropped from Quartz Ores")
+
+        add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "Click while holding a fluid container to insert or extract fluids.")
 
         add(RagiumTranslation.TOOLTIPS_MEMORY_DISC_DATA, $$"Scanned Item: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_SPEED, $$"Speed: %1$s")

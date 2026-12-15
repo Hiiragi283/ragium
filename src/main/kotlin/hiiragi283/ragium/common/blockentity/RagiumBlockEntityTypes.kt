@@ -41,6 +41,7 @@ import hiiragi283.ragium.common.blockentity.processor.HTPulverizerBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTPyrolyzerBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTReconstructorBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTRefineryBlockEntity
+import hiiragi283.ragium.common.blockentity.processor.HTResourceMinerBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTResourcePumpBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTScannerBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTSiftingMachineBlockEntity
@@ -206,6 +207,10 @@ data object RagiumBlockEntityTypes {
         registerTick(RagiumConstants.PLANTER, ::HTPlanterBlockEntity)
 
     @JvmField
+    val RESOURCE_MINER: HTDeferredBlockEntityType<HTResourceMinerBlockEntity> =
+        registerTick(RagiumConstants.RESOURCE_MINER, ::HTResourceMinerBlockEntity)
+
+    @JvmField
     val RESOURCE_PUMP: HTDeferredBlockEntityType<HTResourcePumpBlockEntity> =
         registerTick(RagiumConstants.RESOURCE_PUMP, ::HTResourcePumpBlockEntity)
 
@@ -328,6 +333,7 @@ data object RagiumBlockEntityTypes {
 
         registerBlockEntity(BREWERY.get())
         registerBlockEntity(PLANTER.get())
+        registerBlockEntity(RESOURCE_MINER.get())
         registerBlockEntity(RESOURCE_PUMP.get())
 
         registerBlockEntity(ELECTROLYZER.get())

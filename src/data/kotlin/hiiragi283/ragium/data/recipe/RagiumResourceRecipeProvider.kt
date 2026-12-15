@@ -7,9 +7,13 @@ import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.item.component.PotionContents
 import hiiragi283.lib.recipe.ingredient.HTPotionFluidIngredient
 import hiiragi283.lib.tag.CommonTagPrefixes
+import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
+import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.registry.HTTieredContents
+import hiiragi283.ragium.api.tag.RagiumTagPrefixes
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
@@ -25,7 +29,6 @@ import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.item.component.Consumable
 import net.minecraft.world.item.component.Consumables
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect
-import net.minecraft.world.level.biome.Biomes
 import net.neoforged.neoforge.common.Tags
 import java.util.concurrent.CompletableFuture
 
@@ -34,7 +37,9 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
     override fun exportValues() {
         brewing()
         planting()
-        resourcePumping()
+        miningDrill()
+        itemMining()
+        fluidMining()
 
         honey()
         bioFuel()
@@ -255,47 +260,176 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         }
     }
 
-    private fun resourcePumping() {
-        // XX -> Water
-        RagiumRecipeBuilders.resourcePumping {
-            biomes { +holderSet(Tags.Biomes.IS_OCEAN) }
+    private fun miningDrill() {
+        fun register(material: RagiumMaterial, gear: HTMaterialLike, circuit: HTMaterialLike) {
+            VanillaRecipeBuilders.shaped {
+                +" AB"
+                +"CDA"
+                +"EC "
+                define('A') { +holderSet(CommonTagPrefixes.NUGGET, material) }
+                define('B') { +holderSet(CommonTagPrefixes.INGOT, material) }
+                define('C') { +holderSet(CommonTagPrefixes.GEAR, gear) }
+                define('D') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, material) }
+                define('E') { +holderSet(CommonTagPrefixes.CIRCUITS, circuit) }
+                result { +RagiumItems.getOrThrow(HTItemPart.MINING_DRILL, material) }
+            }.save(exporter)
+        }
+
+        // Basic
+        register(RagiumMaterial.Metal.COPPER, RagiumMaterial.Other.WOOD, HTTieredContents.MATERIAL.basic)
+        register(RagiumMaterial.Metal.IRON, RagiumMaterial.Metal.COPPER, HTTieredContents.MATERIAL.basic)
+        register(RagiumMaterial.Alloy.SOOTY_IRON, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.basic)
+        // Advanced
+        register(RagiumMaterial.Metal.GOLD, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.advanced)
+        register(RagiumMaterial.Alloy.INVAR, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.advanced)
+        register(RagiumMaterial.Alloy.BLACK_STEEL, RagiumMaterial.Metal.GOLD, HTTieredContents.MATERIAL.advanced)
+        // Industrial
+        register(RagiumMaterial.Alloy.NETHERITE, RagiumMaterial.Gem.DIAMOND, HTTieredContents.MATERIAL.industrial)
+        register(RagiumMaterial.Metal.RAGIUM, RagiumMaterial.Alloy.NETHERITE, HTTieredContents.MATERIAL.industrial)
+    }
+
+    private fun itemMining() {
+        // Iron -> Coal, Copper, Iron
+        RagiumRecipeBuilders.itemMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.IRON) }
             result {
-                water()
-                amount *= 4
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Fuel.COAL)
+                count = 64
             }
-            recipeId suffix "_at_ocean"
-        }.save(exporter)
-        RagiumRecipeBuilders.resourcePumping {
-            biomes { +holderSet(Tags.Biomes.IS_RIVER) }
             result {
-                water()
-                amount *= 2
+                +Items.RAW_COPPER
+                count = 32
             }
-            recipeId suffix "_at_river"
+            result {
+                +Items.RAW_IRON
+                count = 32
+            }
+            time *= 6
+            recipeId replace id("overworld")
         }.save(exporter)
-        RagiumRecipeBuilders.resourcePumping {
-            biomes { +holderSet(Tags.Biomes.IS_WET) }
-            result { water() }
-            recipeId suffix "_at_wet_biomes"
+        // Invar -> Nickel, Silver
+        RagiumRecipeBuilders.itemMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.INVAR) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.NICKEL)
+                count = 32
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.SILVER)
+                count = 16
+            }
+            time *= 6
+            recipeId replace id("overworld_alt")
+        }.save(exporter)
+        // Sooty Iron -> Redstone, Lapis, Emerald, Diamond
+        RagiumRecipeBuilders.itemMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.SOOTY_IRON) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Other.REDSTONE)
+                count = 16
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.LAPIS)
+                count = 16
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.EMERALD)
+                count = 16
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.DIAMOND)
+                count = 16
+            }
+            time *= 6
+            recipeId replace id("overworld_gem")
+        }.save(exporter)
+        // Black Iron -> Cinnabar, Apatite, Fluorite, Depleted Uranium
+        RagiumRecipeBuilders.itemMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.BLACK_STEEL) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.FLUORITE)
+                count = 32
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.APATITE)
+                count = 16
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.CINNABAR)
+                count = 8
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.DEPLETED_URANIUM)
+                count = 4
+            }
+            time *= 6
+            recipeId replace id("overworld_gem_alt")
         }.save(exporter)
 
-        // Nether -> Lava
-        RagiumRecipeBuilders.resourcePumping {
-            biomes { +holderSet(Tags.Biomes.IS_NETHER) }
+        // Gold -> Gold, Glowstone, Quartz, Netherite
+        RagiumRecipeBuilders.itemMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.GOLD) }
+            result {
+                +Items.GLOWSTONE_DUST
+                count = 64
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.QUARTZ)
+                count = 32
+            }
+            result {
+                +Items.RAW_GOLD
+                count = 16
+            }
+            result { +Items.ANCIENT_DEBRIS }
+            time *= 6
+            recipeId replace id("nether")
+        }.save(exporter)
+
+        // Ragium -> Raginite
+        RagiumRecipeBuilders.itemMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.RAGIUM) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.RAGINITE)
+                count = 64
+            }
+            time *= 6
+            recipeId replace id("end_game")
+        }.save(exporter)
+    }
+
+    private fun fluidMining() {
+        // Copper -> Water
+        RagiumRecipeBuilders.fluidMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.COPPER) }
+            result {
+                water()
+                amount *= 64
+            }
+        }.save(exporter)
+        // Gold -> Lava
+        RagiumRecipeBuilders.fluidMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.GOLD) }
             result {
                 lava()
-                amount /= 4
+                amount *= 32
             }
-            recipeId suffix "_at_nether"
         }.save(exporter)
-        // Soul Sand Valley -> Crude Oil
-        RagiumRecipeBuilders.resourcePumping {
-            biomes { biomes { +registries.getOrThrow(Biomes.SOUL_SAND_VALLEY) } }
+        // Black Iron -> Crude Oil
+        RagiumRecipeBuilders.fluidMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.BLACK_STEEL) }
             result {
                 +RagiumFluids.CRUDE_OIL
-                amount /= 4
+                amount *= 16
             }
-            recipeId suffix "_at_soul_sand_valley"
+        }.save(exporter)
+        // Ragium -> Eldritch Flux
+        RagiumRecipeBuilders.fluidMining {
+            ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.RAGIUM) }
+            result {
+                +RagiumFluids.ELDRITCH_FLUX
+                amount *= 16
+            }
         }.save(exporter)
     }
 

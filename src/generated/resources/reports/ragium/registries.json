@@ -78,6 +78,7 @@
     "reconstructor",
     "red_dye",
     "refinery",
+    "resource_miner",
     "resource_pump",
     "scanner",
     "sifting_machine",
@@ -137,6 +138,7 @@
     "pyrolyzer",
     "reconstructor",
     "refinery",
+    "resource_miner",
     "resource_pump",
     "scanner",
     "sifting_machine",
@@ -151,7 +153,9 @@
     "wind_mill"
   ],
   "minecraft:creative_mode_tab": [
-    "common"
+    "common",
+    "fluid",
+    "potion"
   ],
   "minecraft:damage_type": [
     "chemical_burn"
@@ -446,6 +450,14 @@
     "machine_parts/resource",
     "melter",
     "memory_disc",
+    "mining_drill/black_steel",
+    "mining_drill/copper",
+    "mining_drill/gold",
+    "mining_drill/invar",
+    "mining_drill/iron",
+    "mining_drill/netherite",
+    "mining_drill/ragium",
+    "mining_drill/sooty_iron",
     "mixer",
     "mold/ball",
     "mold/blank",
@@ -486,6 +498,7 @@
     "raw/redstone",
     "reconstructor",
     "refinery",
+    "resource_miner",
     "resource_pump",
     "scanner",
     "sifting_machine",
@@ -580,6 +593,8 @@
     "extracting",
     "freezing",
     "melting",
+    "mining/fluid",
+    "mining/item",
     "mixing",
     "planting",
     "pressing",
@@ -589,9 +604,10 @@
     "reacting/item",
     "reconstructing",
     "refining",
-    "resource/pumping",
     "sifting",
     "tank/draining",
+    "tank/draining/eldritch",
+    "tank/draining/memding",
     "tank/draining/potion",
     "tank/filling",
     "tank/filling/potion"
@@ -611,6 +627,8 @@
     "extracting",
     "freezing",
     "melting",
+    "mining/fluid",
+    "mining/item",
     "mixing",
     "planting",
     "pressing",
@@ -620,7 +638,6 @@
     "reacting/item",
     "reconstructing",
     "refining",
-    "resource/pumping",
     "sifting",
     "tank/draining",
     "tank/filling"

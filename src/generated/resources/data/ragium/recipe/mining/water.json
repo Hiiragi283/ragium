@@ -1,0 +1,12 @@
+{
+  "type": "ragium:mining/fluid",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/copper"
+  },
+  "result": {
+    "amount": 64000,
+    "id": "minecraft:water"
+  },
+  "time": 200
+}

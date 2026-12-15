@@ -110,8 +110,9 @@ data object RagiumConstants {
     const val BREWING = "brewing"
     const val PLANTING = "planting"
 
-    const val RESOURCE_MINING = "resource/mining"
-    const val RESOURCE_PUMPING = "resource/pumping"
+    const val MINING = "mining"
+    const val FLUID_MINING = "$MINING/fluid"
+    const val ITEM_MINING = "$MINING/item"
 
     // Electronics
     const val ELECTROLYZING = "electrolyzing"

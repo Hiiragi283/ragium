@@ -9,6 +9,7 @@ import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.effect.RagiumMobEffects
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.item.RagiumCreativeModeTabs
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import hiiragi283.ragium.integration.jade.HTMachineOwnerProvider
@@ -86,6 +87,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.BREWERY, "醸造機")
         add(RagiumBlocks.PLANTER, "栽培機")
+        add(RagiumBlocks.RESOURCE_MINER, "資源採掘機")
         add(RagiumBlocks.RESOURCE_PUMP, "資源ポンプ")
 
         add(RagiumBlocks.ELECTROLYZER, "電解機")
@@ -105,6 +107,10 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.CREATIVE_BATTERY, "クリエイティブ用バッテリー")
 
         add(RagiumBlocks.UPGRADE_STATION, "強化ステーション")
+        // Creative Mode Tab
+        addFromKey(RagiumCreativeModeTabs.COMMON, "ラギウム - 共通")
+        addFromKey(RagiumCreativeModeTabs.FLUID, "ラギウム - 液体")
+        addFromKey(RagiumCreativeModeTabs.POTION, "ラギウム - ポーション")
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$sは化学火傷を負った")
         add("death.attack.chemicalBurn.player", $$"%1$sは%2$sと戦いながら化学火傷を負った")
@@ -298,12 +304,13 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_AUTOCLAVING, "オートクレーブ")
         add(RagiumTranslation.RECIPE_CATEGORY_BATHING, "化学洗浄")
         add(RagiumTranslation.RECIPE_CATEGORY_MIXING, "混合")
-        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_REACTING, "化学反応 - 液体")
+        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_REACTING, "化学反応 - 流体")
         add(RagiumTranslation.RECIPE_CATEGORY_ITEM_REACTING, "化学反応 - アイテム")
 
         add(RagiumTranslation.RECIPE_CATEGORY_BREWING, "醸造")
         add(RagiumTranslation.RECIPE_CATEGORY_PLANTING, "栽培")
-        add(RagiumTranslation.RECIPE_CATEGORY_RESOURCE_PUMPING, "資源汲み上げ")
+        add(RagiumTranslation.RECIPE_CATEGORY_FLUID_MINING, "資源採掘 - 流体")
+        add(RagiumTranslation.RECIPE_CATEGORY_ITEM_MINING, "資源採掘 - アイテム")
 
         add(RagiumTranslation.RECIPE_CATEGORY_ELECTROLYZING, "電気分解")
         add(RagiumTranslation.RECIPE_CATEGORY_PRINTING, "レーザー印刷")
@@ -316,6 +323,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.TOOLTIPS_APATITE, "ラピスラズリ鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_CARBON, "ダイヤモンド鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_FLUORITE, "水晶鉱石からドロップします")
+
+        add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "液体コンテナを持ってクリックすると出し入れが可能です")
 
         add(RagiumTranslation.TOOLTIPS_MEMORY_DISC_DATA, $$"スキャン済み: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_SPEED, $$"処理速度: %1$s")

@@ -2,6 +2,7 @@
   "values": [
     "ragium:brewery",
     "ragium:planter",
+    "ragium:resource_miner",
     "ragium:resource_pump"
   ]
 }

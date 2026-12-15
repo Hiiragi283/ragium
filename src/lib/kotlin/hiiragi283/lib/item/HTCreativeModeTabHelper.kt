@@ -1,11 +1,11 @@
 package hiiragi283.lib.item
 
-import hiiragi283.lib.text.HTTranslation
-import net.minecraft.core.Holder
+import hiiragi283.lib.resource.toLanguageKey
+import hiiragi283.lib.text.translatableText
+import hiiragi283.lib.util.printError
+import hiiragi283.ragium.api.RagiumAPI
+import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.CreativeModeTab
-import net.minecraft.world.item.Item
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 import net.neoforged.neoforge.registries.DeferredHolder
 
@@ -16,34 +16,33 @@ import net.neoforged.neoforge.registries.DeferredHolder
  */
 data object HTCreativeModeTabHelper {
     /**
-     * [HTSubCreativeTabContents]に基づいてアイテムをクリエタブに追加します。
+     * アイテムをクリエタブに追加します。
      * @param parameters レジストリへのアクセスなどのコンテキスト
      * @param output クリエタブに追加するアイテムの登録先
      * @param items クリエタブに追加するアイテムの一覧
      */
     @JvmStatic
-    fun addToDisplay(parameters: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output, items: Sequence<Holder<Item>>) {
-        for (item: Holder<Item> in items) {
+    fun addToDisplay(parameters: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output, items: Sequence<HTItemInstanceLike>) {
+        for (item: HTItemInstanceLike in items) {
             addToDisplay(parameters, output, item)
         }
     }
 
     /**
-     * [HTSubCreativeTabContents]に基づいてアイテムをクリエタブに追加します。
+     * アイテムをクリエタブに追加します。
      * @param parameters レジストリへのアクセスなどのコンテキスト
      * @param output クリエタブに追加するアイテムの登録先
-     * @param holder クリエタブに追加するアイテム
+     * @param item クリエタブに追加するアイテム
      */
     @JvmStatic
-    fun addToDisplay(parameters: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output, holder: Holder<Item>) {
+    fun addToDisplay(parameters: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output, item: HTItemInstanceLike) {
         val visibility: CreativeModeTab.TabVisibility = when (output) {
             is BuildCreativeModeTabContentsEvent -> CreativeModeTab.TabVisibility.PARENT_TAB_ONLY
             else -> CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
         }
-        val stack = ItemStack(holder)
-        if (stack.isEmpty) return
+        item.asStack().printError(RagiumAPI.LOGGER).ifSuccess { output.accept(it, visibility) }
 
-        val item: Item = stack.item
+        /*val item: Item = stack.item
         if (!item.isEnabled(parameters.enabledFeatures())) return
         if (item is HTSubCreativeTabContents) {
             if (item.shouldAddDefault()) {
@@ -52,7 +51,7 @@ data object HTCreativeModeTabHelper {
             item.addItems(holder, parameters, output)
         } else {
             output.accept(stack, visibility)
-        }
+        }*/
     }
 
     /**
@@ -62,12 +61,13 @@ data object HTCreativeModeTabHelper {
      * @param builder クリエタブの要素を初期化するブロック
      * @return 新しい[DeferredHolder]のインスタンス
      */
-    fun createSimpleTab(title: HTTranslation, icon: ItemLike, builder: CreativeModeTab.DisplayItemsGenerator): CreativeModeTab = CreativeModeTab
-        .builder()
-        .title(title.translate())
-        .icon { ItemStack(icon) }
-        .displayItems(builder)
-        .build()
+    fun createSimpleTab(title: ResourceKey<*>, icon: HTItemInstanceLike, builder: CreativeModeTab.DisplayItemsGenerator): CreativeModeTab =
+        CreativeModeTab
+            .builder()
+            .title(translatableText(title.toLanguageKey()))
+            .icon { icon.asStackOrEmpty() }
+            .displayItems(builder)
+            .build()
 
     /**
      * 新しい[クリエタブ][CreativeModeTab]を登録します。
@@ -76,10 +76,11 @@ data object HTCreativeModeTabHelper {
      * @param builderAction [CreativeModeTab.Builder]を初期化するブロック
      * @return 新しい[DeferredHolder]のインスタンス
      */
-    fun createSimpleTab(title: HTTranslation, icon: ItemLike, builderAction: CreativeModeTab.Builder.() -> Unit): CreativeModeTab = CreativeModeTab
-        .builder()
-        .title(title.translate())
-        .icon { ItemStack(icon) }
-        .apply(builderAction)
-        .build()
+    fun createSimpleTab(title: ResourceKey<*>, icon: HTItemInstanceLike, builderAction: CreativeModeTab.Builder.() -> Unit): CreativeModeTab =
+        CreativeModeTab
+            .builder()
+            .title(translatableText(title.toLanguageKey()))
+            .icon { icon.asStackOrEmpty() }
+            .apply(builderAction)
+            .build()
 }

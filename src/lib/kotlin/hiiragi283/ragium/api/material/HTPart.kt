@@ -4,6 +4,7 @@ import hiiragi283.lib.data.lang.HTLangPatternProvider
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.tag.HTTagPrefix
+import hiiragi283.ragium.api.tag.RagiumTagPrefixes
 
 /**
  * @author Hiiragi Tsubasa
@@ -126,6 +127,11 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
 
     // Part
     GEAR("%s_gear", CommonTagPrefixes.GEAR, "%s Gear", "%sの歯車"),
+
+    /**
+     * @since 26.1.18
+     */
+    MINING_DRILL("%s_mining_drill", RagiumTagPrefixes.MINING_DRILL, "%s Mining Drill", "%sの採掘ドリル"),
     ;
 
     constructor(idPattern: String, tagPrefix: HTTagPrefix, enPattern: String, jaPattern: String) : this(

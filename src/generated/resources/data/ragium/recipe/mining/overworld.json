@@ -1,0 +1,22 @@
+{
+  "type": "ragium:mining/item",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/iron"
+  },
+  "results": [
+    {
+      "count": 64,
+      "id": "ragium:raw/coal"
+    },
+    {
+      "count": 32,
+      "id": "minecraft:raw_copper"
+    },
+    {
+      "count": 32,
+      "id": "minecraft:raw_iron"
+    }
+  ],
+  "time": 1200
+}

@@ -1,0 +1,26 @@
+{
+  "type": "ragium:mining/item",
+  "ingredient": {
+    "count": 1,
+    "items": "#ragium:mining_drills/gold"
+  },
+  "results": [
+    {
+      "count": 64,
+      "id": "minecraft:glowstone_dust"
+    },
+    {
+      "count": 32,
+      "id": "ragium:raw/quartz"
+    },
+    {
+      "count": 16,
+      "id": "minecraft:raw_gold"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:ancient_debris"
+    }
+  ],
+  "time": 1200
+}

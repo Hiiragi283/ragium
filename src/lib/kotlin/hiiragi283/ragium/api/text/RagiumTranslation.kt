@@ -45,7 +45,8 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
 
     RECIPE_CATEGORY_BREWING(HTConstants.RECIPE_CATEGORY, RagiumConstants.BREWING),
     RECIPE_CATEGORY_PLANTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.PLANTING),
-    RECIPE_CATEGORY_RESOURCE_PUMPING(HTConstants.RECIPE_CATEGORY, RagiumConstants.RESOURCE_PUMPING),
+    RECIPE_CATEGORY_FLUID_MINING(HTConstants.RECIPE_CATEGORY, RagiumConstants.FLUID_MINING),
+    RECIPE_CATEGORY_ITEM_MINING(HTConstants.RECIPE_CATEGORY, RagiumConstants.ITEM_MINING),
 
     RECIPE_CATEGORY_ELECTROLYZING(HTConstants.RECIPE_CATEGORY, RagiumConstants.ELECTROLYZING),
     RECIPE_CATEGORY_PRINTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.PRINTING),
@@ -59,6 +60,8 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
     TOOLTIPS_APATITE(HTConstants.TOOLTIP, "apatite"),
     TOOLTIPS_CARBON(HTConstants.TOOLTIP, "carbon"),
     TOOLTIPS_FLUORITE(HTConstants.TOOLTIP, "fluorite"),
+
+    TOOLTIPS_FLUID_WIDGET(HTConstants.TOOLTIP, "widget", "fluid"),
 
     TOOLTIPS_MEMORY_DISC_DATA(HTConstants.TOOLTIP, "memory_disc_data"),
     TOOLTIPS_UPGRADE_SPEED(HTConstants.TOOLTIP, HTConstants.UPGRADE, HTConstants.SPEED),

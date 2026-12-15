@@ -11,7 +11,6 @@ import hiiragi283.lib.data.recipe.builder.HTItemToFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemToItemAndFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemToItemRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemToMultiItemRecipeBuilder
-import hiiragi283.lib.data.recipe.builder.HTLocationToFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTSingleRecipeBuilder
 import hiiragi283.lib.recipe.ingredient.HTFluidIngredient
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
@@ -29,7 +28,9 @@ import hiiragi283.ragium.api.recipe.RTDryingRecipe
 import hiiragi283.ragium.api.recipe.RTElectrolyzingRecipe
 import hiiragi283.ragium.api.recipe.RTEnchantingRecipe
 import hiiragi283.ragium.api.recipe.RTExtractingRecipe
+import hiiragi283.ragium.api.recipe.RTFluidMiningRecipe
 import hiiragi283.ragium.api.recipe.RTFreezingRecipe
+import hiiragi283.ragium.api.recipe.RTItemMiningRecipe
 import hiiragi283.ragium.api.recipe.RTMeltingRecipe
 import hiiragi283.ragium.api.recipe.RTMixingRecipe
 import hiiragi283.ragium.api.recipe.RTPlantingRecipe
@@ -37,7 +38,6 @@ import hiiragi283.ragium.api.recipe.RTPressingRecipe
 import hiiragi283.ragium.api.recipe.RTPyrolyzingRecipe
 import hiiragi283.ragium.api.recipe.RTReconstructingRecipe
 import hiiragi283.ragium.api.recipe.RTRefiningRecipe
-import hiiragi283.ragium.api.recipe.RTResourcePumpingRecipe
 import hiiragi283.ragium.api.recipe.RTSiftingRecipe
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
@@ -253,14 +253,23 @@ data object RagiumRecipeBuilders {
     }
 
     @JvmStatic
-    inline fun resourcePumping(
-        builderAction: HTLocationToFluidRecipeBuilder<RTResourcePumpingRecipe>.() -> Unit,
-    ): HTLocationToFluidRecipeBuilder<RTResourcePumpingRecipe> {
+    inline fun fluidMining(
+        builderAction: HTItemToFluidRecipeBuilder<RTFluidMiningRecipe>.() -> Unit,
+    ): HTItemToFluidRecipeBuilder<RTFluidMiningRecipe> {
         contract {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
-        return HTLocationToFluidRecipeBuilder(RagiumConstants.RESOURCE_PUMPING, ::RTResourcePumpingRecipe)
-            .apply(builderAction)
+        return HTSingleRecipeBuilder.Basic(RagiumConstants.MINING, ::RTFluidMiningRecipe).apply(builderAction)
+    }
+
+    @JvmStatic
+    inline fun itemMining(
+        builderAction: HTItemToMultiItemRecipeBuilder<RTItemMiningRecipe>.() -> Unit,
+    ): HTItemToMultiItemRecipeBuilder<RTItemMiningRecipe> {
+        contract {
+            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
+        }
+        return HTItemToMultiItemRecipeBuilder(RagiumConstants.MINING, ::RTItemMiningRecipe).apply(builderAction)
     }
 
     // Electronics
