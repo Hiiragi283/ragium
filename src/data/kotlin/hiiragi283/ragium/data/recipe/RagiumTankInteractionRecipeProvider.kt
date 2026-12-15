@@ -6,11 +6,11 @@ import hiiragi283.lib.recipe.RecipeKey
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
-import hiiragi283.ragium.api.recipe.tank.RTEldritchDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTMendingDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTPotionDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTPotionFillingRecipe
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.recipe.tank.RTEldritchDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTMendingDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTPotionDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTPotionFillingRecipe
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.world.item.Items

@@ -1,11 +1,11 @@
-package hiiragi283.ragium.api.recipe.tank
+package hiiragi283.ragium.common.recipe.tank
 
 import com.mojang.serialization.MapCodec
 import hiiragi283.lib.player.HTExperienceFluidAccess
 import hiiragi283.lib.player.HTExperienceHelper
 import hiiragi283.lib.recipe.ingredient.HTIngredientHelper
 import hiiragi283.lib.registry.HTFluidContent
-import hiiragi283.ragium.api.recipe.RagiumRecipeSerializers
+import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.RecipeSerializer
@@ -35,5 +35,5 @@ data object RTEldritchDrainingRecipe : HTTankDrainingRecipe {
 
     override fun isValidContainer(container: ItemResource): Boolean = HTIngredientHelper.unwrap(container).isDamaged
 
-    override fun getSerializer(): RecipeSerializer<RTEldritchDrainingRecipe> = RagiumRecipeSerializers.ELDRITCH_DRAINING
+    override fun getSerializer(): RecipeSerializer<RTEldritchDrainingRecipe> = SERIALIZER
 }

@@ -1,8 +1,8 @@
-package hiiragi283.ragium.api.recipe.tank
+package hiiragi283.ragium.common.recipe.tank
 
 import hiiragi283.lib.item.alchemy.HTBottleType
 import hiiragi283.lib.item.alchemy.HTPotionHelper
-import hiiragi283.ragium.api.recipe.RagiumRecipeSerializers
+import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
 import net.minecraft.world.item.crafting.RecipeSerializer
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.FluidStackTemplate
@@ -33,5 +33,5 @@ data class RTPotionFillingRecipe(val bottleType: HTBottleType) : HTTankFillingRe
 
     override fun isValidContainer(container: ItemResource): Boolean = bottleType.filledItem.isOf(container) && HTPotionHelper.hasAnyEffect(container)
 
-    override fun getSerializer(): RecipeSerializer<RTPotionFillingRecipe> = RagiumRecipeSerializers.POTION_FILLING
+    override fun getSerializer(): RecipeSerializer<RTPotionFillingRecipe> = SERIALIZER
 }

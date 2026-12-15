@@ -18,6 +18,7 @@ import hiiragi283.lib.recipe.ingredient.HTPotionFluidIngredient
 import hiiragi283.lib.recipe.result.HTFluidResult
 import hiiragi283.lib.recipe.result.HTItemResult
 import hiiragi283.ragium.api.RagiumAPI
+import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.RagiumRegistries
 import hiiragi283.ragium.api.data.RagiumDataComponents
 import hiiragi283.ragium.api.recipe.RagiumRecipeSerializers
@@ -34,6 +35,10 @@ import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import hiiragi283.ragium.common.network.HTInteractWithCursorPayload
 import hiiragi283.ragium.common.network.HTUpdateBlockEntityPacket
 import hiiragi283.ragium.common.network.HTUpdateMenuPacket
+import hiiragi283.ragium.common.recipe.tank.RTEldritchDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTMendingDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTPotionDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTPotionFillingRecipe
 import hiiragi283.ragium.common.transfer.energy.HTEnergyNetwork
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.registries.Registries
@@ -48,7 +53,6 @@ import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.network.registration.PayloadRegistrar
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import net.neoforged.neoforge.registries.RegisterEvent
-import kotlin.sequences.forEach
 
 @Mod(RagiumAPI.MOD_ID)
 data object Ragium : HTCommonMod() {
@@ -92,6 +96,10 @@ data object Ragium : HTCommonMod() {
         }
         event.register(Registries.RECIPE_SERIALIZER) { helper ->
             RagiumRecipeSerializers.allSerializers.forEach(helper::register)
+            helper.register(RagiumAPI.id(RagiumConstants.TANK_DRAINING, "potion"), RTPotionDrainingRecipe.SERIALIZER)
+            helper.register(RagiumAPI.id(RagiumConstants.TANK_FILLING, "potion"), RTPotionFillingRecipe.SERIALIZER)
+            helper.register(RagiumAPI.id(RagiumConstants.TANK_DRAINING, "mending"), RTMendingDrainingRecipe.SERIALIZER)
+            helper.register(RagiumAPI.id(RagiumConstants.TANK_DRAINING, "eldritch"), RTEldritchDrainingRecipe.SERIALIZER)
         }
         event.register(Registries.RECIPE_TYPE) { helper ->
             RagiumRecipeTypes.allTypes.forEach(helper::register)

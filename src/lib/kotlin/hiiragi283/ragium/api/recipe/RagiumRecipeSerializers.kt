@@ -5,10 +5,6 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTEldritchDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTMendingDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTPotionDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTPotionFillingRecipe
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
@@ -47,22 +43,6 @@ data object RagiumRecipeSerializers {
     @JvmField
     val TANK_FILLING: RecipeSerializer<HTTankFillingRecipe.Simple> =
         register(RagiumConstants.TANK_FILLING, HTTankFillingRecipe.Simple.SERIALIZER)
-
-    @JvmField
-    val POTION_DRAINING: RecipeSerializer<RTPotionDrainingRecipe> =
-        register("${RagiumConstants.TANK_DRAINING}/potion", RTPotionDrainingRecipe.SERIALIZER)
-
-    @JvmField
-    val POTION_FILLING: RecipeSerializer<RTPotionFillingRecipe> =
-        register("${RagiumConstants.TANK_FILLING}/potion", RTPotionFillingRecipe.SERIALIZER)
-
-    @JvmField
-    val MENDING_DRAINING: RecipeSerializer<RTMendingDrainingRecipe> =
-        register("${RagiumConstants.TANK_DRAINING}/memding", RTMendingDrainingRecipe.SERIALIZER)
-
-    @JvmField
-    val ELDRITCH_DRAINING: RecipeSerializer<RTEldritchDrainingRecipe> =
-        register("${RagiumConstants.TANK_DRAINING}/eldritch", RTEldritchDrainingRecipe.SERIALIZER)
 
     // Mechanical
     @JvmField
