@@ -324,6 +324,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.TOOLTIPS_CARBON, "ダイヤモンド鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_FLUORITE, "水晶鉱石からドロップします")
 
+        add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "液体コンテナを持ってクリックすると出し入れが可能です")
+
         add(RagiumTranslation.TOOLTIPS_MEMORY_DISC_DATA, $$"スキャン済み: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_SPEED, $$"処理速度: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_EFFICIENCY, $$"エネルギー効率: %1$s")

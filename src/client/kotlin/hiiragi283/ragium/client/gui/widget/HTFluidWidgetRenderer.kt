@@ -7,7 +7,9 @@ import hiiragi283.lib.gui.HTSpriteRenderHelper
 import hiiragi283.lib.gui.widget.HTAbstractWidgetRenderer
 import hiiragi283.lib.transfer.fluid.HTFluidTankUtil
 import hiiragi283.lib.transfer.fluid.getFluidStack
+import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.gui.widget.HTFluidWidget
+import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.texture.SpriteContents
@@ -32,7 +34,10 @@ class HTFluidWidgetRenderer(gui: HTGuiAccess, widget: HTFluidWidget) : HTAbstrac
         renderFluid(bounds, graphics)
         // Render tooltip
         renderTooltips(bounds, graphics, mouseX, mouseY) { context: Item.TooltipContext, flag: TooltipFlag ->
-            buildList { HTFluidTankUtil.addFluidTooltip(widget.getFluidStack(), this::add, context, flag, false) }
+            buildList {
+                HTFluidTankUtil.addFluidTooltip(widget.getFluidStack(), this::add, context, flag, false)
+                this += RagiumTranslation.TOOLTIPS_FLUID_WIDGET.translateColored(ChatFormatting.AQUA)
+            }
         }
     }
 

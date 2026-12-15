@@ -627,5 +627,6 @@
   "tooltip.ragium.sulfur": "石炭鉱石からドロップします",
   "tooltip.ragium.upgrade.capacity": "エネルギー容量: %1$s",
   "tooltip.ragium.upgrade.efficiency": "エネルギー効率: %1$s",
-  "tooltip.ragium.upgrade.speed": "処理速度: %1$s"
+  "tooltip.ragium.upgrade.speed": "処理速度: %1$s",
+  "tooltip.ragium.widget.fluid": "液体コンテナを持ってクリックすると出し入れが可能です"
 }

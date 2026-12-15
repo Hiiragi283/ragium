@@ -323,6 +323,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.TOOLTIPS_CARBON, "Dropped from Diamond Ores")
         add(RagiumTranslation.TOOLTIPS_FLUORITE, "Dropped from Quartz Ores")
 
+        add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "Click while holding a fluid container to insert or extract fluids.")
+
         add(RagiumTranslation.TOOLTIPS_MEMORY_DISC_DATA, $$"Scanned Item: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_SPEED, $$"Speed: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_EFFICIENCY, $$"Energy Efficiency: %1$s")

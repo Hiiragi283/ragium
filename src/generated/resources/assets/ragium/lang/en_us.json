@@ -627,5 +627,6 @@
   "tooltip.ragium.sulfur": "Dropped from Coal Ores",
   "tooltip.ragium.upgrade.capacity": "Energy Capacity: %1$s",
   "tooltip.ragium.upgrade.efficiency": "Energy Efficiency: %1$s",
-  "tooltip.ragium.upgrade.speed": "Speed: %1$s"
+  "tooltip.ragium.upgrade.speed": "Speed: %1$s",
+  "tooltip.ragium.widget.fluid": "Click while holding a fluid container to insert or extract fluids."
 }
