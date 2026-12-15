@@ -10,6 +10,7 @@ import hiiragi283.lib.data.lang.HTLangType
 import hiiragi283.lib.item.component.HTToolType
 import hiiragi283.lib.text.HTCommonTranslation
 import hiiragi283.lib.text.HTHasTranslationKey
+import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.material.HTBlockPart
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
@@ -27,11 +28,12 @@ interface RagiumLangProvider {
         val partsPattern = HTLangPatternProvider("Machine Parts (%s)", "機械部品 (%s)")
         // Advancement
         val partsDescPattern = HTLangPatternProvider("Craft Machine Parts (%s)", "機械部品 (%s)を作る")
-        for ((machineType: HTLangName, key: AdvancementKey) in RagiumAdvancementKeys.MACHINE_PARTS) {
+        for ((machineType: HTMachineType, key: AdvancementKey) in RagiumAdvancementKeys.MACHINE_PARTS) {
+            val name: HTLangName = HTMachineType.TRANSLATED_NAMES[machineType] ?: continue
             provider.add(
                 key,
-                partsPattern.translate(langType, machineType),
-                partsDescPattern.translate(langType, machineType),
+                partsPattern.translate(langType, name),
+                partsDescPattern.translate(langType, name),
             )
         }
         // Block
@@ -49,8 +51,9 @@ interface RagiumLangProvider {
         translateTiered(provider, RagiumBlocks.MACHINE_CASINGS, HTLangName("Machine Casing", "機械筐体"))
         translateTiered(provider, RagiumBlocks.DECORATION_CASINGS, HTLangName("Decoration Casing", "装飾用筐体"))
         val casingPattern = HTLangPatternProvider("Decoration Hull (%s)", "装飾用外装 (%s)")
-        for ((machineType: HTLangName, hull: HTHasTranslationKey) in RagiumBlocks.DECORATION_HULLS) {
-            provider.add(hull, casingPattern, machineType)
+        for ((machineType: HTMachineType, hull: HTHasTranslationKey) in RagiumBlocks.DECORATION_HULLS) {
+            val name: HTLangName = HTMachineType.TRANSLATED_NAMES[machineType] ?: continue
+            provider.add(hull, casingPattern, name)
         }
         // Fluid
         val dyePattern = HTLangPatternProvider("%s Dye", "%sの染料")
@@ -77,8 +80,9 @@ interface RagiumLangProvider {
         translateTiered(provider, RagiumItems.CIRCUIT_BOARDS, HTLangName("Circuit Board", "回路基板"))
         translateTiered(provider, RagiumItems.CIRCUITS, HTLangName("Circuit", "回路"))
 
-        for ((machineType: HTLangName, parts: HTHasTranslationKey) in RagiumItems.MACHINE_PARTS) {
-            provider.add(parts, partsPattern, machineType)
+        for ((machineType: HTMachineType, parts: HTHasTranslationKey) in RagiumItems.MACHINE_PARTS) {
+            val name: HTLangName = HTMachineType.TRANSLATED_NAMES[machineType] ?: continue
+            provider.add(parts, partsPattern, name)
         }
         for (toolType: HTToolType in HTToolType.entries) {
             provider.add(RagiumItems.SOOTY_IRON_TOOLS[toolType], toolType, RagiumMaterial.Alloy.SOOTY_IRON)

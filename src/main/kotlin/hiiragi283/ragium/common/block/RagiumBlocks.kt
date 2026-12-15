@@ -5,7 +5,6 @@ import hiiragi283.lib.capability.HTFluidCapabilities
 import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildListMultiMap
 import hiiragi283.lib.collection.buildTable
-import hiiragi283.lib.data.lang.HTLangName
 import hiiragi283.lib.registry.HTBasicDeferredBlockAndItem
 import hiiragi283.lib.registry.HTDecorationContent
 import hiiragi283.lib.registry.HTDeferredBlockAndItem
@@ -285,7 +284,6 @@ data object RagiumBlocks {
 
     @JvmField
     val GENERATORS: Map<HTMachineType, List<HTSimpleDeferredBlockAndItem>> = buildListMultiMap(
-        sortedMapOf(HTMachineType.COMPARATOR),
         {
             put(HTMachineType.MECHANICAL, WATER_MILL)
             put(HTMachineType.MECHANICAL, WIND_MILL)
@@ -400,7 +398,6 @@ data object RagiumBlocks {
 
     @JvmField
     val PROCESSORS: Map<HTMachineType, List<HTBasicDeferredBlockAndItem<HTMachineBlock>>> = buildListMultiMap(
-        sortedMapOf(HTMachineType.COMPARATOR),
         {
             put(HTMachineType.MECHANICAL, ASSEMBLER)
             put(HTMachineType.MECHANICAL, CRUSHER)
@@ -435,7 +432,7 @@ data object RagiumBlocks {
 
             put(HTMachineType.ARCANE, ENCHANTER)
 
-            put(HTMachineType.Custom("cryo", HTLangName("Cryo", "低温")), FREEZER)
+            put(HTMachineType("cryo"), FREEZER)
         },
     )
 

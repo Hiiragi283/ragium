@@ -10,21 +10,11 @@ import hiiragi283.ragium.api.RagiumAPI
  * @author Hiiragi Tsubasa
  * @since 26.1.0
  */
-sealed interface HTMachineType :
+@JvmRecord
+data class HTMachineType(override val materialName: String) :
     HTMaterialLike,
-    HTLangName {
+    Comparable<HTMachineType> {
     companion object {
-        @JvmField
-        val entries: Sequence<HTMachineType> = HTMachineType::class.sealedSubclasses
-            .asSequence()
-            .mapNotNull { it.objectInstance }
-
-        @JvmField
-        val COMPARATOR: Comparator<HTMachineType> = compareBy(HTMachineType::materialName)
-
-        @JvmField
-        val MACHINE_PREFIX = HTTagPrefix("machines", "machines/%s", RagiumAPI.MOD_ID)
-
         @JvmField
         val GENERATOR_PREFIX = HTTagPrefix("generators", "generators/%s", RagiumAPI.MOD_ID)
 
@@ -32,55 +22,36 @@ sealed interface HTMachineType :
         val PROCESSOR_PREFIX = HTTagPrefix("processors", "processor/%s", RagiumAPI.MOD_ID)
 
         @JvmField
-        val MECHANICAL: HTMachineType = Mechanical
+        val MECHANICAL: HTMachineType = HTMachineType("mechanical")
 
         @JvmField
-        val HEAT: HTMachineType = Heat
+        val HEAT: HTMachineType = HTMachineType("heat")
 
         @JvmField
-        val CHEMICAL: HTMachineType = Chemical
+        val CHEMICAL: HTMachineType = HTMachineType("chemical")
 
         @JvmField
-        val RESOURCE: HTMachineType = Resource
+        val RESOURCE: HTMachineType = HTMachineType("resource")
 
         @JvmField
-        val ELECTRONICS: HTMachineType = Electronics
+        val ELECTRONICS: HTMachineType = HTMachineType("electronics")
 
         @JvmField
-        val ARCANE: HTMachineType = Arcane
+        val ARCANE: HTMachineType = HTMachineType("arcane")
+
+        @JvmField
+        val entries: Sequence<HTMachineType> = sequenceOf(MECHANICAL, HEAT, CHEMICAL, RESOURCE, ELECTRONICS, ARCANE)
+
+        @JvmField
+        val TRANSLATED_NAMES: Map<HTMachineType, HTLangName> = mapOf(
+            MECHANICAL to HTLangName("Mechanical", "機械加工"),
+            HEAT to HTLangName("Heat", "熱"),
+            CHEMICAL to HTLangName("Chemical", "化学"),
+            RESOURCE to HTLangName("Resource", "資源"),
+            ELECTRONICS to HTLangName("Electronics", "電子"),
+            ARCANE to HTLangName("Arcane", "神秘"),
+        )
     }
 
-    data object Mechanical : HTMachineType, HTLangName by HTLangName("Mechanical", "機械加工") {
-        override val materialName: String = "mechanical"
-    }
-
-    data object Heat : HTMachineType, HTLangName by HTLangName("Heat", "熱") {
-        override val materialName: String = "heat"
-    }
-
-    data object Chemical : HTMachineType, HTLangName by HTLangName("Chemical", "化学") {
-        override val materialName: String = "chemical"
-    }
-
-    data object Resource : HTMachineType, HTLangName by HTLangName("Resource", "資源") {
-        override val materialName: String = "resource"
-    }
-
-    data object Electronics : HTMachineType, HTLangName by HTLangName("Electronics", "電子") {
-        override val materialName: String = "electronics"
-    }
-
-    data object Arcane : HTMachineType, HTLangName by HTLangName("Arcane", "神秘") {
-        override val materialName: String = "arcane"
-    }
-
-    class Custom(override val materialName: String, langName: HTLangName) :
-        HTMachineType,
-        HTLangName by langName {
-        override fun hashCode(): Int = materialName.hashCode()
-
-        override fun equals(other: Any?): Boolean = other is Custom && other.materialName == this.materialName
-
-        override fun toString(): String = "Other(materialName=$materialName)"
-    }
+    override fun compareTo(other: HTMachineType): Int = this.materialName.compareTo(other.materialName)
 }
