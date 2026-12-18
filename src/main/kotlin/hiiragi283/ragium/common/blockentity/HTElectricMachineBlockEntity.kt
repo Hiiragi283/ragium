@@ -2,6 +2,7 @@ package hiiragi283.ragium.common.blockentity
 
 import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.gui.widget.HTWidgetHolder
+import hiiragi283.lib.transfer.energy.HTEnergyStorageUtil
 import hiiragi283.lib.transfer.energy.HTVariableEnergyStorage
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.common.gui.widget.HTEnergySlotWidget
@@ -9,6 +10,8 @@ import hiiragi283.ragium.common.transfer.holder.HTBasicEnergyStorageHolder
 import hiiragi283.ragium.config.HTEnergyConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.component.DataComponentGetter
+import net.minecraft.core.component.DataComponentMap
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
@@ -25,6 +28,16 @@ abstract class HTElectricMachineBlockEntity(type: BlockEntityType<*>, pos: Block
     fun addEnergySlot(widgetHolder: HTWidgetHolder, x: Int, y: Int) {
         widgetHolder += HTEnergySlotWidget(storage, x, y)
         widgetHolder.track(storage)
+    }
+
+    override fun applyImplicitComponents(components: DataComponentGetter) {
+        super.applyImplicitComponents(components)
+        HTEnergyStorageUtil.getEnergy(components).let(storage::setAmount)
+    }
+
+    override fun collectImplicitComponents(components: DataComponentMap.Builder) {
+        super.collectImplicitComponents(components)
+        HTEnergyStorageUtil.updateEnergy(components, storage.amount)
     }
 
     // Energy Config
