@@ -34,7 +34,7 @@ class RagiumBlockLootTableProvider(registries: HolderLookup.Provider) :
         }
 
         for (blockItem: HTSimpleDeferredBlockAndItem in RagiumBlocks.BATTERIES) {
-            add(blockItem) { block: Block -> copyComponent(block) { include(RagiumDataComponents.ENERGY) } }
+            add(blockItem, ::copyComponent)
         }
         // Misc
         add(RagiumBlocks.UPGRADE_STATION, ::copyComponent)
@@ -50,6 +50,7 @@ class RagiumBlockLootTableProvider(registries: HolderLookup.Provider) :
                     CopyComponentsFunction
                         .copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                         .include(DataComponents.CUSTOM_NAME)
+                        .include(RagiumDataComponents.ENERGY)
                         .include(RagiumDataComponents.OWNER_ID)
                         .include(RagiumDataComponents.UPGRADES)
                         .apply(builderAction),

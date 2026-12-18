@@ -242,6 +242,12 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +MachineCasing.BASIC } }
+            ingredient { items { +Items.STONECUTTER } }
+            ingredient { items { +MachineParts.MECHANICAL } }
+            result { +RagiumBlocks.CUTTING_MACHINE }
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +MachineCasing.BASIC } }
             ingredient { items { +Items.HOPPER } }
             ingredient { items { +MachineParts.MECHANICAL } }
             result { +RagiumBlocks.EXTRACTOR }
