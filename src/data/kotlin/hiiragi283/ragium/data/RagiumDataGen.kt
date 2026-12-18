@@ -25,9 +25,12 @@ import hiiragi283.ragium.data.tag.RagiumBlockTagsProvider
 import hiiragi283.ragium.data.tag.RagiumDamageTypeTagsProvider
 import hiiragi283.ragium.data.tag.RagiumFluidTagsProvider
 import hiiragi283.ragium.data.tag.RagiumItemTagsProvider
+import hiiragi283.ragium.data.texture.RagiumTextureProvider
 import hiiragi283.ragium.data.worldgen.RagiumWorldData
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
+import net.minecraft.data.PackOutput
+import net.minecraft.server.packs.PackType
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
@@ -76,6 +79,8 @@ data object RagiumDataGen {
 
         event.createProvider(::RagiumDamageTypeTagsProvider)
         // Client
+        event.createProvider { output: PackOutput -> RagiumTextureProvider(output, event.getResourceManager(PackType.CLIENT_RESOURCES)) }
+
         event.createProvider(::RagiumSpriteSourceProvider)
 
         event.createProvider(::RagiumModelProvider)

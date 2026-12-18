@@ -16,6 +16,7 @@
               "function": "minecraft:copy_components",
               "include": [
                 "minecraft:custom_name",
+                "ragium:energy",
                 "ragium:owner_id",
                 "ragium:upgrades",
                 "ragium:fluid"
