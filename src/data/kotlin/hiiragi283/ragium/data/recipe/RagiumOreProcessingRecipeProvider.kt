@@ -23,7 +23,6 @@ import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
-import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
@@ -97,6 +96,8 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         crushOre(RagiumMaterial.Metal.COPPER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
         crushOre(RagiumMaterial.Metal.IRON) { result { +smallDustOrThrow(RagiumMaterial.Metal.NICKEL) } }
         crushOre(RagiumMaterial.Metal.GOLD) { result { +smallDustOrThrow(RagiumMaterial.Metal.SILVER) } }
+        crushOre(RagiumMaterial.Metal.NICKEL)
+        crushOre(RagiumMaterial.Metal.SILVER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
 
         crushOre(RagiumMaterial.Other.REDSTONE) { result { +dustOrThrow(RagiumMaterial.Gem.CINNABAR) } }
         // Crushed XX -> XX Dust
@@ -110,6 +111,8 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         pulverizeOre(RagiumMaterial.Metal.COPPER)
         pulverizeOre(RagiumMaterial.Metal.IRON)
         pulverizeOre(RagiumMaterial.Metal.GOLD)
+        pulverizeOre(RagiumMaterial.Metal.NICKEL)
+        pulverizeOre(RagiumMaterial.Metal.SILVER)
 
         pulverizeOre(RagiumMaterial.Other.REDSTONE, 4)
     }
@@ -159,12 +162,13 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
             put(RagiumMaterial.Metal.COPPER, Items.COPPER_INGOT, 1)
             put(RagiumMaterial.Metal.IRON, Items.IRON_INGOT, 1)
             put(RagiumMaterial.Metal.GOLD, Items.GOLD_INGOT, 1)
-        }.forEach { (material: HTMaterialLike, result: Item, multiplier: Int) ->
+            put(RagiumMaterial.Metal.SILVER, RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Metal.SILVER), 1)
+        }.forEach { (material: HTMaterialLike, result: ItemLike, multiplier: Int) ->
             RagiumRecipeBuilders.alloying {
                 ingredient { +oreOrRaw(material) }
                 ingredient { +holderSet(RagiumTags.Items.SMELTING_FLUXES) }
                 result {
-                    +result
+                    +result.asItem()
                     count *= 3 * multiplier
                 }
                 recipeId prefix PREFIX

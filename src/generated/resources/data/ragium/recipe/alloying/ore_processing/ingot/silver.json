@@ -1,0 +1,24 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "ragium:material_tags",
+        "tags": [
+          "c:ores/silver",
+          "c:raw_materials/silver"
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "items": "#ragium:smelting_fluxes"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "ragium:ingot/silver"
+  },
+  "time": 200
+}

@@ -7,7 +7,9 @@
     "#c:crushed_ores/gold",
     "#c:crushed_ores/iron",
     "#c:crushed_ores/lapis",
+    "#c:crushed_ores/nickel",
     "#c:crushed_ores/quartz",
-    "#c:crushed_ores/redstone"
+    "#c:crushed_ores/redstone",
+    "#c:crushed_ores/silver"
   ]
 }

@@ -6,12 +6,12 @@
   },
   "results": [
     {
-      "count": 32,
-      "id": "ragium:dust/nickel"
+      "count": 16,
+      "id": "ragium:raw/nickel"
     },
     {
-      "count": 16,
-      "id": "ragium:dust/silver"
+      "count": 8,
+      "id": "ragium:raw/silver"
     }
   ],
   "time": 1200

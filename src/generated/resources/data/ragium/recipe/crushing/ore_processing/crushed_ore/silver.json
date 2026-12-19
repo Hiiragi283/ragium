@@ -1,0 +1,24 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:ores/silver",
+        "c:raw_materials/silver"
+      ]
+    }
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "ragium:crushed_ore/silver"
+    },
+    {
+      "count": 1,
+      "id": "ragium:small_dust/gold"
+    }
+  ],
+  "time": 200
+}

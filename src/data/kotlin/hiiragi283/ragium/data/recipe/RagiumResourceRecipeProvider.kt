@@ -311,12 +311,12 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.INVAR) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.NICKEL)
-                count = 32
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Metal.NICKEL)
+                count = 16
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.SILVER)
-                count = 16
+                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Metal.SILVER)
+                count = 8
             }
             time *= 6
             recipeId replace id("overworld_alt")
