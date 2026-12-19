@@ -1,11 +1,28 @@
 {
   "values": [
+    "#c:small_dusts/alumina",
+    "#c:small_dusts/ash",
+    "#c:small_dusts/bauxite",
+    "#c:small_dusts/carbon",
     "#c:small_dusts/copper",
+    "#c:small_dusts/ender_pearl",
     "#c:small_dusts/gold",
+    "#c:small_dusts/gypsum",
+    "#c:small_dusts/iron",
+    "#c:small_dusts/lime",
     "#c:small_dusts/nickel",
     "#c:small_dusts/niter",
+    "#c:small_dusts/obsidian",
+    "#c:small_dusts/paper",
+    "#c:small_dusts/quick_lime",
     "#c:small_dusts/raginite",
     "#c:small_dusts/salt",
-    "#c:small_dusts/silver"
+    "#c:small_dusts/silica",
+    "#c:small_dusts/silicon",
+    "#c:small_dusts/silver",
+    "#c:small_dusts/sulfur",
+    "#c:small_dusts/uranium/depleted",
+    "#c:small_dusts/uranium/enriched",
+    "#c:small_dusts/wood"
   ]
 }

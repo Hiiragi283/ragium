@@ -199,9 +199,13 @@ sealed interface RagiumMaterial :
         DustLike,
         HTLangName by langName {
         // Common
-        CARBON("Carbon", "炭素"), // C
+        CARBON("Carbon", "炭素") {
+            override val palette: String = "black"
+        }, // C
 
-        SALT("Salt", "食塩"), // NaCl
+        SALT("Salt", "食塩") {
+            override val palette: String = "white"
+        }, // NaCl
 
         /**
          * @since 26.1.7
@@ -225,7 +229,9 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.11
          */
-        SILICA("Silica", "シリカ"), // SiO2
+        SILICA("Silica", "シリカ") {
+            override val palette: String = "quartz"
+        }, // SiO2
 
         SULFUR("Sulfur", "硫黄") {
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL

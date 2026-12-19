@@ -125,7 +125,7 @@ data object RagiumItems {
                 // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
                 // Metal
                 putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
+                putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
                 putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.SMALL_DUST)
@@ -147,13 +147,9 @@ data object RagiumItems {
                 // Other
                 for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
                     if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) continue
-                    putAll(dustLike, HTItemPart.DUST)
+                    putAll(dustLike, HTItemPart.DUST, HTItemPart.SMALL_DUST)
                 }
-                put(RagiumMaterial.Chemical.SALT, HTItemPart.SMALL_DUST)
-                put(RagiumMaterial.Chemical.NITER, HTItemPart.SMALL_DUST)
-
                 putAll(RagiumMaterial.Other.WOOD, HTItemPart.GEAR)
-                put(RagiumMaterial.Other.RAGINITE, HTItemPart.SMALL_DUST)
 
                 // Raws
                 setOf(
