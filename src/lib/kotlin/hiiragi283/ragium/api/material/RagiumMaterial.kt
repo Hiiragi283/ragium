@@ -77,7 +77,7 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.12
          */
-        APATITE("Apatite", "燐灰石", HTMaterialTextureSet.DULL), // Ca3(PO4)2
+        APATITE("Apatite", "燐灰石", HTMaterialTextureSet("lapis", HTMaterialTextureSet.DULL)), // Ca3(PO4)2
         ;
 
         constructor(enName: String, jaName: String, textureSet: HTMaterialTextureSet) : this(HTLangName(enName, jaName), textureSet)
