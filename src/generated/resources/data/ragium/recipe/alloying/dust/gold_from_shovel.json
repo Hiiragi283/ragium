@@ -1,0 +1,24 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "neoforge:components",
+        "components": {
+          "minecraft:damage": 0
+        },
+        "items": "minecraft:golden_shovel"
+      }
+    },
+    {
+      "count": 1,
+      "items": "#c:sands"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/gold"
+  },
+  "time": 200
+}

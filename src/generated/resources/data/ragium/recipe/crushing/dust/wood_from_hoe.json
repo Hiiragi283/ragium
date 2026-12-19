@@ -10,9 +10,15 @@
       "items": "minecraft:wooden_hoe"
     }
   },
-  "result": {
-    "count": 4,
-    "id": "ragium:dust/wood"
-  },
+  "results": [
+    {
+      "count": 2,
+      "id": "ragium:dust/wood"
+    },
+    {
+      "count": 2,
+      "id": "ragium:dust/wood"
+    }
+  ],
   "time": 200
 }

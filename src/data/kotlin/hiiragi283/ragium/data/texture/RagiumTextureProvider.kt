@@ -55,6 +55,12 @@ class RagiumTextureProvider(output: PackOutput, existingResources: ResourceManag
             RagiumItems.PITCH_COKE.itemId(),
             fuelBase.replacePalette(getOrCreateColors(id(RagiumMaterial.Fuel.PITCH_COKE.palette))),
         )
+        output(
+            RagiumItems.RAGI_CRYSTAL.itemId(),
+            readTexture(id("material_set", "diamond", "gem"))
+                .getOrThrow()
+                .replacePalette(getOrCreateColors(id(RagiumMaterial.Metal.RAGIUM.palette))),
+        )
     }
 
     private fun getPartTexture(part: HTPart, material: RagiumMaterial): Result<BufferedImage> =

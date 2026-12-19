@@ -1,0 +1,24 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "neoforge:components",
+        "components": {
+          "minecraft:damage": 0
+        },
+        "items": "minecraft:copper_sword"
+      }
+    },
+    {
+      "count": 1,
+      "items": "#c:sands"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "ragium:dust/copper"
+  },
+  "time": 200
+}

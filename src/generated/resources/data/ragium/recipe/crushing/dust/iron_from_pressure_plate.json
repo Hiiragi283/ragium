@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "result": {
+    "count": 2,
+    "id": "ragium:dust/iron"
+  },
+  "time": 200
+}

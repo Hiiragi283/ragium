@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:damaged_anvil"
+  },
+  "result": {
+    "count": 11,
+    "id": "ragium:dust/iron"
+  },
+  "time": 200
+}
