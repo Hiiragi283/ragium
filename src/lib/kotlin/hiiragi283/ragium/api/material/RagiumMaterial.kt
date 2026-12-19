@@ -19,6 +19,10 @@ sealed interface RagiumMaterial :
         val COMPARATOR: Comparator<RagiumMaterial> = compareBy(RagiumMaterial::materialName)
     }
 
+    val palette: String get() = materialName
+
+    val textureSet: HTMaterialTextureSet get() = HTMaterialTextureSet.DEFAULT
+
     enum class Fuel(langName: HTLangName) :
         RagiumMaterial,
         HTLangName by langName {
@@ -27,29 +31,35 @@ sealed interface RagiumMaterial :
         CHARCOAL("Charcoal", "木炭"),
 
         // Common
-        COAL_COKE("Coal Coke", "石炭コークス"),
+        COAL_COKE("Coal Coke", "石炭コークス") {
+            override val palette: String = "steel"
+        },
 
         /**
          * @since 26.1.7
          */
-        PITCH_COKE("Pitch Coke", "ピッチコークス"),
+        PITCH_COKE("Pitch Coke", "ピッチコークス") {
+            override val palette: String = "silicon"
+        },
         ;
 
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
 
         override val materialName: String = name.lowercase()
+
+        override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet("fuel")
     }
 
-    enum class Gem(langName: HTLangName) :
+    enum class Gem(langName: HTLangName, override val textureSet: HTMaterialTextureSet) :
         RagiumMaterial,
         HTLangName by langName {
         // Minecraft
-        LAPIS("Lapis", "ラピス"),
-        QUARTZ("Quartz", "水晶"),
-        AMETHYST("Amethyst", "アメジスト"),
-        DIAMOND("Diamond", "ダイヤモンド"),
-        EMERALD("Emerald", "エメラルド"),
-        ECHO("Echo", "残響"),
+        LAPIS("Lapis", "ラピス", HTMaterialTextureSet("lapis")),
+        QUARTZ("Quartz", "水晶", HTMaterialTextureSet("quartz", HTMaterialTextureSet.SHINE)),
+        AMETHYST("Amethyst", "アメジスト", HTMaterialTextureSet("amethyst")),
+        DIAMOND("Diamond", "ダイヤモンド", HTMaterialTextureSet("diamond")),
+        EMERALD("Emerald", "エメラルド", HTMaterialTextureSet("emerald")),
+        ECHO("Echo", "残響", HTMaterialTextureSet("echo")),
         // PRISMARINE("Prismarine", "プリズマリン"),
 
         // Common
@@ -57,20 +67,20 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.8
          */
-        CINNABAR("Cinnabar", "辰砂"), // HgS
+        CINNABAR("Cinnabar", "辰砂", HTMaterialTextureSet.DULL), // HgS
 
         /**
          * @since 26.1.7
          */
-        FLUORITE("Fluorite", "蛍石"), // CaF2
+        FLUORITE("Fluorite", "蛍石", HTMaterialTextureSet.SHINE), // CaF2
 
         /**
          * @since 26.1.12
          */
-        APATITE("Apatite", "燐灰石"), // Ca3(PO4)2
+        APATITE("Apatite", "燐灰石", HTMaterialTextureSet.DULL), // Ca3(PO4)2
         ;
 
-        constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
+        constructor(enName: String, jaName: String, textureSet: HTMaterialTextureSet) : this(HTLangName(enName, jaName), textureSet)
 
         override val materialName: String = name.lowercase()
     }
@@ -92,7 +102,9 @@ sealed interface RagiumMaterial :
         MetalLike,
         HTLangName by langName {
         // Minecraft
-        COPPER("Copper", "銅"),
+        COPPER("Copper", "銅") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
+        },
         IRON("Iron", "鉄"),
         GOLD("Gold", "金"),
 
@@ -111,14 +123,18 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.11
          */
-        SILVER("Silver", "銀"),
+        SILVER("Silver", "銀") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
+        },
 
         // Ragium
 
         /**
          * @since 26.1.14
          */
-        RAGIUM("Ragium", "ラギウム"),
+        RAGIUM("Ragium", "ラギウム") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.MYSTICAL
+        },
         ;
 
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
@@ -149,12 +165,16 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.3
          */
-        SOOTY_IRON("Sooty Iron", "煤鉄"),
+        SOOTY_IRON("Sooty Iron", "煤鉄") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        },
 
         /**
          * @since 26.1.3
          */
-        BLACK_STEEL("Black Steel", "黒鋼"),
+        BLACK_STEEL("Black Steel", "黒鋼") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
+        },
         ;
 
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
@@ -186,12 +206,16 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.7
          */
-        BAUXITE("Bauxite", "ボーキサイト"), // Al2O3
+        BAUXITE("Bauxite", "ボーキサイト") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        }, // Al2O3
 
         /**
          * @since 26.1.7
          */
-        ALUMINA("Alumina", "アルミナ"), // Al2O3
+        ALUMINA("Alumina", "アルミナ") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        }, // Al2O3
 
         /**
          * @since 26.1.7
@@ -203,14 +227,18 @@ sealed interface RagiumMaterial :
          */
         SILICA("Silica", "シリカ"), // SiO2
 
-        SULFUR("Sulfur", "硫黄"), // S
+        SULFUR("Sulfur", "硫黄") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        }, // S
 
         NITER("Niter", "硝石"), // KNO3
 
         /**
          * @since 26.1.9
          */
-        ASH("Ash", "灰"), // K2CO3
+        ASH("Ash", "灰") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        }, // K2CO3
 
         /**
          * @since 26.1.8
@@ -220,22 +248,30 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.8
          */
-        QUICK_LIME("Quick Lime", "生石灰"), // CaO
+        QUICK_LIME("Quick Lime", "生石灰") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        }, // CaO
 
         /**
          * @since 26.1.8
          */
-        GYPSUM("Gypsum", "石膏"), // CaSO4
+        GYPSUM("Gypsum", "石膏") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        }, // CaSO4
 
         /**
          * @since 26.1.17
          */
-        ENRICHED_URANIUM("Enriched Uranium", "濃縮ウラン", "uranium/enriched"),
+        ENRICHED_URANIUM("Enriched Uranium", "濃縮ウラン", "uranium/enriched") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
+        },
 
         /**
          * @since 26.1.17
          */
-        DEPLETED_URANIUM("Depleted Uranium", "劣化ウラン", "uranium/depleted"),
+        DEPLETED_URANIUM("Depleted Uranium", "劣化ウラン", "uranium/depleted") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        },
         ;
 
         constructor(enName: String, jaName: String, customName: String? = null) : this(HTLangName(enName, jaName), customName)
@@ -247,8 +283,12 @@ sealed interface RagiumMaterial :
         DustLike,
         HTLangName by langName {
         // Minecraft
-        WOOD("Wood", "木"),
-        PAPER("Paper", "紙"),
+        WOOD("Wood", "木") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        },
+        PAPER("Paper", "紙") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        },
 
         OBSIDIAN("Obsidian", "黒曜石"),
         REDSTONE("Redstone", "レッドストーン"),
