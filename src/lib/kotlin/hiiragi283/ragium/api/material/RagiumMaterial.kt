@@ -221,6 +221,7 @@ sealed interface RagiumMaterial :
          * @since 26.1.7
          */
         ALUMINA("Alumina", "アルミナ") {
+            override val palette: String = "aluminum"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         }, // Al2O3
 
@@ -246,6 +247,7 @@ sealed interface RagiumMaterial :
          * @since 26.1.9
          */
         ASH("Ash", "灰") {
+            override val palette: String = "steel"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         }, // K2CO3
 
@@ -298,6 +300,7 @@ sealed interface RagiumMaterial :
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         },
         PAPER("Paper", "紙") {
+            override val palette: String = "white"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         },
 

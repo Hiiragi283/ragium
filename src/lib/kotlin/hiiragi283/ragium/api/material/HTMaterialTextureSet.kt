@@ -24,17 +24,17 @@ interface HTMaterialTextureSet {
         val MYSTICAL = HTMaterialTextureSet("mystical", SHINE)
     }
 
-    fun getPartTexture(part: HTItemPart, factory: (Identifier) -> Result<BufferedImage>): Result<BufferedImage>
+    fun getPartTexture(part: HTPart, factory: (Identifier) -> Result<BufferedImage>): Result<BufferedImage>
 
     data object Default : HTMaterialTextureSet {
-        override fun getPartTexture(part: HTItemPart, factory: (Identifier) -> Result<BufferedImage>): Result<BufferedImage> =
-            RagiumAPI.id("material_set", "default", part.name.lowercase()).let(factory)
+        override fun getPartTexture(part: HTPart, factory: (Identifier) -> Result<BufferedImage>): Result<BufferedImage> =
+            RagiumAPI.id("material_set", "default", part.textureName).let(factory)
     }
 
     @JvmRecord
     data class Delegated(val name: String, val parent: HTMaterialTextureSet) : HTMaterialTextureSet {
-        override fun getPartTexture(part: HTItemPart, factory: (Identifier) -> Result<BufferedImage>): Result<BufferedImage> =
-            RagiumAPI.id("material_set", name, part.name.lowercase())
+        override fun getPartTexture(part: HTPart, factory: (Identifier) -> Result<BufferedImage>): Result<BufferedImage> =
+            RagiumAPI.id("material_set", name, part.textureName)
                 .let(factory)
                 .recoverCatching {
                     parent.getPartTexture(part, factory).getOrThrow()

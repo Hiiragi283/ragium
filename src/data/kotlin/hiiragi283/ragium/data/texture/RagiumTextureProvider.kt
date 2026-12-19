@@ -2,11 +2,15 @@ package hiiragi283.ragium.data.texture
 
 import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.data.texture.HTTextureProvider
+import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.modifyPath
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.material.HTItemPart
+import hiiragi283.ragium.api.material.HTPart
+import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.data.DataProvider
 import net.minecraft.data.PackOutput
@@ -16,6 +20,16 @@ import java.awt.image.BufferedImage
 
 class RagiumTextureProvider(output: PackOutput, existingResources: ResourceManager) : HTTextureProvider(output, RagiumAPI.MOD_ID, existingResources) {
     override fun generate(output: (Identifier, BufferedImage) -> Unit) {
+        // Material Blocks
+        for ((material: RagiumMaterial, block: HTSimpleDeferredBlockAndItem) in RagiumBlocks.STORAGE_BLOCKS) {
+            getPartTexture(HTStorageBlockPart.DEFAULT, material)
+                .onSuccess {
+                    output(
+                        block.blockId(),
+                        it.replacePalette(getOrCreateColors(id(material.palette))),
+                    )
+                }
+        }
         // Material Items
         RagiumItems.MATERIAL_ITEMS.forEach { (part: HTItemPart, material: RagiumMaterial, item: HTSimpleDeferredItem) ->
             if (existingResources.getResource(id(material.palette).modifyPath { "palettes/$it.gpl" }).isEmpty) {
@@ -43,7 +57,7 @@ class RagiumTextureProvider(output: PackOutput, existingResources: ResourceManag
         )
     }
 
-    private fun getPartTexture(part: HTItemPart, material: RagiumMaterial): Result<BufferedImage> =
+    private fun getPartTexture(part: HTPart, material: RagiumMaterial): Result<BufferedImage> =
         material.textureSet.getPartTexture(part, ::readTexture)
 
     private fun BufferedImage.replacePalette(colors: IntArray): BufferedImage = this.replacePalette(
