@@ -133,6 +133,7 @@ sealed interface RagiumMaterial :
          * @since 26.1.14
          */
         RAGIUM("Ragium", "ラギウム") {
+            override val palette: String = "raginite"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.MYSTICAL
         },
         ;
@@ -166,6 +167,7 @@ sealed interface RagiumMaterial :
          * @since 26.1.3
          */
         SOOTY_IRON("Sooty Iron", "煤鉄") {
+            override val palette: String = "black"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         },
 
@@ -173,6 +175,7 @@ sealed interface RagiumMaterial :
          * @since 26.1.3
          */
         BLACK_STEEL("Black Steel", "黒鋼") {
+            override val palette: String = "black"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
         },
         ;
@@ -269,6 +272,7 @@ sealed interface RagiumMaterial :
          * @since 26.1.17
          */
         ENRICHED_URANIUM("Enriched Uranium", "濃縮ウラン", "uranium/enriched") {
+            override val palette: String = "uranium"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
         },
 
@@ -276,6 +280,7 @@ sealed interface RagiumMaterial :
          * @since 26.1.17
          */
         DEPLETED_URANIUM("Depleted Uranium", "劣化ウラン", "uranium/depleted") {
+            override val palette: String = "uranium"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         },
         ;

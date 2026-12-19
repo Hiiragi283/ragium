@@ -694,32 +694,39 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
 
     private fun crushWood() {
         setOf(
-            Triple(ItemTags.PLANKS, 1, 1),
-            Triple(ItemTags.WOODEN_BUTTONS, 1, 1),
-            Triple(ItemTags.WOODEN_DOORS, 1, 2),
-            Triple(ItemTags.WOODEN_STAIRS, 2, 3),
-            Triple(ItemTags.WOODEN_SLABS, 2, 1),
-            Triple(ItemTags.WOODEN_PRESSURE_PLATES, 1, 2),
-            Triple(ItemTags.WOODEN_SHELVES, 1, 6),
-            Triple(ItemTags.LOGS, 1, 6),
-            Triple(ItemTags.WOODEN_TRAPDOORS, 3, 1),
-            Triple(ItemTags.SIGNS, 1, 2),
-            Triple(ItemTags.HANGING_SIGNS, 1, 6),
-            Triple(ItemTags.CHEST_BOATS, 1, 13),
-            Triple(Tags.Items.BARRELS_WOODEN, 1, 7),
-            Triple(Tags.Items.CHESTS_WOODEN, 1, 8),
-            Triple(Tags.Items.FENCE_GATES_WOODEN, 1, 4),
-            Triple(Tags.Items.FENCES_WOODEN, 1, 1),
-            Triple(Tags.Items.RODS_WOODEN, 2, 1),
-            Triple(CommonTagPrefixes.GEAR.itemTagKey(RagiumMaterial.Other.WOOD), 4, 1),
-        ).forEach { (input: TagKey<Item>, inputCount: Int, outputCount: Int) ->
+            Pair(ItemTags.PLANKS, 1),
+            Pair(ItemTags.WOODEN_BUTTONS, 1),
+            Pair(ItemTags.WOODEN_DOORS, 2),
+            Pair(ItemTags.WOODEN_PRESSURE_PLATES, 2),
+            Pair(ItemTags.WOODEN_SHELVES, 6),
+            Pair(ItemTags.LOGS, 6),
+            Pair(ItemTags.SIGNS, 2),
+            Pair(ItemTags.HANGING_SIGNS, 6),
+            Pair(ItemTags.CHEST_BOATS, 13),
+            Pair(Tags.Items.BARRELS_WOODEN, 7),
+            Pair(Tags.Items.CHESTS_WOODEN, 8),
+            Pair(Tags.Items.FENCE_GATES_WOODEN, 4),
+            Pair(Tags.Items.FENCES_WOODEN, 1),
+        ).forEach { (input: TagKey<Item>, outputCount: Int) ->
             RagiumRecipeBuilders.crushing {
-                ingredient {
-                    +holderSet(input)
-                    count = inputCount
-                }
+                ingredient { +holderSet(input) }
                 result {
                     +woodPulp
+                    count = outputCount
+                }
+                recipeId suffix "_from_${input.location().debugPath}"
+            }.save(exporter)
+        }
+        setOf(
+            Pair(ItemTags.WOODEN_STAIRS, 6),
+            Pair(ItemTags.WOODEN_SLABS, 2),
+            Pair(ItemTags.WOODEN_TRAPDOORS, 1),
+            Pair(Tags.Items.RODS_WOODEN, 2),
+        ).forEach { (input: TagKey<Item>, outputCount: Int) ->
+            RagiumRecipeBuilders.crushing {
+                ingredient { +holderSet(input) }
+                result {
+                    +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.WOOD)
                     count = outputCount
                 }
                 recipeId suffix "_from_${input.location().debugPath}"

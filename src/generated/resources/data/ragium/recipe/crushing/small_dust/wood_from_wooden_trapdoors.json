@@ -1,12 +1,12 @@
 {
   "type": "ragium:crushing",
   "ingredient": {
-    "count": 3,
+    "count": 1,
     "items": "#minecraft:wooden_trapdoors"
   },
   "result": {
     "count": 1,
-    "id": "ragium:dust/wood"
+    "id": "ragium:small_dust/wood"
   },
   "time": 200
 }
