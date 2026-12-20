@@ -224,6 +224,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.MEAT_INGOT, "Meat Ingot")
         add(RagiumItems.COOKED_MEAT_INGOT, "Cooked Meat Ingot")
 
+        add(RagiumItems.FORTUNE_PICKAXE, "Fortune Pickaxe")
+        add(RagiumItems.SILKY_PICKAXE, "Silky Pickaxe")
         add(RagiumItems.RAGIUM_SABER, "Ragium Saber")
         add(RagiumItems.POTATO_BATTERY, "Potato Battery")
         add(RagiumItems.RAGI_CRYSTAL, "Ragi-Crystal")
@@ -322,6 +324,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.TOOLTIPS_APATITE, "Dropped from Lapis Lazuri Ores")
         add(RagiumTranslation.TOOLTIPS_CARBON, "Dropped from Diamond Ores")
         add(RagiumTranslation.TOOLTIPS_FLUORITE, "Dropped from Quartz Ores")
+        add(RagiumTranslation.TOOLTIPS_FORTUNE_PICKAXE, "Fortune III always applied")
+        add(RagiumTranslation.TOOLTIPS_SILKY_PICKAXE, "Silk Touch I always applied")
 
         add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "Click while holding a fluid container to insert or extract fluids.")
 

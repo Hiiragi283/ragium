@@ -260,6 +260,8 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             add(RagiumItems.WITHER_DOLL)
 
             addAll(RagiumItems.SOOTY_IRON_TOOLS)
+            add(RagiumItems.FORTUNE_PICKAXE)
+            add(RagiumItems.SILKY_PICKAXE)
             add(RagiumItems.RAGIUM_SABER)
         }.onEach { generators.generateFlatItem(it, template = ModelTemplates.FLAT_HANDHELD_ITEM) }
 

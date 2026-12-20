@@ -66,6 +66,9 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         for (toolType: HTToolType in HTToolType.entries) {
             builder(toolType.toolTag).add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
         }
+        builder(ItemTags.PICKAXES)
+            .add(RagiumItems.FORTUNE_PICKAXE)
+            .add(RagiumItems.SILKY_PICKAXE)
         builder(ItemTags.SWORDS).add(RagiumItems.RAGIUM_SABER)
 
         builder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS)

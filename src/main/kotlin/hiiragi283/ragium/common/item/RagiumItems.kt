@@ -23,10 +23,13 @@ import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.component.RagiumToolMaterials
+import hiiragi283.ragium.common.item.tool.HTIntrinsicEnchantedItem
 import hiiragi283.ragium.config.RagiumConfig
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
+import net.minecraft.tags.BlockTags
 import net.minecraft.util.Unit
 import net.minecraft.world.damagesource.DamageTypes
 import net.minecraft.world.entity.EquipmentSlotGroup
@@ -38,6 +41,9 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.Rarity
 import net.minecraft.world.item.component.ItemAttributeModifiers
+import net.minecraft.world.item.component.Tool
+import net.minecraft.world.item.component.Weapon
+import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ItemLike
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
@@ -402,6 +408,34 @@ data object RagiumItems {
     }
 
     @JvmField
+    val FORTUNE_PICKAXE: HTSimpleDeferredItem = REGISTER.registerItem(
+        "fortune_pickaxe",
+        { HTIntrinsicEnchantedItem(Enchantments.FORTUNE, it) },
+        {
+            it
+                .durability(63)
+                .delayedComponent(DataComponents.TOOL) { provider: HolderLookup.Provider ->
+                    Tool(listOf(Tool.Rule.minesAndDrops(provider.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 12f)), 1f, 1, true)
+                }
+                .component(DataComponents.WEAPON, Weapon(2, 0f))
+        },
+    )
+
+    @JvmField
+    val SILKY_PICKAXE: HTSimpleDeferredItem = REGISTER.registerItem(
+        "silky_pickaxe",
+        { HTIntrinsicEnchantedItem(Enchantments.SILK_TOUCH, it) },
+        {
+            it
+                .durability(63)
+                .delayedComponent(DataComponents.TOOL) { provider: HolderLookup.Provider ->
+                    Tool(listOf(Tool.Rule.minesAndDrops(provider.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), 12f)), 1f, 1, true)
+                }
+                .component(DataComponents.WEAPON, Weapon(2, 0f))
+        },
+    )
+
+    @JvmField
     val RAGIUM_SABER: HTSimpleDeferredItem = REGISTER.registerSimpleItem("ragium_saber") {
         it
             .attributes(
@@ -525,5 +559,8 @@ data object RagiumItems {
         setTooltip(getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.APATITE), RagiumTranslation.TOOLTIPS_APATITE)
         setTooltip(getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON), RagiumTranslation.TOOLTIPS_CARBON)
         setTooltip(getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.FLUORITE), RagiumTranslation.TOOLTIPS_FLUORITE)
+
+        setTooltip(FORTUNE_PICKAXE, RagiumTranslation.TOOLTIPS_FORTUNE_PICKAXE)
+        setTooltip(SILKY_PICKAXE, RagiumTranslation.TOOLTIPS_SILKY_PICKAXE)
     }
 }

@@ -224,6 +224,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.MEAT_INGOT, "肉インゴット")
         add(RagiumItems.COOKED_MEAT_INGOT, "焼肉インゴット")
 
+        add(RagiumItems.FORTUNE_PICKAXE, "幸運のツルハシ")
+        add(RagiumItems.SILKY_PICKAXE, "シルクタッチのツルハシ")
         add(RagiumItems.RAGIUM_SABER, "ラギウムセイバー")
         add(RagiumItems.POTATO_BATTERY, "ポテトバッテリー")
         add(RagiumItems.RAGI_CRYSTAL, "らぎクリスタル")
@@ -323,6 +325,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.TOOLTIPS_APATITE, "ラピスラズリ鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_CARBON, "ダイヤモンド鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_FLUORITE, "水晶鉱石からドロップします")
+        add(RagiumTranslation.TOOLTIPS_FORTUNE_PICKAXE, "常に幸運Ⅲの効果を与えます")
+        add(RagiumTranslation.TOOLTIPS_SILKY_PICKAXE, "常にシルクタッチの効果を与えます")
 
         add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "液体コンテナを持ってクリックすると出し入れが可能です")
 

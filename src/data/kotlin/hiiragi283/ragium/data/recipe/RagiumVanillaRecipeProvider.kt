@@ -80,6 +80,24 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
 
         // XX Tools
         registerTools(RagiumItems.SOOTY_IRON_TOOLS, RagiumToolMaterials.SOOTY_IRON)
+        // Fortune Pickaxe
+        VanillaRecipeBuilders.shaped {
+            +" B "
+            +" B "
+            +"AAA"
+            define('A') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Gem.LAPIS) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.SILVER) }
+            result { +RagiumItems.FORTUNE_PICKAXE }
+        }.save(exporter)
+        // Silky Pickaxe
+        VanillaRecipeBuilders.shaped {
+            +" B "
+            +" B "
+            +"AAA"
+            define('A') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Gem.QUARTZ) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.SILVER) }
+            result { +RagiumItems.SILKY_PICKAXE }
+        }.save(exporter)
         // Ragium Saber
         VanillaRecipeBuilders.shaped {
             +"A"

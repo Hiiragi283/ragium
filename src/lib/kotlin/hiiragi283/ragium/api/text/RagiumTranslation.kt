@@ -60,6 +60,8 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
     TOOLTIPS_APATITE(HTConstants.TOOLTIP, "apatite"),
     TOOLTIPS_CARBON(HTConstants.TOOLTIP, "carbon"),
     TOOLTIPS_FLUORITE(HTConstants.TOOLTIP, "fluorite"),
+    TOOLTIPS_FORTUNE_PICKAXE(HTConstants.TOOLTIP, "fortune_pickaxe"),
+    TOOLTIPS_SILKY_PICKAXE(HTConstants.TOOLTIP, "silky_pickaxe"),
 
     TOOLTIPS_FLUID_WIDGET(HTConstants.TOOLTIP, "widget", "fluid"),
 
