@@ -128,15 +128,9 @@ data object RagiumItems {
                 putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
                 putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.SMALL_DUST)
-                putAll(
-                    RagiumMaterial.Metal.SILVER,
-                    HTItemPart.CRUSHED_ORE,
-                    HTItemPart.DUST,
-                    HTItemPart.INGOT,
-                    HTItemPart.NUGGET,
-                    HTItemPart.SMALL_DUST,
-                )
+                for (metal: RagiumMaterial.Metal in setOf(RagiumMaterial.Metal.NICKEL, RagiumMaterial.Metal.SILVER)) {
+                    putAll(metal, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
+                }
                 putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
                 // Alloy
                 putAll(RagiumMaterial.Alloy.NETHERITE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.NUGGET)

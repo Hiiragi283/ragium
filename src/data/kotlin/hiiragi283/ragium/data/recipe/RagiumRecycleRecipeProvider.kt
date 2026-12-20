@@ -314,6 +314,18 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             }
             recipeId suffix "_from_boats"
         }.save(exporter)
+        RagiumRecipeBuilders.cutting {
+            ingredient { items { +Items.BOOKSHELF } }
+            result {
+                +Items.BOOK
+                count = 3
+            }
+            result {
+                +RagiumItems.PARTICLE_BOARD
+                count = 6
+            }
+            recipeId suffix "_from_bookshelf"
+        }.save(exporter)
     }
 
     private fun leather() {
@@ -395,6 +407,14 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
                 count = 2
             }
             recipeId suffix "_from_pressure_plate"
+        }.save(exporter)
+        RagiumRecipeBuilders.crushing {
+            ingredient { items { +Items.MINECART } }
+            result {
+                +ironDust
+                count = 5
+            }
+            recipeId suffix "_from_minecart"
         }.save(exporter)
 
         RagiumRecipeBuilders.crushing {

@@ -1,4 +1,13 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crushed_ores/copper"
+      }
+    }
+  ],
   "type": "minecraft:smelting",
   "category": "misc",
   "cookingtime": 200,

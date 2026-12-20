@@ -40,15 +40,12 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         sifting()
 
         // Crushed XX Ore -> XX Ingot
-        setOf(
-            RagiumMaterial.Metal.COPPER,
-            RagiumMaterial.Metal.IRON,
-            RagiumMaterial.Metal.GOLD,
-        ).forEach { metal: RagiumMaterial.MetalLike ->
-            val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(metal) ?: return@forEach
+        for (metal: RagiumMaterial.Metal in RagiumMaterial.Metal.entries) {
+            val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(metal) ?: continue
             VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
                 ingredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, metal) }
                 result { +ingot }
+                condition { itemTagPresent(CommonTagPrefixes.CRUSHED_ORES, metal) }
                 recipeId suffix "_from_crushed"
             }
         }

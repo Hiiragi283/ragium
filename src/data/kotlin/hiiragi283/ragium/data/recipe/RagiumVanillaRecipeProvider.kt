@@ -433,13 +433,9 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         gemBlock(RagiumMaterial.Gem.FLUORITE, RagiumBlocks.FLUORITE_BLOCK)
         // gemBlock(RagiumMaterial.Gem.CRYOLITE, RagiumBlocks.CRYOLITE_BLOCK)
 
-        nineToBlock(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Metal.SILVER, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Metal.RAGIUM, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.INVAR, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT)
+        for (metal: RagiumMaterial.MetalLike in RagiumMaterial.MetalLike.entries) {
+            nineToBlock(metal, HTItemPart.INGOT)
+        }
         // Ingot <-> Nugget
         ingotToNugget(RagiumMaterial.Metal.ALUMINUM)
         ingotToNugget(RagiumMaterial.Metal.SILVER)
@@ -603,8 +599,8 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     private fun nineToBlock(material: RagiumMaterial, basePart: HTItemPart) {
-        val base: HTSimpleDeferredItem = RagiumItems.getOrThrow(basePart, material)
-        val block: HTSimpleDeferredBlockAndItem = RagiumBlocks.getOrThrow(HTStorageBlockPart.DEFAULT, material)
+        val base: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[basePart, material] ?: return
+        val block: HTSimpleDeferredBlockAndItem = RagiumBlocks.MATERIAL_BLOCKS[HTStorageBlockPart.DEFAULT, material] ?: return
         VanillaRecipeBuilders.shapeless {
             ingredient { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, material) }
             result {

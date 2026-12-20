@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "ingot/nickel",
+  "ingredients": [
+    "#c:storage_blocks/nickel"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:ingot/nickel"
+  }
+}

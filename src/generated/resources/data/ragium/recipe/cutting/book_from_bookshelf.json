@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:bookshelf"
+  },
+  "results": [
+    {
+      "count": 3,
+      "id": "minecraft:book"
+    },
+    {
+      "count": 6,
+      "id": "ragium:particle_board"
+    }
+  ],
+  "time": 200
+}
