@@ -182,6 +182,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.SYNTHETIC_FIBER, "合成繊維")
         add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "合成樹脂")
         // add(RagiumItems.ALCLAD_PLATE, "アルクラッド板")
+        add(RagiumItems.FLOUR, "小麦粉")
+        add(RagiumItems.DOUGH, "生地")
         add(RagiumItems.BEESWAX, "蜜蠟")
         add(RagiumItems.BIOMASS, "バイオマス")
         add(RagiumItems.SPLASH_BOTTLE, "スプラッシュ瓶")

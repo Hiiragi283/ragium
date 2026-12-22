@@ -48,12 +48,33 @@ data object HTCommonTags {
         @JvmField
         val COAL_COKE: TagKey<Item> = create("coal_coke")
 
+        /**
+         * @since 26.1.19
+         */
+        @JvmField
+        val DOUGHS: TagKey<Item> = create("doughs")
+
+        /**
+         * @since 26.1.19
+         */
         @JvmField
         val FOODS_DOUGH_WHEAT: TagKey<Item> = create("foods", "dough", "wheat")
 
+        /**
+         * @since 26.1.19
+         */
+        @JvmField
+        val FLOUR: TagKey<Item> = create("flour")
+
+        /**
+         * @since 26.1.19
+         */
         @JvmField
         val FLOURS: TagKey<Item> = create("flours")
 
+        /**
+         * @since 26.1.19
+         */
         @JvmField
         val FLOURS_WHEAT: TagKey<Item> = create("flours", "wheat")
 

@@ -93,7 +93,19 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
 
         builder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS)
             .addTag(CommonTagPrefixes.INGOT.itemTagKey(RagiumMaterial.Alloy.SOOTY_IRON))
-        // Other
+        // Foods
+        builder(RagiumTags.Items.DOUGHS)
+            .addTag(Tags.Items.FOODS_DOUGH)
+            .addTag(HTCommonTags.Items.DOUGHS)
+        builders(Tags.Items.FOODS_DOUGH, HTCommonTags.Items.FOODS_DOUGH_WHEAT).add(RagiumItems.DOUGH)
+        builder(HTCommonTags.Items.DOUGHS).add(RagiumItems.DOUGH)
+
+        builder(RagiumTags.Items.FLOURS)
+            .addTag(HTCommonTags.Items.FLOUR)
+            .addTag(HTCommonTags.Items.FLOURS)
+        builder(HTCommonTags.Items.FLOUR).add(RagiumItems.FLOUR)
+        builders(HTCommonTags.Items.FLOURS, HTCommonTags.Items.FLOURS_WHEAT).add(RagiumItems.FLOUR)
+        // Others
         builder(ItemTags.MEAT)
             .add(RagiumItems.MEAT_INGOT)
             .add(RagiumItems.COOKED_MEAT_INGOT)

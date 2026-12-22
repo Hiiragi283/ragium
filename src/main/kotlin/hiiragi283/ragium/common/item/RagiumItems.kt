@@ -248,6 +248,12 @@ data object RagiumItems {
 
     // Resource
     @JvmField
+    val FLOUR: HTSimpleDeferredItem = REGISTER.registerSimpleItem("flour")
+
+    @JvmField
+    val DOUGH: HTSimpleDeferredItem = REGISTER.registerSimpleItem("dough")
+
+    @JvmField
     val BEESWAX: HTSimpleDeferredItem = REGISTER.registerItem("beeswax", ::HoneycombItem)
 
     @JvmField

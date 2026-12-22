@@ -182,6 +182,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumItems.SYNTHETIC_FIBER, "Synthetic Fiber")
         add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "Synthetic Resin Clump")
         // add(RagiumItems.ALCLAD_PLATE, "Alclad Plate")
+        add(RagiumItems.FLOUR, "Flour")
+        add(RagiumItems.DOUGH, "Dough")
         add(RagiumItems.BEESWAX, "Beeswax")
         add(RagiumItems.BIOMASS, "Biomass")
         add(RagiumItems.SPLASH_BOTTLE, "Splash Bottle")

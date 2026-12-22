@@ -459,6 +459,46 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             recipeId suffix "_from_full_carpet"
         }.save(exporter)
 
+        // Wheat -> Flour
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.CROPS_WHEAT) }
+            result { +RagiumItems.FLOUR }
+        }.save(exporter)
+        // Flour + Water/Egg -> Dough
+        VanillaRecipeBuilders.shapeless {
+            repeat(3) { ingredient { +holderSet(RagiumTags.Items.FLOURS) } }
+            ingredient { +holderSet(Tags.Items.BUCKETS_WATER) }
+            result {
+                +RagiumItems.DOUGH
+                count = 3
+            }
+            recipeId suffix "_by_water"
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            repeat(3) { ingredient { +holderSet(RagiumTags.Items.FLOURS) } }
+            ingredient { +holderSet(Tags.Items.EGGS) }
+            result {
+                +RagiumItems.DOUGH
+                count = 3
+            }
+            recipeId suffix "_by_egg"
+        }.save(exporter)
+        // Dough -> Bread
+        VanillaRecipeBuilders.smeltingAndSmoking(exporter) {
+            ingredient { +holderSet(RagiumTags.Items.DOUGHS) }
+            result { +Items.BREAD }
+            exp = 0.35f
+            recipeId suffix "_from_dough"
+        }
+        // Sugar Cane -> 3x Sugar
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.CROPS_SUGAR_CANE) }
+            result {
+                +Items.SUGAR
+                count = 3
+            }
+        }.save(exporter)
+
         // Blaze Rod -> 4x Blaze Powder
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.RODS_BLAZE) }

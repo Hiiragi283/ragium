@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crops/wheat"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:flour"
+  },
+  "time": 200
+}
