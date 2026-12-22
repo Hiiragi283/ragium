@@ -127,30 +127,37 @@ data object RagiumBlocks {
 
     //    Ingredient    //
 
-    /*val MATERIAL_ORES: Table<HTOreBlockPart, RagiumMaterial, HTSimpleDeferredBlockAndItem> = buildSetMultiMap(
+    /*val MATERIAL_ORES: Table<HTOreBlockPart, RagiumMaterial, HTSimpleDeferredBlockAndItem> = buildSetMultiMap<RagiumMaterial, HTOreBlockPart>(
         {
-            putAll(RagiumMaterial.Mineral.SULFUR, HTOreBlockPart.STONE, HTOreBlockPart.DEEPSLATE, HTOreBlockPart.NETHER)
-            putAll(RagiumMaterial.Mineral.NITER, HTOreBlockPart.STONE, HTOreBlockPart.DEEPSLATE, HTOreBlockPart.NETHER)
+            // Gem
+            putAll(RagiumMaterial.Gem.CINNABAR, HTOreBlockPart.NETHER)
+            putAll(RagiumMaterial.Gem.FLUORITE, HTOreBlockPart.NETHER)
+            putAll(RagiumMaterial.Gem.APATITE, HTOreBlockPart.NETHER)
+            // Chemical
+            putAll(RagiumMaterial.Chemical.SULFUR, HTOreBlockPart.DEEPSLATE, HTOreBlockPart.NETHER)
         },
-        ::sortedSetOf
+        ::sortedSetOf,
     ).flatMapTable { (material: RagiumMaterial, parts: Collection<HTOreBlockPart>) ->
         parts.map { part: HTOreBlockPart ->
             val properties: BlockBehaviour.Properties = when (part) {
-                HTOreBlockPart.STONE -> Blocks.COAL_ORE
-                HTOreBlockPart.DEEPSLATE -> Blocks.DEEPSLATE_COAL_ORE
-                HTOreBlockPart.NETHER -> Blocks.NETHER_QUARTZ_ORE
-                HTOreBlockPart.END -> Blocks.END_STONE
-            }.let(::copyOf)
-            Triple(
-                part,
-                material,
-                REGISTER.registerSimple(
-                    part.createName(material),
-                    { DropExperienceBlock(UniformInt.of(0, 2), properties.setId(it)) }
-                )
-            )
+                HTOreBlockPart.STONE -> copyOf(Blocks.COAL_ORE)
+
+                HTOreBlockPart.DEEPSLATE -> copyOf(Blocks.DEEPSLATE_COAL_ORE)
+
+                HTOreBlockPart.NETHER -> copyOf(Blocks.NETHER_QUARTZ_ORE)
+
+                HTOreBlockPart.END -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(4.5f, 9f)
+            }
+            Triple(part, material, REGISTER.registerSimple(part.createName(material), properties))
         }
-    }*/
+    }
+
+    fun getOreOrThrow(part: HTOreBlockPart, material: RagiumMaterial): HTSimpleDeferredBlockAndItem =
+        MATERIAL_ORES[part, material] ?: error("Unregistered block: ${part.createName(material)}")*/
 
     @JvmField
     val STORAGE_BLOCKS: Map<RagiumMaterial, HTSimpleDeferredBlockAndItem> = setOf(

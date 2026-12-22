@@ -46,8 +46,6 @@ data class HTFluidPredicate(val fluids: Optional<HolderSet<Fluid>>, val amount: 
         return false
     }
 
-    override fun test(instance: FluidInstance): Boolean = when {
-        fluids.isPresent && !instance.`is`(fluids.get()) -> false
-        else -> amount.matches(instance.amount()) && components.test(instance)
-    }
+    override fun test(instance: FluidInstance): Boolean =
+        (fluids.isEmpty || instance.`is`(fluids.get())) && amount.matches(instance.amount()) && components.test(instance)
 }

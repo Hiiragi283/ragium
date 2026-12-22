@@ -687,16 +687,19 @@
     "fluid_changed"
   ],
   "minecraft:worldgen/configured_feature": [
-    "lake/crude_oil"
+    "lake/crude_oil",
+    "lake/eldritch_flux"
   ],
   "minecraft:worldgen/placed_feature": [
-    "lake/crude_oil"
+    "lake/crude_oil",
+    "lake/eldritch_flux"
   ],
   "neoforge:attachment_types": [
     "energy_network"
   ],
   "neoforge:biome_modifier": [
-    "lake/crude_oil"
+    "lake/crude_oil",
+    "lake/eldritch_flux"
   ],
   "neoforge:fluid_ingredient_type": [
     "potion"

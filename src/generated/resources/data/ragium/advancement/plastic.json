@@ -4,7 +4,7 @@
     "has_molten_plastic": {
       "conditions": {
         "fluids": {
-          "fluids": "ragium:molten_plastic"
+          "fluids": "#c:molten_plastic"
         }
       },
       "trigger": "ragium:fluid_changed"

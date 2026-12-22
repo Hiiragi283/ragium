@@ -253,7 +253,7 @@ class RagiumAdvancementProvider(packOutput: PackOutput, future: CompletableFutur
                 +fluid.bucketHolder
                 this.type = type
             }
-            fluid(getHasName(fluid)) { predicate { fluids { +fluid } } }
+            fluid(getHasName(fluid)) { predicate { +holderSet(fluid) } }
         }.save(exporter)
     }
 

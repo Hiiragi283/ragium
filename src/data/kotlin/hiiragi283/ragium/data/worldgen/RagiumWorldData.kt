@@ -27,6 +27,9 @@ data object RagiumWorldData {
     @JvmField
     val CRUDE_OIL_LAKE = HTWorldGenData(RagiumAPI.id("lake", "crude_oil"))
 
+    @JvmField
+    val ELDRITCH_FLUX_LAKE = HTWorldGenData(RagiumAPI.id("lake", "eldritch_flux"))
+
     // Ore
     // val SULFUR_ORE = HTWorldGenData(RagiumAPI.id("ore", "sulfur"))
 
@@ -50,6 +53,17 @@ data object RagiumWorldData {
                         LakeFeature.Configuration(
                             BlockStateProvider.simple(it),
                             BlockStateProvider.simple(Blocks.MUD),
+                        ),
+                    )
+                }
+                RagiumFluids.ELDRITCH_FLUX.blockHolder?.get()?.let {
+                    HTWorldGenHelper.register(
+                        context,
+                        ELDRITCH_FLUX_LAKE,
+                        Feature.LAKE,
+                        LakeFeature.Configuration(
+                            BlockStateProvider.simple(it),
+                            BlockStateProvider.simple(Blocks.BLACKSTONE),
                         ),
                     )
                 }
@@ -88,6 +102,16 @@ data object RagiumWorldData {
                         RarityFilter.onAverageOnceEvery(200),
                         InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                        BiomeFilter.biome(),
+                    ),
+                )
+                HTWorldGenHelper.register(
+                    context,
+                    ELDRITCH_FLUX_LAKE,
+                    listOf(
+                        RarityFilter.onAverageOnceEvery(1000),
+                        InSquarePlacement.spread(),
+                        PlacementUtils.HEIGHTMAP,
                         BiomeFilter.biome(),
                     ),
                 )
@@ -138,6 +162,12 @@ data object RagiumWorldData {
                     context,
                     CRUDE_OIL_LAKE,
                     BiomeTags.IS_OVERWORLD,
+                    GenerationStep.Decoration.LAKES,
+                )
+                HTWorldGenHelper.register(
+                    context,
+                    ELDRITCH_FLUX_LAKE,
+                    BiomeTags.IS_END,
                     GenerationStep.Decoration.LAKES,
                 )
                 // Ore

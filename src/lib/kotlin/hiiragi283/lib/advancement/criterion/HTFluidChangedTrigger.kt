@@ -54,10 +54,10 @@ data object HTFluidChangedTrigger : SimpleCriterionTrigger<HTFluidChangedTrigger
                     val handler: FluidResourceHandler = inventory.getItem(i).let(HTFluidCapabilities::getCapability) ?: continue
                     predicates.removeIf { it.test(handler) }
                 }
+                return false
             } else {
-                return true
+                return HTFluidCapabilities.getCapability(changedItem)?.let(this.fluids.first()::test) ?: false
             }
-            return HTFluidCapabilities.getCapability(changedItem)?.let(this.fluids.first()::test) ?: false
         }
     }
 }
