@@ -102,6 +102,9 @@ data object RagiumFluids {
     }
 
     @JvmField
+    val MUSHROOM_STEW: HTFluidContent.Virtual = REGISTER.registerVirtual("mushroom_stew") { properties = liquid() }
+
+    @JvmField
     val MOLTEN_GLASS: HTFluidContent.Virtual = REGISTER.registerVirtual("molten_glass") { properties = molten() }
 
     //    Chemical    //

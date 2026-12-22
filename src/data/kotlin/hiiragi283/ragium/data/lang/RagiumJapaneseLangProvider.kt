@@ -119,6 +119,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "無効なポーション")
         add(RagiumFluids.POTION.bucketHolder, $$"%1$s入りバケツ")
         addFluid(RagiumFluids.HONEY, "ハチミツ")
+        addFluid(RagiumFluids.MUSHROOM_STEW, "キノコシチュー")
         addFluid(RagiumFluids.MOLTEN_GLASS, "溶融ガラス")
 
         // H

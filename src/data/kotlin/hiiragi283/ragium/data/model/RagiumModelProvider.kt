@@ -47,6 +47,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         val dripFluids: List<HTFluidContent> = buildList {
             addAll(RagiumFluids.DYES)
             add(RagiumFluids.HONEY)
+            add(RagiumFluids.MUSHROOM_STEW)
             add(RagiumFluids.MOLTEN_GLASS)
 
             add(RagiumFluids.CRUDE_OIL)

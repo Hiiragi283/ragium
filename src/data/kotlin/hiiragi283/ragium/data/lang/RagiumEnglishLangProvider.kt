@@ -119,6 +119,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "Invalid Potion")
         add(RagiumFluids.POTION.bucketHolder, $$"%1$s Bucket")
         addFluid(RagiumFluids.HONEY, "Honey")
+        addFluid(RagiumFluids.MUSHROOM_STEW, "Mushroom Stew")
         addFluid(RagiumFluids.MOLTEN_GLASS, "Molten Glass")
 
         // H

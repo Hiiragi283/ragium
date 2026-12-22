@@ -1,0 +1,11 @@
+{
+  "type": "ragium:tank/filling",
+  "ingredient": "minecraft:mushroom_stew",
+  "remainder": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "amount": 250,
+    "id": "ragium:mushroom_stew"
+  }
+}
