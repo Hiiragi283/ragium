@@ -1,0 +1,21 @@
+{
+  "values": [
+    {
+      "id": "#c:dust/niter",
+      "required": false
+    },
+    {
+      "id": "#c:dust/potassium_nitrate",
+      "required": false
+    },
+    {
+      "id": "#c:dust/saltpeter",
+      "required": false
+    },
+    {
+      "id": "#c:dust/sodium_nitrate",
+      "required": false
+    },
+    "ragium:dust/alkali_nitrate"
+  ]
+}

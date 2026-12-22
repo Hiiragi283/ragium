@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "#c:small_dusts/niter",
-    "B": "ragium:small_dust/niter"
+    "A": "#c:small_dusts/alkali_sulfate",
+    "B": "ragium:small_dust/alkali_sulfate"
   },
   "pattern": [
     "AA",
     "AB"
   ],
   "result": {
-    "id": "ragium:dust/niter"
+    "id": "ragium:dust/alkali_sulfate"
   }
 }

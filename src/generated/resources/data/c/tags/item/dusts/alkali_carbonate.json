@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:dust/potassium_carbonate",
+      "required": false
+    },
+    {
+      "id": "#c:dust/sodium_carbonate",
+      "required": false
+    },
+    "ragium:dust/alkali_carbonate"
+  ]
+}

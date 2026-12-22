@@ -100,6 +100,11 @@ data object RagiumItems {
         REGISTER.addAlias("elite_upgrade", "upgrade/elite")
         REGISTER.addAlias("ultimate_upgrade", "upgrade/ultimate")
         REGISTER.addAlias("bio_chaff", "biomass")
+        REGISTER.addAlias("dust/niter", "dust/alkali_nitrate")
+        REGISTER.addAlias("small_dust/niter", "small_dust/alkali_nitrate")
+        REGISTER.addAlias("alkali_hydroxide", "small_dust/alkali_hydroxide")
+        REGISTER.addAlias("alkali_carbonate", "small_dust/alkali_carbonate")
+        REGISTER.addAlias("alkali_sulfate", "small_dust/alkali_sulfate")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -221,15 +226,6 @@ data object RagiumItems {
     val STICKY_BALL: HTSimpleDeferredItem = REGISTER.registerSimpleItem("sticky_ball")
 
     // Chemical
-    @JvmField
-    val ALKALI_HYDROXIDE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("alkali_hydroxide")
-
-    @JvmField
-    val ALKALI_CARBONATE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("alkali_carbonate")
-
-    @JvmField
-    val ALKALI_SULFATE: HTSimpleDeferredItem = REGISTER.registerSimpleItem("alkali_sulfate")
-
     @JvmField
     val SOAP: HTSimpleDeferredItem = REGISTER.registerSimpleItem("soap")
 

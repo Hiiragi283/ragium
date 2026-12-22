@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ragium:item/alkali_hydroxide"
+    "model": "ragium:item/dust/alkali_sulfate"
   }
 }

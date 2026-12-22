@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ragium:item/small_dust/niter"
+    "layer0": "ragium:item/small_dust/alkali_sulfate"
   }
 }

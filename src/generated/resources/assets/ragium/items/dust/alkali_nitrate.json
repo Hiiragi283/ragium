@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ragium:item/alkali_carbonate"
+    "model": "ragium:item/dust/alkali_nitrate"
   }
 }

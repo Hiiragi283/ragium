@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:dust/potassium_hydroxide",
+      "required": false
+    },
+    {
+      "id": "#c:dust/sodium_hydroxide",
+      "required": false
+    },
+    "ragium:dust/alkali_hydroxide"
+  ]
+}

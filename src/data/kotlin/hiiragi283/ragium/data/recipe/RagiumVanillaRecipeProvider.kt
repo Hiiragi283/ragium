@@ -150,7 +150,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
                     .let(::holderSet)
             }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SULFUR) }
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.NITER) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
             result {
                 +Items.GUNPOWDER
                 count = 3
@@ -169,7 +169,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             layered()
             define('A') { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.AMETHYST) }
             define('B') { items { +Items.ICE } }
-            define('C') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.NITER) }
+            define('C') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
             result { +Items.BREEZE_ROD }
         }.save(exporter)
         // Ender Pearl

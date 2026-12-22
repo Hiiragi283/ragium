@@ -825,7 +825,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.SALT)
                 count = 2
             }
-            result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.NITER) }
+            result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
         }.save(exporter)
     }
 

@@ -1,5 +1,9 @@
 {
   "values": [
+    "#c:dusts/alkali_carbonate",
+    "#c:dusts/alkali_hydroxide",
+    "#c:dusts/alkali_nitrate",
+    "#c:dusts/alkali_sulfate",
     "#c:dusts/alumina",
     "#c:dusts/apatite",
     "#c:dusts/ash",
@@ -23,7 +27,6 @@
     "#c:dusts/lime",
     "#c:dusts/netherite",
     "#c:dusts/nickel",
-    "#c:dusts/niter",
     "#c:dusts/obsidian",
     "#c:dusts/paper",
     "#c:dusts/quick_lime",

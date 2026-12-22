@@ -206,6 +206,26 @@ sealed interface RagiumMaterial :
             override val palette: String = "black"
         }, // C
 
+        /**
+         * @since 26.1.19
+         */
+        ALKALI_HYDROXIDE("Alkali Hydroxide", "水酸化アルカリ"), // MOH
+
+        /**
+         * @since 26.1.19
+         */
+        ALKALI_CARBONATE("Alkali Carbonate", "炭酸アルカリ"), // M2CO3
+
+        /**
+         * @since 26.1.19
+         */
+        ALKALI_NITRATE("Alkali Nitrate", "硝酸アルカリ"), // MNO3
+
+        /**
+         * @since 26.1.19
+         */
+        ALKALI_SULFATE("Alkali Sulfate", "硫酸アルカリ"), // M2SO4
+
         SALT("Salt", "食塩") {
             override val palette: String = "white"
         }, // NaCl
@@ -240,8 +260,6 @@ sealed interface RagiumMaterial :
         SULFUR("Sulfur", "硫黄") {
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         }, // S
-
-        NITER("Niter", "硝石"), // KNO3
 
         /**
          * @since 26.1.9

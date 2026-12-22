@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:dust/potassium_sulfate",
+      "required": false
+    },
+    {
+      "id": "#c:dust/sodium_sulfate",
+      "required": false
+    },
+    "ragium:dust/alkali_sulfate"
+  ]
+}

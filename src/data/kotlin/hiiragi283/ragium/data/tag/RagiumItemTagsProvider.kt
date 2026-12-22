@@ -1,12 +1,15 @@
 package hiiragi283.ragium.data.tag
 
+import hiiragi283.lib.HTConstants
 import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.color.VanillaColoredCollections
 import hiiragi283.lib.data.tag.HTBlockItemTagsProvider
 import hiiragi283.lib.data.tag.HTItemTagsProvider
+import hiiragi283.lib.data.tag.HTTagDependType
 import hiiragi283.lib.item.component.HTToolType
 import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.resource.HTSimpleValueWithKey
+import hiiragi283.lib.resource.toId
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTCommonTags
@@ -38,6 +41,20 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         }.run()
         // Material
         builder(CommonTagPrefixes.GEM, RagiumMaterial.Gem.ECHO).add(vanillaId("echo_shard"))
+        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_HYDROXIDE)
+            .addTag(HTConstants.COMMON.toId("dust/sodium_hydroxide"), HTTagDependType.OPTIONAL)
+            .addTag(HTConstants.COMMON.toId("dust/potassium_hydroxide"), HTTagDependType.OPTIONAL)
+        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_CARBONATE)
+            .addTag(HTConstants.COMMON.toId("dust/sodium_carbonate"), HTTagDependType.OPTIONAL)
+            .addTag(HTConstants.COMMON.toId("dust/potassium_carbonate"), HTTagDependType.OPTIONAL)
+        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE)
+            .addTag(HTConstants.COMMON.toId("dust/sodium_nitrate"), HTTagDependType.OPTIONAL)
+            .addTag(HTConstants.COMMON.toId("dust/potassium_nitrate"), HTTagDependType.OPTIONAL)
+            .addTag(HTConstants.COMMON.toId("dust/saltpeter"), HTTagDependType.OPTIONAL)
+            .addTag(HTConstants.COMMON.toId("dust/niter"), HTTagDependType.OPTIONAL)
+        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_SULFATE)
+            .addTag(HTConstants.COMMON.toId("dust/sodium_sulfate"), HTTagDependType.OPTIONAL)
+            .addTag(HTConstants.COMMON.toId("dust/potassium_sulfate"), HTTagDependType.OPTIONAL)
 
         RagiumItems.MATERIAL_ITEMS
             .forEach { (part: HTItemPart, material: RagiumMaterial, item: HTSimpleValueWithKey<Item>) ->

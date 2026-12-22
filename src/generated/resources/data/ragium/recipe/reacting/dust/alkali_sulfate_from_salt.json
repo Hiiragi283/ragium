@@ -2,22 +2,22 @@
   "type": "ragium:reacting/item",
   "ingredients": {
     "fluid": {
-      "amount": 1000,
+      "amount": 500,
       "fluids": "#c:sulfuric_acid"
     },
     "item": {
-      "count": 2,
-      "items": "#c:dusts/niter"
+      "count": 1,
+      "items": "#c:dusts/salt"
     }
   },
   "results": {
     "fluid": {
-      "amount": 2000,
-      "id": "ragium:nitric_acid"
+      "amount": 1000,
+      "id": "ragium:hydrogen_chloride"
     },
     "item": {
       "count": 1,
-      "id": "ragium:alkali_sulfate"
+      "id": "ragium:dust/alkali_sulfate"
     }
   },
   "time": 200

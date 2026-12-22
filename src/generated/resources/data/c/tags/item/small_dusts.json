@@ -1,5 +1,9 @@
 {
   "values": [
+    "#c:small_dusts/alkali_carbonate",
+    "#c:small_dusts/alkali_hydroxide",
+    "#c:small_dusts/alkali_nitrate",
+    "#c:small_dusts/alkali_sulfate",
     "#c:small_dusts/alumina",
     "#c:small_dusts/ash",
     "#c:small_dusts/bauxite",
@@ -11,7 +15,6 @@
     "#c:small_dusts/iron",
     "#c:small_dusts/lime",
     "#c:small_dusts/nickel",
-    "#c:small_dusts/niter",
     "#c:small_dusts/obsidian",
     "#c:small_dusts/paper",
     "#c:small_dusts/quick_lime",
