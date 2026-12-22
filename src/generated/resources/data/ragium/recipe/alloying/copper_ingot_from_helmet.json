@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "minecraft:golden_helmet"
+        "items": "minecraft:copper_helmet"
       }
     },
     {
@@ -18,7 +18,7 @@
   ],
   "result": {
     "count": 5,
-    "id": "ragium:dust/gold"
+    "id": "minecraft:copper_ingot"
   },
   "time": 200
 }

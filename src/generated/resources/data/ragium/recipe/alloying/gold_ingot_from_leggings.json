@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "minecraft:iron_helmet"
+        "items": "minecraft:golden_leggings"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 5,
-    "id": "ragium:dust/iron"
+    "count": 7,
+    "id": "minecraft:gold_ingot"
   },
   "time": 200
 }

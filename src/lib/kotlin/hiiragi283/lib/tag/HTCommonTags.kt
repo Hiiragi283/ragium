@@ -69,6 +69,12 @@ data object HTCommonTags {
         @JvmField
         val PLASTICS: TagKey<Item> = create("plastics")
 
+        /**
+         * @since 26.1.7
+         */
+        @JvmField
+        val SALTS: TagKey<Item> = create("salts")
+
         @JvmField
         val SILICON: TagKey<Item> = create("silicon")
 

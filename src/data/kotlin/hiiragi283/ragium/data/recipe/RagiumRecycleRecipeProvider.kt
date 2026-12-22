@@ -10,6 +10,7 @@ import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.common.item.RagiumItems
+import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
@@ -169,14 +170,14 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
         crushTool(material, prefix)
     }
 
-    private fun smeltEquipment(material: RagiumMaterial, prefix: String = material.materialName) {
-        val dust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, material)
+    private fun smeltEquipment(material: RagiumMaterial.MetalLike, prefix: String = material.materialName) {
+        val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(material) ?: return
         // XX Armor -> XX Dust
         RagiumRecipeBuilders.alloying {
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_helmet")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 5
             }
             recipeId suffix "_from_helmet"
@@ -185,7 +186,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_chestplate")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 8
             }
             recipeId suffix "_from_chestplate"
@@ -194,7 +195,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_leggings")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 7
             }
             recipeId suffix "_from_leggings"
@@ -203,7 +204,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_boots")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 4
             }
             recipeId suffix "_from_boots"
@@ -213,7 +214,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_shovel")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 1
             }
             recipeId suffix "_from_shovel"
@@ -222,7 +223,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_pickaxe")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 3
             }
             recipeId suffix "_from_pickaxe"
@@ -231,7 +232,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_axe")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 3
             }
             recipeId suffix "_from_axe"
@@ -240,7 +241,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_hoe")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 2
             }
             recipeId suffix "_from_hoe"
@@ -249,7 +250,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_sword")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 2
             }
             recipeId suffix "_from_sword"
@@ -258,7 +259,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_spear")) } }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
-                +dust
+                +ingot
                 count = 1
             }
             recipeId suffix "_from_spear"

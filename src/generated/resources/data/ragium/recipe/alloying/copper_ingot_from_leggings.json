@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "minecraft:iron_boots"
+        "items": "minecraft:copper_leggings"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 4,
-    "id": "ragium:dust/iron"
+    "count": 7,
+    "id": "minecraft:copper_ingot"
   },
   "time": 200
 }

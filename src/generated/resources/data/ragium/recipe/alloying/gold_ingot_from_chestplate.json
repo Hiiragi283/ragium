@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "minecraft:golden_pickaxe"
+        "items": "minecraft:golden_chestplate"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 3,
-    "id": "ragium:dust/gold"
+    "count": 8,
+    "id": "minecraft:gold_ingot"
   },
   "time": 200
 }

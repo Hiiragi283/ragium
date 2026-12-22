@@ -4,9 +4,15 @@
     "count": 1,
     "items": "#c:crushed_ores/redstone"
   },
-  "result": {
-    "count": 4,
-    "id": "minecraft:redstone"
-  },
+  "results": [
+    {
+      "count": 4,
+      "id": "minecraft:redstone"
+    },
+    {
+      "count": 1,
+      "id": "ragium:dust/cinnabar"
+    }
+  ],
   "time": 200
 }

@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "minecraft:copper_boots"
+        "items": "minecraft:golden_hoe"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 4,
-    "id": "ragium:dust/copper"
+    "count": 2,
+    "id": "minecraft:gold_ingot"
   },
   "time": 200
 }

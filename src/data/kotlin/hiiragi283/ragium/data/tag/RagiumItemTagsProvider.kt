@@ -65,6 +65,9 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
                 if (part == HTItemPart.NUGGET) {
                     builder(ItemTags.METAL_NUGGETS).add(item)
                 }
+                if (part == HTItemPart.DUST && material == RagiumMaterial.Chemical.SALT) {
+                    builder(HTCommonTags.Items.SALTS).add(item)
+                }
             }
 
         builder(Tags.Items.DUSTS).add(RagiumItems.MEAT_DUST)

@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "minecraft:iron_sword"
+        "items": "minecraft:golden_axe"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 2,
-    "id": "ragium:dust/iron"
+    "count": 3,
+    "id": "minecraft:gold_ingot"
   },
   "time": 200
 }

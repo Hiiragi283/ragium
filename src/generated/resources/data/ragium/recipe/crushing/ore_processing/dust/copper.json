@@ -4,9 +4,15 @@
     "count": 1,
     "items": "#c:crushed_ores/copper"
   },
-  "result": {
-    "count": 1,
-    "id": "ragium:dust/copper"
-  },
+  "results": [
+    {
+      "count": 1,
+      "id": "ragium:dust/copper"
+    },
+    {
+      "count": 1,
+      "id": "ragium:small_dust/gold"
+    }
+  ],
   "time": 200
 }

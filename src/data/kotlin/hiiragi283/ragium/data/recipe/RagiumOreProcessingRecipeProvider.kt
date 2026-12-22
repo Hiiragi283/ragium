@@ -36,6 +36,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
 
     override fun exportValues() {
         crushing()
+        cutting()
         alloying()
         sifting()
 
@@ -90,13 +91,13 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         crushOre(RagiumMaterial.Gem.DIAMOND)
         crushOre(RagiumMaterial.Gem.EMERALD)
 
-        crushOre(RagiumMaterial.Metal.COPPER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
-        crushOre(RagiumMaterial.Metal.IRON) { result { +smallDustOrThrow(RagiumMaterial.Metal.NICKEL) } }
-        crushOre(RagiumMaterial.Metal.GOLD) { result { +smallDustOrThrow(RagiumMaterial.Metal.SILVER) } }
-        crushOre(RagiumMaterial.Metal.NICKEL) { result { +smallDustOrThrow(RagiumMaterial.Metal.IRON) } }
-        crushOre(RagiumMaterial.Metal.SILVER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
+        crushOre(RagiumMaterial.Metal.COPPER)
+        crushOre(RagiumMaterial.Metal.IRON)
+        crushOre(RagiumMaterial.Metal.GOLD)
+        crushOre(RagiumMaterial.Metal.NICKEL)
+        crushOre(RagiumMaterial.Metal.SILVER)
 
-        crushOre(RagiumMaterial.Other.REDSTONE) { result { +dustOrThrow(RagiumMaterial.Gem.CINNABAR) } }
+        crushOre(RagiumMaterial.Other.REDSTONE)
         // Crushed XX -> XX Dust
         pulverizeOre(RagiumMaterial.Fuel.COAL)
 
@@ -105,16 +106,16 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         pulverizeOre(RagiumMaterial.Gem.DIAMOND)
         pulverizeOre(RagiumMaterial.Gem.EMERALD)
 
-        pulverizeOre(RagiumMaterial.Metal.COPPER)
-        pulverizeOre(RagiumMaterial.Metal.IRON)
-        pulverizeOre(RagiumMaterial.Metal.GOLD)
-        pulverizeOre(RagiumMaterial.Metal.NICKEL)
-        pulverizeOre(RagiumMaterial.Metal.SILVER)
+        pulverizeOre(RagiumMaterial.Metal.COPPER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
+        pulverizeOre(RagiumMaterial.Metal.IRON) { result { +smallDustOrThrow(RagiumMaterial.Metal.NICKEL) } }
+        pulverizeOre(RagiumMaterial.Metal.GOLD) { result { +smallDustOrThrow(RagiumMaterial.Metal.SILVER) } }
+        pulverizeOre(RagiumMaterial.Metal.NICKEL) { result { +smallDustOrThrow(RagiumMaterial.Metal.IRON) } }
+        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
 
-        pulverizeOre(RagiumMaterial.Other.REDSTONE, 4)
+        pulverizeOre(RagiumMaterial.Other.REDSTONE, 4) { result { +dustOrThrow(RagiumMaterial.Gem.CINNABAR) } }
     }
 
-    private inline fun crushOre(material: RagiumMaterial, builderAction: HTItemToMultiItemRecipeBuilder<RTCrushingRecipe>.() -> Unit = {}) {
+    private fun crushOre(material: RagiumMaterial) {
         val crushedOre: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.CRUSHED_ORE, material] ?: return
         RagiumRecipeBuilders.crushing {
             ingredient { +oreOrRaw(material) }
@@ -122,12 +123,15 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
                 +crushedOre
                 count = 2
             }
-            builderAction()
             recipeId prefix PREFIX
         }.save(exporter)
     }
 
-    private fun pulverizeOre(material: RagiumMaterial, count: Int = 1) {
+    private fun pulverizeOre(
+        material: RagiumMaterial,
+        count: Int = 1,
+        builderAction: HTItemToMultiItemRecipeBuilder<RTCrushingRecipe>.() -> Unit = {},
+    ) {
         val dust: HTSimpleDeferredItem = when (material) {
             RagiumMaterial.Gem.QUARTZ -> RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, RagiumMaterial.Chemical.SILICA]
             RagiumMaterial.Other.REDSTONE -> HTSimpleDeferredItem(vanillaId("redstone"))
@@ -138,6 +142,37 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
             result {
                 +dust
                 this.count = count
+            }
+            builderAction()
+            recipeId prefix PREFIX
+        }.save(exporter)
+    }
+
+    //    Cutting    //
+
+    private fun cutting() {
+        RagiumRecipeBuilders.cutting {
+            ingredient { +oreOrRaw(RagiumMaterial.Fuel.COAL) }
+            result {
+                +Items.COAL
+                count = 2
+            }
+            recipeId prefix PREFIX
+        }.save(exporter)
+
+        cuttingOre(RagiumMaterial.Gem.LAPIS, 3)
+        cuttingOre(RagiumMaterial.Gem.QUARTZ, 3)
+        cuttingOre(RagiumMaterial.Gem.DIAMOND)
+        cuttingOre(RagiumMaterial.Gem.EMERALD)
+    }
+
+    private fun cuttingOre(material: RagiumMaterial.Gem, multiplier: Int = 1) {
+        val gem: HTSimpleDeferredItem = RagiumMaterialHelper.getGem(material) ?: return
+        RagiumRecipeBuilders.cutting {
+            ingredient { +oreOrRaw(material) }
+            result {
+                +gem
+                count = multiplier * 2
             }
             recipeId prefix PREFIX
         }.save(exporter)

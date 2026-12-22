@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "minecraft:golden_shovel"
+        "items": "minecraft:iron_leggings"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 1,
-    "id": "ragium:dust/gold"
+    "count": 7,
+    "id": "minecraft:iron_ingot"
   },
   "time": 200
 }
