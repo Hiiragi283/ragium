@@ -215,6 +215,17 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             define('C') { items { +Items.BRICKS } }
             result { +RagiumBlocks.SOLAR_BOILER }
         }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            +" A "
+            +"BCB"
+            +"DED"
+            define('A') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
+            define('C') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Metal.COPPER) }
+            define('D') { items { +RagiumItems.getParts(HTMachineType.HEAT) } }
+            define('E') { items { +RagiumBlocks.TANK } }
+            result { +RagiumBlocks.STEAM_DYNAMO }
+        }.save(exporter)
         // Chemical
         VanillaRecipeBuilders.shaped {
             +" A "
@@ -257,6 +268,12 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { items { +Items.FLINT } }
             ingredient { items { +MachineParts.MECHANICAL } }
             result { +RagiumBlocks.PULVERIZER }
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +MachineCasing.BASIC } }
+            ingredient { items { +Items.IRON_TRAPDOOR } }
+            ingredient { items { +MachineParts.MECHANICAL } }
+            result { +RagiumBlocks.SIFTING_MACHINE }
         }.save(exporter)
 
         VanillaRecipeBuilders.shaped {

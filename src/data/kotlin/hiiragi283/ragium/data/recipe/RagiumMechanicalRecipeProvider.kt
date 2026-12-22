@@ -404,7 +404,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             time /= 2
             recipeId suffix "_from_gravel"
         }.save(exporter)
-
         // Sandstone -> 4x Sand
         setOf(
             Tags.Items.SANDSTONE_UNCOLORED_BLOCKS to Items.SAND,
@@ -430,6 +429,36 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             }
             recipeId suffix "_from_book"
         }.save(exporter)
+        // Wool -> 4x String
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(ItemTags.WOOL) }
+            result {
+                +Items.STRING
+                count = 4
+            }
+            recipeId suffix "_from_wool"
+        }.save(exporter)
+        // Carpet -> 2x String
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(ItemTags.WOOL_CARPETS) }
+            result {
+                +Items.STRING
+                count = 2
+            }
+            recipeId suffix "_from_carpet"
+        }.save(exporter)
+        RagiumRecipeBuilders.crushing {
+            ingredient {
+                +holderSet(ItemTags.WOOL_CARPETS)
+                count = 3
+            }
+            result {
+                +Items.STRING
+                count = 8
+            }
+            recipeId suffix "_from_full_carpet"
+        }.save(exporter)
+
         // Blaze Rod -> 4x Blaze Powder
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.RODS_BLAZE) }

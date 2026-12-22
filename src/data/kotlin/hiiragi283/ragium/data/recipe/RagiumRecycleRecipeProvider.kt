@@ -267,6 +267,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     private fun wood() {
+        // Full Dust
         setOf(
             Pair(ItemTags.PLANKS, 1),
             Pair(ItemTags.WOODEN_BUTTONS, 1),
@@ -274,6 +275,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             Pair(ItemTags.WOODEN_PRESSURE_PLATES, 2),
             Pair(ItemTags.WOODEN_SHELVES, 6),
             Pair(ItemTags.LOGS, 6),
+            Pair(ItemTags.WOODEN_TRAPDOORS, 3),
             Pair(ItemTags.SIGNS, 2),
             Pair(ItemTags.HANGING_SIGNS, 6),
             Pair(ItemTags.CHEST_BOATS, 13),
@@ -291,10 +293,22 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
                 recipeId suffix "_from_${input.location().debugPath}"
             }.save(exporter)
         }
+
+        RagiumRecipeBuilders.crushing {
+            ingredient {
+                +holderSet(Tags.Items.FENCES_WOODEN)
+                count = 3
+            }
+            result {
+                +woodPulp
+                count = 5
+            }
+            recipeId suffix "_from_full_fences_wooden"
+        }.save(exporter)
+        // Small Dust
         setOf(
             Pair(ItemTags.WOODEN_STAIRS, 6),
             Pair(ItemTags.WOODEN_SLABS, 2),
-            Pair(ItemTags.WOODEN_TRAPDOORS, 1),
             Pair(Tags.Items.RODS_WOODEN, 2),
         ).forEach { (input: TagKey<Item>, outputCount: Int) ->
             RagiumRecipeBuilders.crushing {
@@ -307,6 +321,24 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             }.save(exporter)
         }
 
+        setOf(
+            Triple(ItemTags.WOODEN_STAIRS, 4, 6),
+            Triple(ItemTags.WOODEN_SLABS, 2, 1),
+            Triple(Tags.Items.RODS_WOODEN, 2, 1),
+        ).forEach { (input: TagKey<Item>, inputCount: Int, outputCount: Int) ->
+            RagiumRecipeBuilders.crushing {
+                ingredient {
+                    +holderSet(input)
+                    count = inputCount
+                }
+                result {
+                    +woodPulp
+                    count = outputCount
+                }
+                recipeId suffix "_from_full_${input.location().debugPath}"
+            }.save(exporter)
+        }
+        // Other
         RagiumRecipeBuilders.crushing {
             ingredient { +(holderSet(ItemTags.BOATS) and notHolderSet(ItemTags.CHEST_BOATS)) }
             result {

@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:ores/lapis",
+        "c:raw_materials/lapis"
+      ]
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "minecraft:lapis_lazuli"
+  },
+  "time": 200
+}

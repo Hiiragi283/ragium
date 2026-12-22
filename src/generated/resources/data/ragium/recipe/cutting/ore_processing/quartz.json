@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:ores/quartz",
+        "c:raw_materials/quartz"
+      ]
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "minecraft:quartz"
+  },
+  "time": 200
+}
