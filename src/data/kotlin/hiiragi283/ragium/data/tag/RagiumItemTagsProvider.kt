@@ -91,8 +91,7 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
             .add(RagiumItems.SILKY_PICKAXE)
         builder(ItemTags.SWORDS).add(RagiumItems.RAGIUM_SABER)
 
-        builder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS)
-            .addTag(CommonTagPrefixes.INGOT.itemTagKey(RagiumMaterial.Alloy.SOOTY_IRON))
+        builder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS).addTag(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
         // Foods
         builder(RagiumTags.Items.DOUGHS)
             .addTag(Tags.Items.FOODS_DOUGH)
@@ -142,7 +141,7 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         RagiumItems.PRESS_DIES.forEach(builder(RagiumTags.Items.PRESS_DIES)::add)
         for (gem: RagiumMaterial.Gem in setOf(RagiumMaterial.Gem.CINNABAR, RagiumMaterial.Gem.FLUORITE)) {
             for (prefix: HTTagPrefix in setOf(CommonTagPrefixes.DUST, CommonTagPrefixes.GEM)) {
-                builder(RagiumTags.Items.SMELTING_FLUXES).addTag(prefix.itemTagKey(gem))
+                builder(RagiumTags.Items.SMELTING_FLUXES).addTag(prefix, gem)
             }
         }
 

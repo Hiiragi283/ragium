@@ -6,7 +6,6 @@ import hiiragi283.lib.tag.HTTagPrefix
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
-import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import java.util.concurrent.CompletableFuture
 
@@ -31,8 +30,6 @@ abstract class HTItemTagsProvider : HTTagsProvider<Item> {
 
     //    Extensions    //
 
-    protected fun createTag(prefix: HTTagPrefix, material: HTMaterialLike): TagKey<Item> = prefix.itemTagKey(material)
-
     /**
      * 新しい[HTTagBuilder]のインスタンスを作成します。
      * @param prefix タグのプレフィックス
@@ -48,4 +45,13 @@ abstract class HTItemTagsProvider : HTTagsProvider<Item> {
         blockItem: HTSimpleDeferredBlockAndItem,
         type: HTTagDependType = HTTagDependType.REQUIRED,
     ): HTTagBuilder<Item> = this.add(blockItem.item, type)
+
+    /**
+     * @since 26.1.19
+     */
+    protected fun HTTagBuilder<Item>.addTag(
+        prefix: HTTagPrefix,
+        material: HTMaterialLike,
+        type: HTTagDependType = HTTagDependType.REQUIRED,
+    ): HTTagBuilder<Item> = this.addTag(prefix.itemTagKey(material), type)
 }

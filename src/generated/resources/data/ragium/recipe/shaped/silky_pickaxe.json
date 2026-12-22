@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "#c:storage_blocks/quartz",
+    "A": "#ragium:quartz_blocks",
     "B": "#c:ingots/silver"
   },
   "pattern": [

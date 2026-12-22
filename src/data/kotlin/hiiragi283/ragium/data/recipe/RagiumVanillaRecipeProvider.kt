@@ -94,7 +94,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             +" B "
             +" B "
             +"AAA"
-            define('A') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Gem.QUARTZ) }
+            define('A') { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
             define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.SILVER) }
             result { +RagiumItems.SILKY_PICKAXE }
         }.save(exporter)
