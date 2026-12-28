@@ -138,7 +138,7 @@ data object RagiumItems {
             putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
 
             putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
-            putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
+            putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.CRUSHED_ORE, HTItemPart.DUST)
             putAll(RagiumMaterial.Metal.ZINC, HTItemPart.CRUSHED_ORE, HTItemPart.DUST)
             putAll(RagiumMaterial.Metal.SILVER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
             putAll(RagiumMaterial.Metal.LEAD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST)

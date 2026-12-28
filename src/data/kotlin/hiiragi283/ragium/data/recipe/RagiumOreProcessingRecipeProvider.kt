@@ -224,7 +224,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
 
             setOf(
                 RagiumMaterial.Metal.ALUMINUM,
-                RagiumMaterial.Metal.NICKEL,
+                // RagiumMaterial.Metal.NICKEL,
                 // RagiumMaterial.Metal.ZINC,
                 RagiumMaterial.Metal.SILVER,
                 // RagiumMaterial.Metal.LEAD,
