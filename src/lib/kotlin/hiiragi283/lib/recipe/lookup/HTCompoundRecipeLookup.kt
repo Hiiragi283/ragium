@@ -1,8 +1,6 @@
 package hiiragi283.lib.recipe.lookup
 
 import hiiragi283.lib.recipe.HTRecipeHolder
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.item.crafting.RecipeInput
@@ -17,7 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType
 class HTCompoundRecipeLookup<out RECIPE : Any> private constructor(private val id: Identifier) : HTRecipeLookup<RECIPE> {
     companion object {
         @JvmStatic
-        private val instances: MutableMap<Identifier, HTCompoundRecipeLookup<*>> = Object2ObjectLinkedOpenHashMap()
+        private val instances: MutableMap<Identifier, HTCompoundRecipeLookup<*>> = mutableMapOf()
 
         /**
          * 新しい[HTCompoundRecipeLookup]のインスタンスを作成します。
@@ -43,7 +41,7 @@ class HTCompoundRecipeLookup<out RECIPE : Any> private constructor(private val i
         }*/
     }
 
-    private val lookups: MutableList<HTRecipeLookup<RECIPE>> = ObjectArrayList()
+    private val lookups: MutableList<HTRecipeLookup<RECIPE>> = mutableListOf()
     /*private var cachedRecipes: Map<RecipeKey, RECIPE> = mapOf()
 
     private fun clearCache() {

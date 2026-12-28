@@ -10,7 +10,6 @@ import hiiragi283.lib.recipe.base.HTProgressData
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
 import hiiragi283.lib.recipe.result.HTItemResult
 import hiiragi283.lib.util.HTDelegates
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.crafting.Recipe
 import kotlin.contracts.ExperimentalContracts
@@ -44,7 +43,7 @@ class HTItemToMultiItemRecipeBuilder<out RECIPE : Recipe<*>>(prefix: String, pri
     }
 
     // Result
-    @PublishedApi internal val results: MutableList<HTItemResult> = ObjectArrayList()
+    @PublishedApi internal val results: MutableList<HTItemResult> = mutableListOf()
 
     operator fun HTItemResult.unaryPlus() {
         results += this

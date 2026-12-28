@@ -16,7 +16,7 @@ typealias Nel<E> = NonEmptyList<E>
  * @since 26.1.6
  */
 class NonEmptyList<out E> @PublishedApi internal constructor(val head: E, val tail: List<E>) : AbstractList<E>() {
-    constructor(head: E) : this(head, listOf())
+    constructor(head: E) : this(head, emptyList())
 
     val all: List<E> get() = this
 

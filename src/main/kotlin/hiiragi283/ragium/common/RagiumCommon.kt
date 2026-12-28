@@ -104,7 +104,7 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.ENCHANTING.fromRecipeType(RagiumRecipeTypes.ENCHANTING)
         // runtime recipes
         RagiumRecipeLookups.ASSEMBLING.addSubLookup { (_, access: RegistryAccess) ->
-            val waxes: HolderSet.Named<Item> = access.getOrNull(RagiumTags.Items.WAXES) ?: return@addSubLookup sequenceOf()
+            val waxes: HolderSet.Named<Item> = access.getOrNull(RagiumTags.Items.WAXES) ?: return@addSubLookup emptySequence()
             val registry: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
             registry
                 .getDataMap(NeoForgeDataMaps.WAXABLES)
@@ -191,7 +191,7 @@ internal data object RagiumCommon {
         )*/
 
         RagiumRecipeLookups.BATHING.addSubLookup { (_, access: RegistryAccess) ->
-            val oxygen: HolderSet<Fluid> = access.getOrNull(RagiumFluids.OXYGEN) ?: return@addSubLookup sequenceOf()
+            val oxygen: HolderSet<Fluid> = access.getOrNull(RagiumFluids.OXYGEN) ?: return@addSubLookup emptySequence()
             val registry: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
             registry
                 .getDataMap(NeoForgeDataMaps.OXIDIZABLES)
@@ -210,7 +210,7 @@ internal data object RagiumCommon {
                 }
         }
         RagiumRecipeLookups.BATHING.addSubLookup { (_, access: RegistryAccess) ->
-            val hydrogen: HolderSet<Fluid> = access.getOrNull(RagiumFluids.HYDROGEN) ?: return@addSubLookup sequenceOf()
+            val hydrogen: HolderSet<Fluid> = access.getOrNull(RagiumFluids.HYDROGEN) ?: return@addSubLookup emptySequence()
             val registry: Registry<Block> = access.lookupOrThrow(Registries.BLOCK)
             registry
                 .getDataMap(NeoForgeDataMaps.OXIDIZABLES)
@@ -232,7 +232,7 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.BREWING.addSubLookup { _ ->
             val mixes: List<PotionBrewing.Mix<Potion>> = HTPhysicalSideHelper.getPotionBrewing()
                 ?.let(PotionBrewing::potionMixes)
-                ?: return@addSubLookup sequenceOf()
+                ?: return@addSubLookup emptySequence()
             // PotionBrewingから醸造レシピを集める
             buildTable {
                 for (mix: PotionBrewing.Mix<Potion> in mixes) {

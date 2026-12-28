@@ -35,7 +35,7 @@ data object HTFluidChangedTrigger : SimpleCriterionTrigger<HTFluidChangedTrigger
             val CODEC: Codec<TriggerInstance> = HTCodecs.record { instance ->
                 instance.group(
                     EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(TriggerInstance::playerIn),
-                    HTFluidPredicate.CODEC.listOrElement().optionalFieldOf(HTConstants.FLUIDS, listOf()).forGetter(TriggerInstance::fluids),
+                    HTFluidPredicate.CODEC.listOrElement().optionalFieldOf(HTConstants.FLUIDS, emptyList()).forGetter(TriggerInstance::fluids),
                 ).apply(instance, ::TriggerInstance)
             }
         }

@@ -8,7 +8,6 @@ import hiiragi283.lib.recipe.HTRecipeHolder
 import hiiragi283.lib.recipe.RecipeKey
 import hiiragi283.lib.util.HTBuilderMarker
 import hiiragi283.lib.util.Identity
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.crafting.Recipe
 import net.neoforged.neoforge.common.conditions.ICondition
@@ -41,7 +40,7 @@ abstract class HTRecipeBuilder<out RECIPE : Recipe<*>>(private val prefix: Strin
      * [ICondition]を保持するインスタンス
      */
     @PublishedApi
-    internal val conditions: MutableList<ICondition> = ObjectArrayList()
+    internal val conditions: MutableList<ICondition> = mutableListOf()
 
     inline fun condition(builderAction: ConditionBuilder.() -> Unit) {
         contract {

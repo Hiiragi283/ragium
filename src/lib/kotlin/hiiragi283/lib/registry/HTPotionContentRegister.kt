@@ -1,7 +1,5 @@
 package hiiragi283.lib.registry
 
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
-import it.unimi.dsi.fastutil.objects.ObjectLinkedOpenHashSet
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
@@ -24,14 +22,14 @@ class HTPotionContentRegister(modId: String) : RegistryAliasAcceptor {
     /**
      * 登録された[HTPotionContent]の一覧
      */
-    val entries: Set<HTPotionContent> field: MutableSet<HTPotionContent> = ObjectLinkedOpenHashSet()
+    val entries: Set<HTPotionContent> field: MutableSet<HTPotionContent> = mutableSetOf()
 
     /**
      * 登録された[HTPotionContent]の一覧を取得します。
      */
     fun asSequence(): Sequence<HTPotionContent> = entries.asSequence()
 
-    private val contentsCache: MutableMap<ResourceKey<Potion>, HTPotionContent> = Object2ObjectLinkedOpenHashMap()
+    private val contentsCache: MutableMap<ResourceKey<Potion>, HTPotionContent> = hashMapOf()
 
     /**
      * [HTPotionContent]を取得します。

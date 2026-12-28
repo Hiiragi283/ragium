@@ -5,7 +5,6 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.Identifier
@@ -20,7 +19,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer
 data object RagiumRecipeSerializers {
     @JvmStatic
     val allSerializers: Map<Identifier, RecipeSerializer<*>>
-        field: MutableMap<Identifier, RecipeSerializer<*>> = Object2ObjectLinkedOpenHashMap()
+        field: MutableMap<Identifier, RecipeSerializer<*>> = mutableMapOf()
 
     @JvmStatic
     private fun <RECIPE : Recipe<*>> register(

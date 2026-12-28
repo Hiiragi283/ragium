@@ -14,7 +14,6 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.common.gui.slot.HTItemContainerSlot
 import hiiragi283.ragium.common.gui.slot.HTTransactionSlot
 import hiiragi283.ragium.common.network.HTUpdateMenuPacket
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.RegistryAccess
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
@@ -41,9 +40,9 @@ abstract class HTContainerMenu<C>(menuType: MenuType<*>, containerId: Int, val i
     AbstractContainerMenu(menuType, containerId),
     HTSyncableMenu {
 
-    private val containerSlots: MutableList<HTItemContainerSlot> = ObjectArrayList()
-    private val hotBarSlots: MutableList<HTItemContainerSlot> = ObjectArrayList()
-    private val inventorySlots: MutableList<HTItemContainerSlot> = ObjectArrayList()
+    private val containerSlots: MutableList<HTItemContainerSlot> = mutableListOf()
+    private val hotBarSlots: MutableList<HTItemContainerSlot> = mutableListOf()
+    private val inventorySlots: MutableList<HTItemContainerSlot> = mutableListOf()
 
     override fun addSlot(slot: Slot): Slot {
         if (slot is HTItemContainerSlot) {
@@ -175,7 +174,7 @@ abstract class HTContainerMenu<C>(menuType: MenuType<*>, containerId: Int, val i
 
     //    Slot Sync    //
 
-    val trackedSlots: List<HTSyncableSlot> field: MutableList<HTSyncableSlot> = ObjectArrayList()
+    val trackedSlots: List<HTSyncableSlot> field: MutableList<HTSyncableSlot> = mutableListOf()
 
     fun addTrackedSlot(slot: HTSyncableSlot) {
         trackedSlots += slot

@@ -46,7 +46,7 @@ data object HTFluidSlotRenderer : IIngredientRenderer<FluidStack> {
 
     override fun getTooltip(ingredient: FluidStack, tooltipContext: Item.TooltipContext, player: Player?, tooltipFlag: TooltipFlag): List<Component> =
         when {
-            ingredient.isEmpty -> listOf()
+            ingredient.isEmpty -> emptyList()
 
             else -> buildList {
                 addAll(ingredient.getTooltipLines(tooltipContext, player, tooltipFlag))

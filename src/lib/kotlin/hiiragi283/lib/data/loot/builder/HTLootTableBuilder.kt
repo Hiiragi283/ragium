@@ -4,7 +4,6 @@ package hiiragi283.lib.data.loot.builder
 
 import hiiragi283.lib.data.ConditionBuilder
 import hiiragi283.lib.util.HTBuilderMarker
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction
@@ -31,7 +30,7 @@ class HTLootTableBuilder {
     }
 
     // Pools
-    @PublishedApi internal val pools: MutableList<LootPool.Builder> = ObjectArrayList()
+    @PublishedApi internal val pools: MutableList<LootPool.Builder> = mutableListOf()
 
     operator fun LootPool.Builder.unaryPlus() {
         pools += this
@@ -45,7 +44,7 @@ class HTLootTableBuilder {
     }
 
     // Functions
-    @PublishedApi internal val functions: MutableList<LootItemFunction.Builder> = ObjectArrayList()
+    @PublishedApi internal val functions: MutableList<LootItemFunction.Builder> = mutableListOf()
 
     operator fun LootItemFunction.Builder.unaryPlus() {
         functions += this
@@ -53,7 +52,7 @@ class HTLootTableBuilder {
 
     // Conditions
     @PublishedApi
-    internal val conditions: MutableList<ICondition> = ObjectArrayList()
+    internal val conditions: MutableList<ICondition> = mutableListOf()
 
     inline fun condition(builderAction: ConditionBuilder.() -> Unit) {
         contract {

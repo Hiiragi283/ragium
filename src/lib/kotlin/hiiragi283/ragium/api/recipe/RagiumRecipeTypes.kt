@@ -4,7 +4,6 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
 import hiiragi283.ragium.api.recipe.tank.HTTankFillingRecipe
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.item.crafting.RecipeType
@@ -21,7 +20,7 @@ import net.neoforged.neoforge.event.OnDatapackSyncEvent
 data object RagiumRecipeTypes {
     @JvmStatic
     val allTypes: Map<Identifier, RecipeType<*>>
-        field: MutableMap<Identifier, RecipeType<*>> = Object2ObjectLinkedOpenHashMap()
+        field: MutableMap<Identifier, RecipeType<*>> = mutableMapOf()
 
     @JvmStatic
     private fun <T : Recipe<*>> create(name: String): RecipeType<T> {

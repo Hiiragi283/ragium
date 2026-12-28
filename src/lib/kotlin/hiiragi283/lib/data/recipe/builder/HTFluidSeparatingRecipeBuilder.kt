@@ -11,7 +11,6 @@ import hiiragi283.lib.recipe.result.HTFluidResult
 import hiiragi283.lib.recipe.result.HTItemResult
 import hiiragi283.lib.util.HTDelegates
 import hiiragi283.lib.util.Ior
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.world.item.crafting.Recipe
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
@@ -39,7 +38,7 @@ class HTFluidSeparatingRecipeBuilder<out RECIPE : Recipe<*>>(prefix: String, pri
     // Results
     @PublishedApi internal var itemResult: HTItemResult? by HTDelegates.onceOrNull()
 
-    @PublishedApi internal var fluidResults: MutableList<HTFluidResult> = ObjectArrayList()
+    @PublishedApi internal var fluidResults: MutableList<HTFluidResult> = mutableListOf()
 
     override val result: HTFluidSeparatingRecipe.Result by lazy {
         Ior.fromNullable(fluidResults.toNelOrNull(), itemResult)

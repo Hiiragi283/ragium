@@ -11,8 +11,6 @@ import hiiragi283.lib.data.advancement.criterion.HTFluidChangeBuilder
 import hiiragi283.lib.data.advancement.criterion.HTInventoryChangeBuilder
 import hiiragi283.lib.util.HTBuilderMarker
 import hiiragi283.lib.util.HTDelegates
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.AdvancementRequirements
 import net.minecraft.advancements.AdvancementRewards
@@ -63,7 +61,7 @@ class HTAdvancementBuilder(val key: AdvancementKey) {
     /**
      * [ICondition]を保持するインスタンス
      */
-    @PublishedApi internal val conditions: MutableList<ICondition> = ObjectArrayList()
+    @PublishedApi internal val conditions: MutableList<ICondition> = mutableListOf()
 
     inline fun condition(builderAction: ConditionBuilder.() -> Unit) {
         contract {
@@ -74,11 +72,11 @@ class HTAdvancementBuilder(val key: AdvancementKey) {
 
     //    Criterion    //
 
-    @PublishedApi internal val criterions: MutableMap<String, Criterion<*>> = Object2ObjectLinkedOpenHashMap()
+    @PublishedApi internal val criteria: MutableMap<String, Criterion<*>> = mutableMapOf()
 
     infix fun String.criterion(criterion: Criterion<*>) {
-        check(this !in criterions) { "Duplicated criterion: $this" }
-        criterions[this] = criterion
+        check(this !in criteria) { "Duplicated criterion: $this" }
+        criteria[this] = criterion
     }
 
     fun <T : CriterionTriggerInstance> define(key: String, trigger: CriterionTrigger<T>, instance: T) {
@@ -108,8 +106,8 @@ class HTAdvancementBuilder(val key: AdvancementKey) {
             parent.map(AdvancementKey::identifier),
             display,
             rewards,
-            criterions,
-            this.requirements ?: strategy.create(criterions.keys),
+            criteria,
+            this.requirements ?: strategy.create(criteria.keys),
             true,
         )
         return exporter.accept(key, adv, conditions)

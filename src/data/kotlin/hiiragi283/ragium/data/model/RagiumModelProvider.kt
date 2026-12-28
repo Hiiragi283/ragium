@@ -175,7 +175,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             )
             generators.itemModelOutput.register(
                 tank.id().withSuffix("_for_body"),
-                ClientItem(CuboidItemModelWrapper.Unbaked(tank.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
+                ClientItem(CuboidItemModelWrapper.Unbaked(tank.blockId(), Optional.empty(), emptyList()), ClientItem.Properties.DEFAULT, null),
             )
         }
         for (battery: HTSimpleDeferredBlockAndItem in RagiumBlocks.BATTERIES) {
@@ -186,7 +186,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             )
             generators.itemModelOutput.register(
                 battery.id().withSuffix("_for_body"),
-                ClientItem(CuboidItemModelWrapper.Unbaked(battery.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
+                ClientItem(CuboidItemModelWrapper.Unbaked(battery.blockId(), Optional.empty(), emptyList()), ClientItem.Properties.DEFAULT, null),
             )
         }
         // Misc

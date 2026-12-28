@@ -11,8 +11,6 @@ import hiiragi283.lib.resource.debugPath
 import hiiragi283.lib.resource.toId
 import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.tag.HTTagPrefix
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.HolderSet
 import net.minecraft.data.CachedOutput
@@ -61,7 +59,7 @@ abstract class ExporterDataProvider<R : Any>(
 
     final override fun run(cache: CachedOutput): CompletableFuture<*> = future
         .thenCompose { registries: HolderLookup.Provider ->
-            val map: MutableMap<ResourceKey<R>, WithConditions<R>> = Object2ObjectOpenHashMap()
+            val map: MutableMap<ResourceKey<R>, WithConditions<R>> = hashMapOf()
             this.registries = registries
             this.exporter = ConditionalExporter { key: ResourceKey<R>, value: R, conditions: List<ICondition> ->
                 val fixedKey: ResourceKey<R> = modifyId(key)
@@ -141,7 +139,7 @@ abstract class ExporterDataProvider<R : Any>(
         if (!it.hasNext()) {
             return element
         }
-        val dst = ObjectArrayList<HolderSet<T>>()
+        val dst: MutableList<HolderSet<T>> = mutableListOf()
         dst.add(element)
         while (it.hasNext()) dst.add(holderSet(it.next()))
         return dst.let(HTComparators::compressHolderSet)
@@ -159,7 +157,7 @@ abstract class ExporterDataProvider<R : Any>(
         if (!it.hasNext()) {
             return element
         }
-        val dst = ObjectArrayList<HolderSet<T>>()
+        val dst: MutableList<HolderSet<T>> = mutableListOf()
         dst.add(element)
         while (it.hasNext()) dst.add(holderSet(it.next()))
         return dst.let(HTComparators::compressHolderSet)

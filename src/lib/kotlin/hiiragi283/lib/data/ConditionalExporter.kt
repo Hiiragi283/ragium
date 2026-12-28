@@ -22,5 +22,5 @@ fun interface ConditionalExporter<T : Any> {
      * @param key 受け取ったID
      * @param value 受け取った値
      */
-    fun accept(key: ResourceKey<T>, value: T): ResourceKey<T> = accept(key, value, listOf())
+    fun accept(key: ResourceKey<T>, value: T): ResourceKey<T> = accept(key, value, emptyList())
 }

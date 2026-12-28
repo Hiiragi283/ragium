@@ -1,7 +1,6 @@
 package hiiragi283.ragium.common.transfer.holder
 
 import hiiragi283.lib.transfer.holder.HTCapabilityHolder
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.Direction
 import thedarkcolour.kotlinforforge.neoforge.kotlin.enumMapOf
 
@@ -18,18 +17,18 @@ abstract class HTSlottedCapabilityHolder<SLOT : Any>(
         else -> configGetter.getSlotInfo(side).let(::getSlots)
     }
 
-    private fun getSlots(info: HTSlotInfo): List<SLOT> = slotMap[info] ?: listOf()
+    private fun getSlots(info: HTSlotInfo): List<SLOT> = slotMap[info] ?: emptyList()
 
     abstract class Builder<SLOT : Any, HOLDER : HTCapabilityHolder>(
         protected val configGetter: HTSlotInfoProvider?,
         private val factory: (HTSlotInfoProvider?, List<SLOT>, Map<HTSlotInfo, List<SLOT>>) -> HOLDER,
     ) {
         private var hasBuilt = false
-        private val slots: MutableList<SLOT> = ObjectArrayList()
+        private val slots: MutableList<SLOT> = mutableListOf()
         private val slotMap: MutableMap<HTSlotInfo, MutableList<SLOT>> = enumMapOf()
 
         private fun putSlot(info: HTSlotInfo, slot: SLOT) {
-            slotMap.getOrPut(info, ::ObjectArrayList) += slot
+            slotMap.getOrPut(info, ::mutableListOf) += slot
         }
 
         fun <T : SLOT> addSlot(info: HTSlotInfo, slot: T): T {

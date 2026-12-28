@@ -8,7 +8,6 @@ import hiiragi283.lib.recipe.base.HTProgressData
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
 import hiiragi283.lib.recipe.result.HTItemResult
 import hiiragi283.lib.util.HTDelegates
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.world.item.crafting.Recipe
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
@@ -27,7 +26,7 @@ class HTItemCombineRecipeBuilder<out RECIPE : Recipe<*>>(prefix: String, private
     }
 
     // Ingredients
-    private val ingredients: MutableList<HTItemIngredient> = ObjectArrayList()
+    private val ingredients: MutableList<HTItemIngredient> = mutableListOf()
 
     operator fun HTItemIngredient.unaryPlus() {
         ingredients += this

@@ -73,7 +73,7 @@ inline fun buildItemEnchantments(
 fun PotionContents(
     potion: Holder<Potion>? = null,
     customColor: Int? = null,
-    customEffects: List<MobEffectInstance> = listOf(),
+    customEffects: List<MobEffectInstance> = emptyList(),
     customName: String? = null,
 ): PotionContents = if (potion == null && customColor == null && customEffects.isEmpty() && customName == null) {
     PotionContents.EMPTY

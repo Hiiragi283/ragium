@@ -3,7 +3,6 @@
 package hiiragi283.lib.data.advancement.criterion
 
 import hiiragi283.lib.util.HTDelegates
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.advancements.criterion.InventoryChangeTrigger
 import net.minecraft.advancements.criterion.ItemPredicate
 import net.minecraft.advancements.criterion.MinMaxBounds
@@ -30,7 +29,7 @@ class HTInventoryChangeBuilder @PublishedApi internal constructor() {
         }
     }
 
-    @PublishedApi internal val predicates: MutableList<ItemPredicate> = ObjectArrayList()
+    @PublishedApi internal val predicates: MutableList<ItemPredicate> = mutableListOf()
 
     @PublishedApi internal var slots: InventoryChangeTrigger.TriggerInstance.Slots by HTDelegates.onceInitialize(
         InventoryChangeTrigger.TriggerInstance.Slots::ANY,

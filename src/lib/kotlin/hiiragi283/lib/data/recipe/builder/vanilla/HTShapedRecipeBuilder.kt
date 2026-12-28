@@ -4,8 +4,6 @@ package hiiragi283.lib.data.recipe.builder.vanilla
 
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.recipe.ingredient.IngredientBuilder
-import it.unimi.dsi.fastutil.chars.Char2ObjectLinkedOpenHashMap
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.ShapedRecipe
 import net.minecraft.world.item.crafting.ShapedRecipePattern
@@ -21,9 +19,9 @@ import kotlin.contracts.contract
  * @since 26.1.0
  */
 class HTShapedRecipeBuilder : HTCraftingRecipeBuilder<ShapedRecipe>(HTConstants.SHAPED) {
-    @PublishedApi internal val patterns: MutableList<String> = ObjectArrayList()
+    @PublishedApi internal val patterns: MutableList<String> = mutableListOf()
 
-    @PublishedApi internal val keys: MutableMap<Char, Ingredient> = Char2ObjectLinkedOpenHashMap()
+    @PublishedApi internal val keys: MutableMap<Char, Ingredient> = mutableMapOf()
 
     operator fun String.unaryPlus() {
         patterns.firstOrNull()?.let {
