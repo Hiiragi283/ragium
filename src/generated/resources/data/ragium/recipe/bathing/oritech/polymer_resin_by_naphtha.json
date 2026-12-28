@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 100,
+      "fluids": "#c:naphtha"
+    },
+    "item": {
+      "count": 1,
+      "items": "#c:sands"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "oritech:polymer_resin"
+  },
+  "time": 50
+}

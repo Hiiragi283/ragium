@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 500,
+      "fluids": "#c:water"
+    },
+    "item": {
+      "count": 1,
+      "items": "oritech:raw_biopolymer"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "oritech:plastic_sheet"
+  },
+  "time": 100
+}

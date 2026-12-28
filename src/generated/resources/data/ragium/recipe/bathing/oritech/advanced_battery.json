@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 1000,
+      "fluids": "#c:sulfuric_acid"
+    },
+    "item": {
+      "count": 1,
+      "items": "oritech:dubious_container"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "oritech:advanced_battery"
+  },
+  "time": 100
+}

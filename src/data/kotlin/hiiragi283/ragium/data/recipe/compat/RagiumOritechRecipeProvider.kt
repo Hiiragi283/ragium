@@ -1,0 +1,260 @@
+package hiiragi283.ragium.data.recipe.compat
+
+import hiiragi283.lib.data.recipe.HTRecipeProvider
+import hiiragi283.lib.data.recipe.builder.result
+import hiiragi283.lib.tag.CommonTagPrefixes
+import hiiragi283.lib.tag.HTMaterialKey
+import hiiragi283.lib.tag.HTMaterialLike
+import hiiragi283.lib.tag.HTTagPrefix
+import hiiragi283.ragium.api.RagiumAPI
+import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
+import hiiragi283.ragium.api.material.RagiumMaterial
+import net.minecraft.core.HolderLookup
+import net.minecraft.data.PackOutput
+import net.neoforged.neoforge.common.Tags
+import rearth.oritech.init.BlockContent
+import rearth.oritech.init.FluidContent
+import rearth.oritech.init.ItemContent
+import rearth.oritech.init.TagContent
+import java.util.concurrent.CompletableFuture
+
+class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
+    HTRecipeProvider.Integration(packOutput, future, RagiumAPI.MOD_ID, "oritech") {
+    override fun exportValues() {
+        alloying()
+        crushing()
+
+        plastic()
+
+        // Turbofuel
+        RagiumRecipeBuilders.mixing {
+            itemIngredient { +dustOrGem(OritechMaterial.FLUXITE) }
+            fluidIngredient { +holderSet(TagContent.DIESEL) }
+            result { +FluidContent.STILL_FUEL }
+            time /= 4
+        }.save(exporter)
+        // Silicon Wash
+        RagiumRecipeBuilders.mixing {
+            itemIngredient { +holderSet(Tags.Items.GRAVELS) }
+            fluidIngredient { +holderSet(TagContent.NAPHTHA) }
+            result {
+                +FluidContent.STILL_SILICON_WASH
+                amount = 250 // 50?
+            }
+            time = 80
+            recipeId suffix "_from_gravel"
+        }.save(exporter)
+        RagiumRecipeBuilders.mixing {
+            itemIngredient { +dustOrGem(RagiumMaterial.Chemical.SILICA) }
+            fluidIngredient { +holderSet(TagContent.NAPHTHA) }
+            result { +FluidContent.STILL_SILICON_WASH }
+            time /= 4
+            recipeId suffix "_from_silica"
+        }.save(exporter)
+
+        // Basic Battery
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(CommonTagPrefixes.INGOT, HTMaterialKey("steel")) }
+            fluidIngredient { +holderSet(TagContent.SULFURIC_ACID) }
+            result {
+                +ItemContent.BASIC_BATTERY
+                count = 2
+            }
+            time /= 4
+        }.save(exporter)
+        // Advanced Battery
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +ItemContent.DUBIOUS_CONTAINER } }
+            fluidIngredient { +holderSet(TagContent.SULFURIC_ACID) }
+            result {
+                +ItemContent.ADVANCED_BATTERY
+                count = 8
+            }
+            time /= 2
+        }.save(exporter)
+        // Silicon Wafer
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +ItemContent.CARBON_FIBRE_STRANDS } }
+            fluidIngredient { fluids { +FluidContent.STILL_SILICON_WASH } }
+            result {
+                +ItemContent.SILICON_WAFER
+                count = 4
+            }
+            time /= 2
+        }.save(exporter)
+        RagiumRecipeBuilders.alloying {
+            ingredient {
+                +dustOrIngot(RagiumMaterial.Chemical.SILICON)
+                count = 2
+            }
+            ingredient { items { +ItemContent.CARBON_FIBRE_STRANDS } }
+            result {
+                +ItemContent.SILICON_WAFER
+                count = 4
+            }
+            time /= 2
+        }.save(exporter)
+    }
+
+    private fun alloying() {
+        // Adamant
+        RagiumRecipeBuilders.alloying {
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
+            ingredient { +dustOrGem(RagiumMaterial.Gem.DIAMOND) }
+            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.ADAMANT) }
+            condition { modLoaded() }
+        }.save(exporter)
+        // Biosteel
+        RagiumRecipeBuilders.alloying {
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.IRON) }
+            ingredient { items { +ItemContent.RAW_BIOPOLYMER } }
+            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.BIOSTEEL) }
+            condition { modLoaded() }
+        }.save(exporter)
+        // Duratium
+        RagiumRecipeBuilders.alloying {
+            ingredient { +dustOrIngot(OritechMaterial.PLATINUM) }
+            ingredient { +dustOrIngot(RagiumMaterial.Alloy.NETHERITE) }
+            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.DURATIUM) }
+            condition { modLoaded() }
+        }.save(exporter)
+        // Energite
+        RagiumRecipeBuilders.alloying {
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
+            ingredient { +dustOrGem(OritechMaterial.FLUXITE) }
+            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.ENERGITE) }
+            condition { modLoaded() }
+        }.save(exporter)
+    }
+
+    private fun crushing() {
+        // XX Dust
+        for (material: OritechMaterial in OritechMaterial.entries) {
+            val prefix: HTTagPrefix = when (material) {
+                OritechMaterial.FLUXITE -> CommonTagPrefixes.GEM
+                OritechMaterial.BIOMASS -> continue
+                else -> CommonTagPrefixes.INGOT
+            }
+            RagiumRecipeBuilders.crushing {
+                ingredient { +holderSet(prefix, material) }
+                result { +holderSet(CommonTagPrefixes.DUST, material) }
+                condition { modLoaded() }
+            }.save(exporter)
+        }
+    }
+
+    // Contents
+    private fun plastic() {
+        // Raw Biopolymer
+        RagiumRecipeBuilders.bathing {
+            itemIngredient {
+                items {
+                    +ItemContent.PACKED_WHEAT
+                    +BlockContent.BIOMASS.asItem()
+                    +ItemContent.SOLID_BIOFUEL
+                }
+            }
+            fluidIngredient {
+                +waterSet()
+                amount /= 4
+            }
+            result { +ItemContent.RAW_BIOPOLYMER }
+            time /= 4
+        }.save(exporter)
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +ItemContent.RAW_BIOPOLYMER } }
+            fluidIngredient {
+                +waterSet()
+                amount /= 2
+            }
+            result { +ItemContent.PLASTIC_SHEET }
+            time /= 2
+            recipeId suffix "_from_bio"
+        }.save(exporter)
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +ItemContent.RAW_BIOPOLYMER } }
+            fluidIngredient {
+                fluids { +FluidContent.STILL_MINERAL_SLURRY }
+                amount /= 4
+            }
+            result {
+                +ItemContent.PLASTIC_SHEET
+                count = 2
+            }
+            time /= 2
+            recipeId suffix "_from_bio_better"
+        }.save(exporter)
+        // Polymer Resin
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(Tags.Items.SANDS) }
+            fluidIngredient {
+                +holderSet(TagContent.NAPHTHA)
+                amount = 100
+            }
+            result {
+                +ItemContent.POLYMER_RESIN
+                count = 2
+            }
+            time /= 4
+            recipeId suffix "_by_naphtha"
+        }.save(exporter)
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { +holderSet(Tags.Items.SANDS) }
+            fluidIngredient {
+                +holderSet(TagContent.BIOFUEL)
+                amount = 100
+            }
+            result { +ItemContent.POLYMER_RESIN }
+            time /= 2
+            recipeId suffix "_by_biofuel"
+        }.save(exporter)
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +ItemContent.POLYMER_RESIN } }
+            fluidIngredient {
+                +waterSet()
+                amount /= 2
+            }
+            result {
+                +ItemContent.PLASTIC_SHEET
+                count = 2
+            }
+            time /= 5
+            recipeId suffix "_from_resin"
+        }.save(exporter)
+        RagiumRecipeBuilders.bathing {
+            itemIngredient { items { +ItemContent.POLYMER_RESIN } }
+            fluidIngredient {
+                fluids { +FluidContent.STILL_MINERAL_SLURRY }
+                amount /= 4
+            }
+            result {
+                +ItemContent.PLASTIC_SHEET
+                count = 4
+            }
+            time /= 5
+            recipeId suffix "_from_resin_better"
+        }.save(exporter)
+    }
+
+    //    OritechMaterial    //
+
+    enum class OritechMaterial : HTMaterialLike {
+        // Metal
+        PLATINUM,
+
+        // Alloy
+        ADAMANT,
+        BIOSTEEL,
+        DURATIUM,
+        ENERGITE,
+
+        // Gem
+        FLUXITE,
+
+        // Other
+        BIOMASS,
+        ;
+
+        override val materialName: String = name.lowercase()
+    }
+}

@@ -38,12 +38,15 @@ data object HTCommonTags {
         private fun create(path: String, vararg path1: String): TagKey<Block> = BlockTags.create(HTConstants.COMMON.toId(path, *path1))
     }
 
+    /**
+     * @since 26.1.20
+     */
     data object Fluids {
-        /**
-         * @since 26.1.20
-         */
         @JvmField
         val DYES: HTColoredCollection<TagKey<Fluid>> = HTColoredCollection { color: DyeColor -> create("dyes", color.serializedName) }
+
+        @JvmField
+        val OIL: TagKey<Fluid> = create("oil")
 
         @JvmStatic
         private fun create(path: String, vararg path1: String): TagKey<Fluid> = FluidTags.create(HTConstants.COMMON.toId(path, *path1))

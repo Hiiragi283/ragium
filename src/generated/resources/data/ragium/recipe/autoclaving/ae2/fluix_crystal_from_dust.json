@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ragium:autoclaving",
+  "ingredients": {
+    "fluid": {
+      "amount": 1000,
+      "fluids": "#c:steam"
+    },
+    "item": {
+      "count": 1,
+      "items": "#c:dusts/fluix"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ae2:fluix_crystal"
+  },
+  "time": 200
+}

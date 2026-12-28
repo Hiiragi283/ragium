@@ -23,6 +23,7 @@ import hiiragi283.ragium.data.recipe.RagiumResourceRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumTankInteractionRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumVanillaRecipeProvider
 import hiiragi283.ragium.data.recipe.compat.RagiumAE2RecipeProvider
+import hiiragi283.ragium.data.recipe.compat.RagiumOritechRecipeProvider
 import hiiragi283.ragium.data.tag.RagiumBlockTagsProvider
 import hiiragi283.ragium.data.tag.RagiumDamageTypeTagsProvider
 import hiiragi283.ragium.data.tag.RagiumFluidTagsProvider
@@ -76,6 +77,7 @@ data object RagiumDataGen {
         event.createProvider(::RagiumArcaneRecipeProvider)
 
         event.createProvider(::RagiumAE2RecipeProvider)
+        event.createProvider(::RagiumOritechRecipeProvider)
 
         event.createProvider(::RagiumRecipePriorityProvider)
 

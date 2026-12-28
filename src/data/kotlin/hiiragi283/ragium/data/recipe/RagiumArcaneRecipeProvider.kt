@@ -318,7 +318,7 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
         }.save(exporter)
         RagiumRecipeBuilders.freezing {
             ingredient {
-                +holderSet(RagiumFluids.ELDRITCH_FLUX)
+                +holderSet(RagiumTags.Fluids.ELDRITCH)
                 amount /= 4
             }
             catalyst { items { +RagiumItems.BALL_MOLD } }
@@ -329,7 +329,7 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
     }
 
     private fun transforming() {
-        val eldritchFlux: HolderSet<Fluid> = holderSet(RagiumFluids.ELDRITCH_FLUX)
+        val eldritchFlux: HolderSet<Fluid> = holderSet(RagiumTags.Fluids.ELDRITCH)
         // Stone -> Infested Stone
         setOf(
             Items.STONE to Items.INFESTED_STONE,

@@ -12,6 +12,7 @@ import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.registry.HTTieredContents
+import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
@@ -174,7 +175,7 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         RagiumRecipeBuilders.bathing {
             itemIngredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
             fluidIngredient {
-                +holderSet(RagiumFluids.ELDRITCH_FLUX)
+                +holderSet(RagiumTags.Fluids.ELDRITCH)
                 amount /= 4
             }
             result { +MachineParts.ARCANE }

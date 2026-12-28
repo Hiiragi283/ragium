@@ -1,0 +1,24 @@
+{
+  "type": "ragium:mixing",
+  "ingredients": {
+    "fluid": {
+      "amount": 1000,
+      "fluids": "#c:naphtha"
+    },
+    "item": {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "ragium:material_tags",
+        "tags": [
+          "c:dusts/silica",
+          "c:gems/silica"
+        ]
+      }
+    }
+  },
+  "result": {
+    "amount": 1000,
+    "id": "oritech:still_silicon_wash"
+  },
+  "time": 50
+}

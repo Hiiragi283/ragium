@@ -55,6 +55,18 @@ data object RagiumTags {
         @JvmField
         val ALDEHYDES: TagKey<Fluid> = create("aldehydes")
 
+        /**
+         * @since 26.1.20
+         */
+        @JvmField
+        val CRUDE_OIL: TagKey<Fluid> = create("crude_oil")
+
+        /**
+         * @since 26.1.20
+         */
+        @JvmField
+        val ELDRITCH: TagKey<Fluid> = create("eldritch")
+
         @JvmStatic
         private fun create(path: String, vararg path1: String): TagKey<Fluid> = FluidTags.create(RagiumAPI.id(path, *path1))
     }

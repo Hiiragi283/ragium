@@ -1,0 +1,18 @@
+{
+  "type": "ragium:mixing",
+  "ingredients": {
+    "fluid": {
+      "amount": 1000,
+      "fluids": "#c:naphtha"
+    },
+    "item": {
+      "count": 1,
+      "items": "#c:gravels"
+    }
+  },
+  "result": {
+    "amount": 250,
+    "id": "oritech:still_silicon_wash"
+  },
+  "time": 80
+}

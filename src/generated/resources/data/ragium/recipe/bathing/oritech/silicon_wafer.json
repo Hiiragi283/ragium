@@ -1,0 +1,18 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 1000,
+      "fluids": "oritech:still_silicon_wash"
+    },
+    "item": {
+      "count": 1,
+      "items": "oritech:carbon_fibre_strands"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "oritech:silicon_wafer"
+  },
+  "time": 100
+}

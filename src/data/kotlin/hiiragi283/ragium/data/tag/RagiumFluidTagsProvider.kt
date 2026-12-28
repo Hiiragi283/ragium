@@ -4,11 +4,13 @@ import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.tag.HTFluidTagsProvider
 import hiiragi283.lib.data.tag.HTTagDependType
 import hiiragi283.lib.resource.toId
+import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
+import rearth.oritech.init.FluidContent
 import java.util.concurrent.CompletableFuture
 
 class RagiumFluidTagsProvider(output: PackOutput, lookupProvider: CompletableFuture<HolderLookup.Provider>) :
@@ -27,6 +29,14 @@ class RagiumFluidTagsProvider(output: PackOutput, lookupProvider: CompletableFut
             addContentTag(RagiumFluids.ALDEHYDE)
             addTag(HTConstants.COMMON.toId("formaldehyde"), type = HTTagDependType.OPTIONAL)
             addTag(HTConstants.COMMON.toId("acetaldehyde"), type = HTTagDependType.OPTIONAL)
+        }
+        useBuilder(RagiumTags.Fluids.CRUDE_OIL) {
+            addContentTag(RagiumFluids.CRUDE_OIL)
+            addTag(HTCommonTags.Fluids.OIL, type = HTTagDependType.OPTIONAL)
+        }
+        useBuilder(RagiumTags.Fluids.ELDRITCH) {
+            addContentTag(RagiumFluids.ELDRITCH_FLUX)
+            add(FluidContent.STILL_STRANGE_MATTER.key, type = HTTagDependType.OPTIONAL)
         }
     }
 }

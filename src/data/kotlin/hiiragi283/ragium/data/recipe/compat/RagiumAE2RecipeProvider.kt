@@ -21,6 +21,7 @@ import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.common.fluid.RagiumFluids
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.TagKey
@@ -50,6 +51,22 @@ class RagiumAE2RecipeProvider(packOutput: PackOutput, future: CompletableFuture<
             result { +AEItems.SKY_DUST }
             condition { modLoaded() }
         }.save(exporter)
+        // XX Dust -> XX Gem
+        RagiumRecipeBuilders.autoclaving {
+            itemIngredient { +holderSet(CommonTagPrefixes.DUST, AE2Material.CERTUS_QUARTZ) }
+            fluidIngredient { +holderSet(RagiumFluids.STEAM) }
+            result { +AEItems.CERTUS_QUARTZ_CRYSTAL }
+            condition { modLoaded() }
+            recipeId suffix "_from_dust"
+        }.save(exporter)
+        RagiumRecipeBuilders.autoclaving {
+            itemIngredient { +holderSet(CommonTagPrefixes.DUST, AE2Material.FLUIX) }
+            fluidIngredient { +holderSet(RagiumFluids.STEAM) }
+            result { +AEItems.FLUIX_CRYSTAL }
+            condition { modLoaded() }
+            recipeId suffix "_from_dust"
+        }.save(exporter)
+
         // Printed XX Circuit
         RagiumRecipeBuilders.pressing {
             ingredient { +holderSet(CommonTagPrefixes.GEM, AE2Material.CERTUS_QUARTZ) }

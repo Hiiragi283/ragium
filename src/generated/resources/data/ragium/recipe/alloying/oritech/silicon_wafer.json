@@ -1,0 +1,24 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 2,
+      "items": {
+        "neoforge:ingredient_type": "ragium:material_tags",
+        "tags": [
+          "c:dusts/silicon",
+          "c:ingots/silicon"
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "items": "oritech:carbon_fibre_strands"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "oritech:silicon_wafer"
+  },
+  "time": 100
+}

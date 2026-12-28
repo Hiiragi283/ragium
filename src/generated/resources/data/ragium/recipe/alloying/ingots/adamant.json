@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "ragium:material_tags",
+        "tags": [
+          "c:dusts/nickel",
+          "c:ingots/nickel"
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "ragium:material_tags",
+        "tags": [
+          "c:dusts/diamond",
+          "c:gems/diamond"
+        ]
+      }
+    }
+  ],
+  "result": {
+    "type": "ragium:tag",
+    "count": 1,
+    "tag": "#c:ingots/adamant"
+  },
+  "time": 200
+}

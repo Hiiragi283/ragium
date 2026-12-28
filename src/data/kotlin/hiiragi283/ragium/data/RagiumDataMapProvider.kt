@@ -10,6 +10,7 @@ import hiiragi283.ragium.api.data.map.HTWindMillBonus
 import hiiragi283.ragium.api.data.map.RagiumDataMaps
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
@@ -171,7 +172,7 @@ class RagiumDataMapProvider(packOutput: PackOutput, lookupProvider: CompletableF
             .add(Tags.Fluids.LAVA, HTFluidFuel(5), false)
 
         builder(RagiumDataMaps.COMBUSTION_FUEL)
-            .add(RagiumFluids.CRUDE_OIL, HTFluidFuel(5), false)
+            .add(RagiumTags.Fluids.CRUDE_OIL, HTFluidFuel(5), false)
             .add(RagiumFluids.CREOSOTE, HTFluidFuel(10), false)
             .add(RagiumFluids.BLACK_LIQUOR, HTFluidFuel(10), false)
             .add(RagiumFluids.NAPHTHA, HTFluidFuel(15), false)

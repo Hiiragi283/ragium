@@ -3,7 +3,7 @@
   "ingredients": {
     "fluid": {
       "amount": 125,
-      "fluids": "#c:eldritch_flux"
+      "fluids": "#ragium:eldritch"
     },
     "item": {
       "count": 1,

@@ -1,0 +1,22 @@
+{
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 250,
+      "fluids": "#c:water"
+    },
+    "item": {
+      "count": 1,
+      "items": [
+        "oritech:packed_wheat",
+        "oritech:biomass_block",
+        "oritech:solid_biofuel"
+      ]
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "oritech:raw_biopolymer"
+  },
+  "time": 50
+}

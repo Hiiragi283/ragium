@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#c:oil",
+      "required": false
+    },
+    "#c:crude_oil"
+  ]
+}

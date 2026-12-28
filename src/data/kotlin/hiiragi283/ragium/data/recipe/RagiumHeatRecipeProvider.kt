@@ -375,7 +375,7 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
         }.save(exporter)
         // Crude Oil -> Sulfuric Naphtha + Sulfuric Fuel + Residue Oil
         RagiumRecipeBuilders.refining {
-            ingredient { +holderSet(RagiumFluids.CRUDE_OIL) }
+            ingredient { +holderSet(RagiumTags.Fluids.CRUDE_OIL) }
             fluidResult {
                 +RagiumFluids.SULFURIC_NAPHTHA
                 amount = 300

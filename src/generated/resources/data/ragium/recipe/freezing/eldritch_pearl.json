@@ -3,7 +3,7 @@
   "catalyst": "ragium:mold/ball",
   "ingredient": {
     "amount": 250,
-    "fluids": "#c:eldritch_flux"
+    "fluids": "#ragium:eldritch"
   },
   "result": {
     "count": 1,
