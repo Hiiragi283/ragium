@@ -1,6 +1,7 @@
 package hiiragi283.ragium.data.recipe
 
 import hiiragi283.lib.color.HTColoredCollection
+import hiiragi283.lib.color.HTColoredContents
 import hiiragi283.lib.color.VanillaColoredCollections
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.ingredient
@@ -15,13 +16,9 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
-import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
-import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.ItemLike
-import net.neoforged.neoforge.common.Tags
-import net.neoforged.neoforge.common.crafting.IntersectionIngredient
 import java.util.concurrent.CompletableFuture
 
 class RagiumColoringRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -89,37 +86,14 @@ class RagiumColoringRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 catalyst { items { +banner } }
                 recipeId replace id("$name/banner")
             }.save(exporter)
-
-            // Coloring
-            if (color == DyeColor.WHITE) continue
-            for (contents: ColoredContents in ColoredContents.entries) {
-                RagiumRecipeBuilders.bathing {
-                    itemIngredient { +contents.onlyWhites() }
-                    fluidIngredient {
-                        +holderSet(dyeContent)
-                        amount /= 8
-                    }
-                    result { +contents.items[color].asItem() }
-                    time /= 4
-                    recipeId replace id("$name/${contents.serializedName}")
-                }.save(exporter)
-            }
         }
 
-        // Bleaching
-        for (contents: ColoredContents in ColoredContents.entries) {
-            RagiumRecipeBuilders.assembling {
-                ingredient { +contents.excludeWhites() }
-                ingredient { items { +RagiumItems.SOAP } }
-                result { +contents.white.asItem() }
-                recipeId replace id("white/${contents.serializedName}")
-            }.save(exporter)
-        }
+        ColoredContents.entries.forEach(::coloring)
     }
 
     override fun getName(): String = "Coloring Recipes"
 
-    private enum class ColoredContents(val allTag: TagKey<Item>, val items: HTColoredCollection<ItemLike>) : StringRepresentable {
+    private enum class ColoredContents(override val allTag: TagKey<Item>, override val items: HTColoredCollection<ItemLike>) : HTColoredContents {
         BANNER(ItemTags.BANNERS, VanillaColoredCollections.BANNER),
         BED(ItemTags.BEDS, VanillaColoredCollections.BED),
         HARNESS(ItemTags.HARNESSES, VanillaColoredCollections.HARNESS),
@@ -128,19 +102,6 @@ class RagiumColoringRecipeProvider(packOutput: PackOutput, future: CompletableFu
         WOOL_CARPET(ItemTags.WOOL_CARPETS, VanillaColoredCollections.CARPET),
         ;
 
-        val white: ItemLike get() = items[DyeColor.WHITE]
-
         override fun getSerializedName(): String = name.lowercase()
     }
-
-    /**
-     * 白色のアイテムのみを判定します。
-     */
-    private fun ColoredContents.onlyWhites(): Ingredient = IntersectionIngredient.of(ingredient(this.allTag), ingredient(Tags.Items.DYED_WHITE))
-
-    /**
-     * 白色以外のアイテムを判定します。
-     */
-    private fun ColoredContents.excludeWhites(): Ingredient =
-        difference({ +holderSet(this@excludeWhites.allTag) }, { +holderSet(Tags.Items.DYED_WHITE) })
 }

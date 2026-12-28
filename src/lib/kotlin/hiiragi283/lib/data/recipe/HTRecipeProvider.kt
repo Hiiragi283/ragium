@@ -5,17 +5,23 @@ import hiiragi283.lib.HTConstants
 import hiiragi283.lib.collection.Nel
 import hiiragi283.lib.collection.nelOf
 import hiiragi283.lib.collection.toNel
+import hiiragi283.lib.color.HTColoredContents
 import hiiragi283.lib.data.ConditionBuilder
 import hiiragi283.lib.data.ExporterDataProvider
 import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.buildDataPatch
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
+import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.data.recipe.builder.vanilla.HTSmithingRecipeBuilder
 import hiiragi283.lib.data.recipe.ingredient.IngredientBuilder
 import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
+import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.tag.CommonTagPrefixes
+import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.tag.HTTagPrefix
+import hiiragi283.ragium.api.RagiumAPI
+import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.HolderSet
@@ -24,10 +30,12 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
 import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
+import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
+import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient
 import java.util.concurrent.CompletableFuture
@@ -119,6 +127,53 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
             addition { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.NETHERITE) }
             builderAction()
         }.save(exporter)
+    }
+
+    /**
+     * @since 26.1.20
+     */
+    protected inline fun coloring(contents: HTColoredContents, builderAction: ConditionBuilder.() -> Unit = {}) {
+        contents.uncolored?.let { uncolored: ItemLike ->
+            // Bleaching
+            RagiumRecipeBuilders.assembling {
+                ingredient { +holderSet(contents.allTag) }
+                ingredient { items { +HTSimpleDeferredItem(RagiumAPI.id("soap")) } }
+                result { +uncolored.asItem() }
+                condition(builderAction)
+                time /= 4
+                recipeId replace id("uncolored/${contents.serializedName}")
+            }.save(exporter)
+            // Coloring
+            for (color: DyeColor in DyeColor.entries) {
+                val name: String = color.serializedName
+                RagiumRecipeBuilders.bathing {
+                    itemIngredient { items { +uncolored.asItem() } }
+                    fluidIngredient {
+                        +holderSet(HTCommonTags.Fluids.DYES[color])
+                        amount /= 8
+                    }
+                    result { +contents.items[color].asItem() }
+                    condition(builderAction)
+                    time /= 4
+                    recipeId replace id("$name/${contents.serializedName}")
+                }.save(exporter)
+            }
+        } ?: run {
+            // Coloring
+            for (color: DyeColor in DyeColor.entries) {
+                RagiumRecipeBuilders.bathing {
+                    itemIngredient { +holderSet(contents.allTag) }
+                    fluidIngredient {
+                        +holderSet(HTCommonTags.Fluids.DYES[color])
+                        amount /= 8
+                    }
+                    result { +contents.items[color].asItem() }
+                    condition(builderAction)
+                    time /= 4
+                    recipeId replace id("${color.serializedName}/${contents.serializedName}")
+                }.save(exporter)
+            }
+        }
     }
 
     //    Integration    //

@@ -7,13 +7,7 @@
     },
     "item": {
       "count": 1,
-      "items": {
-        "neoforge:ingredient_type": "neoforge:intersection",
-        "children": [
-          "#minecraft:wool_carpets",
-          "#c:dyed/white"
-        ]
-      }
+      "items": "#minecraft:wool_carpets"
     }
   },
   "result": {

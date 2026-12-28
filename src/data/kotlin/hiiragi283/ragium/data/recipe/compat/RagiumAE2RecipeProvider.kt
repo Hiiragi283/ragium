@@ -6,28 +6,33 @@ import appeng.core.definitions.AEBlocks
 import appeng.core.definitions.AEItems
 import appeng.core.definitions.AEParts
 import appeng.core.definitions.BlockDefinition
+import appeng.core.definitions.ColoredItemDefinition
 import appeng.core.definitions.ItemDefinition
+import hiiragi283.lib.color.HTColoredCollection
+import hiiragi283.lib.color.HTColoredContents
 import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.data.recipe.result.HTItemResultBuilder
-import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
-import hiiragi283.ragium.common.fluid.RagiumFluids
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
+import net.minecraft.tags.TagKey
+import net.minecraft.world.item.DyeColor
+import net.minecraft.world.item.Item
+import net.minecraft.world.level.ItemLike
 import java.util.concurrent.CompletableFuture
 
 class RagiumAE2RecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
     HTRecipeProvider.Integration(packOutput, future, RagiumAPI.MOD_ID, "ae2") {
     override fun exportValues() {
-        color()
+        ColoredContents.entries.forEach { coloring(it) { modLoaded() } }
 
         // XX Dust
         RagiumRecipeBuilders.crushing {
@@ -72,74 +77,6 @@ class RagiumAE2RecipeProvider(packOutput: PackOutput, future: CompletableFuture<
         }.save(exporter)
     }
 
-    private fun color() {
-        for (color: AEColor in AEColor.entries) {
-            if (color == AEColor.TRANSPARENT) continue
-            val name: String = color.serializedName
-            val dyeContent: HTFluidContent = RagiumFluids.DYES[color.dye]
-            // Matter Ball -> Paint Ball
-            RagiumRecipeBuilders.bathing {
-                itemIngredient { items { +AEItems.MATTER_BALL } }
-                fluidIngredient {
-                    +holderSet(dyeContent)
-                    amount /= 8
-                }
-                result { +AEItems.COLORED_PAINT_BALL.item(color) }
-                condition { modLoaded() }
-                time /= 4
-                recipeId replace id("$name/paint_ball")
-            }.save(exporter)
-            // Glass Cable
-            RagiumRecipeBuilders.bathing {
-                itemIngredient { items { +AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT) } }
-                fluidIngredient {
-                    +holderSet(dyeContent)
-                    amount /= 8
-                }
-                result { +AEParts.GLASS_CABLE.item(color) }
-                condition { modLoaded() }
-                time /= 4
-                recipeId replace id("$name/glass_cable")
-            }.save(exporter)
-            // Dense Cable
-            RagiumRecipeBuilders.bathing {
-                itemIngredient { items { +AEParts.COVERED_DENSE_CABLE.item(AEColor.TRANSPARENT) } }
-                fluidIngredient {
-                    +holderSet(dyeContent)
-                    amount /= 8
-                }
-                result { +AEParts.COVERED_DENSE_CABLE.item(color) }
-                condition { modLoaded() }
-                time /= 4
-                recipeId replace id("$name/dense_cable")
-            }.save(exporter)
-            // Smart Cable
-            RagiumRecipeBuilders.bathing {
-                itemIngredient { items { +AEParts.SMART_CABLE.item(AEColor.TRANSPARENT) } }
-                fluidIngredient {
-                    +holderSet(dyeContent)
-                    amount /= 8
-                }
-                result { +AEParts.SMART_CABLE.item(color) }
-                condition { modLoaded() }
-                time /= 4
-                recipeId replace id("$name/smart_cable")
-            }.save(exporter)
-            // Dense Smart Cable
-            RagiumRecipeBuilders.bathing {
-                itemIngredient { items { +AEParts.SMART_DENSE_CABLE.item(AEColor.TRANSPARENT) } }
-                fluidIngredient {
-                    +holderSet(dyeContent)
-                    amount /= 8
-                }
-                result { +AEParts.SMART_DENSE_CABLE.item(color) }
-                condition { modLoaded() }
-                time /= 4
-                recipeId replace id("$name/smart_dense_cable")
-            }.save(exporter)
-        }
-    }
-
     // Extension
     context(acceptor: HolderAcceptor.ItemAcceptor)
     private operator fun BlockDefinition<*>.unaryPlus() {
@@ -170,5 +107,34 @@ class RagiumAE2RecipeProvider(packOutput: PackOutput, future: CompletableFuture<
         ;
 
         override val materialName: String = name.lowercase()
+    }
+
+    //    ColoredContents    //
+
+    private enum class ColoredContents(
+        override val allTag: TagKey<Item>,
+        override val items: HTColoredCollection<ItemLike>,
+        override val uncolored: ItemLike,
+    ) : HTColoredContents {
+        PAINT_BALL(ConventionTags.PAINT_BALLS, AEItems.COLORED_PAINT_BALL, AEItems.MATTER_BALL),
+        GLASS_CABLE(ConventionTags.GLASS_CABLE, AEParts.GLASS_CABLE),
+        COVERED_DENSE_CABLE(ConventionTags.COVERED_DENSE_CABLE, AEParts.COVERED_DENSE_CABLE),
+        SMART_CABLE(ConventionTags.SMART_CABLE, AEParts.SMART_CABLE),
+        SMART_DENSE_CABLE(ConventionTags.SMART_DENSE_CABLE, AEParts.SMART_DENSE_CABLE),
+        ;
+
+        constructor(allTag: TagKey<Item>, definitions: ColoredItemDefinition<*>, uncolored: ItemLike) : this(
+            allTag,
+            HTColoredCollection { color: DyeColor -> AEColor.fromDye(color).let(definitions::item) },
+            uncolored,
+        )
+
+        constructor(allTag: TagKey<Item>, definitions: ColoredItemDefinition<*>) : this(
+            allTag,
+            HTColoredCollection { color: DyeColor -> AEColor.fromDye(color).let(definitions::item) },
+            definitions.item(AEColor.TRANSPARENT),
+        )
+
+        override fun getSerializedName(): String = name.lowercase()
     }
 }

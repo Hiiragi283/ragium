@@ -6,6 +6,7 @@ import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.registry.HTFluidContentRegister
 import hiiragi283.lib.resource.toId
 import hiiragi283.lib.resource.vanillaId
+import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.lib.util.Identity
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.common.item.HTPotionBucketItem
@@ -90,7 +91,7 @@ data object RagiumFluids {
         REGISTER.registerFlowing("${name}_dye") {
             properties = liquid()
             typeFactory = { prop: FluidType.Properties -> HTDyedFluidType(color, prop) }
-            fluidTag = HTConstants.COMMON.toId("dyes", name)
+            fluidTag = HTCommonTags.Fluids.DYES[color].location()
             bucketTag = HTConstants.COMMON.toId("buckets", "dye", name)
         }
     }

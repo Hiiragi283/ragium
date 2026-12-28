@@ -1,11 +1,13 @@
 package hiiragi283.lib.tag
 
 import hiiragi283.lib.HTConstants
+import hiiragi283.lib.color.HTColoredCollection
 import hiiragi283.lib.resource.toId
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.FluidTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
+import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.material.Fluid
@@ -37,6 +39,12 @@ data object HTCommonTags {
     }
 
     data object Fluids {
+        /**
+         * @since 26.1.20
+         */
+        @JvmField
+        val DYES: HTColoredCollection<TagKey<Fluid>> = HTColoredCollection { color: DyeColor -> create("dyes", color.serializedName) }
+
         @JvmStatic
         private fun create(path: String, vararg path1: String): TagKey<Fluid> = FluidTags.create(HTConstants.COMMON.toId(path, *path1))
     }

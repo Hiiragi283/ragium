@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ragium:assembling",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": "#ae2:smart_cable"
+    },
+    {
+      "count": 1,
+      "items": "ragium:soap"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:fluix_smart_cable"
+  },
+  "time": 50
+}
