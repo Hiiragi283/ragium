@@ -5,8 +5,8 @@
     "A": "#c:ingots/sooty_iron",
     "B": "#c:ingots/invar",
     "C": {
-      "type": "neoforge:or",
-      "values": [
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
         "#c:storage_blocks/copper",
         "minecraft:magma_block"
       ]

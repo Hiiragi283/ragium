@@ -95,10 +95,7 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
         // Chestplate
         RagiumRecipeBuilders.enchanting {
             ingredient {
-                +CompoundIngredient.of(
-                    Ingredient.of(holderSet(Tags.Items.CROPS_CACTUS)),
-                    Ingredient.of(Items.POINTED_DRIPSTONE),
-                )
+                +CompoundIngredient.of(ingredient(Tags.Items.CROPS_CACTUS), Ingredient.of(Items.POINTED_DRIPSTONE))
                 count = 64
             }
             result { +registries.getOrThrow(Enchantments.THORNS) }

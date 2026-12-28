@@ -2,12 +2,10 @@
 
 package hiiragi283.lib.data.loot.builder
 
-import hiiragi283.lib.data.ConditionBuilder
-import hiiragi283.lib.util.HTBuilderMarker
+import hiiragi283.lib.data.ConditionalBuilder
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction
-import net.neoforged.neoforge.common.conditions.ICondition
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
@@ -17,8 +15,7 @@ import kotlin.contracts.contract
  * @since 26.1.8
  * @see LootTable.Builder
  */
-@HTBuilderMarker
-class HTLootTableBuilder {
+class HTLootTableBuilder : ConditionalBuilder() {
     companion object {
         @JvmStatic
         inline fun build(builderAction: HTLootTableBuilder.() -> Unit): LootTable.Builder {
@@ -50,17 +47,7 @@ class HTLootTableBuilder {
         functions += this
     }
 
-    // Conditions
-    @PublishedApi
-    internal val conditions: MutableList<ICondition> = mutableListOf()
-
-    inline fun condition(builderAction: ConditionBuilder.() -> Unit) {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        ConditionBuilder(conditions).apply(builderAction)
-    }
-
+    // build
     fun build(): LootTable.Builder {
         val builder: LootTable.Builder = LootTable.lootTable()
         pools.forEach(builder::withPool)

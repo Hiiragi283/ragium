@@ -1,19 +1,12 @@
-@file:OptIn(ExperimentalContracts::class)
-
 package hiiragi283.lib.data.recipe.builder
 
-import hiiragi283.lib.data.ConditionBuilder
+import hiiragi283.lib.data.ConditionalBuilder
 import hiiragi283.lib.data.ConditionalExporter
 import hiiragi283.lib.recipe.HTRecipeHolder
 import hiiragi283.lib.recipe.RecipeKey
-import hiiragi283.lib.util.HTBuilderMarker
 import hiiragi283.lib.util.Identity
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.crafting.Recipe
-import net.neoforged.neoforge.common.conditions.ICondition
-import kotlin.contracts.ExperimentalContracts
-import kotlin.contracts.InvocationKind
-import kotlin.contracts.contract
 
 /**
  * Hiiragi Seriesで使用される[Recipe]のビルダークラスです。
@@ -22,8 +15,7 @@ import kotlin.contracts.contract
  * @author Hiiragi Tsubasa
  * @since 26.1.0
  */
-@HTBuilderMarker
-abstract class HTRecipeBuilder<out RECIPE : Recipe<*>>(private val prefix: String) {
+abstract class HTRecipeBuilder<out RECIPE : Recipe<*>>(private val prefix: String) : ConditionalBuilder() {
     /**
      * デフォルトのIDを取得します。
      */
@@ -33,21 +25,6 @@ abstract class HTRecipeBuilder<out RECIPE : Recipe<*>>(private val prefix: Strin
      * レシピを生成します。
      */
     protected abstract fun createRecipe(): RECIPE
-
-    //    Conditions    //
-
-    /**
-     * [ICondition]を保持するインスタンス
-     */
-    @PublishedApi
-    internal val conditions: MutableList<ICondition> = mutableListOf()
-
-    inline fun condition(builderAction: ConditionBuilder.() -> Unit) {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        ConditionBuilder(conditions).apply(builderAction)
-    }
 
     //    Recipe Id    //
 

@@ -10,6 +10,7 @@ import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.buildDataPatch
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.vanilla.HTSmithingRecipeBuilder
+import hiiragi283.lib.data.recipe.ingredient.IngredientBuilder
 import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTMaterialLike
@@ -28,6 +29,7 @@ import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient
+import net.neoforged.neoforge.common.crafting.DifferenceIngredient
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -38,7 +40,16 @@ import java.util.concurrent.CompletableFuture
  */
 abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>, modId: String) :
     ExporterDataProvider<Recipe<*>>(packOutput, future, Registries.RECIPE, modId, Recipe.CONDITIONAL_CODEC) {
-    //    Extension    //
+    // Ingredient
+    /**
+     * @since 26.1.19
+     */
+    protected fun ingredient(tagKey: TagKey<Item>): Ingredient = Ingredient.of(holderSet(tagKey))
+
+    /**
+     * @since 26.1.19
+     */
+    protected fun ingredient(prefix: HTTagPrefix, material: HTMaterialLike): Ingredient = Ingredient.of(holderSet(prefix, material))
 
     /**
      * @since 26.1.7
@@ -80,17 +91,6 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
         materialTags(nelOf(CommonTagPrefixes.DUST, CommonTagPrefixes.INGOT), material)
 
     /**
-     * @since 26.1.9
-     */
-    protected inline fun netheriteUpgrading(builderAction: HTSmithingRecipeBuilder.() -> Unit) {
-        VanillaRecipeBuilders.smithing {
-            template { items { +Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE } }
-            addition { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.NETHERITE) }
-            builderAction()
-        }.save(exporter)
-    }
-
-    /**
      * @since 26.1.14
      */
     protected fun nonDamaged(items: HolderSet<Item>): Ingredient =
@@ -101,6 +101,25 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
      */
     protected inline fun nonDamaged(builderAction: HolderAcceptor.ItemSetBuilder.() -> Unit): Ingredient =
         nonDamaged(HolderAcceptor.buildItemSet(builderAction))
+
+    /**
+     * @since 26.1.19
+     */
+    protected inline fun difference(base: IngredientBuilder.() -> Unit, substruct: IngredientBuilder.() -> Unit) =
+        DifferenceIngredient.of(IngredientBuilder.build(base), IngredientBuilder.build(substruct))
+
+    // Builder
+
+    /**
+     * @since 26.1.9
+     */
+    protected inline fun netheriteUpgrading(builderAction: HTSmithingRecipeBuilder.() -> Unit) {
+        VanillaRecipeBuilders.smithing {
+            template { items { +Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE } }
+            addition { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.NETHERITE) }
+            builderAction()
+        }.save(exporter)
+    }
 
     //    Integration    //
 

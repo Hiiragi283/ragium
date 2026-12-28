@@ -2,7 +2,6 @@ package hiiragi283.ragium.data.recipe
 
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.registry.HTSimpleDeferredItem
-import hiiragi283.lib.registry.and
 import hiiragi283.lib.resource.debugPath
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
@@ -340,7 +339,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }
         // Other
         RagiumRecipeBuilders.crushing {
-            ingredient { +(holderSet(ItemTags.BOATS) and notHolderSet(ItemTags.CHEST_BOATS)) }
+            ingredient { +difference({ +holderSet(ItemTags.BOATS) }, { +holderSet(ItemTags.CHEST_BOATS) }) }
             result {
                 +woodPulp
                 count = 5

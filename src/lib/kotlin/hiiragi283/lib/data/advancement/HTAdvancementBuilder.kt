@@ -4,12 +4,11 @@ package hiiragi283.lib.data.advancement
 
 import hiiragi283.lib.advancement.AdvancementKey
 import hiiragi283.lib.advancement.criterion.HTFluidChangedTrigger
-import hiiragi283.lib.data.ConditionBuilder
+import hiiragi283.lib.data.ConditionalBuilder
 import hiiragi283.lib.data.ConditionalExporter
 import hiiragi283.lib.data.advancement.criterion.HTConsumeItemBuilder
 import hiiragi283.lib.data.advancement.criterion.HTFluidChangeBuilder
 import hiiragi283.lib.data.advancement.criterion.HTInventoryChangeBuilder
-import hiiragi283.lib.util.HTBuilderMarker
 import hiiragi283.lib.util.HTDelegates
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.AdvancementRequirements
@@ -19,7 +18,6 @@ import net.minecraft.advancements.Criterion
 import net.minecraft.advancements.CriterionTrigger
 import net.minecraft.advancements.CriterionTriggerInstance
 import net.minecraft.advancements.DisplayInfo
-import net.neoforged.neoforge.common.conditions.ICondition
 import java.util.Optional
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
@@ -29,8 +27,7 @@ import kotlin.contracts.contract
  * @author Hiiragi Tsubasa
  * @since 26.1.3
  */
-@HTBuilderMarker
-class HTAdvancementBuilder(val key: AdvancementKey) {
+class HTAdvancementBuilder(val key: AdvancementKey) : ConditionalBuilder() {
     companion object {
         @JvmStatic
         inline fun create(key: AdvancementKey, builderAction: HTAdvancementBuilder.() -> Unit): HTAdvancementBuilder {
@@ -56,22 +53,7 @@ class HTAdvancementBuilder(val key: AdvancementKey) {
         display = Optional.of(HTDisplayInfoBuilder.create(key, builderAction))
     }
 
-    //    Conditions    //
-
-    /**
-     * [ICondition]を保持するインスタンス
-     */
-    @PublishedApi internal val conditions: MutableList<ICondition> = mutableListOf()
-
-    inline fun condition(builderAction: ConditionBuilder.() -> Unit) {
-        contract {
-            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
-        }
-        ConditionBuilder(conditions).apply(builderAction)
-    }
-
-    //    Criterion    //
-
+    // criterion
     @PublishedApi internal val criteria: MutableMap<String, Criterion<*>> = mutableMapOf()
 
     infix fun String.criterion(criterion: Criterion<*>) {
@@ -99,8 +81,7 @@ class HTAdvancementBuilder(val key: AdvancementKey) {
         define(key, HTFluidChangedTrigger, HTFluidChangeBuilder.build(builderAction))
     }
 
-    //    Save    //
-
+    // save
     fun save(exporter: ConditionalExporter<Advancement>): AdvancementKey {
         val adv = Advancement(
             parent.map(AdvancementKey::identifier),

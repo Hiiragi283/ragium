@@ -2,15 +2,12 @@ package hiiragi283.ragium.data.recipe
 
 import hiiragi283.lib.color.HTColoredCollection
 import hiiragi283.lib.color.VanillaColoredCollections
-import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.data.recipe.ingredient.HTItemIngredientBuilder
 import hiiragi283.lib.registry.HTSimpleDeferredItem
-import hiiragi283.lib.registry.and
-import hiiragi283.lib.registry.or
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.ragium.api.RagiumAPI
@@ -32,6 +29,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.common.crafting.CompoundIngredient
 import java.util.concurrent.CompletableFuture
 
 class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -365,9 +363,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
 
         // Stone -> Cobblestone
         RagiumRecipeBuilders.crushing {
-            ingredient {
-                +(HolderAcceptor.buildItemSet { +Items.STONE } or holderSet(ItemTags.STONE_BRICKS))
-            }
+            ingredient { +CompoundIngredient.of(Ingredient.of(Items.STONE), ingredient(ItemTags.STONE_BRICKS)) }
             result { +Items.COBBLESTONE }
             time /= 2
             recipeId suffix "_from_stones"
@@ -390,9 +386,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         }
         // Cobblestone -> Gravel
         RagiumRecipeBuilders.crushing {
-            ingredient {
-                +(holderSet(Tags.Items.COBBLESTONES) and notHolderSet(Tags.Items.COBBLESTONES_INFESTED))
-            }
+            ingredient { +difference({ +holderSet(Tags.Items.COBBLESTONES) }, { +holderSet(Tags.Items.COBBLESTONES_INFESTED) }) }
             result { +Items.GRAVEL }
             time /= 2
             recipeId suffix "_from_cobblestones"

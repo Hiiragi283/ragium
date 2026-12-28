@@ -7,21 +7,21 @@ import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
-import hiiragi283.lib.registry.and
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.common.crafting.IntersectionIngredient
 import java.util.concurrent.CompletableFuture
 
 class RagiumColoringRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -136,10 +136,11 @@ class RagiumColoringRecipeProvider(packOutput: PackOutput, future: CompletableFu
     /**
      * 白色のアイテムのみを判定します。
      */
-    private fun ColoredContents.onlyWhites(): HolderSet<Item> = holderSet(this.allTag) and holderSet(Tags.Items.DYED_WHITE)
+    private fun ColoredContents.onlyWhites(): Ingredient = IntersectionIngredient.of(ingredient(this.allTag), ingredient(Tags.Items.DYED_WHITE))
 
     /**
      * 白色以外のアイテムを判定します。
      */
-    private fun ColoredContents.excludeWhites(): HolderSet<Item> = holderSet(this.allTag) and notHolderSet(Tags.Items.DYED_WHITE)
+    private fun ColoredContents.excludeWhites(): Ingredient =
+        difference({ +holderSet(this@excludeWhites.allTag) }, { +holderSet(Tags.Items.DYED_WHITE) })
 }
