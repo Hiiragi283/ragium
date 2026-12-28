@@ -17,6 +17,12 @@ curios = "15.0.0+26.1.2"
 jade = "26.1.12+neoforge"
 jei = "29.54.0.123"
 
+dire = "8251776"
+enderio = "9.0.8-alpha"
+oritech = "2.0.0-exp17"
+pneumatic = "26.1.2.1+mc26.1.2-SNAPSHOT"
+railcraft = "1.4.15"
+
 [libraries]
 
 kff = { group = "thedarkcolour", name = "kotlinforforge-neoforge", version.ref = "kff-version" }
@@ -27,14 +33,26 @@ jade = { group = "maven.modrinth", name = "jade", version.ref = "jade" }
 jei = { group = "mezz.jei", name = "jei-26.1.2-neoforge", version.ref = "jei" }
 jei-api = { group = "mezz.jei", name = "jei-26.1.2-neoforge-api", version.ref = "jei" }
 
+dire = { group = "curse.maven", name = "just-dire-things-1002348", version.ref = "dire" }
+enderio = { group = "com.enderio", name = "enderio", version.ref = "enderio" }
+oritech = { group = "rearth.oritech", name = "oritech", version.ref = "oritech" }
+pneumatic = { group = "me.desht.pneumaticcraft", name = "pneumaticcraft-repressurized", version.ref = "pneumatic" }
+railcraft = { group = "maven.modrinth", name = "railcraft-reborn", version.ref = "railcraft" }
+
 [bundles]
 
-common-impl = []
+common-impl = [
+    "ae2",
+    "dire",
+    "enderio",
+    "oritech",
+    "pneumatic",
+    "railcraft"
+]
 
 common-compile = []
 
 common-runtime = [
-    "ae2",
     "curios",
 ]
 
