@@ -102,8 +102,12 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         crushOre(RagiumMaterial.Metal.COPPER)
         crushOre(RagiumMaterial.Metal.IRON)
         crushOre(RagiumMaterial.Metal.GOLD)
+
+        crushOre(RagiumMaterial.Metal.ALUMINUM)
         crushOre(RagiumMaterial.Metal.NICKEL)
+        crushOre(RagiumMaterial.Metal.ZINC)
         crushOre(RagiumMaterial.Metal.SILVER)
+        crushOre(RagiumMaterial.Metal.LEAD)
 
         crushOre(RagiumMaterial.Other.REDSTONE)
         // Crushed XX -> XX Dust
@@ -117,8 +121,12 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         pulverizeOre(RagiumMaterial.Metal.COPPER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
         pulverizeOre(RagiumMaterial.Metal.IRON) { result { +smallDustOrThrow(RagiumMaterial.Metal.NICKEL) } }
         pulverizeOre(RagiumMaterial.Metal.GOLD) { result { +smallDustOrThrow(RagiumMaterial.Metal.SILVER) } }
+
+        pulverizeOre(RagiumMaterial.Metal.ALUMINUM)
         pulverizeOre(RagiumMaterial.Metal.NICKEL) { result { +smallDustOrThrow(RagiumMaterial.Metal.IRON) } }
-        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +smallDustOrThrow(RagiumMaterial.Metal.GOLD) } }
+        pulverizeOre(RagiumMaterial.Metal.ZINC)
+        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +smallDustOrThrow(RagiumMaterial.Metal.LEAD) } }
+        pulverizeOre(RagiumMaterial.Metal.LEAD) { result { +smallDustOrThrow(RagiumMaterial.Metal.SILVER) } }
 
         pulverizeOre(RagiumMaterial.Other.REDSTONE, 4) { result { +dustOrThrow(RagiumMaterial.Gem.CINNABAR) } }
     }
@@ -205,7 +213,14 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
             put(RagiumMaterial.Metal.COPPER, Items.COPPER_INGOT, 1)
             put(RagiumMaterial.Metal.IRON, Items.IRON_INGOT, 1)
             put(RagiumMaterial.Metal.GOLD, Items.GOLD_INGOT, 1)
-            put(RagiumMaterial.Metal.SILVER, RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Metal.SILVER), 1)
+
+            setOf(
+                RagiumMaterial.Metal.ALUMINUM,
+                RagiumMaterial.Metal.NICKEL,
+                // RagiumMaterial.Metal.ZINC,
+                RagiumMaterial.Metal.SILVER,
+                // RagiumMaterial.Metal.LEAD,
+            ).forEach { put(it, RagiumItems.getOrThrow(HTItemPart.INGOT, it), 1) }
         }.forEach { (material: HTMaterialLike, result: ItemLike, multiplier: Int) ->
             RagiumRecipeBuilders.alloying {
                 ingredient { +oreOrRaw(material) }

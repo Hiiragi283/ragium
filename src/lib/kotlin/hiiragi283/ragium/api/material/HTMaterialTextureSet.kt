@@ -20,6 +20,12 @@ interface HTMaterialTextureSet {
         @JvmField
         val SHINE = HTMaterialTextureSet("shine", DEFAULT)
 
+        /**
+         * @since 26.1.19
+         */
+        @JvmField
+        val STEEL = HTMaterialTextureSet("steel", SHINE)
+
         @JvmField
         val MYSTICAL = HTMaterialTextureSet("mystical", SHINE)
     }

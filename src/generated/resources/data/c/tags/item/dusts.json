@@ -5,6 +5,7 @@
     "#c:dusts/alkali_nitrate",
     "#c:dusts/alkali_sulfate",
     "#c:dusts/alumina",
+    "#c:dusts/aluminum",
     "#c:dusts/apatite",
     "#c:dusts/ash",
     "#c:dusts/bauxite",
@@ -24,6 +25,7 @@
     "#c:dusts/invar",
     "#c:dusts/iron",
     "#c:dusts/lapis",
+    "#c:dusts/lead",
     "#c:dusts/lime",
     "#c:dusts/netherite",
     "#c:dusts/nickel",
@@ -40,6 +42,7 @@
     "#c:dusts/uranium/depleted",
     "#c:dusts/uranium/enriched",
     "#c:dusts/wood",
+    "#c:dusts/zinc",
     "ragium:dust/meat"
   ]
 }

@@ -113,7 +113,9 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.7
          */
-        ALUMINUM("Aluminum", "アルミニウム"),
+        ALUMINUM("Aluminum", "アルミニウム") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
+        },
 
         /**
          * @since 26.1.11
@@ -121,11 +123,23 @@ sealed interface RagiumMaterial :
         NICKEL("Nickel", "ニッケル"),
 
         /**
+         * 他modとの連携用
+         * @since 26.1.19
+         */
+        ZINC("Zinc", "亜鉛"),
+
+        /**
          * @since 26.1.11
          */
         SILVER("Silver", "銀") {
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
         },
+
+        /**
+         * 他modとの連携用
+         * @since 26.1.19
+         */
+        LEAD("Lead", "鉛"),
 
         // Ragium
 
@@ -159,7 +173,9 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.14
          */
-        INVAR("Invar", "インバー"),
+        INVAR("Invar", "インバー") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
+        },
 
         // Ragium
 
@@ -176,7 +192,7 @@ sealed interface RagiumMaterial :
          */
         BLACK_STEEL("Black Steel", "黒鋼") {
             override val palette: String = "black"
-            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
         },
         ;
 
