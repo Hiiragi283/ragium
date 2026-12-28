@@ -46,7 +46,7 @@ data class HTItemCatalyst(val content: Optional<Ingredient>) :
         { HTIngredientHelper.isEmpty(instance) },
         { ingredient: Ingredient ->
             when {
-                ingredient.isEmpty -> ingredient.acceptsItem(instance.typeHolder())
+                ingredient.isSimple -> ingredient.acceptsItem(instance.typeHolder())
                 else -> HTIngredientHelper.unwrap(instance).let(ingredient::test)
             }
         },

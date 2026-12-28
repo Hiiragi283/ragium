@@ -109,7 +109,7 @@ typealias HTItemToItemRecipeBuilder<RECIPE> = HTSingleRecipeBuilder.Basic<HTItem
  * @since 26.1.8
  */
 @JvmName("itemIngredient")
-fun HTSingleRecipeBuilder<HTFluidIngredient, *, *>.ingredient(builderAction: HTFluidIngredientBuilder.() -> Unit) {
+inline fun HTSingleRecipeBuilder<HTFluidIngredient, *, *>.ingredient(builderAction: HTFluidIngredientBuilder.() -> Unit) {
     contract {
         callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
     }
@@ -121,7 +121,7 @@ fun HTSingleRecipeBuilder<HTFluidIngredient, *, *>.ingredient(builderAction: HTF
  * @since 26.1.8
  */
 @JvmName("fluidIngredient")
-fun HTSingleRecipeBuilder<HTItemIngredient, *, *>.ingredient(builderAction: HTItemIngredientBuilder.() -> Unit) {
+inline fun HTSingleRecipeBuilder<HTItemIngredient, *, *>.ingredient(builderAction: HTItemIngredientBuilder.() -> Unit) {
     contract {
         callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
     }
@@ -133,7 +133,7 @@ fun HTSingleRecipeBuilder<HTItemIngredient, *, *>.ingredient(builderAction: HTIt
  * @since 26.1.8
  */
 @JvmName("itemResult")
-fun HTSingleRecipeBuilder<*, HTFluidResult, *>.result(builderAction: HTFluidResultBuilder.() -> Unit) {
+inline fun HTSingleRecipeBuilder<*, HTFluidResult, *>.result(builderAction: HTFluidResultBuilder.() -> Unit) {
     contract {
         callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
     }
@@ -145,7 +145,7 @@ fun HTSingleRecipeBuilder<*, HTFluidResult, *>.result(builderAction: HTFluidResu
  * @since 26.1.8
  */
 @JvmName("fluidResult")
-fun HTSingleRecipeBuilder<*, HTItemResult, *>.result(builderAction: HTItemResultBuilder.() -> Unit) {
+inline fun HTSingleRecipeBuilder<*, HTItemResult, *>.result(builderAction: HTItemResultBuilder.() -> Unit) {
     contract {
         callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
     }

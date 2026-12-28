@@ -36,128 +36,165 @@ import java.util.concurrent.CompletableFuture
 class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFuture<HolderLookup.Provider>) :
     HTItemTagsProvider(output, lookupProvider, RagiumAPI.MOD_ID) {
     override fun appendTags(registries: HolderLookup.Provider) {
-        RagiumBlockItemTagsProvider { (_, item: TagKey<Item>) ->
-            HTBlockItemTagsProvider.forItem(builder(item))
-        }.run()
+        RagiumBlockItemTagsProvider { (_, item: TagKey<Item>) -> HTBlockItemTagsProvider.forItem(createBuilder(item)) }.run()
         // Material
-        builder(CommonTagPrefixes.GEM, RagiumMaterial.Gem.ECHO).add(vanillaId("echo_shard"))
-        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_HYDROXIDE)
-            .addTag(HTConstants.COMMON.toId("dust/sodium_hydroxide"), HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("dust/potassium_hydroxide"), HTTagDependType.OPTIONAL)
-        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_CARBONATE)
-            .addTag(HTConstants.COMMON.toId("dust/sodium_carbonate"), HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("dust/potassium_carbonate"), HTTagDependType.OPTIONAL)
-        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE)
-            .addTag(HTConstants.COMMON.toId("dust/sodium_nitrate"), HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("dust/potassium_nitrate"), HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("dust/saltpeter"), HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("dust/niter"), HTTagDependType.OPTIONAL)
-        builder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_SULFATE)
-            .addTag(HTConstants.COMMON.toId("dust/sodium_sulfate"), HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("dust/potassium_sulfate"), HTTagDependType.OPTIONAL)
+        useBuilder(CommonTagPrefixes.GEM, RagiumMaterial.Gem.ECHO) { add(vanillaId("echo_shard")) }
+        useBuilder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_HYDROXIDE) {
+            addTag(HTConstants.COMMON.toId("dust/sodium_hydroxide"), HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("dust/potassium_hydroxide"), HTTagDependType.OPTIONAL)
+        }
+        useBuilder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_CARBONATE) {
+            addTag(HTConstants.COMMON.toId("dust/sodium_carbonate"), HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("dust/potassium_carbonate"), HTTagDependType.OPTIONAL)
+        }
+        useBuilder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) {
+            addTag(HTConstants.COMMON.toId("dust/sodium_nitrate"), HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("dust/potassium_nitrate"), HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("dust/saltpeter"), HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("dust/niter"), HTTagDependType.OPTIONAL)
+        }
+        useBuilder(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_SULFATE) {
+            addTag(HTConstants.COMMON.toId("dust/sodium_sulfate"), HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("dust/potassium_sulfate"), HTTagDependType.OPTIONAL)
+        }
 
         RagiumItems.MATERIAL_ITEMS
             .forEach { (part: HTItemPart, material: RagiumMaterial, item: HTSimpleValueWithKey<Item>) ->
-                builder(part.tagPrefix, material).add(item)
+                useBuilder(part.tagPrefix, material) { add(item) }
                 if (part == HTItemPart.GEM || part == HTItemPart.INGOT) {
-                    builder(ItemTags.BEACON_PAYMENT_ITEMS).add(item)
+                    createBuilder(ItemTags.BEACON_PAYMENT_ITEMS).add(item)
                 }
                 if (part == HTItemPart.NUGGET) {
-                    builder(ItemTags.METAL_NUGGETS).add(item)
+                    createBuilder(ItemTags.METAL_NUGGETS).add(item)
                 }
                 if (part == HTItemPart.DUST && material == RagiumMaterial.Chemical.SALT) {
-                    builder(HTCommonTags.Items.SALTS).add(item)
+                    createBuilder(HTCommonTags.Items.SALTS).add(item)
                 }
             }
 
-        builder(Tags.Items.DUSTS).add(RagiumItems.MEAT_DUST)
-        builder(Tags.Items.INGOTS)
-            .add(RagiumItems.MEAT_INGOT)
-            .add(RagiumItems.COOKED_MEAT_INGOT)
+        createBuilder(Tags.Items.DUSTS).add(RagiumItems.MEAT_DUST)
+        useBuilder(Tags.Items.INGOTS) {
+            add(RagiumItems.MEAT_INGOT)
+            add(RagiumItems.COOKED_MEAT_INGOT)
+        }
 
         RagiumItems.CIRCUITS.zip(HTTieredContents.MATERIAL) { circuit: HTSimpleValueWithKey<Item>, key: HTMaterialKey ->
-            builder(CommonTagPrefixes.CIRCUITS, key).add(circuit)
+            useBuilder(CommonTagPrefixes.CIRCUITS, key) { add(circuit) }
         }
         // Buckets
         for (content: HTFluidContent in RagiumFluids.REGISTER.asSequence()) {
-            builders(Tags.Items.BUCKETS, content.bucketTag).add(content.bucketHolder)
+            useBuilder(Tags.Items.BUCKETS) {
+                addTag(content.bucketTag) {
+                    add(content.bucketHolder)
+                }
+            }
         }
         // Tools
         for (toolType: HTToolType in HTToolType.entries) {
-            builder(toolType.toolTag).add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
+            createBuilder(toolType.toolTag).add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
         }
-        builder(ItemTags.PICKAXES)
-            .add(RagiumItems.FORTUNE_PICKAXE)
-            .add(RagiumItems.SILKY_PICKAXE)
-        builder(ItemTags.SWORDS).add(RagiumItems.RAGIUM_SABER)
+        useBuilder(ItemTags.PICKAXES) {
+            add(RagiumItems.FORTUNE_PICKAXE)
+            add(RagiumItems.SILKY_PICKAXE)
+        }
+        createBuilder(ItemTags.SWORDS).add(RagiumItems.RAGIUM_SABER)
 
-        builder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS).addTag(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
+        createBuilder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS).addTag(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
         // Foods
-        builder(RagiumTags.Items.DOUGHS)
-            .addTag(Tags.Items.FOODS_DOUGH)
-            .addTag(HTCommonTags.Items.DOUGHS)
-        builders(Tags.Items.FOODS_DOUGH, HTCommonTags.Items.FOODS_DOUGH_WHEAT).add(RagiumItems.DOUGH)
-        builder(HTCommonTags.Items.DOUGHS).add(RagiumItems.DOUGH)
-
-        builder(RagiumTags.Items.FLOURS)
-            .addTag(HTCommonTags.Items.FLOUR)
-            .addTag(HTCommonTags.Items.FLOURS)
-        builder(HTCommonTags.Items.FLOUR).add(RagiumItems.FLOUR)
-        builders(HTCommonTags.Items.FLOURS, HTCommonTags.Items.FLOURS_WHEAT).add(RagiumItems.FLOUR)
-        // Others
-        builder(ItemTags.MEAT)
-            .add(RagiumItems.MEAT_INGOT)
-            .add(RagiumItems.COOKED_MEAT_INGOT)
-        builder(ItemTags.PLANKS).add(RagiumItems.PARTICLE_BOARD)
-
-        builder(Tags.Items.CLUMPS_RESIN).add(RagiumItems.SYNTHETIC_RESIN_CLUMP)
-        builder(Tags.Items.FEATHERS).add(RagiumItems.SYNTHETIC_FEATHER)
-        builder(Tags.Items.LEATHERS).add(RagiumItems.SYNTHETIC_LEATHER)
-        builder(Tags.Items.STRINGS).add(RagiumItems.SYNTHETIC_FIBER)
-
-        builder(Tags.Items.SLIME_BALLS).add(RagiumItems.STICKY_BALL)
-        builder(Tags.Items.FERTILIZERS).add(RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.APATITE))
-        for (color: DyeColor in DyeColor.entries) {
-            builder(color.dyedTag).add(VanillaColoredCollections.HARNESS[color])
-        }
-
-        builder(Tags.Items.FOODS_RAW_MEAT).add(RagiumItems.MEAT_INGOT)
-        builder(Tags.Items.FOODS_COOKED_MEAT).add(RagiumItems.COOKED_MEAT_INGOT)
-
-        builder(HTCommonTags.Items.COAL_COKE).add(RagiumItems.COAL_COKE)
-        builder(HTCommonTags.Items.PAPER).add(vanillaId("paper"))
-        builder(HTCommonTags.Items.PITCH_COKE).add(RagiumItems.PITCH_COKE)
-        builder(HTCommonTags.Items.PLASTICS).add(RagiumItems.PLASTIC_PLATE)
-        builder(HTCommonTags.Items.SILICON).add(RagiumItems.CRUDE_SILICON)
-
-        builder(RagiumTags.Items.COALS)
-            .add(RagiumItems.BAMBOO_CHARCOAL)
-            .add(vanillaId("charcoal"))
-            .add(vanillaId("coal"))
-        builder(RagiumTags.Items.COKES)
-            .addTag(HTCommonTags.Items.COAL_COKE)
-            .addTag(HTCommonTags.Items.PITCH_COKE)
-        RagiumItems.MOLDS.forEach(builder(RagiumTags.Items.MOLDS)::add)
-        RagiumItems.PRESS_DIES.forEach(builder(RagiumTags.Items.PRESS_DIES)::add)
-        for (gem: RagiumMaterial.Gem in setOf(RagiumMaterial.Gem.CINNABAR, RagiumMaterial.Gem.FLUORITE)) {
-            for (prefix: HTTagPrefix in setOf(CommonTagPrefixes.DUST, CommonTagPrefixes.GEM)) {
-                builder(RagiumTags.Items.SMELTING_FLUXES).addTag(prefix, gem)
+        useBuilder(Tags.Items.FOODS) {
+            /*addTag(RagiumTags.Items.BUTTERS) {
+                addTag(HTCommonTags.Items.FOODS_BUTTER) {
+                    add(RagiumItems.BUTTER)
+                    add(RagiumItems.MARGARINE)
+                }
+                addTag(HTCommonTags.Items.BUTTERS) {
+                    add(RagiumItems.BUTTER)
+                    add(RagiumItems.MARGARINE)
+                }
+            }*/
+            addTag(RagiumTags.Items.DOUGHS) {
+                addTag(Tags.Items.FOODS_DOUGH) {
+                    addTag(HTCommonTags.Items.FOODS_DOUGH_WHEAT) {
+                        add(RagiumItems.DOUGH)
+                    }
+                }
+                addTag(HTCommonTags.Items.DOUGHS) {
+                    add(RagiumItems.DOUGH)
+                }
             }
         }
 
-        RagiumBlocks.TANKS.forEach { builder(RagiumTags.Items.SHOW_FLUID_TOOLTIPS).add(it) }
-        RagiumBlocks.BATTERIES.forEach { builder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS).add(it) }
-        builder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS)
-            .add(RagiumItems.POTATO_BATTERY)
-            .add(RagiumItems.RAGI_CRYSTAL)
+        useBuilder(RagiumTags.Items.FLOURS) {
+            addTag(HTCommonTags.Items.FLOUR) {
+                add(RagiumItems.FLOUR)
+            }
+            addTag(HTCommonTags.Items.FLOURS) {
+                addTag(HTCommonTags.Items.FLOURS_WHEAT) {
+                    add(RagiumItems.FLOUR)
+                }
+            }
+        }
 
-        builder(RagiumTags.Items.SUPPORT_UPGRADES)
-            .add(RagiumBlocks.TANK)
-            .add(RagiumBlocks.BATTERY)
-            .addTag(HTMachineType.GENERATOR_PREFIX.rawCommonTag.item)
-            .addTag(HTMachineType.PROCESSOR_PREFIX.rawCommonTag.item)
-        builder(RagiumTags.Items.WAXES)
-            .add(vanillaId("honeycomb"))
-            .add(RagiumItems.BEESWAX)
+        useBuilder(ItemTags.MEAT) {
+            add(RagiumItems.MEAT_INGOT)
+            add(RagiumItems.COOKED_MEAT_INGOT)
+        }
+        // Others
+        createBuilder(ItemTags.PLANKS).add(RagiumItems.PARTICLE_BOARD)
+
+        createBuilder(Tags.Items.CLUMPS_RESIN).add(RagiumItems.SYNTHETIC_RESIN_CLUMP)
+        createBuilder(Tags.Items.FEATHERS).add(RagiumItems.SYNTHETIC_FEATHER)
+        createBuilder(Tags.Items.LEATHERS).add(RagiumItems.SYNTHETIC_LEATHER)
+        createBuilder(Tags.Items.STRINGS).add(RagiumItems.SYNTHETIC_FIBER)
+
+        createBuilder(Tags.Items.SLIME_BALLS).add(RagiumItems.STICKY_BALL)
+        createBuilder(Tags.Items.FERTILIZERS).add(RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.APATITE))
+        for (color: DyeColor in DyeColor.entries) {
+            createBuilder(color.dyedTag).add(VanillaColoredCollections.HARNESS[color])
+        }
+
+        createBuilder(Tags.Items.FOODS_RAW_MEAT).add(RagiumItems.MEAT_INGOT)
+        createBuilder(Tags.Items.FOODS_COOKED_MEAT).add(RagiumItems.COOKED_MEAT_INGOT)
+
+        createBuilder(HTCommonTags.Items.COAL_COKE).add(RagiumItems.COAL_COKE)
+        createBuilder(HTCommonTags.Items.PAPER).add(vanillaId("paper"))
+        createBuilder(HTCommonTags.Items.PITCH_COKE).add(RagiumItems.PITCH_COKE)
+        createBuilder(HTCommonTags.Items.PLASTICS).add(RagiumItems.PLASTIC_PLATE)
+        createBuilder(HTCommonTags.Items.SILICON).add(RagiumItems.CRUDE_SILICON)
+
+        useBuilder(RagiumTags.Items.COALS) {
+            add(RagiumItems.BAMBOO_CHARCOAL)
+            add(vanillaId("charcoal"))
+            add(vanillaId("coal"))
+        }
+        useBuilder(RagiumTags.Items.COKES) {
+            addTag(HTCommonTags.Items.COAL_COKE)
+            addTag(HTCommonTags.Items.PITCH_COKE)
+        }
+        RagiumItems.MOLDS.forEach(createBuilder(RagiumTags.Items.MOLDS)::add)
+        RagiumItems.PRESS_DIES.forEach(createBuilder(RagiumTags.Items.PRESS_DIES)::add)
+        for (gem: RagiumMaterial.Gem in setOf(RagiumMaterial.Gem.CINNABAR, RagiumMaterial.Gem.FLUORITE)) {
+            for (prefix: HTTagPrefix in setOf(CommonTagPrefixes.DUST, CommonTagPrefixes.GEM)) {
+                createBuilder(RagiumTags.Items.SMELTING_FLUXES).addTag(prefix, gem)
+            }
+        }
+
+        RagiumBlocks.TANKS.forEach { createBuilder(RagiumTags.Items.SHOW_FLUID_TOOLTIPS).add(it) }
+        RagiumBlocks.BATTERIES.forEach { createBuilder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS).add(it) }
+        useBuilder(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS) {
+            add(RagiumItems.POTATO_BATTERY)
+            add(RagiumItems.RAGI_CRYSTAL)
+        }
+
+        useBuilder(RagiumTags.Items.SUPPORT_UPGRADES) {
+            add(RagiumBlocks.TANK)
+            add(RagiumBlocks.BATTERY)
+            addTag(HTMachineType.GENERATOR_PREFIX.rawCommonTag.item)
+            addTag(HTMachineType.PROCESSOR_PREFIX.rawCommonTag.item)
+        }
+        useBuilder(RagiumTags.Items.WAXES) {
+            add(vanillaId("honeycomb"))
+            add(RagiumItems.BEESWAX)
+        }
     }
 }

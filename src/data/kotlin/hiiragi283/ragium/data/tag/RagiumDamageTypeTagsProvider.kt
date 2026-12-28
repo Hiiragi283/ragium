@@ -13,8 +13,8 @@ import java.util.concurrent.CompletableFuture
 class RagiumDamageTypeTagsProvider(output: PackOutput, lookupProvider: CompletableFuture<HolderLookup.Provider>) :
     HTTagsProvider<DamageType>(output, Registries.DAMAGE_TYPE, lookupProvider, RagiumAPI.MOD_ID) {
     override fun appendTags(registries: HolderLookup.Provider) {
-        builder(DamageTypeTags.BYPASSES_ARMOR).add(RagiumDamageTypes.CHEMICAL_BURN)
-        builder(DamageTypeTags.NO_KNOCKBACK).add(RagiumDamageTypes.CHEMICAL_BURN)
-        builder(DamageTypeTags.PANIC_CAUSES).add(RagiumDamageTypes.CHEMICAL_BURN)
+        useBuilder(DamageTypeTags.BYPASSES_ARMOR) { add(RagiumDamageTypes.CHEMICAL_BURN) }
+        useBuilder(DamageTypeTags.NO_KNOCKBACK) { add(RagiumDamageTypes.CHEMICAL_BURN) }
+        useBuilder(DamageTypeTags.PANIC_CAUSES) { add(RagiumDamageTypes.CHEMICAL_BURN) }
     }
 }

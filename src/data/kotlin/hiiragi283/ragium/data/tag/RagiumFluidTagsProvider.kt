@@ -16,15 +16,17 @@ class RagiumFluidTagsProvider(output: PackOutput, lookupProvider: CompletableFut
     override fun appendTags(registries: HolderLookup.Provider) {
         addContents(RagiumFluids.REGISTER.asSequence())
 
-        builder(RagiumTags.Fluids.ALCOHOLS)
-            .addContentTag(RagiumFluids.ALCOHOL)
-            .addTag(HTConstants.COMMON.toId("methanol"), type = HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("ethanol"), type = HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("bioethanol"), type = HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("bio_ethanol"), type = HTTagDependType.OPTIONAL)
-        builder(RagiumTags.Fluids.ALDEHYDES)
-            .addContentTag(RagiumFluids.ALDEHYDE)
-            .addTag(HTConstants.COMMON.toId("formaldehyde"), type = HTTagDependType.OPTIONAL)
-            .addTag(HTConstants.COMMON.toId("acetaldehyde"), type = HTTagDependType.OPTIONAL)
+        useBuilder(RagiumTags.Fluids.ALCOHOLS) {
+            addContentTag(RagiumFluids.ALCOHOL)
+            addTag(HTConstants.COMMON.toId("methanol"), type = HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("ethanol"), type = HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("bioethanol"), type = HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("bio_ethanol"), type = HTTagDependType.OPTIONAL)
+        }
+        useBuilder(RagiumTags.Fluids.ALDEHYDES) {
+            addContentTag(RagiumFluids.ALDEHYDE)
+            addTag(HTConstants.COMMON.toId("formaldehyde"), type = HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("acetaldehyde"), type = HTTagDependType.OPTIONAL)
+        }
     }
 }

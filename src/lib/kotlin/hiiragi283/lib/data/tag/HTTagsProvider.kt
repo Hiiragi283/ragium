@@ -65,18 +65,22 @@ abstract class HTTagsProvider<T : Any> : TagsProvider<T> {
     /**
      * 新しい[HTTagBuilder]のインスタンスを作成します。
      * @param tagKey 生成対象のタグ
+     * @param builderAction 作成した[HTTagBuilder]に対するブロック
+     * @since 26.1.19
      */
-    protected fun builder(tagKey: TagKey<T>): HTTagBuilder<T> = HTTagBuilder { entry: TagEntry -> entryCache.put(tagKey, entry) }
+    protected inline fun useBuilder(tagKey: TagKey<T>, builderAction: HTTagBuilder<T>.() -> Unit): HTTagBuilder<T> =
+        createBuilder(tagKey).apply(builderAction)
 
     /**
      * 新しい[HTTagBuilder]のインスタンスを作成します。
-     * @param tagKey 起点となるタグ
-     * @param children [tagKey]からチェインして生成するタグ
-     * @return [children]の最後の値に対する[HTTagBuilder]
+     * @param tagKey 生成対象のタグ
+     * @since 26.1.19
      */
-    protected fun builders(tagKey: TagKey<T>, vararg children: TagKey<T>): HTTagBuilder<T> =
-        children.fold(builder(tagKey)) { builder: HTTagBuilder<T>, tagKeyIn: TagKey<T> ->
-            builder.addTag(tagKeyIn)
-            builder(tagKeyIn)
+    protected fun createBuilder(tagKey: TagKey<T>): HTTagBuilder<T> = object : HTTagBuilder<T> {
+        override fun addEntry(entry: TagEntry) {
+            entryCache.put(tagKey, entry)
         }
+
+        override fun createChild(tagKey: TagKey<T>): HTTagBuilder<T> = createBuilder(tagKey)
+    }
 }
