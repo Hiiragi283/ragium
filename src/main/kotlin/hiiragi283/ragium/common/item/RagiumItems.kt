@@ -116,71 +116,67 @@ data object RagiumItems {
 
     @JvmField
     val MATERIAL_ITEMS: Table<HTItemPart, RagiumMaterial, HTSimpleDeferredItem> =
-        buildSetMultiMap<RagiumMaterial, HTItemPart>(
-            sortedMapOf(RagiumMaterial.COMPARATOR),
-            {
-                // Fuel
-                putAll(RagiumMaterial.Fuel.COAL, HTItemPart.DUST, HTItemPart.TINY)
-                putAll(RagiumMaterial.Fuel.CHARCOAL, HTItemPart.DUST, HTItemPart.TINY)
-                putAll(RagiumMaterial.Fuel.COAL_COKE, HTItemPart.TINY)
-                putAll(RagiumMaterial.Fuel.PITCH_COKE, HTItemPart.TINY)
-                // Gem
-                putAll(RagiumMaterial.Gem.LAPIS, HTItemPart.DUST)
-                putAll(RagiumMaterial.Gem.DIAMOND, HTItemPart.DUST, HTItemPart.GEAR)
-                putAll(RagiumMaterial.Gem.EMERALD, HTItemPart.DUST, HTItemPart.GEAR)
-                putAll(RagiumMaterial.Gem.ECHO, HTItemPart.DUST)
-                // putAll(RagiumMaterial.Gem.PRISMARINE, HTItemPart.DUST)
-                putAll(RagiumMaterial.Gem.CINNABAR, HTItemPart.DUST, HTItemPart.GEM)
-                putAll(RagiumMaterial.Gem.FLUORITE, HTItemPart.DUST, HTItemPart.GEM)
-                putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
-                // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
-                // Metal
-                putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-                putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
-                for (metal: RagiumMaterial.Metal in setOf(RagiumMaterial.Metal.NICKEL, RagiumMaterial.Metal.SILVER)) {
-                    putAll(metal, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
-                }
-                putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
-                // Alloy
-                putAll(RagiumMaterial.Alloy.NETHERITE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Alloy.INVAR, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT, HTItemPart.NUGGET)
-                putAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
-                // Other
-                for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
-                    if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) continue
-                    putAll(dustLike, HTItemPart.DUST, HTItemPart.SMALL_DUST)
-                }
-                putAll(RagiumMaterial.Other.WOOD, HTItemPart.GEAR)
+        buildSetMultiMap(sortedMapOf(RagiumMaterial.COMPARATOR), ::sortedSetOf) {
+            // Fuel
+            putAll(RagiumMaterial.Fuel.COAL, HTItemPart.DUST, HTItemPart.TINY)
+            putAll(RagiumMaterial.Fuel.CHARCOAL, HTItemPart.DUST, HTItemPart.TINY)
+            putAll(RagiumMaterial.Fuel.COAL_COKE, HTItemPart.TINY)
+            putAll(RagiumMaterial.Fuel.PITCH_COKE, HTItemPart.TINY)
+            // Gem
+            putAll(RagiumMaterial.Gem.LAPIS, HTItemPart.DUST)
+            putAll(RagiumMaterial.Gem.DIAMOND, HTItemPart.DUST, HTItemPart.GEAR)
+            putAll(RagiumMaterial.Gem.EMERALD, HTItemPart.DUST, HTItemPart.GEAR)
+            putAll(RagiumMaterial.Gem.ECHO, HTItemPart.DUST)
+            // putAll(RagiumMaterial.Gem.PRISMARINE, HTItemPart.DUST)
+            putAll(RagiumMaterial.Gem.CINNABAR, HTItemPart.DUST, HTItemPart.GEM)
+            putAll(RagiumMaterial.Gem.FLUORITE, HTItemPart.DUST, HTItemPart.GEM)
+            putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
+            // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
+            // Metal
+            putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+            putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+            putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+            putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
+            for (metal: RagiumMaterial.Metal in setOf(RagiumMaterial.Metal.NICKEL, RagiumMaterial.Metal.SILVER)) {
+                putAll(metal, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
+            }
+            putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
+            // Alloy
+            putAll(RagiumMaterial.Alloy.NETHERITE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.NUGGET)
+            putAll(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
+            putAll(RagiumMaterial.Alloy.INVAR, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
+            putAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT, HTItemPart.NUGGET)
+            putAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
+            // Other
+            for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
+                if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) continue
+                putAll(dustLike, HTItemPart.DUST, HTItemPart.SMALL_DUST)
+            }
+            putAll(RagiumMaterial.Other.WOOD, HTItemPart.GEAR)
 
-                // Raws
-                setOf(
-                    RagiumMaterial.Fuel.COAL,
-                    RagiumMaterial.Gem.LAPIS,
-                    RagiumMaterial.Gem.QUARTZ,
-                    RagiumMaterial.Gem.DIAMOND,
-                    RagiumMaterial.Gem.EMERALD,
-                    RagiumMaterial.Other.REDSTONE,
-                    RagiumMaterial.Metal.NICKEL,
-                    RagiumMaterial.Metal.SILVER,
-                ).forEach { putAll(it, HTItemPart.CRUSHED_ORE, HTItemPart.RAW) }
-                // Mining Drills
-                setOf(
-                    RagiumMaterial.Metal.COPPER,
-                    RagiumMaterial.Metal.IRON,
-                    RagiumMaterial.Metal.GOLD,
-                    RagiumMaterial.Metal.RAGIUM,
-                    RagiumMaterial.Alloy.NETHERITE,
-                    RagiumMaterial.Alloy.INVAR,
-                    RagiumMaterial.Alloy.SOOTY_IRON,
-                    RagiumMaterial.Alloy.BLACK_STEEL,
-                ).forEach { put(it, HTItemPart.MINING_DRILL) }
-            },
-            ::sortedSetOf,
-        ).flatMapTable { (material: RagiumMaterial, parts: Collection<HTItemPart>) ->
+            // Raws
+            setOf(
+                RagiumMaterial.Fuel.COAL,
+                RagiumMaterial.Gem.LAPIS,
+                RagiumMaterial.Gem.QUARTZ,
+                RagiumMaterial.Gem.DIAMOND,
+                RagiumMaterial.Gem.EMERALD,
+                RagiumMaterial.Other.REDSTONE,
+                RagiumMaterial.Metal.NICKEL,
+                RagiumMaterial.Metal.SILVER,
+            ).forEach { putAll(it, HTItemPart.CRUSHED_ORE, HTItemPart.RAW) }
+            // Mining Drills
+            setOf(
+                RagiumMaterial.Metal.COPPER,
+                RagiumMaterial.Metal.IRON,
+                RagiumMaterial.Metal.GOLD,
+                RagiumMaterial.Metal.RAGIUM,
+                RagiumMaterial.Alloy.NETHERITE,
+                RagiumMaterial.Alloy.INVAR,
+                RagiumMaterial.Alloy.SOOTY_IRON,
+                RagiumMaterial.Alloy.BLACK_STEEL,
+            ).forEach { put(it, HTItemPart.MINING_DRILL) }
+        }.flatMapTable { (material: RagiumMaterial, parts: Collection<HTItemPart>) ->
             parts.map { part: HTItemPart ->
                 Triple(
                     part,

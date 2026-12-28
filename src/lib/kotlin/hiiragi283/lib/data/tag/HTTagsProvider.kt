@@ -1,8 +1,8 @@
 package hiiragi283.lib.data.tag
 
-import hiiragi283.lib.collection.SetMultiMapBuilder
+import hiiragi283.lib.collection.MutableSetMultiMap
+import hiiragi283.lib.collection.mutableSetMultiMapOf
 import hiiragi283.lib.registry.RegistryKey
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.data.tags.TagsProvider
@@ -43,14 +43,12 @@ abstract class HTTagsProvider<T : Any> : TagsProvider<T> {
         modId: String,
     ) : super(output, registryKey, lookupProvider, modId)
 
-    private val entryCache = SetMultiMapBuilder<TagKey<T>, TagEntry>(Object2ObjectLinkedOpenHashMap()) {
-        sortedSetOf(COMPARATOR)
-    }
+    private val entryCache: MutableSetMultiMap<TagKey<T>, TagEntry> = mutableSetMultiMapOf(hashMapOf()) { sortedSetOf(COMPARATOR) }
 
     final override fun addTags(registries: HolderLookup.Provider) {
         appendTags(registries)
 
-        for ((tagKey: TagKey<T>, entries: Set<TagEntry>) in entryCache.build()) {
+        for ((tagKey: TagKey<T>, entries: Set<TagEntry>) in entryCache.asMap()) {
             entries
                 .distinctBy(TagEntry::toString)
                 .forEach { entry: TagEntry -> getOrCreateRawBuilder(tagKey).add(entry) }

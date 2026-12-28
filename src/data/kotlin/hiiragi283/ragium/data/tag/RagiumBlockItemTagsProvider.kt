@@ -38,13 +38,13 @@ class RagiumBlockItemTagsProvider(factory: (BlockItemTag) -> HTBlockItemTagBuild
 
         RagiumBlocks.ALL_DECORATIONS.forEach { it.appendTags(::builder) }
         // Generator
-        for ((machineType: HTMachineType, generators: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.GENERATORS.entries) {
+        for ((machineType: HTMachineType, generators: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.GENERATORS.asMap()) {
             for (generator: HTSimpleDeferredBlockAndItem in generators) {
                 builder(HTMachineType.GENERATOR_PREFIX, machineType).add(generator)
             }
         }
         // Processor
-        for ((machineType: HTMachineType, processors: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.PROCESSORS.entries) {
+        for ((machineType: HTMachineType, processors: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.PROCESSORS.asMap()) {
             for (processor: HTSimpleDeferredBlockAndItem in processors) {
                 builder(HTMachineType.PROCESSOR_PREFIX, machineType).add(processor)
             }

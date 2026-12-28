@@ -25,8 +25,8 @@ class RagiumBlockLootTableProvider(registries: HolderLookup.Provider) :
         RagiumBlocks.ALL_DECORATIONS.forEach { add(it.slab, ::createSlabItemTable) }
         // Generator, Machine
         sequenceOf(RagiumBlocks.GENERATORS, RagiumBlocks.PROCESSORS)
+            .flatMap { it.entries }
             .flatMap { it.values }
-            .flatten()
             .forEach { add(it, ::copyComponent) }
         // Storage
         for (blockItem: HTSimpleDeferredBlockAndItem in RagiumBlocks.TANKS) {

@@ -132,26 +132,24 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         createDynamoBlock(generators, RagiumBlocks.COMBUSTION_DYNAMO)
         // Processor
         val inactiveModels: MutableMap<HTMachineType, Identifier> = hashMapOf()
-        RagiumBlocks.PROCESSORS
-            .entries
-            .forEach { (machineType: HTMachineType, blockItems: List<HTSimpleValueWithKey<Block>>) ->
-                val inactive: Identifier = inactiveModels.computeIfAbsent(machineType) {
-                    val blockId: Identifier = RagiumAPI.id(HTConstants.BLOCK, RagiumConstants.MACHINE, machineType.materialName)
-                    ModelTemplates.CUBE_ORIENTABLE.create(
-                        blockId,
-                        textureMapping(machineType).put(TextureSlot.FRONT, Material(blockId.withSuffix("_front"))),
-                        generators.modelOutput,
-                    )
-                }
-                for (blockItem: HTSimpleValueWithKey<Block> in blockItems) {
-                    createMachineBlock(
-                        generators,
-                        blockItem,
-                        inactive,
-                        machineModel(generators, machineType, blockItem),
-                    )
-                }
+        for ((machineType: HTMachineType, blockItems: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.PROCESSORS.asMap()) {
+            val inactive: Identifier = inactiveModels.computeIfAbsent(machineType) {
+                val blockId: Identifier = RagiumAPI.id(HTConstants.BLOCK, RagiumConstants.MACHINE, machineType.materialName)
+                ModelTemplates.CUBE_ORIENTABLE.create(
+                    blockId,
+                    textureMapping(machineType).put(TextureSlot.FRONT, Material(blockId.withSuffix("_front"))),
+                    generators.modelOutput,
+                )
             }
+            for (blockItem: HTSimpleValueWithKey<Block> in blockItems) {
+                createMachineBlock(
+                    generators,
+                    blockItem,
+                    inactive,
+                    machineModel(generators, machineType, blockItem),
+                )
+            }
+        }
 
         // Decoration
         generators.createGlassBlocks(

@@ -2,6 +2,7 @@ package hiiragi283.ragium.common.block
 
 import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.capability.HTFluidCapabilities
+import hiiragi283.lib.collection.ListMultiMap
 import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildListMultiMap
 import hiiragi283.lib.collection.buildTable
@@ -291,20 +292,18 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val GENERATORS: Map<HTMachineType, List<HTSimpleDeferredBlockAndItem>> = buildListMultiMap(
-        {
-            put(HTMachineType.MECHANICAL, WATER_MILL)
-            put(HTMachineType.MECHANICAL, WIND_MILL)
+    val GENERATORS: ListMultiMap<HTMachineType, HTSimpleDeferredBlockAndItem> = buildListMultiMap(mutableMapOf(), ::mutableListOf) {
+        put(HTMachineType.MECHANICAL, WATER_MILL)
+        put(HTMachineType.MECHANICAL, WIND_MILL)
 
-            put(HTMachineType.HEAT, SOLID_BOILER)
-            put(HTMachineType.HEAT, SOLAR_BOILER)
-            put(HTMachineType.HEAT, STEAM_DYNAMO)
+        put(HTMachineType.HEAT, SOLID_BOILER)
+        put(HTMachineType.HEAT, SOLAR_BOILER)
+        put(HTMachineType.HEAT, STEAM_DYNAMO)
 
-            put(HTMachineType.CHEMICAL, COMBUSTION_DYNAMO)
+        put(HTMachineType.CHEMICAL, COMBUSTION_DYNAMO)
 
-            put(HTMachineType.RESOURCE, NUCLEAR_REACTOR)
-        },
-    )
+        put(HTMachineType.RESOURCE, NUCLEAR_REACTOR)
+    }
 
     //    Processor    //
 
@@ -405,44 +404,42 @@ data object RagiumBlocks {
     val ENCHANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ENCHANTER)
 
     @JvmField
-    val PROCESSORS: Map<HTMachineType, List<HTBasicDeferredBlockAndItem<HTMachineBlock>>> = buildListMultiMap(
-        {
-            put(HTMachineType.MECHANICAL, ASSEMBLER)
-            put(HTMachineType.MECHANICAL, CRUSHER)
-            put(HTMachineType.MECHANICAL, COMPRESSOR)
-            put(HTMachineType.MECHANICAL, CUTTING_MACHINE)
-            put(HTMachineType.MECHANICAL, EXTRACTOR)
-            put(HTMachineType.MECHANICAL, PRESS_MACHINE)
-            put(HTMachineType.MECHANICAL, PULVERIZER)
-            put(HTMachineType.MECHANICAL, SIFTING_MACHINE)
+    val PROCESSORS: ListMultiMap<HTMachineType, HTBasicDeferredBlockAndItem<HTMachineBlock>> = buildListMultiMap(mutableMapOf(), ::mutableListOf) {
+        put(HTMachineType.MECHANICAL, ASSEMBLER)
+        put(HTMachineType.MECHANICAL, CRUSHER)
+        put(HTMachineType.MECHANICAL, COMPRESSOR)
+        put(HTMachineType.MECHANICAL, CUTTING_MACHINE)
+        put(HTMachineType.MECHANICAL, EXTRACTOR)
+        put(HTMachineType.MECHANICAL, PRESS_MACHINE)
+        put(HTMachineType.MECHANICAL, PULVERIZER)
+        put(HTMachineType.MECHANICAL, SIFTING_MACHINE)
 
-            put(HTMachineType.HEAT, ALLOY_SMELTER)
-            put(HTMachineType.HEAT, DRYER)
-            put(HTMachineType.HEAT, MELTER)
-            put(HTMachineType.HEAT, PYROLYZER)
-            put(HTMachineType.HEAT, REFINERY)
-            put(HTMachineType.HEAT, SMELTER)
+        put(HTMachineType.HEAT, ALLOY_SMELTER)
+        put(HTMachineType.HEAT, DRYER)
+        put(HTMachineType.HEAT, MELTER)
+        put(HTMachineType.HEAT, PYROLYZER)
+        put(HTMachineType.HEAT, REFINERY)
+        put(HTMachineType.HEAT, SMELTER)
 
-            put(HTMachineType.CHEMICAL, AUTOCLAVE)
-            put(HTMachineType.CHEMICAL, CHEMICAL_BATH)
-            put(HTMachineType.CHEMICAL, CHEMICAL_REACTOR)
-            put(HTMachineType.CHEMICAL, MIXER)
+        put(HTMachineType.CHEMICAL, AUTOCLAVE)
+        put(HTMachineType.CHEMICAL, CHEMICAL_BATH)
+        put(HTMachineType.CHEMICAL, CHEMICAL_REACTOR)
+        put(HTMachineType.CHEMICAL, MIXER)
 
-            put(HTMachineType.RESOURCE, BREWERY)
-            put(HTMachineType.RESOURCE, PLANTER)
-            put(HTMachineType.RESOURCE, RESOURCE_MINER)
-            put(HTMachineType.RESOURCE, RESOURCE_PUMP)
+        put(HTMachineType.RESOURCE, BREWERY)
+        put(HTMachineType.RESOURCE, PLANTER)
+        put(HTMachineType.RESOURCE, RESOURCE_MINER)
+        put(HTMachineType.RESOURCE, RESOURCE_PUMP)
 
-            put(HTMachineType.ELECTRONICS, ELECTROLYZER)
-            put(HTMachineType.ELECTRONICS, PRINTER)
-            put(HTMachineType.ELECTRONICS, RECONSTRUCTOR)
-            put(HTMachineType.ELECTRONICS, SCANNER)
+        put(HTMachineType.ELECTRONICS, ELECTROLYZER)
+        put(HTMachineType.ELECTRONICS, PRINTER)
+        put(HTMachineType.ELECTRONICS, RECONSTRUCTOR)
+        put(HTMachineType.ELECTRONICS, SCANNER)
 
-            put(HTMachineType.ARCANE, ENCHANTER)
+        put(HTMachineType.ARCANE, ENCHANTER)
 
-            put(HTMachineType("cryo"), FREEZER)
-        },
-    )
+        put(HTMachineType("cryo"), FREEZER)
+    }
 
     //    Storage    //
 
