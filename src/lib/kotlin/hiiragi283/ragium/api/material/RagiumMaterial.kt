@@ -137,6 +137,12 @@ sealed interface RagiumMaterial :
 
         /**
          * 他modとの連携用
+         * @since 26.1.20
+         */
+        PLATINUM("Platinum", "白金"),
+
+        /**
+         * 他modとの連携用
          * @since 26.1.19
          */
         LEAD("Lead", "鉛"),

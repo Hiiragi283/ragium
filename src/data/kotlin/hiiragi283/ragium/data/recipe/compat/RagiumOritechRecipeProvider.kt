@@ -113,7 +113,7 @@ class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
         // Duratium
         RagiumRecipeBuilders.alloying {
-            ingredient { +dustOrIngot(OritechMaterial.PLATINUM) }
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.PLATINUM) }
             ingredient { +dustOrIngot(RagiumMaterial.Alloy.NETHERITE) }
             result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.DURATIUM) }
             condition { modLoaded() }
@@ -239,9 +239,6 @@ class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFut
     //    OritechMaterial    //
 
     enum class OritechMaterial : HTMaterialLike {
-        // Metal
-        PLATINUM,
-
         // Alloy
         ADAMANT,
         BIOSTEEL,

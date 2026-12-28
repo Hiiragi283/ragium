@@ -1,0 +1,20 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/platinum"
+  },
+  "results": [
+    {
+      "type": "ragium:tag",
+      "count": 1,
+      "tag": "#c:dusts/platinum"
+    },
+    {
+      "type": "ragium:tag",
+      "count": 1,
+      "tag": "#c:small_dusts/nickel"
+    }
+  ],
+  "time": 200
+}

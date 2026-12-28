@@ -117,6 +117,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         crushOre(RagiumMaterial.Metal.NICKEL)
         crushOre(RagiumMaterial.Metal.ZINC)
         crushOre(RagiumMaterial.Metal.SILVER)
+        crushOre(RagiumMaterial.Metal.PLATINUM)
         crushOre(RagiumMaterial.Metal.LEAD)
 
         crushOre(RagiumMaterial.Other.REDSTONE)
@@ -135,7 +136,8 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         pulverizeOre(RagiumMaterial.Metal.ALUMINUM)
         pulverizeOre(RagiumMaterial.Metal.NICKEL) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.IRON) } }
         pulverizeOre(RagiumMaterial.Metal.ZINC)
-        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.LEAD) } }
+        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.GOLD) } }
+        pulverizeOre(RagiumMaterial.Metal.PLATINUM) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.NICKEL) } }
         pulverizeOre(RagiumMaterial.Metal.LEAD) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.SILVER) } }
 
         pulverizeOre(RagiumMaterial.Other.REDSTONE, 4) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Gem.CINNABAR) } }
