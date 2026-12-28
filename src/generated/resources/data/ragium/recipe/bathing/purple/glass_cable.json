@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 125,
+      "fluids": "#c:dyes/purple"
+    },
+    "item": {
+      "count": 1,
+      "items": "ae2:fluix_glass_cable"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ae2:purple_glass_cable"
+  },
+  "time": 50
+}

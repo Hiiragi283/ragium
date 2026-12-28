@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 125,
+      "fluids": "#c:dyes/blue"
+    },
+    "item": {
+      "count": 1,
+      "items": "ae2:fluix_smart_cable"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ae2:blue_smart_cable"
+  },
+  "time": 50
+}

@@ -510,15 +510,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         gear(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR)
         // Dust -> Ingot
         for (metalLike: RagiumMaterial.MetalLike in RagiumMaterial.MetalLike.entries) {
-            val dust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, metalLike] ?: continue
-            val item: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(metalLike) ?: continue
-            VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
-                ingredient { items { +dust } }
-                result { +item }
-                exp = 0.35f
-                group = item.id.path
-                recipeId suffix "_from_dust"
-            }
+            // Tag-Based
             RagiumRecipeBuilders.smelting {
                 ingredient { +holderSet(CommonTagPrefixes.DUST, metalLike) }
                 result { +holderSet(CommonTagPrefixes.INGOT, metalLike) }
@@ -528,6 +520,16 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
                 }
                 recipeId suffix "_from_dust_by_tag"
             }.save(exporter)
+            // Item-Based
+            val dust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, metalLike] ?: continue
+            val item: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(metalLike) ?: continue
+            VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
+                ingredient { items { +dust } }
+                result { +item }
+                exp = 0.35f
+                group = item.id.path
+                recipeId suffix "_from_dust"
+            }
         }
 
         // Fuel

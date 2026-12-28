@@ -5,6 +5,7 @@ import hiiragi283.lib.HTConstants
 import hiiragi283.lib.collection.Nel
 import hiiragi283.lib.collection.nelOf
 import hiiragi283.lib.collection.toNel
+import hiiragi283.lib.data.ConditionBuilder
 import hiiragi283.lib.data.ExporterDataProvider
 import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.buildDataPatch
@@ -27,7 +28,6 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient
 import java.util.concurrent.CompletableFuture
@@ -123,9 +123,16 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
 
     //    Integration    //
 
-    abstract class Integration(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>, modId: String, integrationModId: String) :
-        HTRecipeProvider(packOutput, future, modId) {
-        val condition = ModLoadedCondition(integrationModId)
+    abstract class Integration(
+        packOutput: PackOutput,
+        future: CompletableFuture<HolderLookup.Provider>,
+        modId: String,
+        protected val integrationModId: String,
+    ) : HTRecipeProvider(packOutput, future, modId) {
+        protected fun ConditionBuilder.modLoaded() {
+            this.modLoaded(integrationModId)
+        }
+
         private val builtInIds: Set<String> = HTConstants.getBuiltInIdSet(modId)
 
         final override fun modifyId(id: Identifier): Identifier {
@@ -137,5 +144,7 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
                 super.modifyId(id)
             }
         }
+
+        override fun getName(): String = "Integration Recipes - $integrationModId"
     }
 }

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ragium:bathing",
+  "ingredients": {
+    "fluid": {
+      "amount": 125,
+      "fluids": "#c:dyes/brown"
+    },
+    "item": {
+      "count": 1,
+      "items": "ae2:matter_ball"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ae2:brown_paint_ball"
+  },
+  "time": 50
+}
