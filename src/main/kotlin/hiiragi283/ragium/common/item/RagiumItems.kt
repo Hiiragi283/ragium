@@ -133,12 +133,12 @@ data object RagiumItems {
             putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
             // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
             // Metal
-            putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-            putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
-            putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.SMALL_DUST)
+            putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
+            putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
+            putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
             putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT, HTItemPart.NUGGET)
             for (metal: RagiumMaterial.Metal in setOf(RagiumMaterial.Metal.NICKEL, RagiumMaterial.Metal.SILVER)) {
-                putAll(metal, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET, HTItemPart.SMALL_DUST)
+                putAll(metal, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
             }
             putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
             // Alloy
@@ -149,8 +149,11 @@ data object RagiumItems {
             putAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
             // Other
             for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
-                if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) continue
-                putAll(dustLike, HTItemPart.DUST, HTItemPart.SMALL_DUST)
+                if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) {
+                    put(dustLike, HTItemPart.SMALL_DUST)
+                } else {
+                    putAll(dustLike, HTItemPart.DUST)
+                }
             }
             putAll(RagiumMaterial.Other.WOOD, HTItemPart.GEAR)
 
@@ -176,6 +179,13 @@ data object RagiumItems {
                 RagiumMaterial.Alloy.SOOTY_IRON,
                 RagiumMaterial.Alloy.BLACK_STEEL,
             ).forEach { put(it, HTItemPart.MINING_DRILL) }
+
+            // Small Dust
+            for (material: RagiumMaterial in this.keys) {
+                if (HTItemPart.DUST in get(material)) {
+                    put(material, HTItemPart.SMALL_DUST)
+                }
+            }
         }.flatMapTable { (material: RagiumMaterial, parts: Collection<HTItemPart>) ->
             parts.map { part: HTItemPart ->
                 Triple(
