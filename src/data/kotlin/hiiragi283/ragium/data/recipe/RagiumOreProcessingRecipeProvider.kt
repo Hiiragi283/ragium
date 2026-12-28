@@ -3,6 +3,7 @@ package hiiragi283.ragium.data.recipe
 import hiiragi283.lib.collection.buildTable
 import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.collection.nelOf
+import hiiragi283.lib.data.ConditionBuilder
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.HTItemToMultiItemRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
@@ -80,6 +81,13 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
 
     private fun smallDustOrThrow(material: RagiumMaterial): HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, material)
 
+    private fun ConditionBuilder.oreOreRawPresent(material: HTMaterialLike) {
+        or {
+            itemTagPresent(CommonTagPrefixes.ORE, material)
+            itemTagPresent(CommonTagPrefixes.RAW_MATERIALS, material)
+        }
+    }
+
     //    Crushing    //
 
     private fun crushing() {
@@ -123,6 +131,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
                 +crushedOre
                 count = 2
             }
+            condition { oreOreRawPresent(material) }
             recipeId prefix PREFIX
         }.save(exporter)
     }
@@ -157,6 +166,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
                 +Items.COAL
                 count = 2
             }
+            condition { oreOreRawPresent(RagiumMaterial.Fuel.COAL) }
             recipeId prefix PREFIX
         }.save(exporter)
 
@@ -174,6 +184,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
                 +gem
                 count = multiplier * 2
             }
+            condition { oreOreRawPresent(material) }
             recipeId prefix PREFIX
         }.save(exporter)
     }
@@ -203,6 +214,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
                     +result.asItem()
                     count *= 3 * multiplier
                 }
+                condition { oreOreRawPresent(material) }
                 recipeId prefix PREFIX
             }.save(exporter)
         }
