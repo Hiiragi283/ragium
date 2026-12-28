@@ -2,11 +2,12 @@
   "type": "ragium:crushing",
   "ingredient": {
     "count": 1,
-    "items": "#c:crushed_ores/quartz"
+    "items": "#c:crushed_ores/lapis"
   },
   "result": {
+    "type": "ragium:tag",
     "count": 3,
-    "id": "ragium:dust/silica"
+    "tag": "#c:dusts/lapis"
   },
   "time": 200
 }

@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/invar"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/invar"
+      }
+    }
+  ],
+  "type": "ragium:smelting",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:dusts/invar"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 1,
+    "tag": "#c:ingots/invar"
+  },
+  "time": 200
+}

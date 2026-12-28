@@ -302,6 +302,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_MELTING, "溶融")
         add(RagiumTranslation.RECIPE_CATEGORY_PYROLYZING, "熱分解")
         add(RagiumTranslation.RECIPE_CATEGORY_REFINING, "蒸留")
+        add(RagiumTranslation.RECIPE_CATEGORY_SMELTING, "精錬")
 
         add(RagiumTranslation.RECIPE_CATEGORY_AUTOCLAVING, "オートクレーブ")
         add(RagiumTranslation.RECIPE_CATEGORY_BATHING, "化学洗浄")

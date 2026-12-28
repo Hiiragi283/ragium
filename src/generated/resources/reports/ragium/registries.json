@@ -661,6 +661,7 @@
     "reconstructing",
     "refining",
     "sifting",
+    "smelting",
     "tank/draining",
     "tank/draining/eldritch",
     "tank/draining/mending",
@@ -695,6 +696,7 @@
     "reconstructing",
     "refining",
     "sifting",
+    "smelting",
     "tank/draining",
     "tank/filling"
   ],

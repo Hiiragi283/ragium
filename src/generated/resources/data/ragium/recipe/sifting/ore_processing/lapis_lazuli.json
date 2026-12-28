@@ -10,8 +10,9 @@
       "id": "minecraft:lapis_lazuli"
     },
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:gem/apatite"
+      "tag": "#c:gems/apatite"
     }
   ],
   "time": 200

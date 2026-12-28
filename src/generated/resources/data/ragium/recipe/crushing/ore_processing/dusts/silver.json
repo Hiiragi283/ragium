@@ -6,12 +6,14 @@
   },
   "results": [
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:dust/silver"
+      "tag": "#c:dusts/silver"
     },
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:small_dust/lead"
+      "tag": "#c:small_dusts/lead"
     }
   ],
   "time": 200

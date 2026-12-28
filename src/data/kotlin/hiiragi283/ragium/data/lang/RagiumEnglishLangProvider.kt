@@ -301,6 +301,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_MELTING, "Melting")
         add(RagiumTranslation.RECIPE_CATEGORY_PYROLYZING, "Pyrolyzing")
         add(RagiumTranslation.RECIPE_CATEGORY_REFINING, "Refining")
+        add(RagiumTranslation.RECIPE_CATEGORY_SMELTING, "Smelting")
 
         add(RagiumTranslation.RECIPE_CATEGORY_AUTOCLAVING, "Autoclaving")
         add(RagiumTranslation.RECIPE_CATEGORY_BATHING, "Chemical Bathing")

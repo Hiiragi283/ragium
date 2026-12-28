@@ -2,16 +2,18 @@
   "type": "ragium:crushing",
   "ingredient": {
     "count": 1,
-    "items": "#c:crushed_ores/copper"
+    "items": "#c:crushed_ores/lead"
   },
   "results": [
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:dust/copper"
+      "tag": "#c:dusts/lead"
     },
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:small_dust/gold"
+      "tag": "#c:small_dusts/silver"
     }
   ],
   "time": 200

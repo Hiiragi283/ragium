@@ -6,12 +6,14 @@
   },
   "results": [
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:dust/nickel"
+      "tag": "#c:dusts/nickel"
     },
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:small_dust/iron"
+      "tag": "#c:small_dusts/iron"
     }
   ],
   "time": 200

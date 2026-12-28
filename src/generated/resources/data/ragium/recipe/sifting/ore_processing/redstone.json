@@ -10,8 +10,9 @@
       "id": "minecraft:redstone"
     },
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:small_dust/raginite"
+      "tag": "#c:small_dusts/raginite"
     }
   ],
   "time": 200

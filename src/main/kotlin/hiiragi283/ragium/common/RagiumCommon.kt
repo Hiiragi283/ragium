@@ -85,6 +85,7 @@ internal data object RagiumCommon {
         RagiumRecipeLookups.MELTING.fromRecipeType(RagiumRecipeTypes.MELTING)
         RagiumRecipeLookups.PYROLYZING.fromRecipeType(RagiumRecipeTypes.PYROLYZING)
         RagiumRecipeLookups.REFINING.fromRecipeType(RagiumRecipeTypes.REFINING)
+        RagiumRecipeLookups.SMELTING.fromRecipeType(RagiumRecipeTypes.SMELTING)
 
         RagiumRecipeLookups.AUTOCLAVING.fromRecipeType(RagiumRecipeTypes.AUTOCLAVING)
         RagiumRecipeLookups.BATHING.fromRecipeType(RagiumRecipeTypes.BATHING)

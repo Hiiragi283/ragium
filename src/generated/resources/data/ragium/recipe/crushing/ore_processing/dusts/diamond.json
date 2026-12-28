@@ -2,11 +2,12 @@
   "type": "ragium:crushing",
   "ingredient": {
     "count": 1,
-    "items": "#c:crushed_ores/coal"
+    "items": "#c:crushed_ores/diamond"
   },
   "result": {
+    "type": "ragium:tag",
     "count": 1,
-    "id": "ragium:dust/coal"
+    "tag": "#c:dusts/diamond"
   },
   "time": 200
 }

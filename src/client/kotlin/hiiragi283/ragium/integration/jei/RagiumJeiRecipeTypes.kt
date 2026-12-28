@@ -1,5 +1,6 @@
 package hiiragi283.ragium.integration.jei
 
+import hiiragi283.lib.HTConstants
 import hiiragi283.lib.integration.jei.IRecipeType
 import hiiragi283.lib.recipe.viewer.HTCatalysedSingleToSingleViewerRecipe
 import hiiragi283.lib.recipe.viewer.HTDoubleToSingleViewerRecipe
@@ -64,6 +65,9 @@ data object RagiumJeiRecipeTypes {
 
     @JvmField
     val REFINING: IRecipeType<HTFluidSeparatingViewerRecipe> = create(RagiumConstants.REFINING)
+
+    @JvmField
+    val SMELTING: IRecipeType<HTSingleToSingleViewerRecipe> = create(HTConstants.SMELTING)
 
     // Chemical
     @JvmField

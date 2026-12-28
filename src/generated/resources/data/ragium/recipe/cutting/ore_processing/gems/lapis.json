@@ -7,14 +7,14 @@
           "type": "neoforge:not",
           "value": {
             "type": "neoforge:tag_empty",
-            "tag": "c:ores/quartz"
+            "tag": "c:ores/lapis"
           }
         },
         {
           "type": "neoforge:not",
           "value": {
             "type": "neoforge:tag_empty",
-            "tag": "c:raw_materials/quartz"
+            "tag": "c:raw_materials/lapis"
           }
         }
       ]
@@ -26,14 +26,15 @@
     "items": {
       "neoforge:ingredient_type": "ragium:material_tags",
       "tags": [
-        "c:ores/quartz",
-        "c:raw_materials/quartz"
+        "c:ores/lapis",
+        "c:raw_materials/lapis"
       ]
     }
   },
   "result": {
+    "type": "ragium:tag",
     "count": 6,
-    "id": "minecraft:quartz"
+    "tag": "#c:gems/lapis"
   },
   "time": 200
 }

@@ -10,8 +10,9 @@
       "id": "minecraft:diamond"
     },
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:dust/carbon"
+      "tag": "#c:dusts/carbon"
     }
   ],
   "time": 200

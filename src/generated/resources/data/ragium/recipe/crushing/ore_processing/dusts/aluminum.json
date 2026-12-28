@@ -2,11 +2,12 @@
   "type": "ragium:crushing",
   "ingredient": {
     "count": 1,
-    "items": "#c:crushed_ores/zinc"
+    "items": "#c:crushed_ores/aluminum"
   },
   "result": {
+    "type": "ragium:tag",
     "count": 1,
-    "id": "ragium:dust/zinc"
+    "tag": "#c:dusts/aluminum"
   },
   "time": 200
 }

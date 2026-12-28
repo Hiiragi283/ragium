@@ -2,6 +2,7 @@
 
 package hiiragi283.ragium.api.data.recipe.builder
 
+import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.recipe.builder.HTFluidSeparatingRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTFluidToItemAndFluidRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.HTItemAndFluidToFluidRecipeBuilder
@@ -39,6 +40,7 @@ import hiiragi283.ragium.api.recipe.RTPyrolyzingRecipe
 import hiiragi283.ragium.api.recipe.RTReconstructingRecipe
 import hiiragi283.ragium.api.recipe.RTRefiningRecipe
 import hiiragi283.ragium.api.recipe.RTSiftingRecipe
+import hiiragi283.ragium.api.recipe.RTSmeltingRecipe
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
@@ -184,6 +186,14 @@ data object RagiumRecipeBuilders {
             callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
         }
         return HTFluidSeparatingRecipeBuilder(RagiumConstants.REFINING, ::RTRefiningRecipe).apply(builderAction)
+    }
+
+    @JvmStatic
+    inline fun smelting(builderAction: HTItemToItemRecipeBuilder<RTSmeltingRecipe>.() -> Unit): HTItemToItemRecipeBuilder<RTSmeltingRecipe> {
+        contract {
+            callsInPlace(builderAction, InvocationKind.EXACTLY_ONCE)
+        }
+        return HTSingleRecipeBuilder.Basic(HTConstants.SMELTING, ::RTSmeltingRecipe).apply(builderAction)
     }
 
     // Chemical

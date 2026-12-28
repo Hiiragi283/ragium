@@ -1,6 +1,7 @@
 package hiiragi283.ragium.api.recipe
 
 import com.mojang.serialization.MapCodec
+import hiiragi283.lib.HTConstants
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
@@ -96,6 +97,10 @@ data object RagiumRecipeSerializers {
     @JvmField
     val REFINING: RecipeSerializer<RTRefiningRecipe> =
         register(RagiumConstants.REFINING, RTRefiningRecipe.SERIALIZER)
+
+    @JvmField
+    val SMELTING: RecipeSerializer<RTSmeltingRecipe> =
+        register(HTConstants.SMELTING, RTSmeltingRecipe.SERIALIZER)
 
     // Chemical
     @JvmField

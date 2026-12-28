@@ -174,7 +174,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
         // Ender Pearl
         VanillaRecipeBuilders.smelting {
-            ingredient { items { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.ENDER_PEARL) }
             result { +Items.ENDER_PEARL }
             exp = 0.35f
             recipeId suffix "_from_dust"
@@ -519,6 +519,15 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
                 group = item.id.path
                 recipeId suffix "_from_dust"
             }
+            RagiumRecipeBuilders.smelting {
+                ingredient { +holderSet(CommonTagPrefixes.DUST, metalLike) }
+                result { +holderSet(CommonTagPrefixes.INGOT, metalLike) }
+                condition {
+                    itemTagPresent(CommonTagPrefixes.DUST, metalLike)
+                    itemTagPresent(CommonTagPrefixes.INGOT, metalLike)
+                }
+                recipeId suffix "_from_dust_by_tag"
+            }.save(exporter)
         }
 
         // Fuel
