@@ -119,6 +119,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "無効なポーション")
         add(RagiumFluids.POTION.bucketHolder, $$"%1$s入りバケツ")
         addFluid(RagiumFluids.HONEY, "ハチミツ")
+        addFluid(RagiumFluids.MUSHROOM_STEW, "キノコシチュー")
         addFluid(RagiumFluids.MOLTEN_GLASS, "溶融ガラス")
 
         // H
@@ -175,9 +176,6 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.REDSTONE_CIRCUIT_BOARD, "レッドストーン回路基板")
         add(RagiumItems.TAR, "タール")
         add(RagiumItems.STICKY_BALL, "粘着質な塊")
-        add(RagiumItems.ALKALI_HYDROXIDE, "アルカリ水酸化物")
-        add(RagiumItems.ALKALI_CARBONATE, "アルカリ炭酸塩")
-        add(RagiumItems.ALKALI_SULFATE, "アルカリ硫酸塩")
         add(RagiumItems.SOAP, "石鹸")
         add(RagiumItems.PLASTIC_PLATE, "プラスチック板")
         add(RagiumItems.SYNTHETIC_FEATHER, "合成羽")
@@ -185,6 +183,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.SYNTHETIC_FIBER, "合成繊維")
         add(RagiumItems.SYNTHETIC_RESIN_CLUMP, "合成樹脂")
         // add(RagiumItems.ALCLAD_PLATE, "アルクラッド板")
+        add(RagiumItems.FLOUR, "小麦粉")
+        add(RagiumItems.DOUGH, "生地")
         add(RagiumItems.BEESWAX, "蜜蠟")
         add(RagiumItems.BIOMASS, "バイオマス")
         add(RagiumItems.SPLASH_BOTTLE, "スプラッシュ瓶")
@@ -224,6 +224,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumItems.MEAT_INGOT, "肉インゴット")
         add(RagiumItems.COOKED_MEAT_INGOT, "焼肉インゴット")
 
+        add(RagiumItems.FORTUNE_PICKAXE, "幸運のツルハシ")
+        add(RagiumItems.SILKY_PICKAXE, "シルクタッチのツルハシ")
         add(RagiumItems.RAGIUM_SABER, "ラギウムセイバー")
         add(RagiumItems.POTATO_BATTERY, "ポテトバッテリー")
         add(RagiumItems.RAGI_CRYSTAL, "らぎクリスタル")
@@ -300,6 +302,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.RECIPE_CATEGORY_MELTING, "溶融")
         add(RagiumTranslation.RECIPE_CATEGORY_PYROLYZING, "熱分解")
         add(RagiumTranslation.RECIPE_CATEGORY_REFINING, "蒸留")
+        add(RagiumTranslation.RECIPE_CATEGORY_SMELTING, "精錬")
 
         add(RagiumTranslation.RECIPE_CATEGORY_AUTOCLAVING, "オートクレーブ")
         add(RagiumTranslation.RECIPE_CATEGORY_BATHING, "化学洗浄")
@@ -323,6 +326,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumTranslation.TOOLTIPS_APATITE, "ラピスラズリ鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_CARBON, "ダイヤモンド鉱石からドロップします")
         add(RagiumTranslation.TOOLTIPS_FLUORITE, "水晶鉱石からドロップします")
+        add(RagiumTranslation.TOOLTIPS_FORTUNE_PICKAXE, "常に幸運Ⅲの効果を与えます")
+        add(RagiumTranslation.TOOLTIPS_SILKY_PICKAXE, "常にシルクタッチの効果を与えます")
 
         add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "液体コンテナを持ってクリックすると出し入れが可能です")
 

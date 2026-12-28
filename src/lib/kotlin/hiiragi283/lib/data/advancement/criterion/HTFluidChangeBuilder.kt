@@ -4,7 +4,6 @@ package hiiragi283.lib.data.advancement.criterion
 
 import hiiragi283.lib.advancement.criterion.HTFluidChangedTrigger
 import hiiragi283.lib.advancement.criterion.HTFluidPredicate
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import java.util.Optional
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
@@ -26,7 +25,7 @@ class HTFluidChangeBuilder @PublishedApi internal constructor() {
     }
 
     @PublishedApi
-    internal val predicates: MutableList<HTFluidPredicate> = ObjectArrayList()
+    internal val predicates: MutableList<HTFluidPredicate> = mutableListOf()
 
     operator fun HTFluidPredicate.unaryPlus() {
         predicates += this

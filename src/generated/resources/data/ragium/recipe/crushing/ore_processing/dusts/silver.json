@@ -1,0 +1,20 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/silver"
+  },
+  "results": [
+    {
+      "type": "ragium:tag",
+      "count": 1,
+      "tag": "#c:dusts/silver"
+    },
+    {
+      "type": "ragium:tag",
+      "count": 1,
+      "tag": "#c:small_dusts/lead"
+    }
+  ],
+  "time": 200
+}

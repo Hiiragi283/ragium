@@ -6,11 +6,11 @@ import hiiragi283.lib.recipe.RecipeKey
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
-import hiiragi283.ragium.api.recipe.tank.RTEldritchDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTMendingDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTPotionDrainingRecipe
-import hiiragi283.ragium.api.recipe.tank.RTPotionFillingRecipe
 import hiiragi283.ragium.common.fluid.RagiumFluids
+import hiiragi283.ragium.common.recipe.tank.RTEldritchDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTMendingDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTPotionDrainingRecipe
+import hiiragi283.ragium.common.recipe.tank.RTPotionFillingRecipe
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.world.item.Items
@@ -68,6 +68,16 @@ class RagiumTankInteractionRecipeProvider(packOutput: PackOutput, future: Comple
             result { +Items.EXPERIENCE_BOTTLE }
         }.save(exporter)
 
+        // Mushroom Stew + Bowl
+        RagiumRecipeBuilders.tankDraining {
+            itemIngredient { items { +Items.BOWL } }
+            fluidIngredient {
+                +holderSet(RagiumFluids.MUSHROOM_STEW)
+                amount = 250
+            }
+            result { +Items.MUSHROOM_STEW }
+        }.save(exporter)
+
         // Dirt + Water -> Mud
         RagiumRecipeBuilders.tankDraining {
             itemIngredient { items { +Items.DIRT } }
@@ -99,6 +109,17 @@ class RagiumTankInteractionRecipeProvider(packOutput: PackOutput, future: Comple
                 amount = 250
             }
             recipeId replace id("experience_from_bottle")
+        }.save(exporter)
+
+        // Mushroom Stew + Bowl
+        RagiumRecipeBuilders.tankFilling {
+            ingredient { items { +Items.MUSHROOM_STEW } }
+            remainder { +Items.BOWL }
+            result {
+                +RagiumFluids.MUSHROOM_STEW
+                amount = 250
+            }
+            recipeId replace id("mushroom_stew_from_bowl")
         }.save(exporter)
 
         // Wet Sponge -> Sponge + Water

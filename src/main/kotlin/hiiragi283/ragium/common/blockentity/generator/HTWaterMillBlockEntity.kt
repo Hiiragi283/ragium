@@ -20,6 +20,7 @@ class HTWaterMillBlockEntity(pos: BlockPos, state: BlockState) : HTGeneratorBloc
     private var adjacentWater = 0
 
     override fun onUpdateMachine(level: ServerLevel, pos: BlockPos, state: BlockState): Boolean {
+        exportEnergy(level, pos)
         if (level.gameTime % 20 == 0L) {
             updateAdjacentWater(level, pos)
         }

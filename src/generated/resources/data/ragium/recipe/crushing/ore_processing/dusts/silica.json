@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/quartz"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 3,
+    "tag": "#c:dusts/silica"
+  },
+  "time": 200
+}

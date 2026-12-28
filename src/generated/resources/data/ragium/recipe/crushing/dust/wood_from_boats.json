@@ -3,19 +3,9 @@
   "ingredient": {
     "count": 1,
     "items": {
-      "type": "neoforge:and",
-      "values": [
-        {
-          "type": "neoforge:or",
-          "values": [
-            "#minecraft:boats"
-          ]
-        },
-        {
-          "type": "neoforge:not",
-          "value": "#minecraft:chest_boats"
-        }
-      ]
+      "neoforge:ingredient_type": "neoforge:difference",
+      "base": "#minecraft:boats",
+      "subtracted": "#minecraft:chest_boats"
     }
   },
   "result": {

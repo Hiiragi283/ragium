@@ -25,9 +25,9 @@ abstract class HTFluidTagsProvider(output: PackOutput, lookupProvider: Completab
     fun addContents(contents: Sequence<HTFluidContent>) {
         for (content: HTFluidContent in contents) {
             val fluidTag: TagKey<Fluid> = content.fluidTag
-            builder(fluidTag).addContent(content)
+            useBuilder(fluidTag) { addContent(content) }
             if (content.getFluidType().isLighterThanAir) {
-                builder(Tags.Fluids.GASEOUS).addTag(fluidTag)
+                useBuilder(Tags.Fluids.GASEOUS) { addTag(fluidTag) }
             }
         }
     }
@@ -36,22 +36,29 @@ abstract class HTFluidTagsProvider(output: PackOutput, lookupProvider: Completab
      * 指定した要素をタグに追加します。[content]が[HTFluidContent.Flowing]の場合，[HTFluidContent.Flowing.flowingHolder]もタグに追加します。
      * @param content 液体の提供元
      */
-    protected fun HTTagBuilder<Fluid>.addContent(content: HTFluidContent): HTTagBuilder<Fluid> {
+    protected fun HTTagBuilder<Fluid>.addContent(content: HTFluidContent) {
         this.add(content)
         if (content is HTFluidContent.Flowing) {
             this.add(content.flowingHolder)
         }
-        return this
     }
 
     /**
      * [HTFluidContent.fluidTag]に基づいて子タグをタグに追加します。
      * @param content 子タグの提供元
      */
-    protected fun HTTagBuilder<Fluid>.addContentTag(content: HTFluidContent): HTTagBuilder<Fluid> = this.addTag(content.fluidTag)
+    protected fun HTTagBuilder<Fluid>.addContentTag(content: HTFluidContent) {
+        this.addTag(content.fluidTag)
+    }
 
     /**
-     * @since 26.1.5
+     * @since 26.1.19
      */
-    protected fun builder(content: HTFluidContent): HTTagBuilder<Fluid> = this.builder(content.fluidTag)
+    protected fun useBuilder(content: HTFluidContent, builderAction: HTTagBuilder<Fluid>.() -> Unit): HTTagBuilder<Fluid> =
+        useBuilder(content.fluidTag, builderAction)
+
+    /**
+     * @since 26.1.19
+     */
+    protected fun createBuilder(content: HTFluidContent): HTTagBuilder<Fluid> = createBuilder(content.fluidTag)
 }

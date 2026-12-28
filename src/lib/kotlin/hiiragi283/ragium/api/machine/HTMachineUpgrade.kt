@@ -28,7 +28,7 @@ import java.util.function.Consumer
  * @since 26.1.9
  */
 @JvmRecord
-data class HTMachineUpgrade(val speed: Int = 0, val efficiency: Int = 0, val capacity: Int = 0, val customKeys: Set<String> = setOf()) :
+data class HTMachineUpgrade(val speed: Int = 0, val efficiency: Int = 0, val capacity: Int = 0, val customKeys: Set<String> = emptySet()) :
     TooltipProvider {
     companion object {
         @JvmField
@@ -38,7 +38,7 @@ data class HTMachineUpgrade(val speed: Int = 0, val efficiency: Int = 0, val cap
                 Codec.INT.optionalFieldOf(HTConstants.EFFICIENCY, 0).forGetter(HTMachineUpgrade::efficiency),
                 Codec.INT.optionalFieldOf(HTConstants.CAPACITY, 0).forGetter(HTMachineUpgrade::capacity),
                 NeoForgeExtraCodecs.setOf(Codec.STRING)
-                    .optionalFieldOf("custom_keys", setOf())
+                    .optionalFieldOf("custom_keys", emptySet())
                     .forGetter(HTMachineUpgrade::customKeys),
             ).apply(instance, ::HTMachineUpgrade)
         }

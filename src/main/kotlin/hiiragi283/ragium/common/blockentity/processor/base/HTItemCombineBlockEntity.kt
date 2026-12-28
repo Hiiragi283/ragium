@@ -2,6 +2,7 @@ package hiiragi283.ragium.common.blockentity.processor.base
 
 import hiiragi283.lib.gui.HTBackgroundType
 import hiiragi283.lib.gui.HTSlotHelper
+import hiiragi283.lib.gui.sync.HTIntSyncSlot
 import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.recipe.base.HTItemCombineRecipe
 import hiiragi283.lib.recipe.handler.cache.HTRecipeCacheHelper
@@ -44,6 +45,8 @@ abstract class HTItemCombineBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         // progress
         widgetHolder += HTArrowWidget.Right(::progression, HTSlotHelper.getSlotPosX(2.25), HTSlotHelper.getSlotPosY(1))
         widgetHolder += HTArrowWidget.Left(::progression, HTSlotHelper.getSlotPosX(5.25), HTSlotHelper.getSlotPosY(1))
+        widgetHolder += HTIntSyncSlot.create(::progress)
+        widgetHolder += HTIntSyncSlot.create(::maxProgress)
         // inputs
         widgetHolder += HTItemWidget.Container(
             topInputSlot,

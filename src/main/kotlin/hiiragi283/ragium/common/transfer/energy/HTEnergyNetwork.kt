@@ -1,7 +1,9 @@
 package hiiragi283.ragium.common.transfer.energy
 
 import hiiragi283.lib.capability.HTEnergyCapabilities
+import hiiragi283.lib.world.getTypedBlockEntity
 import hiiragi283.ragium.common.block.HTEnergyPipeBlock
+import hiiragi283.ragium.common.blockentity.HTEnergyPipeBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
@@ -137,7 +139,8 @@ class HTEnergyNetwork private constructor(private val level: ServerLevel) {
                     if (port.pos == sourcePos) continue
 
                     val handler: EnergyHandler = caches.getValue(port).capability ?: continue
-                    val accepted: Int = handler.insert(remaining, transaction)
+                    val pipe: HTEnergyPipeBlockEntity = level.getTypedBlockEntity(port.pos.relative(port.side)) ?: continue
+                    val accepted: Int = pipe.outputTo(port.side.opposite, handler, remaining, transaction)
                     if (accepted > 0) {
                         remaining -= accepted
                         updateSnapshots(transaction)

@@ -6,7 +6,6 @@ import hiiragi283.lib.tag.HTTagPrefix
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
-import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import java.util.concurrent.CompletableFuture
 
@@ -31,21 +30,29 @@ abstract class HTItemTagsProvider : HTTagsProvider<Item> {
 
     //    Extensions    //
 
-    protected fun createTag(prefix: HTTagPrefix, material: HTMaterialLike): TagKey<Item> = prefix.itemTagKey(material)
-
     /**
      * 新しい[HTTagBuilder]のインスタンスを作成します。
      * @param prefix タグのプレフィックス
      * @param material タグの種類を表す素材
+     * @since 26.1.19
      */
-    protected fun builder(prefix: HTTagPrefix, material: HTMaterialLike): HTTagBuilder<Item> =
-        builders(prefix.rawCommonTag.item, prefix.itemTagKey(material))
+    protected fun useBuilder(prefix: HTTagPrefix, material: HTMaterialLike, builderAction: HTTagBuilder<Item>.() -> Unit) {
+        useBuilder(prefix.rawCommonTag.item) {
+            addTag(prefix.itemTagKey(material), builderAction = builderAction)
+        }
+    }
 
     /**
      * @since 26.1.7
      */
-    protected fun HTTagBuilder<Item>.add(
-        blockItem: HTSimpleDeferredBlockAndItem,
-        type: HTTagDependType = HTTagDependType.REQUIRED,
-    ): HTTagBuilder<Item> = this.add(blockItem.item, type)
+    protected fun HTTagBuilder<Item>.add(blockItem: HTSimpleDeferredBlockAndItem, type: HTTagDependType = HTTagDependType.REQUIRED) {
+        this.add(blockItem.item, type)
+    }
+
+    /**
+     * @since 26.1.19
+     */
+    protected fun HTTagBuilder<Item>.addTag(prefix: HTTagPrefix, material: HTMaterialLike, type: HTTagDependType = HTTagDependType.REQUIRED) {
+        this.addTag(prefix.itemTagKey(material), type)
+    }
 }

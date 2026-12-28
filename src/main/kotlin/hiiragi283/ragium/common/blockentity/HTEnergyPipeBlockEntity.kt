@@ -13,10 +13,21 @@ import net.neoforged.neoforge.transfer.transaction.SnapshotJournal
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
 class HTEnergyPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(RagiumBlockEntityTypes.ENERGY_PIPE.get(), pos, state) {
-    private val budget = TransferBudget()
+    private val inputBudget = TransferBudget()
+    private val outputBudgets: Array<TransferBudget?> = arrayOfNulls(Direction.entries.size)
     private val inputs: Map<Direction, EnergyHandler> = Direction.entries.associateWith(::Inlet)
 
     fun getEnergyInput(side: Direction?): EnergyHandler? = if (level is ServerLevel && !isRemoved) inputs[side] else null
+
+    internal fun outputTo(side: Direction, handler: EnergyHandler, amount: Int, transaction: TransactionContext): Int {
+        val tick: Long = (level as? ServerLevel)?.gameTime ?: return 0
+        val outputBudget: TransferBudget = outputBudgets[side.ordinal] ?: TransferBudget().also { outputBudgets[side.ordinal] = it }
+        val limit: Int = minOf(amount, outputBudget.remaining(tick))
+        if (limit == 0 || isRemoved) return 0
+        val moved: Int = handler.insert(limit, transaction)
+        if (moved > 0) outputBudget.consume(tick, moved, transaction)
+        return moved
+    }
 
     override fun onLoad() {
         super.onLoad()
@@ -40,10 +51,10 @@ class HTEnergyPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Ra
             if (amount == 0 || isRemoved) return 0
 
             val tick: Long = serverLevel.gameTime
-            val limit: Int = minOf(amount, budget.remaining(tick))
+            val limit: Int = minOf(amount, inputBudget.remaining(tick))
             if (limit == 0) return 0
             val moved: Int = HTEnergyNetwork[serverLevel].forward(blockPos, side, limit, transaction)
-            if (moved > 0) budget.consume(tick, moved, transaction)
+            if (moved > 0) inputBudget.consume(tick, moved, transaction)
             return moved
         }
 

@@ -310,17 +310,9 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // Invar -> Nickel, Silver
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.INVAR) }
-            result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.NICKEL)
-                count = 32
-            }
-            result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.SILVER)
-                count = 16
-            }
             time *= 6
             recipeId replace id("overworld_alt")
-        }.save(exporter)
+        }
         // Sooty Iron -> Redstone, Lapis, Emerald, Diamond
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.SOOTY_IRON) }

@@ -133,6 +133,10 @@ data object RagiumClient : HTClientMod() {
         register.register(RagiumFluids.HONEY) {
             still = Material(vanillaId(HTConstants.BLOCK, "honey_block_top"), true)
         }
+        register.register(RagiumFluids.MUSHROOM_STEW) {
+            dull()
+            colorTint(Color(0xcc9966))
+        }
         register.register(RagiumFluids.MOLTEN_GLASS) {
             molten()
             colorTint(Color(0xffffff))

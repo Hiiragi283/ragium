@@ -18,6 +18,7 @@ import hiiragi283.ragium.data.recipe.RagiumMachineRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumMechanicalRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumOreProcessingRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumRecipePriorityProvider
+import hiiragi283.ragium.data.recipe.RagiumRecycleRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumResourceRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumTankInteractionRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumVanillaRecipeProvider
@@ -25,9 +26,12 @@ import hiiragi283.ragium.data.tag.RagiumBlockTagsProvider
 import hiiragi283.ragium.data.tag.RagiumDamageTypeTagsProvider
 import hiiragi283.ragium.data.tag.RagiumFluidTagsProvider
 import hiiragi283.ragium.data.tag.RagiumItemTagsProvider
+import hiiragi283.ragium.data.texture.RagiumTextureProvider
 import hiiragi283.ragium.data.worldgen.RagiumWorldData
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
+import net.minecraft.data.PackOutput
+import net.minecraft.server.packs.PackType
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
@@ -56,9 +60,11 @@ data object RagiumDataGen {
         event.createProvider(::RagiumGlobalLootModifierProvider)
 
         event.createProvider(::RagiumVanillaRecipeProvider)
+
         event.createProvider(::RagiumColoringRecipeProvider)
         event.createProvider(::RagiumMachineRecipeProvider)
         event.createProvider(::RagiumOreProcessingRecipeProvider)
+        event.createProvider(::RagiumRecycleRecipeProvider)
         event.createProvider(::RagiumTankInteractionRecipeProvider)
 
         event.createProvider(::RagiumMechanicalRecipeProvider)
@@ -76,6 +82,8 @@ data object RagiumDataGen {
 
         event.createProvider(::RagiumDamageTypeTagsProvider)
         // Client
+        event.createProvider { output: PackOutput -> RagiumTextureProvider(output, event.getResourceManager(PackType.CLIENT_RESOURCES)) }
+
         event.createProvider(::RagiumSpriteSourceProvider)
 
         event.createProvider(::RagiumModelProvider)

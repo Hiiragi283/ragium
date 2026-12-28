@@ -1,12 +1,10 @@
 package hiiragi283.ragium.data.recipe
 
-import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.HTSimpleDeferredItem
-import hiiragi283.lib.registry.or
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.ragium.api.RagiumAPI
@@ -21,7 +19,9 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.Ingredient
 import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.common.crafting.CompoundIngredient
 import java.util.concurrent.CompletableFuture
 
 class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -134,7 +134,7 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
             define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR) }
             define('C') {
-                +(holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Metal.COPPER) or HolderAcceptor.buildItemSet { +Items.MAGMA_BLOCK })
+                +CompoundIngredient.of(ingredient(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Metal.COPPER), Ingredient.of(Items.MAGMA_BLOCK))
             }
             result { +MachineParts.HEAT }
         }.save(exporter)
@@ -215,6 +215,17 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             define('C') { items { +Items.BRICKS } }
             result { +RagiumBlocks.SOLAR_BOILER }
         }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            +" A "
+            +"BCB"
+            +"DED"
+            define('A') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.REDSTONE) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
+            define('C') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Metal.COPPER) }
+            define('D') { items { +RagiumItems.getParts(HTMachineType.HEAT) } }
+            define('E') { items { +RagiumBlocks.TANK } }
+            result { +RagiumBlocks.STEAM_DYNAMO }
+        }.save(exporter)
         // Chemical
         VanillaRecipeBuilders.shaped {
             +" A "
@@ -242,6 +253,12 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +MachineCasing.BASIC } }
+            ingredient { items { +Items.STONECUTTER } }
+            ingredient { items { +MachineParts.MECHANICAL } }
+            result { +RagiumBlocks.CUTTING_MACHINE }
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +MachineCasing.BASIC } }
             ingredient { items { +Items.HOPPER } }
             ingredient { items { +MachineParts.MECHANICAL } }
             result { +RagiumBlocks.EXTRACTOR }
@@ -251,6 +268,12 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { items { +Items.FLINT } }
             ingredient { items { +MachineParts.MECHANICAL } }
             result { +RagiumBlocks.PULVERIZER }
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { items { +MachineCasing.BASIC } }
+            ingredient { items { +Items.IRON_TRAPDOOR } }
+            ingredient { items { +MachineParts.MECHANICAL } }
+            result { +RagiumBlocks.SIFTING_MACHINE }
         }.save(exporter)
 
         VanillaRecipeBuilders.shaped {

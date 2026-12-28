@@ -71,7 +71,7 @@ interface HTResourceMultiCapability<T : Resource> : HTMultiCapability<ResourceHa
      * 指定した引数から[HTResourceSlot]の一覧を返します。
      */
     fun getSlots(level: Level, pos: BlockPos, side: Direction?): List<HTResourceSlot<T>> =
-        getCapability(level, pos, side)?.let(::unwrapSlots) ?: listOf()
+        getCapability(level, pos, side)?.let(::unwrapSlots) ?: emptyList()
 
     /**
      * 指定した引数から[HTResourceSlot]を返します。
@@ -84,7 +84,7 @@ interface HTResourceMultiCapability<T : Resource> : HTMultiCapability<ResourceHa
     /**
      * 指定した引数から[HTResourceSlot]の一覧を返します。
      */
-    fun getSlots(entity: Entity, side: Direction?): List<HTResourceSlot<T>> = getCapability(entity, side)?.let(::unwrapSlots) ?: listOf()
+    fun getSlots(entity: Entity, side: Direction?): List<HTResourceSlot<T>> = getCapability(entity, side)?.let(::unwrapSlots) ?: emptyList()
 
     /**
      * 指定した引数から[HTResourceSlot]を返します。
@@ -97,7 +97,7 @@ interface HTResourceMultiCapability<T : Resource> : HTMultiCapability<ResourceHa
     /**
      * 指定した引数から[HTResourceSlot]の一覧を返します。
      */
-    fun getSlots(access: ItemAccess): List<HTResourceSlot<T>> = getCapability(access)?.let(::unwrapSlots) ?: listOf()
+    fun getSlots(access: ItemAccess): List<HTResourceSlot<T>> = getCapability(access)?.let(::unwrapSlots) ?: emptyList()
 
     /**
      * 指定した引数から[HTResourceSlot]を返します。
@@ -108,7 +108,7 @@ interface HTResourceMultiCapability<T : Resource> : HTMultiCapability<ResourceHa
     /**
      * 指定した引数から[HTResourceSlot]の一覧を返します。
      */
-    fun getSlots(stack: ItemStack): List<HTResourceSlot<T>> = getCapability(stack)?.let(::unwrapSlots) ?: listOf()
+    fun getSlots(stack: ItemStack): List<HTResourceSlot<T>> = getCapability(stack)?.let(::unwrapSlots) ?: emptyList()
 
     /**
      * 指定した引数から[HTResourceSlot]を返します。

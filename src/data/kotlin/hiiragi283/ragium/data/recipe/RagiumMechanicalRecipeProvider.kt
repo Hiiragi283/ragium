@@ -2,16 +2,12 @@ package hiiragi283.ragium.data.recipe
 
 import hiiragi283.lib.color.HTColoredCollection
 import hiiragi283.lib.color.VanillaColoredCollections
-import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.data.recipe.ingredient.HTItemIngredientBuilder
 import hiiragi283.lib.registry.HTSimpleDeferredItem
-import hiiragi283.lib.registry.and
-import hiiragi283.lib.registry.or
-import hiiragi283.lib.resource.debugPath
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.ragium.api.RagiumAPI
@@ -33,6 +29,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.common.crafting.CompoundIngredient
 import java.util.concurrent.CompletableFuture
 
 class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -48,8 +45,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
 
         meat()
     }
-
-    val woodPulp: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.WOOD)
 
     private fun assembling() {
         // Blackstone + Gold -> Gilded Blackstone
@@ -365,13 +360,10 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
 
     private fun crushing() {
         crushMaterial()
-        crushWood()
 
         // Stone -> Cobblestone
         RagiumRecipeBuilders.crushing {
-            ingredient {
-                +(HolderAcceptor.buildItemSet { +Items.STONE } or holderSet(ItemTags.STONE_BRICKS))
-            }
+            ingredient { +CompoundIngredient.of(Ingredient.of(Items.STONE), ingredient(ItemTags.STONE_BRICKS)) }
             result { +Items.COBBLESTONE }
             time /= 2
             recipeId suffix "_from_stones"
@@ -394,9 +386,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         }
         // Cobblestone -> Gravel
         RagiumRecipeBuilders.crushing {
-            ingredient {
-                +(holderSet(Tags.Items.COBBLESTONES) and notHolderSet(Tags.Items.COBBLESTONES_INFESTED))
-            }
+            ingredient { +difference({ +holderSet(Tags.Items.COBBLESTONES) }, { +holderSet(Tags.Items.COBBLESTONES_INFESTED) }) }
             result { +Items.GRAVEL }
             time /= 2
             recipeId suffix "_from_cobblestones"
@@ -408,7 +398,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             time /= 2
             recipeId suffix "_from_gravel"
         }.save(exporter)
-
         // Sandstone -> 4x Sand
         setOf(
             Tags.Items.SANDSTONE_UNCOLORED_BLOCKS to Items.SAND,
@@ -434,6 +423,76 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             }
             recipeId suffix "_from_book"
         }.save(exporter)
+        // Wool -> 4x String
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(ItemTags.WOOL) }
+            result {
+                +Items.STRING
+                count = 4
+            }
+            recipeId suffix "_from_wool"
+        }.save(exporter)
+        // Carpet -> 2x String
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(ItemTags.WOOL_CARPETS) }
+            result {
+                +Items.STRING
+                count = 2
+            }
+            recipeId suffix "_from_carpet"
+        }.save(exporter)
+        RagiumRecipeBuilders.crushing {
+            ingredient {
+                +holderSet(ItemTags.WOOL_CARPETS)
+                count = 3
+            }
+            result {
+                +Items.STRING
+                count = 8
+            }
+            recipeId suffix "_from_full_carpet"
+        }.save(exporter)
+
+        // Wheat -> Flour
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.CROPS_WHEAT) }
+            result { +RagiumItems.FLOUR }
+        }.save(exporter)
+        // Flour + Water/Egg -> Dough
+        VanillaRecipeBuilders.shapeless {
+            repeat(3) { ingredient { +holderSet(RagiumTags.Items.FLOURS) } }
+            ingredient { +holderSet(Tags.Items.BUCKETS_WATER) }
+            result {
+                +RagiumItems.DOUGH
+                count = 3
+            }
+            recipeId suffix "_by_water"
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            repeat(3) { ingredient { +holderSet(RagiumTags.Items.FLOURS) } }
+            ingredient { +holderSet(Tags.Items.EGGS) }
+            result {
+                +RagiumItems.DOUGH
+                count = 3
+            }
+            recipeId suffix "_by_egg"
+        }.save(exporter)
+        // Dough -> Bread
+        VanillaRecipeBuilders.smeltingAndSmoking(exporter) {
+            ingredient { +holderSet(RagiumTags.Items.DOUGHS) }
+            result { +Items.BREAD }
+            exp = 0.35f
+            recipeId suffix "_from_dough"
+        }
+        // Sugar Cane -> 3x Sugar
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.CROPS_SUGAR_CANE) }
+            result {
+                +Items.SUGAR
+                count = 3
+            }
+        }.save(exporter)
+
         // Blaze Rod -> 4x Blaze Powder
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.RODS_BLAZE) }
@@ -458,122 +517,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 count = 6
             }
         }.save(exporter)
-
-        // Recycling
-        fun recycleEquipment(material: RagiumMaterial, prefix: String = material.materialName) {
-            val dust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, material)
-            // XX Armor -> XX Dust
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_helmet")) } }
-                result {
-                    +dust
-                    count = 5
-                }
-                recipeId suffix "_from_helmet"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_chestplate")) } }
-                result {
-                    +dust
-                    count = 8
-                }
-                recipeId suffix "_from_chestplate"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_leggings")) } }
-                result {
-                    +dust
-                    count = 7
-                }
-                recipeId suffix "_from_leggings"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_boots")) } }
-                result {
-                    +dust
-                    count = 4
-                }
-                recipeId suffix "_from_boots"
-            }.save(exporter)
-            // XX Tool -> XX Dust + Sawdust
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_shovel")) } }
-                result {
-                    +dust
-                    count = 1
-                }
-                result {
-                    +woodPulp
-                    count = 2
-                }
-                recipeId suffix "_from_shovel"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_pickaxe")) } }
-                result {
-                    +dust
-                    count = 3
-                }
-                result {
-                    +woodPulp
-                    count = 2
-                }
-                recipeId suffix "_from_pickaxe"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_axe")) } }
-                result {
-                    +dust
-                    count = 3
-                }
-                result {
-                    +woodPulp
-                    count = 2
-                }
-                recipeId suffix "_from_axe"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_hoe")) } }
-                result {
-                    +dust
-                    count = 2
-                }
-                result {
-                    +woodPulp
-                    count = 2
-                }
-                recipeId suffix "_from_hoe"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_sword")) } }
-                result {
-                    +dust
-                    count = 2
-                }
-                result {
-                    +woodPulp
-                    count = 1
-                }
-                recipeId suffix "_from_sword"
-            }.save(exporter)
-            RagiumRecipeBuilders.crushing {
-                ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_spear")) } }
-                result {
-                    +dust
-                    count = 1
-                }
-                result {
-                    +woodPulp
-                    count = 2
-                }
-                recipeId suffix "_from_spear"
-            }.save(exporter)
-        }
-
-        recycleEquipment(RagiumMaterial.Metal.COPPER)
-        recycleEquipment(RagiumMaterial.Metal.IRON)
-        recycleEquipment(RagiumMaterial.Metal.GOLD, "golden")
-        recycleEquipment(RagiumMaterial.Gem.DIAMOND)
     }
 
     private fun crushMaterial() {
@@ -692,98 +635,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         }
     }
 
-    private fun crushWood() {
-        setOf(
-            Triple(ItemTags.PLANKS, 1, 1),
-            Triple(ItemTags.WOODEN_BUTTONS, 1, 1),
-            Triple(ItemTags.WOODEN_DOORS, 1, 2),
-            Triple(ItemTags.WOODEN_STAIRS, 2, 3),
-            Triple(ItemTags.WOODEN_SLABS, 2, 1),
-            Triple(ItemTags.WOODEN_PRESSURE_PLATES, 1, 2),
-            Triple(ItemTags.WOODEN_SHELVES, 1, 6),
-            Triple(ItemTags.LOGS, 1, 6),
-            Triple(ItemTags.WOODEN_TRAPDOORS, 3, 1),
-            Triple(ItemTags.SIGNS, 1, 2),
-            Triple(ItemTags.HANGING_SIGNS, 1, 6),
-            Triple(ItemTags.CHEST_BOATS, 1, 13),
-            Triple(Tags.Items.BARRELS_WOODEN, 1, 7),
-            Triple(Tags.Items.CHESTS_WOODEN, 1, 8),
-            Triple(Tags.Items.FENCE_GATES_WOODEN, 1, 4),
-            Triple(Tags.Items.FENCES_WOODEN, 1, 1),
-            Triple(Tags.Items.RODS_WOODEN, 2, 1),
-            Triple(CommonTagPrefixes.GEAR.itemTagKey(RagiumMaterial.Other.WOOD), 4, 1),
-        ).forEach { (input: TagKey<Item>, inputCount: Int, outputCount: Int) ->
-            RagiumRecipeBuilders.crushing {
-                ingredient {
-                    +holderSet(input)
-                    count = inputCount
-                }
-                result {
-                    +woodPulp
-                    count = outputCount
-                }
-                recipeId suffix "_from_${input.location().debugPath}"
-            }.save(exporter)
-        }
-
-        RagiumRecipeBuilders.crushing {
-            ingredient { +(holderSet(ItemTags.BOATS) and notHolderSet(ItemTags.CHEST_BOATS)) }
-            result {
-                +woodPulp
-                count = 5
-            }
-            recipeId suffix "_from_boats"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +nonDamaged { +Items.WOODEN_SHOVEL } }
-            result {
-                +woodPulp
-                count = 3
-            }
-            recipeId suffix "_from_shovel"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +nonDamaged { +Items.WOODEN_PICKAXE } }
-            result {
-                +woodPulp
-                count = 5
-            }
-            recipeId suffix "_from_pickaxe"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +nonDamaged { +Items.WOODEN_AXE } }
-            result {
-                +woodPulp
-                count = 5
-            }
-            recipeId suffix "_from_axe"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +nonDamaged { +Items.WOODEN_HOE } }
-            result {
-                +woodPulp
-                count = 4
-            }
-            recipeId suffix "_from_hoe"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +nonDamaged { +Items.WOODEN_SWORD } }
-            result {
-                +woodPulp
-                count = 3
-            }
-            recipeId suffix "_from_sword"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +nonDamaged { +Items.WOODEN_SPEAR } }
-            result {
-                +woodPulp
-                count = 3
-            }
-            recipeId suffix "_from_spear"
-        }.save(exporter)
-    }
-
     private fun cutting() {
         // Sapling -> Stick
         RagiumRecipeBuilders.cutting {
@@ -815,48 +666,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 recipeId suffix "_from_minecart"
             }.save(exporter)
         }
-        // Leather Armor -> Leather
-        RagiumRecipeBuilders.cutting {
-            ingredient { +nonDamaged { +Items.LEATHER_HELMET } }
-            result {
-                +Items.LEATHER
-                count = 5
-            }
-            recipeId suffix "_from_helmet"
-        }.save(exporter)
-        RagiumRecipeBuilders.cutting {
-            ingredient { +nonDamaged { +Items.LEATHER_CHESTPLATE } }
-            result {
-                +Items.LEATHER
-                count = 8
-            }
-            recipeId suffix "_from_chestplate"
-        }.save(exporter)
-        RagiumRecipeBuilders.cutting {
-            ingredient { +nonDamaged { +Items.LEATHER_LEGGINGS } }
-            result {
-                +Items.LEATHER
-                count = 7
-            }
-            recipeId suffix "_from_leggings"
-        }.save(exporter)
-        RagiumRecipeBuilders.cutting {
-            ingredient { +nonDamaged { +Items.LEATHER_BOOTS } }
-            result {
-                +Items.LEATHER
-                count = 4
-            }
-            recipeId suffix "_from_boots"
-        }.save(exporter)
-        RagiumRecipeBuilders.cutting {
-            ingredient { items { +Items.SADDLE } }
-            result {
-                +Items.LEATHER
-                count = 3
-            }
-            result { +Items.IRON_NUGGET }
-            recipeId suffix "_from_sabble"
-        }.save(exporter)
     }
 
     private fun extracting() {
@@ -1079,7 +888,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.SALT)
                 count = 2
             }
-            result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.NITER) }
+            result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
         }.save(exporter)
     }
 

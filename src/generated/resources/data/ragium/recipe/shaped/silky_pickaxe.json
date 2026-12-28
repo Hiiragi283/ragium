@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#ragium:quartz_blocks",
+    "B": "#c:ingots/silver"
+  },
+  "pattern": [
+    " B ",
+    " B ",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:silky_pickaxe"
+  }
+}

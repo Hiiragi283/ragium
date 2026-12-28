@@ -4,7 +4,6 @@ package hiiragi283.lib.data.recipe.builder.vanilla
 
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.recipe.ingredient.IngredientBuilder
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.NonNullList
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.ShapelessRecipe
@@ -20,7 +19,7 @@ import kotlin.contracts.contract
  * @since 26.1.0
  */
 class HTShapelessRecipeBuilder : HTCraftingRecipeBuilder<ShapelessRecipe>(HTConstants.SHAPELESS) {
-    @PublishedApi internal val ingredients: MutableList<Ingredient> = ObjectArrayList()
+    @PublishedApi internal val ingredients: MutableList<Ingredient> = mutableListOf()
 
     operator fun Ingredient.unaryPlus() {
         ingredients += this

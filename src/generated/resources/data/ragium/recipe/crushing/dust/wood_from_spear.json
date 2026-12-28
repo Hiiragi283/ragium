@@ -10,9 +10,15 @@
       "items": "minecraft:wooden_spear"
     }
   },
-  "result": {
-    "count": 3,
-    "id": "ragium:dust/wood"
-  },
+  "results": [
+    {
+      "count": 1,
+      "id": "ragium:dust/wood"
+    },
+    {
+      "count": 2,
+      "id": "ragium:dust/wood"
+    }
+  ],
   "time": 200
 }

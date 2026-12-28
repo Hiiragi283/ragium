@@ -17,14 +17,16 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.PipeBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
+import java.util.function.Function
 
 class HTEnergyPipeBlock(type: HTDeferredBlockEntityType<*>, properties: Properties) : HTBasicEntityBlock(type, properties) {
-    private val shapes = getShapeForEachState { state: BlockState ->
+    private val shapes: Function<BlockState, VoxelShape> = getShapeForEachState { state: BlockState ->
         var shape: VoxelShape = CORE
-        for ((side, property) in PipeBlock.PROPERTY_BY_DIRECTION) {
+        for ((side: Direction, property: BooleanProperty) in PipeBlock.PROPERTY_BY_DIRECTION) {
             if (state.getValue(property)) shape = Shapes.or(shape, ARMS.getValue(side))
         }
         shape
@@ -32,7 +34,7 @@ class HTEnergyPipeBlock(type: HTDeferredBlockEntityType<*>, properties: Properti
 
     init {
         var state: BlockState = defaultBlockState()
-        for (property in PipeBlock.PROPERTY_BY_DIRECTION.values) state = state.setValue(property, false)
+        for (property: BooleanProperty in PipeBlock.PROPERTY_BY_DIRECTION.values) state = state.setValue(property, false)
         registerDefaultState(state)
     }
 
@@ -75,7 +77,7 @@ class HTEnergyPipeBlock(type: HTDeferredBlockEntityType<*>, properties: Properti
 
     private fun connections(state: BlockState, level: ServerLevel, pos: BlockPos): BlockState {
         var updated: BlockState = state
-        for ((side, property) in PipeBlock.PROPERTY_BY_DIRECTION) {
+        for ((side: Direction, property: BooleanProperty) in PipeBlock.PROPERTY_BY_DIRECTION) {
             val neighbor: BlockPos = pos.relative(side)
             val chunk: ChunkPos = ChunkPos.containing(neighbor)
             val neighborState: BlockState = level.chunkSource.getChunkNow(chunk.x, chunk.z)?.getBlockState(neighbor) ?: continue
@@ -88,7 +90,7 @@ class HTEnergyPipeBlock(type: HTDeferredBlockEntityType<*>, properties: Properti
         state.block is HTEnergyPipeBlock || (level.isLoaded(pos) && HTEnergyCapabilities.getCapability(level, pos, side) != null)
 
     companion object {
-        private val CORE: VoxelShape = cube(4.0)
-        private val ARMS: Map<Direction, VoxelShape> = Shapes.rotateAll(boxZ(4.0, 0.0, 8.0))
+        private val CORE: VoxelShape = cube(8.0)
+        private val ARMS: Map<Direction, VoxelShape> = Shapes.rotateAll(boxZ(8.0, 0.0, 4.0))
     }
 }

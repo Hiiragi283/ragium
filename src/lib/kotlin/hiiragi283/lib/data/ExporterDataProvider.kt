@@ -11,8 +11,6 @@ import hiiragi283.lib.resource.debugPath
 import hiiragi283.lib.resource.toId
 import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.tag.HTTagPrefix
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.HolderSet
 import net.minecraft.data.CachedOutput
@@ -27,8 +25,6 @@ import net.minecraft.world.level.material.Fluid
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.common.conditions.ICondition
 import net.neoforged.neoforge.common.conditions.WithConditions
-import net.neoforged.neoforge.registries.holdersets.AnyHolderSet
-import net.neoforged.neoforge.registries.holdersets.NotHolderSet
 import java.util.Optional
 import java.util.concurrent.CompletableFuture
 
@@ -61,7 +57,7 @@ abstract class ExporterDataProvider<R : Any>(
 
     final override fun run(cache: CachedOutput): CompletableFuture<*> = future
         .thenCompose { registries: HolderLookup.Provider ->
-            val map: MutableMap<ResourceKey<R>, WithConditions<R>> = Object2ObjectOpenHashMap()
+            val map: MutableMap<ResourceKey<R>, WithConditions<R>> = hashMapOf()
             this.registries = registries
             this.exporter = ConditionalExporter { key: ResourceKey<R>, value: R, conditions: List<ICondition> ->
                 val fixedKey: ResourceKey<R> = modifyId(key)
@@ -141,7 +137,7 @@ abstract class ExporterDataProvider<R : Any>(
         if (!it.hasNext()) {
             return element
         }
-        val dst = ObjectArrayList<HolderSet<T>>()
+        val dst: MutableList<HolderSet<T>> = mutableListOf()
         dst.add(element)
         while (it.hasNext()) dst.add(holderSet(it.next()))
         return dst.let(HTComparators::compressHolderSet)
@@ -159,32 +155,13 @@ abstract class ExporterDataProvider<R : Any>(
         if (!it.hasNext()) {
             return element
         }
-        val dst = ObjectArrayList<HolderSet<T>>()
+        val dst: MutableList<HolderSet<T>> = mutableListOf()
         dst.add(element)
         while (it.hasNext()) dst.add(holderSet(it.next()))
         return dst.let(HTComparators::compressHolderSet)
     }
 
     protected fun <T : Any> holderSet(vararg tagKeys: TagKey<T>): HolderSet<T> = holderSet(tagKeys.toSet())
-
-    /**
-     * @since 26.1.11
-     */
-    protected fun <T : Any> notHolderSet(tagKey: TagKey<T>): HolderSet<T> =
-        NotHolderSet(this.registries.lookupOrThrow(tagKey.registry()), holderSet(tagKey))
-
-    /**
-     * @since 26.1.11
-     */
-    protected fun <T : Any> notHolderSet(tagKeys: Iterable<TagKey<T>>): HolderSet<T> {
-        val firstTagKey: TagKey<T> = tagKeys.firstOrNull() ?: return HolderSet.empty()
-        return NotHolderSet(this.registries.lookupOrThrow(firstTagKey.registry()), holderSet(tagKeys))
-    }
-
-    /**
-     * @since 26.1.11
-     */
-    protected fun <T : Any> anyHolderSet(registryKey: RegistryKey<T>): HolderSet<T> = AnyHolderSet(this.registries.lookupOrThrow(registryKey))
 
     /**
      * [HolderSet]を取得します。

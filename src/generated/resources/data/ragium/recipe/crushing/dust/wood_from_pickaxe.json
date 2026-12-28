@@ -10,9 +10,15 @@
       "items": "minecraft:wooden_pickaxe"
     }
   },
-  "result": {
-    "count": 5,
-    "id": "ragium:dust/wood"
-  },
+  "results": [
+    {
+      "count": 3,
+      "id": "ragium:dust/wood"
+    },
+    {
+      "count": 2,
+      "id": "ragium:dust/wood"
+    }
+  ],
   "time": 200
 }

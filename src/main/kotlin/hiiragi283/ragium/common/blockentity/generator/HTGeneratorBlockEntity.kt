@@ -32,7 +32,7 @@ abstract class HTGeneratorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
         for ((direction: Direction, cache: BlockCapabilityCache<EnergyHandler, Direction?>) in updateEnergyCache(level, pos)) {
             val handler: EnergyHandler = cache.capability ?: continue
             EnergyHandlerUtil.move(
-                getEnergyHandler(direction.opposite),
+                getEnergyHandler(direction),
                 handler,
                 Int.MAX_VALUE,
                 null,

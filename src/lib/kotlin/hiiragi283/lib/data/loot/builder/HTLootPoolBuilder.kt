@@ -4,7 +4,6 @@ package hiiragi283.lib.data.loot.builder
 
 import hiiragi283.lib.util.HTBuilderMarker
 import hiiragi283.lib.util.HTDelegates
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction
@@ -37,21 +36,21 @@ class HTLootPoolBuilder {
     var bonusRolls: NumberProvider by HTDelegates.onceInitialize { ConstantValue.exactly(0f) }
 
     // Entries
-    @PublishedApi internal val entries: MutableList<LootPoolEntryContainer.Builder<*>> = ObjectArrayList()
+    @PublishedApi internal val entries: MutableList<LootPoolEntryContainer.Builder<*>> = mutableListOf()
 
     operator fun LootPoolEntryContainer.Builder<*>.unaryPlus() {
         entries += this
     }
 
     // Conditions
-    @PublishedApi internal val conditions: MutableList<LootItemCondition.Builder> = ObjectArrayList()
+    @PublishedApi internal val conditions: MutableList<LootItemCondition.Builder> = mutableListOf()
 
     operator fun LootItemCondition.Builder.unaryPlus() {
         conditions += this
     }
 
     // Functions
-    @PublishedApi internal val functions: MutableList<LootItemFunction.Builder> = ObjectArrayList()
+    @PublishedApi internal val functions: MutableList<LootItemFunction.Builder> = mutableListOf()
 
     operator fun LootItemFunction.Builder.unaryPlus() {
         functions += this

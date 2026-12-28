@@ -10,8 +10,9 @@
       "id": "minecraft:coal"
     },
     {
+      "type": "ragium:tag",
       "count": 1,
-      "id": "ragium:dust/sulfur"
+      "tag": "#c:dusts/sulfur"
     }
   ],
   "time": 200

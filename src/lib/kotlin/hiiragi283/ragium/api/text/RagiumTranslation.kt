@@ -36,6 +36,7 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
     RECIPE_CATEGORY_MELTING(HTConstants.RECIPE_CATEGORY, RagiumConstants.MELTING),
     RECIPE_CATEGORY_PYROLYZING(HTConstants.RECIPE_CATEGORY, RagiumConstants.PYROLYZING),
     RECIPE_CATEGORY_REFINING(HTConstants.RECIPE_CATEGORY, RagiumConstants.REFINING),
+    RECIPE_CATEGORY_SMELTING(HTConstants.RECIPE_CATEGORY, HTConstants.SMELTING),
 
     RECIPE_CATEGORY_AUTOCLAVING(HTConstants.RECIPE_CATEGORY, RagiumConstants.AUTOCLAVING),
     RECIPE_CATEGORY_BATHING(HTConstants.RECIPE_CATEGORY, RagiumConstants.BATHING),
@@ -60,6 +61,8 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
     TOOLTIPS_APATITE(HTConstants.TOOLTIP, "apatite"),
     TOOLTIPS_CARBON(HTConstants.TOOLTIP, "carbon"),
     TOOLTIPS_FLUORITE(HTConstants.TOOLTIP, "fluorite"),
+    TOOLTIPS_FORTUNE_PICKAXE(HTConstants.TOOLTIP, "fortune_pickaxe"),
+    TOOLTIPS_SILKY_PICKAXE(HTConstants.TOOLTIP, "silky_pickaxe"),
 
     TOOLTIPS_FLUID_WIDGET(HTConstants.TOOLTIP, "widget", "fluid"),
 

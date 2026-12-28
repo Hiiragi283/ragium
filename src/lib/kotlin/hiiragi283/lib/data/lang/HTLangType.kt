@@ -1,7 +1,5 @@
 package hiiragi283.lib.data.lang
 
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
-
 /**
  * 言語の種類を表すクラスです。
  * @author Hiiragi Tsubasa
@@ -11,7 +9,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
 data class HTLangType(val name: String) : Comparable<HTLangType> {
     companion object {
         @JvmStatic
-        private val instances: MutableMap<String, HTLangType> = Object2ObjectOpenHashMap()
+        private val instances: MutableMap<String, HTLangType> = hashMapOf()
 
         @JvmStatic
         fun of(name: String): HTLangType = instances.computeIfAbsent(name.lowercase(), ::HTLangType)

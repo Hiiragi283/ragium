@@ -1,6 +1,11 @@
 {
   "entries": {
     "ragium:alloying/aluminum_ingot_with_cryolite": 100,
+    "ragium:crushing/dust/wood_from_full_fences_wooden": 100,
+    "ragium:crushing/dust/wood_from_full_rods_wooden": 100,
+    "ragium:crushing/dust/wood_from_full_wooden_slabs": 100,
+    "ragium:crushing/dust/wood_from_full_wooden_stairs": 100,
+    "ragium:crushing/string_from_full_carpet": 100,
     "ragium:melting/molten_glass_from_panes": 100
   }
 }

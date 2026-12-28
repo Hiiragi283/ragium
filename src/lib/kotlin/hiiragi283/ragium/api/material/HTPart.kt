@@ -16,6 +16,8 @@ sealed interface HTPart : HTLangPatternProvider {
     fun createOldName(material: HTMaterialLike): String
 
     fun createName(material: HTMaterialLike): String
+
+    val textureName: String
 }
 
 /**
@@ -63,6 +65,8 @@ enum class HTOreBlockPart(private val idPattern: String, provider: HTLangPattern
         }
         append(material.materialName)
     }
+
+    override val textureName: String = "ore"
 }
 
 /**
@@ -91,6 +95,11 @@ enum class HTStorageBlockPart(private val idPattern: String, provider: HTLangPat
             append("raw_")
         }
         append(material.materialName)
+    }
+
+    override val textureName: String get() = when (this) {
+        RAW -> "raw_block"
+        DEFAULT -> "block"
     }
 }
 
@@ -143,4 +152,6 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
     override fun createOldName(material: HTMaterialLike): String = idPattern.replace("%s", material.materialName)
 
     override fun createName(material: HTMaterialLike): String = "${this.name.lowercase()}/${material.materialName}"
+
+    override val textureName: String = name.lowercase()
 }

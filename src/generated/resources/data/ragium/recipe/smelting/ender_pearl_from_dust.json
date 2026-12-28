@@ -3,7 +3,7 @@
   "category": "misc",
   "cookingtime": 200,
   "experience": 0.35,
-  "ingredient": "ragium:dust/ender_pearl",
+  "ingredient": "#c:dusts/ender_pearl",
   "result": {
     "id": "minecraft:ender_pearl"
   }

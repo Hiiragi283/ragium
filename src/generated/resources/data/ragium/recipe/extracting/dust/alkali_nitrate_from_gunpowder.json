@@ -1,0 +1,14 @@
+{
+  "type": "ragium:extracting",
+  "ingredient": {
+    "count": 3,
+    "items": "#c:gunpowders"
+  },
+  "results": {
+    "item": {
+      "count": 1,
+      "id": "ragium:dust/alkali_nitrate"
+    }
+  },
+  "time": 200
+}

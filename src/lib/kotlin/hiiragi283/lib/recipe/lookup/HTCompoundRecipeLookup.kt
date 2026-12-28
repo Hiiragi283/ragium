@@ -1,86 +1,16 @@
 package hiiragi283.lib.recipe.lookup
 
 import hiiragi283.lib.recipe.HTRecipeHolder
-import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
-import net.minecraft.resources.Identifier
-import net.minecraft.world.item.crafting.Recipe
-import net.minecraft.world.item.crafting.RecipeInput
-import net.minecraft.world.item.crafting.RecipeType
 
 /**
  * 複数の[HTRecipeLookup]を束ねた[HTRecipeLookup]の実装クラスです。
  * @param RECIPE レシピのクラス
  * @author Hiiragi Tsubasa
- * @since 26.1.0
+ * @since 26.1.19
  */
-class HTCompoundRecipeLookup<out RECIPE : Any> private constructor(private val id: Identifier) : HTRecipeLookup<RECIPE> {
-    companion object {
-        @JvmStatic
-        private val instances: MutableMap<Identifier, HTCompoundRecipeLookup<*>> = Object2ObjectLinkedOpenHashMap()
-
-        /**
-         * 新しい[HTCompoundRecipeLookup]のインスタンスを作成します。
-         */
-        @JvmStatic
-        fun <RECIPE : Any> create(id: Identifier): HTCompoundRecipeLookup<RECIPE> {
-            val recipeType = HTCompoundRecipeLookup<RECIPE>(id)
-            check(instances.put(id, recipeType) == null) { "Duplicated recipe type $id" }
-            return recipeType
-        }
-
-        /*fun clearCache(event: TagsUpdatedEvent.ServerDataLoad) {
-            // Clear cached recipes
-            instances.values.forEach(HTCompoundRecipeLookup<*>::clearCache)
-            // Reload cached recipes (excluding potions)
-            val contextMap: ContextMap = ContextMap.Builder()
-                .withParameter(HTRecipeLookupContext.RECIPES, event.serverResources.recipeManager.recipeMap())
-                .withParameter(HTRecipeLookupContext.REGISTRIES, event.registries)
-                .create(HTRecipeLookupContext.CONTEXT)
-            for (lookup: HTCompoundRecipeLookup<*> in instances.values) {
-                lookup.getAllRecipes(contextMap)
-            }
-        }*/
-    }
-
-    private val lookups: MutableList<HTRecipeLookup<RECIPE>> = ObjectArrayList()
-    /*private var cachedRecipes: Map<RecipeKey, RECIPE> = mapOf()
-
-    private fun clearCache() {
-        cachedRecipes = mapOf()
-    }*/
-
-    /**
-     * レシピの一覧を追加します。
-     */
-    fun addRecipes(recipes: Map<Identifier, @UnsafeVariance RECIPE>) {
-        addSubLookup { recipes.asSequence().map { (id: Identifier, recipe: RECIPE) -> HTRecipeHolder(id, recipe) } }
-    }
-
-    /**
-     * [HTRecipeLookup]を追加します。
-     */
-    fun addSubLookup(lookup: HTRecipeLookup<@UnsafeVariance RECIPE>) {
-        check(lookup != this)
-        this.lookups += lookup
-    }
+class HTCompoundRecipeLookup<out RECIPE : Any>(val children: Iterable<HTRecipeLookup<RECIPE>>) : HTRecipeLookup<RECIPE> {
+    constructor(vararg children: HTRecipeLookup<RECIPE>) : this(children.toSet())
 
     override fun getAllRecipes(context: HTRecipeLookup.Context): Sequence<HTRecipeHolder<RECIPE>> =
-        lookups.asSequence().flatMap { it.getAllRecipes(context) }
-
-    override fun toString(): String = "HTCompoundRecipeLookup(id=$id)"
-}
-
-//    Extensions    //
-
-/**
- * バニラの[RecipeType]からレシピの一覧を追加します。
- * @param INPUT レシピの入力となるクラス
- * @param RECIPE [HTCompoundRecipeLookup]のレシピのクラス
- * @param recipeType バニラの[RecipeType]
- * @author Hiiragi Tsubasa
- * @since 26.1.13
- */
-fun <INPUT : RecipeInput, RECIPE : Recipe<INPUT>> HTCompoundRecipeLookup<RECIPE>.fromRecipeType(recipeType: RecipeType<RECIPE>) {
-    this.addSubLookup(HTVanillaRecipeLookup(recipeType))
+        children.asSequence().flatMap { it.getAllRecipes(context) }
 }

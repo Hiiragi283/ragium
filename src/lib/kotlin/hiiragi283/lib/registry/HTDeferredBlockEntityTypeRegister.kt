@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 class HTDeferredBlockEntityTypeRegister(namespace: String) : HTDeferredRegister<BlockEntityType<*>>(Registries.BLOCK_ENTITY_TYPE, namespace) {
     fun <BE : BlockEntity> registerType(name: String, factory: BlockEntityType.BlockEntitySupplier<BE>): HTDeferredBlockEntityType<BE> {
         val holder = HTDeferredBlockEntityType<BE>(createId(name))
-        this.register(name) { _ -> BlockEntityType(factory, setOf()) }
+        this.register(name) { _ -> BlockEntityType(factory, emptySet()) }
         return holder
     }
 

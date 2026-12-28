@@ -77,6 +77,18 @@ data object RagiumTags {
         val COKES: TagKey<Item> = create("cokes")
 
         /**
+         * @since 26.1.19
+         */
+        @JvmField
+        val DOUGHS: TagKey<Item> = create("doughs")
+
+        /**
+         * @since 26.1.19
+         */
+        @JvmField
+        val FLOURS: TagKey<Item> = create("flours")
+
+        /**
          * @since 26.1.8
          */
         @JvmField

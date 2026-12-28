@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 3,
+    "items": "#minecraft:wool_carpets"
+  },
+  "result": {
+    "count": 8,
+    "id": "minecraft:string"
+  },
+  "time": 200
+}

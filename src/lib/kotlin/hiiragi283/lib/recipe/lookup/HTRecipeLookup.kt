@@ -22,7 +22,7 @@ fun interface HTRecipeLookup<out RECIPE : Any> {
          * @since 26.1.13
          */
         @JvmField
-        val EMPTY: HTRecipeLookup<Nothing> = HTRecipeLookup { sequenceOf() }
+        val EMPTY: HTRecipeLookup<Nothing> = HTRecipeLookup { emptySequence() }
     }
 
     /**

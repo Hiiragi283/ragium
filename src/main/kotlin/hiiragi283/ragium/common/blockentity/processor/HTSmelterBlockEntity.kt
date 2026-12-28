@@ -8,8 +8,12 @@ import hiiragi283.lib.recipe.base.HTProgressData
 import hiiragi283.lib.recipe.handler.output.HTOutputHandler
 import hiiragi283.lib.recipe.handler.output.HTOutputHandlerHelper
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
+import hiiragi283.lib.recipe.lookup.HTCompoundRecipeLookup
 import hiiragi283.lib.recipe.lookup.HTRecipeLookup
+import hiiragi283.lib.recipe.lookup.HTVanillaRecipeLookup
+import hiiragi283.lib.recipe.lookup.map
 import hiiragi283.lib.transfer.item.HTBasicItemSlot
+import hiiragi283.ragium.api.recipe.RagiumRecipeLookups
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.blockentity.processor.base.HTItemToBlockEntity
 import hiiragi283.ragium.common.gui.widget.HTItemWidget
@@ -75,13 +79,22 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
 
     //    HTItemToBlockEntity    //
 
-    override fun getLookup(): HTRecipeLookup<HTItemToItemRecipe> = HTRecipeLookup { context: HTRecipeLookup.Context ->
+    private val blastingLookup: HTRecipeLookup<HTItemToItemRecipe> = fromRecipeType(RecipeType.BLASTING)
+    private val smokingLookup: HTRecipeLookup<HTItemToItemRecipe> = fromRecipeType(RecipeType.SMOKING)
+    private val smeltingLookup: HTRecipeLookup<HTItemToItemRecipe> = fromRecipeType(RecipeType.SMELTING)
+
+    private fun fromRecipeType(recipeType: RecipeType<out AbstractCookingRecipe>): HTRecipeLookup<HTItemToItemRecipe> =
+        HTVanillaRecipeLookup(recipeType).map {
+            it.let(::wrapRecipe)
+        }
+
+    override fun getLookup(): HTRecipeLookup<HTItemToItemRecipe> {
         val resourceIn: ItemResource = typeSlot.resource
-        when {
-            resourceIn.`is`(Items.BLAST_FURNACE) -> RecipeType.BLASTING
-            resourceIn.`is`(Items.SMOKER) -> RecipeType.SMOKING
-            else -> RecipeType.SMELTING
-        }.let(context::byType).map { it.map(::wrapRecipe) }
+        return when {
+            resourceIn.`is`(Items.BLAST_FURNACE) -> blastingLookup
+            resourceIn.`is`(Items.SMOKER) -> smokingLookup
+            else -> HTCompoundRecipeLookup(smeltingLookup, RagiumRecipeLookups.SMELTING)
+        }
     }
 
     private fun wrapRecipe(recipe: AbstractCookingRecipe): HTItemToItemRecipe = object : HTItemToItemRecipe {

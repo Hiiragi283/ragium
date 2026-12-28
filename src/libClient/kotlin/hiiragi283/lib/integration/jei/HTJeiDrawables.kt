@@ -13,11 +13,11 @@ import thedarkcolour.kotlinforforge.neoforge.kotlin.enumMapOf
  */
 data object HTJeiDrawables {
     @JvmStatic
-    var slots: Map<HTBackgroundType, IDrawable> = mapOf()
+    var slots: Map<HTBackgroundType, IDrawable> = emptyMap()
         private set
 
     @JvmStatic
-    var tanks: Map<HTBackgroundType, IDrawable> = mapOf()
+    var tanks: Map<HTBackgroundType, IDrawable> = emptyMap()
         private set
 
     @JvmStatic

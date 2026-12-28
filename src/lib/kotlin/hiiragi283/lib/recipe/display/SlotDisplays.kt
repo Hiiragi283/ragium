@@ -1,6 +1,5 @@
 package hiiragi283.lib.recipe.display
 
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.world.item.crafting.display.SlotDisplay
 
 /**
@@ -25,7 +24,7 @@ fun Iterable<SlotDisplay>.toDisplay(): SlotDisplay {
     if (!it.hasNext()) {
         return element
     }
-    val dst = ObjectArrayList<SlotDisplay>()
+    val dst: MutableList<SlotDisplay> = mutableListOf()
     dst.add(element)
     while (it.hasNext()) dst.add(it.next())
     return SlotDisplay.Composite(dst)
@@ -45,7 +44,7 @@ fun Sequence<SlotDisplay>.toDisplay(): SlotDisplay {
     if (!it.hasNext()) {
         return element
     }
-    val dst = ObjectArrayList<SlotDisplay>()
+    val dst: MutableList<SlotDisplay> = mutableListOf()
     dst.add(element)
     while (it.hasNext()) dst.add(it.next())
     return SlotDisplay.Composite(dst)

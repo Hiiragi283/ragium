@@ -80,6 +80,24 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
 
         // XX Tools
         registerTools(RagiumItems.SOOTY_IRON_TOOLS, RagiumToolMaterials.SOOTY_IRON)
+        // Fortune Pickaxe
+        VanillaRecipeBuilders.shaped {
+            +" B "
+            +" B "
+            +"AAA"
+            define('A') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Gem.LAPIS) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.SILVER) }
+            result { +RagiumItems.FORTUNE_PICKAXE }
+        }.save(exporter)
+        // Silky Pickaxe
+        VanillaRecipeBuilders.shaped {
+            +" B "
+            +" B "
+            +"AAA"
+            define('A') { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.SILVER) }
+            result { +RagiumItems.SILKY_PICKAXE }
+        }.save(exporter)
         // Ragium Saber
         VanillaRecipeBuilders.shaped {
             +"A"
@@ -132,7 +150,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
                     .let(::holderSet)
             }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SULFUR) }
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.NITER) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
             result {
                 +Items.GUNPOWDER
                 count = 3
@@ -151,12 +169,12 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             layered()
             define('A') { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.AMETHYST) }
             define('B') { items { +Items.ICE } }
-            define('C') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.NITER) }
+            define('C') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
             result { +Items.BREEZE_ROD }
         }.save(exporter)
         // Ender Pearl
         VanillaRecipeBuilders.smelting {
-            ingredient { items { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.ENDER_PEARL) }
             result { +Items.ENDER_PEARL }
             exp = 0.35f
             recipeId suffix "_from_dust"
@@ -433,13 +451,9 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         gemBlock(RagiumMaterial.Gem.FLUORITE, RagiumBlocks.FLUORITE_BLOCK)
         // gemBlock(RagiumMaterial.Gem.CRYOLITE, RagiumBlocks.CRYOLITE_BLOCK)
 
-        nineToBlock(RagiumMaterial.Metal.ALUMINUM, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Metal.SILVER, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Metal.RAGIUM, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.INVAR, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT)
-        nineToBlock(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT)
+        for (metal: RagiumMaterial.MetalLike in RagiumMaterial.MetalLike.entries) {
+            nineToBlock(metal, HTItemPart.INGOT)
+        }
         // Ingot <-> Nugget
         ingotToNugget(RagiumMaterial.Metal.ALUMINUM)
         ingotToNugget(RagiumMaterial.Metal.SILVER)
@@ -505,6 +519,15 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
                 group = item.id.path
                 recipeId suffix "_from_dust"
             }
+            RagiumRecipeBuilders.smelting {
+                ingredient { +holderSet(CommonTagPrefixes.DUST, metalLike) }
+                result { +holderSet(CommonTagPrefixes.INGOT, metalLike) }
+                condition {
+                    itemTagPresent(CommonTagPrefixes.DUST, metalLike)
+                    itemTagPresent(CommonTagPrefixes.INGOT, metalLike)
+                }
+                recipeId suffix "_from_dust_by_tag"
+            }.save(exporter)
         }
 
         // Fuel
@@ -603,8 +626,8 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     private fun nineToBlock(material: RagiumMaterial, basePart: HTItemPart) {
-        val base: HTSimpleDeferredItem = RagiumItems.getOrThrow(basePart, material)
-        val block: HTSimpleDeferredBlockAndItem = RagiumBlocks.getOrThrow(HTStorageBlockPart.DEFAULT, material)
+        val base: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[basePart, material] ?: return
+        val block: HTSimpleDeferredBlockAndItem = RagiumBlocks.MATERIAL_BLOCKS[HTStorageBlockPart.DEFAULT, material] ?: return
         VanillaRecipeBuilders.shapeless {
             ingredient { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, material) }
             result {

@@ -1,7 +1,6 @@
 package hiiragi283.ragium.data.tag
 
 import hiiragi283.lib.data.tag.HTBlockItemTagsProvider
-import hiiragi283.lib.data.tag.HTTagBuilder
 import hiiragi283.lib.data.tag.HTTagsProvider
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.common.block.RagiumBlocks
@@ -16,12 +15,9 @@ import java.util.concurrent.CompletableFuture
 class RagiumBlockTagsProvider(output: PackOutput, lookupProvider: CompletableFuture<HolderLookup.Provider>) :
     HTTagsProvider<Block>(output, Registries.BLOCK, lookupProvider, RagiumAPI.MOD_ID) {
     override fun appendTags(registries: HolderLookup.Provider) {
-        RagiumBlockItemTagsProvider { (block: TagKey<Block>, _) ->
-            HTBlockItemTagsProvider.forBlock(builder(block))
-        }.run()
+        RagiumBlockItemTagsProvider { (block: TagKey<Block>, _) -> HTBlockItemTagsProvider.forBlock(createBuilder(block)) }.run()
 
         // Mineable
-        val pickaxe: HTTagBuilder<Block> = builder(BlockTags.MINEABLE_WITH_PICKAXE)
         sequence {
             // yieldAll(RagiumBlocks.MATERIAL_ORES.values)
             yieldAll(RagiumBlocks.STORAGE_BLOCKS.values)
@@ -30,8 +26,8 @@ class RagiumBlockTagsProvider(output: PackOutput, lookupProvider: CompletableFut
             yield(RagiumBlocks.QUARTZ_GLASS_PANE)
             yieldAll(RagiumBlocks.ALL_DECORATIONS.flatMap { it.all })
 
-            yieldAll(RagiumBlocks.GENERATORS.values.flatten())
-            yieldAll(RagiumBlocks.PROCESSORS.values.flatten())
+            yieldAll(RagiumBlocks.GENERATORS.entries.flatMap { it.values })
+            yieldAll(RagiumBlocks.PROCESSORS.entries.flatMap { it.values })
 
             yieldAll(RagiumBlocks.MACHINE_CASINGS)
             yieldAll(RagiumBlocks.DECORATION_CASINGS)
@@ -42,6 +38,6 @@ class RagiumBlockTagsProvider(output: PackOutput, lookupProvider: CompletableFut
             yield(RagiumBlocks.ENERGY_PIPE)
 
             yield(RagiumBlocks.UPGRADE_STATION)
-        }.forEach(pickaxe::add)
+        }.forEach(createBuilder(BlockTags.MINEABLE_WITH_PICKAXE)::add)
     }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:item_frame"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:leather"
+    },
+    {
+      "count": 8,
+      "id": "minecraft:stick"
+    }
+  ],
+  "time": 200
+}

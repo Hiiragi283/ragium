@@ -35,7 +35,7 @@ data object HTFluidChangedTrigger : SimpleCriterionTrigger<HTFluidChangedTrigger
             val CODEC: Codec<TriggerInstance> = HTCodecs.record { instance ->
                 instance.group(
                     EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(TriggerInstance::playerIn),
-                    HTFluidPredicate.CODEC.listOrElement().optionalFieldOf(HTConstants.FLUIDS, listOf()).forGetter(TriggerInstance::fluids),
+                    HTFluidPredicate.CODEC.listOrElement().optionalFieldOf(HTConstants.FLUIDS, emptyList()).forGetter(TriggerInstance::fluids),
                 ).apply(instance, ::TriggerInstance)
             }
         }
@@ -54,10 +54,10 @@ data object HTFluidChangedTrigger : SimpleCriterionTrigger<HTFluidChangedTrigger
                     val handler: FluidResourceHandler = inventory.getItem(i).let(HTFluidCapabilities::getCapability) ?: continue
                     predicates.removeIf { it.test(handler) }
                 }
+                return false
             } else {
-                return true
+                return HTFluidCapabilities.getCapability(changedItem)?.let(this.fluids.first()::test) ?: false
             }
-            return HTFluidCapabilities.getCapability(changedItem)?.let(this.fluids.first()::test) ?: false
         }
     }
 }

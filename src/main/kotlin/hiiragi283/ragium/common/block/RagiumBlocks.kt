@@ -2,10 +2,10 @@ package hiiragi283.ragium.common.block
 
 import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.capability.HTFluidCapabilities
+import hiiragi283.lib.collection.ListMultiMap
 import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildListMultiMap
 import hiiragi283.lib.collection.buildTable
-import hiiragi283.lib.data.lang.HTLangName
 import hiiragi283.lib.registry.HTBasicDeferredBlockAndItem
 import hiiragi283.lib.registry.HTDecorationContent
 import hiiragi283.lib.registry.HTDeferredBlockAndItem
@@ -128,30 +128,37 @@ data object RagiumBlocks {
 
     //    Ingredient    //
 
-    /*val MATERIAL_ORES: Table<HTOreBlockPart, RagiumMaterial, HTSimpleDeferredBlockAndItem> = buildSetMultiMap(
+    /*val MATERIAL_ORES: Table<HTOreBlockPart, RagiumMaterial, HTSimpleDeferredBlockAndItem> = buildSetMultiMap<RagiumMaterial, HTOreBlockPart>(
         {
-            putAll(RagiumMaterial.Mineral.SULFUR, HTOreBlockPart.STONE, HTOreBlockPart.DEEPSLATE, HTOreBlockPart.NETHER)
-            putAll(RagiumMaterial.Mineral.NITER, HTOreBlockPart.STONE, HTOreBlockPart.DEEPSLATE, HTOreBlockPart.NETHER)
+            // Gem
+            putAll(RagiumMaterial.Gem.CINNABAR, HTOreBlockPart.NETHER)
+            putAll(RagiumMaterial.Gem.FLUORITE, HTOreBlockPart.NETHER)
+            putAll(RagiumMaterial.Gem.APATITE, HTOreBlockPart.NETHER)
+            // Chemical
+            putAll(RagiumMaterial.Chemical.SULFUR, HTOreBlockPart.DEEPSLATE, HTOreBlockPart.NETHER)
         },
-        ::sortedSetOf
+        ::sortedSetOf,
     ).flatMapTable { (material: RagiumMaterial, parts: Collection<HTOreBlockPart>) ->
         parts.map { part: HTOreBlockPart ->
             val properties: BlockBehaviour.Properties = when (part) {
-                HTOreBlockPart.STONE -> Blocks.COAL_ORE
-                HTOreBlockPart.DEEPSLATE -> Blocks.DEEPSLATE_COAL_ORE
-                HTOreBlockPart.NETHER -> Blocks.NETHER_QUARTZ_ORE
-                HTOreBlockPart.END -> Blocks.END_STONE
-            }.let(::copyOf)
-            Triple(
-                part,
-                material,
-                REGISTER.registerSimple(
-                    part.createName(material),
-                    { DropExperienceBlock(UniformInt.of(0, 2), properties.setId(it)) }
-                )
-            )
+                HTOreBlockPart.STONE -> copyOf(Blocks.COAL_ORE)
+
+                HTOreBlockPart.DEEPSLATE -> copyOf(Blocks.DEEPSLATE_COAL_ORE)
+
+                HTOreBlockPart.NETHER -> copyOf(Blocks.NETHER_QUARTZ_ORE)
+
+                HTOreBlockPart.END -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(4.5f, 9f)
+            }
+            Triple(part, material, REGISTER.registerSimple(part.createName(material), properties))
         }
-    }*/
+    }
+
+    fun getOreOrThrow(part: HTOreBlockPart, material: RagiumMaterial): HTSimpleDeferredBlockAndItem =
+        MATERIAL_ORES[part, material] ?: error("Unregistered block: ${part.createName(material)}")*/
 
     @JvmField
     val STORAGE_BLOCKS: Map<RagiumMaterial, HTSimpleDeferredBlockAndItem> = setOf(
@@ -159,7 +166,7 @@ data object RagiumBlocks {
         RagiumMaterial.Fuel.COAL_COKE to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_GRAY),
         RagiumMaterial.Fuel.PITCH_COKE to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE),
         RagiumMaterial.Metal.ALUMINUM to copyOf(Blocks.COPPER_BLOCK).mapColor(MapColor.COLOR_PINK),
-        RagiumMaterial.Metal.SILVER to copyOf(Blocks.COPPER_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY),
+        RagiumMaterial.Metal.SILVER to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY),
         RagiumMaterial.Metal.RAGIUM to copyOf(Blocks.NETHERITE_BLOCK).mapColor(MapColor.CRIMSON_NYLIUM),
         RagiumMaterial.Alloy.CONSTANTAN to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_ORANGE),
         RagiumMaterial.Alloy.INVAR to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN),
@@ -284,21 +291,18 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val GENERATORS: Map<HTMachineType, List<HTSimpleDeferredBlockAndItem>> = buildListMultiMap(
-        sortedMapOf(HTMachineType.COMPARATOR),
-        {
-            put(HTMachineType.MECHANICAL, WATER_MILL)
-            put(HTMachineType.MECHANICAL, WIND_MILL)
+    val GENERATORS: ListMultiMap<HTMachineType, HTSimpleDeferredBlockAndItem> = buildListMultiMap(mutableMapOf(), ::mutableListOf) {
+        put(HTMachineType.MECHANICAL, WATER_MILL)
+        put(HTMachineType.MECHANICAL, WIND_MILL)
 
-            put(HTMachineType.HEAT, SOLID_BOILER)
-            put(HTMachineType.HEAT, SOLAR_BOILER)
-            put(HTMachineType.HEAT, STEAM_DYNAMO)
+        put(HTMachineType.HEAT, SOLID_BOILER)
+        put(HTMachineType.HEAT, SOLAR_BOILER)
+        put(HTMachineType.HEAT, STEAM_DYNAMO)
 
-            put(HTMachineType.CHEMICAL, COMBUSTION_DYNAMO)
+        put(HTMachineType.CHEMICAL, COMBUSTION_DYNAMO)
 
-            put(HTMachineType.RESOURCE, NUCLEAR_REACTOR)
-        },
-    )
+        put(HTMachineType.RESOURCE, NUCLEAR_REACTOR)
+    }
 
     //    Processor    //
 
@@ -399,45 +403,42 @@ data object RagiumBlocks {
     val ENCHANTER: HTBasicDeferredBlockAndItem<HTMachineBlock> = registerProcessor(RagiumBlockEntityTypes.ENCHANTER)
 
     @JvmField
-    val PROCESSORS: Map<HTMachineType, List<HTBasicDeferredBlockAndItem<HTMachineBlock>>> = buildListMultiMap(
-        sortedMapOf(HTMachineType.COMPARATOR),
-        {
-            put(HTMachineType.MECHANICAL, ASSEMBLER)
-            put(HTMachineType.MECHANICAL, CRUSHER)
-            put(HTMachineType.MECHANICAL, COMPRESSOR)
-            put(HTMachineType.MECHANICAL, CUTTING_MACHINE)
-            put(HTMachineType.MECHANICAL, EXTRACTOR)
-            put(HTMachineType.MECHANICAL, PRESS_MACHINE)
-            put(HTMachineType.MECHANICAL, PULVERIZER)
-            put(HTMachineType.MECHANICAL, SIFTING_MACHINE)
+    val PROCESSORS: ListMultiMap<HTMachineType, HTBasicDeferredBlockAndItem<HTMachineBlock>> = buildListMultiMap(mutableMapOf(), ::mutableListOf) {
+        put(HTMachineType.MECHANICAL, ASSEMBLER)
+        put(HTMachineType.MECHANICAL, CRUSHER)
+        put(HTMachineType.MECHANICAL, COMPRESSOR)
+        put(HTMachineType.MECHANICAL, CUTTING_MACHINE)
+        put(HTMachineType.MECHANICAL, EXTRACTOR)
+        put(HTMachineType.MECHANICAL, PRESS_MACHINE)
+        put(HTMachineType.MECHANICAL, PULVERIZER)
+        put(HTMachineType.MECHANICAL, SIFTING_MACHINE)
 
-            put(HTMachineType.HEAT, ALLOY_SMELTER)
-            put(HTMachineType.HEAT, DRYER)
-            put(HTMachineType.HEAT, MELTER)
-            put(HTMachineType.HEAT, PYROLYZER)
-            put(HTMachineType.HEAT, REFINERY)
-            put(HTMachineType.HEAT, SMELTER)
+        put(HTMachineType.HEAT, ALLOY_SMELTER)
+        put(HTMachineType.HEAT, DRYER)
+        put(HTMachineType.HEAT, MELTER)
+        put(HTMachineType.HEAT, PYROLYZER)
+        put(HTMachineType.HEAT, REFINERY)
+        put(HTMachineType.HEAT, SMELTER)
 
-            put(HTMachineType.CHEMICAL, AUTOCLAVE)
-            put(HTMachineType.CHEMICAL, CHEMICAL_BATH)
-            put(HTMachineType.CHEMICAL, CHEMICAL_REACTOR)
-            put(HTMachineType.CHEMICAL, MIXER)
+        put(HTMachineType.CHEMICAL, AUTOCLAVE)
+        put(HTMachineType.CHEMICAL, CHEMICAL_BATH)
+        put(HTMachineType.CHEMICAL, CHEMICAL_REACTOR)
+        put(HTMachineType.CHEMICAL, MIXER)
 
-            put(HTMachineType.RESOURCE, BREWERY)
-            put(HTMachineType.RESOURCE, PLANTER)
-            put(HTMachineType.RESOURCE, RESOURCE_MINER)
-            put(HTMachineType.RESOURCE, RESOURCE_PUMP)
+        put(HTMachineType.RESOURCE, BREWERY)
+        put(HTMachineType.RESOURCE, PLANTER)
+        put(HTMachineType.RESOURCE, RESOURCE_MINER)
+        put(HTMachineType.RESOURCE, RESOURCE_PUMP)
 
-            put(HTMachineType.ELECTRONICS, ELECTROLYZER)
-            put(HTMachineType.ELECTRONICS, PRINTER)
-            put(HTMachineType.ELECTRONICS, RECONSTRUCTOR)
-            put(HTMachineType.ELECTRONICS, SCANNER)
+        put(HTMachineType.ELECTRONICS, ELECTROLYZER)
+        put(HTMachineType.ELECTRONICS, PRINTER)
+        put(HTMachineType.ELECTRONICS, RECONSTRUCTOR)
+        put(HTMachineType.ELECTRONICS, SCANNER)
 
-            put(HTMachineType.ARCANE, ENCHANTER)
+        put(HTMachineType.ARCANE, ENCHANTER)
 
-            put(HTMachineType.Custom("cryo", HTLangName("Cryo", "低温")), FREEZER)
-        },
-    )
+        put(HTMachineType("cryo"), FREEZER)
+    }
 
     //    Storage    //
 

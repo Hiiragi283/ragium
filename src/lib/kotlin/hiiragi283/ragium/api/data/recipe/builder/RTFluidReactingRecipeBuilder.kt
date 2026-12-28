@@ -17,7 +17,6 @@ import hiiragi283.lib.util.HTDelegates
 import hiiragi283.lib.util.Ior
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.recipe.RTFluidReactingRecipe
-import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
@@ -29,7 +28,7 @@ class RTFluidReactingRecipeBuilder :
     override fun createRecipe(): RTFluidReactingRecipe = RTFluidReactingRecipe(ingredients.toNel(), catalyst, result, progressData)
 
     // Ingredients
-    private val ingredients: MutableList<HTFluidIngredient> = ObjectArrayList()
+    private val ingredients: MutableList<HTFluidIngredient> = mutableListOf()
 
     operator fun HTFluidIngredient.unaryPlus() {
         ingredients += this
@@ -52,7 +51,7 @@ class RTFluidReactingRecipeBuilder :
     // Results
     @PublishedApi internal var itemResult: HTItemResult? by HTDelegates.onceOrNull()
 
-    @PublishedApi internal var fluidResults: MutableList<HTFluidResult> = ObjectArrayList()
+    @PublishedApi internal var fluidResults: MutableList<HTFluidResult> = mutableListOf()
 
     override val result: HTFluidSeparatingRecipe.Result by lazy {
         Ior.fromNullable(fluidResults.toNelOrNull(), itemResult)

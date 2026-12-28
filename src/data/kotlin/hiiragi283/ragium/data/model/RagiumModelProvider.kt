@@ -47,6 +47,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         val dripFluids: List<HTFluidContent> = buildList {
             addAll(RagiumFluids.DYES)
             add(RagiumFluids.HONEY)
+            add(RagiumFluids.MUSHROOM_STEW)
             add(RagiumFluids.MOLTEN_GLASS)
 
             add(RagiumFluids.CRUDE_OIL)
@@ -131,26 +132,24 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
         createDynamoBlock(generators, RagiumBlocks.COMBUSTION_DYNAMO)
         // Processor
         val inactiveModels: MutableMap<HTMachineType, Identifier> = hashMapOf()
-        RagiumBlocks.PROCESSORS
-            .entries
-            .forEach { (machineType: HTMachineType, blockItems: List<HTSimpleValueWithKey<Block>>) ->
-                val inactive: Identifier = inactiveModels.computeIfAbsent(machineType) {
-                    val blockId: Identifier = RagiumAPI.id(HTConstants.BLOCK, RagiumConstants.MACHINE, machineType.materialName)
-                    ModelTemplates.CUBE_ORIENTABLE.create(
-                        blockId,
-                        textureMapping(machineType).put(TextureSlot.FRONT, Material(blockId.withSuffix("_front"))),
-                        generators.modelOutput,
-                    )
-                }
-                for (blockItem: HTSimpleValueWithKey<Block> in blockItems) {
-                    createMachineBlock(
-                        generators,
-                        blockItem,
-                        inactive,
-                        machineModel(generators, machineType, blockItem),
-                    )
-                }
+        for ((machineType: HTMachineType, blockItems: List<HTSimpleDeferredBlockAndItem>) in RagiumBlocks.PROCESSORS.asMap()) {
+            val inactive: Identifier = inactiveModels.computeIfAbsent(machineType) {
+                val blockId: Identifier = RagiumAPI.id(HTConstants.BLOCK, RagiumConstants.MACHINE, machineType.materialName)
+                ModelTemplates.CUBE_ORIENTABLE.create(
+                    blockId,
+                    textureMapping(machineType).put(TextureSlot.FRONT, Material(blockId.withSuffix("_front"))),
+                    generators.modelOutput,
+                )
             }
+            for (blockItem: HTSimpleValueWithKey<Block> in blockItems) {
+                createMachineBlock(
+                    generators,
+                    blockItem,
+                    inactive,
+                    machineModel(generators, machineType, blockItem),
+                )
+            }
+        }
 
         // Decoration
         generators.createGlassBlocks(
@@ -176,7 +175,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             )
             generators.itemModelOutput.register(
                 tank.id().withSuffix("_for_body"),
-                ClientItem(CuboidItemModelWrapper.Unbaked(tank.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
+                ClientItem(CuboidItemModelWrapper.Unbaked(tank.blockId(), Optional.empty(), emptyList()), ClientItem.Properties.DEFAULT, null),
             )
         }
         for (battery: HTSimpleDeferredBlockAndItem in RagiumBlocks.BATTERIES) {
@@ -187,7 +186,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             )
             generators.itemModelOutput.register(
                 battery.id().withSuffix("_for_body"),
-                ClientItem(CuboidItemModelWrapper.Unbaked(battery.blockId(), Optional.empty(), listOf()), ClientItem.Properties.DEFAULT, null),
+                ClientItem(CuboidItemModelWrapper.Unbaked(battery.blockId(), Optional.empty(), emptyList()), ClientItem.Properties.DEFAULT, null),
             )
         }
         // Misc
@@ -260,6 +259,8 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             add(RagiumItems.WITHER_DOLL)
 
             addAll(RagiumItems.SOOTY_IRON_TOOLS)
+            add(RagiumItems.FORTUNE_PICKAXE)
+            add(RagiumItems.SILKY_PICKAXE)
             add(RagiumItems.RAGIUM_SABER)
         }.onEach { generators.generateFlatItem(it, template = ModelTemplates.FLAT_HANDHELD_ITEM) }
 

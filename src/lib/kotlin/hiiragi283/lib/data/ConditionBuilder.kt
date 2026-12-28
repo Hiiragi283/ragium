@@ -1,14 +1,16 @@
 package hiiragi283.lib.data
 
+import hiiragi283.lib.registry.RegistryKey
 import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.tag.HTTagPrefix
 import hiiragi283.lib.util.HTBuilderMarker
+import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.TagKey
-import net.minecraft.world.flag.FeatureFlag
-import net.minecraft.world.flag.FeatureFlagSet
+import net.neoforged.neoforge.common.conditions.AndCondition
 import net.neoforged.neoforge.common.conditions.ICondition
 import net.neoforged.neoforge.common.conditions.NeoForgeConditions
+import net.neoforged.neoforge.common.conditions.OrCondition
 
 /**
  * [ICondition]の一覧を作成するビルダークラスです。
@@ -17,54 +19,90 @@ import net.neoforged.neoforge.common.conditions.NeoForgeConditions
  */
 @HTBuilderMarker
 @JvmInline
-value class ConditionBuilder(private val conditions: MutableList<ICondition>) {
+value class ConditionBuilder(private val consumer: (ICondition) -> Unit) {
     /**
-     * [ICondition]を追加します。
+     * 指定した[condition]を追加します。
+     * @since 26.1.19
      */
-    operator fun ICondition.unaryPlus() {
-        conditions += this
+    fun add(condition: ICondition) {
+        consumer(condition)
     }
 
     /**
-     * [ResourceKey]が登録されているか判定する[ICondition]を追加します。
+     * [ICondition]の条件を反転して登録する[ConditionBuilder]を作成します。
+     * @since 26.1.19
      */
-    operator fun <T : Any> ResourceKey<T>.unaryPlus() {
-        +NeoForgeConditions.registered(this)
+    fun not(): ConditionBuilder = ConditionBuilder { consumer(NeoForgeConditions.not(it)) }
+
+    /**
+     * 複数の[ICondition]を論理積で束ねて追加します。
+     * @since 26.1.19
+     */
+    inline fun and(builderAction: ConditionBuilder.() -> Unit) {
+        val children: MutableList<ICondition> = mutableListOf()
+        ConditionBuilder(children::add).apply(builderAction)
+        when (children.size) {
+            0 -> return
+            1 -> children.first()
+            else -> AndCondition(children)
+        }.let(::add)
+    }
+
+    /**
+     * 複数の[ICondition]を論理和で束ねて追加します。
+     * @since 26.1.19
+     */
+    inline fun or(builderAction: ConditionBuilder.() -> Unit) {
+        val children: MutableList<ICondition> = mutableListOf()
+        ConditionBuilder(children::add).apply(builderAction)
+        when (children.size) {
+            0 -> return
+            1 -> children.first()
+            else -> OrCondition(children)
+        }.let(::add)
+    }
+
+    /**
+     * 値がレジストリに登録されているか判定する[ICondition]を追加します。
+     */
+    fun <T : Any> registered(key: RegistryKey<T>, id: Identifier) {
+        add(NeoForgeConditions.registered(key, id))
+    }
+
+    /**
+     * 値がレジストリに登録されているか判定する[ICondition]を追加します。
+     */
+    fun <T : Any> registered(key: ResourceKey<T>) {
+        add(NeoForgeConditions.registered(key))
     }
 
     /**
      * [String]と同じIDを持つmodが登録されているか判定する[ICondition]を追加します。
      */
-    operator fun String.unaryPlus() {
-        +NeoForgeConditions.modLoaded(this)
+    fun modLoaded(modId: String) {
+        add(NeoForgeConditions.modLoaded(modId))
     }
 
     /**
      * [TagKey]が登録されていないか判定する[ICondition]を追加します。
      */
-    operator fun <T : Any> TagKey<T>.unaryMinus() {
-        +NeoForgeConditions.tagEmpty(this)
+    fun <T : Any> tagEmpty(tagKey: TagKey<T>) {
+        add(NeoForgeConditions.tagEmpty(tagKey))
     }
 
     /**
      * [TagKey]が登録されているか判定する[ICondition]を追加します。
      */
-    operator fun <T : Any> TagKey<T>.unaryPlus() {
-        +NeoForgeConditions.not(NeoForgeConditions.tagEmpty(this))
+    fun <T : Any> tagPresent(tagKey: TagKey<T>) {
+        add(NeoForgeConditions.not(NeoForgeConditions.tagEmpty(tagKey)))
     }
 
     /**
-     * [FeatureFlag]が登録されているか判定する[ICondition]を追加します。
+     * [TagKey]が登録されているか判定する[ICondition]を追加します。
+     * @since 26.1.19
      */
-    operator fun FeatureFlag.unaryPlus() {
-        +NeoForgeConditions.featureFlagsEnabled(this)
-    }
-
-    /**
-     * [FeatureFlagSet]が登録されているか判定する[ICondition]を追加します。
-     */
-    operator fun FeatureFlagSet.unaryPlus() {
-        +NeoForgeConditions.featureFlagsEnabled(this)
+    fun blockTagPresent(prefix: HTTagPrefix, material: HTMaterialLike) {
+        tagPresent(prefix.blockTagKey(material))
     }
 
     /**
@@ -72,6 +110,6 @@ value class ConditionBuilder(private val conditions: MutableList<ICondition>) {
      * @since 26.1.7
      */
     fun itemTagPresent(prefix: HTTagPrefix, material: HTMaterialLike) {
-        +prefix.itemTagKey(material)
+        tagPresent(prefix.itemTagKey(material))
     }
 }
