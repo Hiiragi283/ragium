@@ -86,7 +86,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 ingredient { +holderSet(CommonTagPrefixes.GEM, gem) }
                 result { +holderSet(CommonTagPrefixes.DUST, gem) }
                 condition {
-                    itemTagPresent(CommonTagPrefixes.GEM, gem)
+                    // itemTagPresent(CommonTagPrefixes.GEM, gem)
                     itemTagPresent(CommonTagPrefixes.DUST, gem)
                 }
                 recipeId suffix "_from_gem"
