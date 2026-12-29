@@ -4,6 +4,8 @@ import hiiragi283.lib.HTConstants
 import hiiragi283.lib.block.entity.HTOwnedBlockEntity
 import hiiragi283.lib.block.entity.HTSoundPlayerBlockEntity
 import hiiragi283.lib.item.HTItemDropHelper
+import hiiragi283.lib.multiblock.HTMultiblockAcceptor
+import hiiragi283.lib.multiblock.HTMultiblockValidator
 import hiiragi283.lib.serialization.codec.HTCodecs
 import hiiragi283.lib.text.Text
 import hiiragi283.lib.transfer.HTHandlerProvider
@@ -27,7 +29,9 @@ import net.minecraft.core.component.DataComponentGetter
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.core.component.DataComponents
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.util.TriState
 import net.minecraft.world.Nameable
+import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
@@ -63,11 +67,17 @@ abstract class HTBlockEntity(type: BlockEntityType<*>, worldPosition: BlockPos, 
         @JvmStatic
         fun tickServer(level: Level, pos: BlockPos, state: BlockState, blockEntity: HTBlockEntity) {
             val serverLevel: ServerLevel = level as? ServerLevel ?: return
-            val shouldUpdate: Boolean = blockEntity.onUpdateServer(serverLevel, pos, state)
-            blockEntity.ticks++
-            if (shouldUpdate) {
+            val oldValidation: TriState = blockEntity.validStructure
+            if (blockEntity.hasMultiblock() && serverLevel.gameTime % 10 == 0L) {
+                blockEntity.updateMultiblock(serverLevel)
+            }
+            val newValidation: TriState = blockEntity.validStructure
+            val updateValidation: Boolean = newValidation != oldValidation
+            val shouldUpdate: Boolean = if (!newValidation.isFalse) blockEntity.onUpdateServer(serverLevel, pos, state) else false
+            if (shouldUpdate || updateValidation) {
                 blockEntity.sendUpdatePacket(serverLevel)
             }
+            blockEntity.ticks++
         }
 
         @JvmField
@@ -122,6 +132,18 @@ abstract class HTBlockEntity(type: BlockEntityType<*>, worldPosition: BlockPos, 
         input.read(HTConstants.OWNER, HTCodecs.UUID).ifPresent(::ownerId::set)
     }
 
+    override fun writeReducedUpdateTag(output: ValueOutput) {
+        super.writeReducedUpdateTag(output)
+        // Multiblock Validation
+        output.store("valid_structure", TriState.CODEC, validStructure)
+    }
+
+    override fun readUpdateTag(input: ValueInput) {
+        super.readUpdateTag(input)
+        // Multiblock Validation
+        input.read("valid_structure", TriState.CODEC).ifPresent(::validStructure::set)
+    }
+
     override fun applyImplicitComponents(components: DataComponentGetter) {
         super.applyImplicitComponents(components)
         components.get(DataComponents.CUSTOM_NAME)?.let(::customName::set)
@@ -133,6 +155,26 @@ abstract class HTBlockEntity(type: BlockEntityType<*>, worldPosition: BlockPos, 
         components[DataComponents.CUSTOM_NAME] = customName
         components[RagiumDataComponents.OWNER_ID] = ownerId
     }
+
+    //    Multiblock    //
+
+    var validStructure: TriState = TriState.DEFAULT
+        private set
+
+    private fun updateMultiblock(getter: BlockGetter) {
+        if (!hasMultiblock()) {
+            return
+        }
+        val validator = HTMultiblockValidator(getter, blockPos)
+        writeMultiblock(validator)
+        validStructure = TriState.from(validator.isValid)
+    }
+
+    open fun hasMultiblock(): Boolean = false
+
+    open fun writeMultiblock(acceptor: HTMultiblockAcceptor) {}
+
+    open fun getFront(): Direction? = null
 
     //    Nameable    //
 

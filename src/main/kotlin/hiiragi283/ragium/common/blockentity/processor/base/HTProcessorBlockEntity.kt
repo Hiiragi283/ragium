@@ -12,6 +12,7 @@ import hiiragi283.lib.transfer.energy.HTVariableEnergyStorage
 import hiiragi283.lib.transfer.useTransaction
 import hiiragi283.lib.util.fixedFraction
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
+import hiiragi283.ragium.common.block.HTHorizontalEntityBlock
 import hiiragi283.ragium.common.blockentity.HTElectricMachineBlockEntity
 import hiiragi283.ragium.common.gui.widget.HTArrowWidget
 import hiiragi283.ragium.common.transfer.holder.HTBasicEnergyStorageHolder
@@ -31,6 +32,8 @@ import net.neoforged.neoforge.transfer.transaction.Transaction
 abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
     HTElectricMachineBlockEntity(type, pos, state),
     HTRecipeLookupHandler {
+    override fun getFront(): Direction? = blockState.getValue(HTHorizontalEntityBlock.FACING)
+
     // Progression
     protected var progress: Int = 0
     protected var maxProgress: Int = 0
