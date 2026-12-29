@@ -2,8 +2,10 @@ package hiiragi283.ragium.data.lang
 
 import hiiragi283.lib.data.lang.HTLangProvider
 import hiiragi283.lib.data.lang.HTLangTypes
+import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.lib.text.HTCommonTranslation
 import hiiragi283.ragium.api.RagiumAPI
+import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
@@ -51,6 +53,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumAdvancementKeys.RAGINITE, "Like a Redstone", "Acquire Raginite Dust")
         add(RagiumAdvancementKeys.RAGIUM, "Ragium, Again", "Craft Ragium Ingot")
         add(RagiumAdvancementKeys.RAGIUM_SABER, "Almighty Saber", "Craft Ragium Saber")
+
         // Block
         add(RagiumBlocks.QUARTZ_GLASS, "Quartz Glass")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "Quartz Glass Pane")
@@ -108,13 +111,16 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.COKE_OVEN, "Coke Oven")
         add(RagiumBlocks.UPGRADE_STATION, "Upgrade Station")
+
         // Creative Mode Tab
         addFromKey(RagiumCreativeModeTabs.COMMON, "Ragium - Common")
         addFromKey(RagiumCreativeModeTabs.FLUID, "Ragium - Fluid")
         addFromKey(RagiumCreativeModeTabs.POTION, "Ragium - Potion")
+
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$s was injured chemical burn")
         add("death.attack.chemicalBurn.player", $$"%1$s was injured chemical burn while fighting %2$s")
+
         // Fluid
         addFluid(RagiumFluids.EXPERIENCE, "Experience")
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "Invalid Potion")
@@ -251,6 +257,46 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addCustomPotion("darkness", "Darkness")
         addCustomPotion("golden_apple", "Golden Apple")
         addCustomPotion("enchanted_golden_apple", "Enchanted Golden Apple")
+
+        // Tag - Common
+        add(HTCommonTags.BlockItems.GLASS_BLOCKS_QUARTZ, "Quartz Glass Blocks")
+        add(HTCommonTags.BlockItems.GLASS_PANES_QUARTZ, "Quartz Glass Panes")
+
+        add(HTCommonTags.Items.COAL_COKE, "Coal Coke")
+        add(HTCommonTags.Items.DOUGHS, "Doughs")
+        add(HTCommonTags.Items.FOODS_DOUGH_WHEAT, "Wheat Doughs")
+        add(HTCommonTags.Items.FLOUR, "Flour")
+        add(HTCommonTags.Items.FLOURS, "Flours")
+        add(HTCommonTags.Items.FLOURS_WHEAT, "Wheat Flours")
+        add(HTCommonTags.Items.PAPER, "Paper")
+        add(HTCommonTags.Items.PITCH_COKE, "Pitch Coke")
+        add(HTCommonTags.Items.SALTS, "Salts")
+        add(HTCommonTags.Items.SILICON, "Silicon")
+        // Tag - Ragium
+        add(RagiumTags.BlockItems.DECORATIONS_MACHINE, "Decorations (Machine)")
+        add(RagiumTags.BlockItems.QUARTZ_BLOCKS, "Quartz Blocks")
+        add(RagiumTags.BlockItems.STORAGES_CREATIVE, "Creative Storages")
+
+        add(RagiumTags.Fluids.ALCOHOLS, "Alcohols")
+        add(RagiumTags.Fluids.ALDEHYDES, "Aldehydes")
+        add(RagiumTags.Fluids.ELDRITCH, "Eldritch")
+        add(RagiumTags.Fluids.OIL_PETROLEUM, "Petroleum Oil")
+        add(RagiumTags.Fluids.OIL_PLANT, "Plant Oil")
+
+        add(RagiumTags.Items.COALS, "Coals")
+        add(RagiumTags.Items.COKES, "Cokes")
+        add(RagiumTags.Items.DOUGHS, "Doughs")
+        add(RagiumTags.Items.FLOURS, "Flours")
+        add(RagiumTags.Items.MOLDS, "Molds")
+        add(RagiumTags.Items.PLASTICS, "Plastics")
+        add(RagiumTags.Items.PRESS_DIES, "Press Dies")
+        add(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS, "Shows Energy Tooltips")
+        add(RagiumTags.Items.SHOW_FLUID_TOOLTIPS, "Shows Fluid Tooltips")
+        add(RagiumTags.Items.SMELTING_FLUXES, "Fluxes for Smelting")
+        add(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS, "Tool Materials for Sooty Iron")
+        add(RagiumTags.Items.SUPPORT_UPGRADES, "Support Upgrades")
+        add(RagiumTags.Items.WAXES, "Waxes")
+
         // Text - Lib
         add(HTCommonTranslation.ERROR, "Error")
         add(HTCommonTranslation.INFINITE, "Infinite")

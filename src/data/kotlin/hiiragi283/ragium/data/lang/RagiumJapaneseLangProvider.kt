@@ -2,8 +2,10 @@ package hiiragi283.ragium.data.lang
 
 import hiiragi283.lib.data.lang.HTLangProvider
 import hiiragi283.lib.data.lang.HTLangTypes
+import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.lib.text.HTCommonTranslation
 import hiiragi283.ragium.api.RagiumAPI
+import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.api.text.RagiumTranslation
 import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
@@ -51,6 +53,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumAdvancementKeys.RAGINITE, "レッドストーンのように", "ラギナイトの粉を手に入れる")
         add(RagiumAdvancementKeys.RAGIUM, "ラギウム、再び", "ラギウムインゴットを作る")
         add(RagiumAdvancementKeys.RAGIUM_SABER, "オールマイティセイバー", "ラギウムセイバーを作る")
+
         // Block
         add(RagiumBlocks.QUARTZ_GLASS, "クォーツガラス")
         add(RagiumBlocks.QUARTZ_GLASS_PANE, "クォーツガラス板")
@@ -108,13 +111,16 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
 
         add(RagiumBlocks.COKE_OVEN, "コークス炉")
         add(RagiumBlocks.UPGRADE_STATION, "強化ステーション")
+
         // Creative Mode Tab
         addFromKey(RagiumCreativeModeTabs.COMMON, "ラギウム - 共通")
         addFromKey(RagiumCreativeModeTabs.FLUID, "ラギウム - 液体")
         addFromKey(RagiumCreativeModeTabs.POTION, "ラギウム - ポーション")
+
         // Damage Type
         add("death.attack.chemicalBurn", $$"%1$sは化学火傷を負った")
         add("death.attack.chemicalBurn.player", $$"%1$sは%2$sと戦いながら化学火傷を負った")
+
         // Fluid
         addFluid(RagiumFluids.EXPERIENCE, "経験値")
         // add(RagiumFluids.POTION.getFluidType().descriptionId, "無効なポーション")
@@ -251,6 +257,45 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addCustomPotion("darkness", "暗闇")
         addCustomPotion("golden_apple", "金リンゴ")
         addCustomPotion("enchanted_golden_apple", "エンチャントされた金リンゴ")
+
+        // Tag - Common
+        add(HTCommonTags.BlockItems.GLASS_BLOCKS_QUARTZ, "水晶ガラスブロック")
+        add(HTCommonTags.BlockItems.GLASS_PANES_QUARTZ, "水晶ガラス板")
+
+        add(HTCommonTags.Items.COAL_COKE, "石炭コークス")
+        add(HTCommonTags.Items.DOUGHS, "生地")
+        add(HTCommonTags.Items.FOODS_DOUGH_WHEAT, "小麦の生地")
+        add(HTCommonTags.Items.FLOUR, "小麦粉")
+        add(HTCommonTags.Items.FLOURS, "小麦粉")
+        add(HTCommonTags.Items.FLOURS_WHEAT, "小麦の小麦粉")
+        add(HTCommonTags.Items.PAPER, "紙")
+        add(HTCommonTags.Items.PITCH_COKE, "ピッチコークス")
+        add(HTCommonTags.Items.SALTS, "塩")
+        add(HTCommonTags.Items.SILICON, "シリコン")
+        // Tag - Ragium
+        add(RagiumTags.BlockItems.DECORATIONS_MACHINE, "装飾（機械）")
+        add(RagiumTags.BlockItems.QUARTZ_BLOCKS, "水晶ブロック")
+        add(RagiumTags.BlockItems.STORAGES_CREATIVE, "クリエイティブ用ストレージ")
+
+        add(RagiumTags.Fluids.ALCOHOLS, "アルコール類")
+        add(RagiumTags.Fluids.ALDEHYDES, "アルデヒド類")
+        add(RagiumTags.Fluids.ELDRITCH, "異質")
+        add(RagiumTags.Fluids.OIL_PETROLEUM, "石油由来の油")
+        add(RagiumTags.Fluids.OIL_PLANT, "植物由来の油")
+
+        add(RagiumTags.Items.COALS, "石炭")
+        add(RagiumTags.Items.COKES, "コークス")
+        add(RagiumTags.Items.DOUGHS, "生地")
+        add(RagiumTags.Items.FLOURS, "小麦粉")
+        add(RagiumTags.Items.MOLDS, "鋳型")
+        add(RagiumTags.Items.PLASTICS, "プラスチック")
+        add(RagiumTags.Items.PRESS_DIES, "プレス型")
+        add(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS, "エネルギーのツールチップを表示")
+        add(RagiumTags.Items.SHOW_FLUID_TOOLTIPS, "液体のツールチップを表示")
+        add(RagiumTags.Items.SMELTING_FLUXES, "精錬用の融剤")
+        add(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS, "煤鉄ツールの素材")
+        add(RagiumTags.Items.SUPPORT_UPGRADES, "アップグレードをサポート")
+        add(RagiumTags.Items.WAXES, "ワックス")
 
         // Text - Lib
         add(HTCommonTranslation.ERROR, "エラー")

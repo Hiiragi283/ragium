@@ -7,6 +7,7 @@ import hiiragi283.lib.registry.HTDecorationContent
 import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.registry.HTPotionContent
 import hiiragi283.lib.resource.toLanguageKey
+import hiiragi283.lib.tag.BlockItemTag
 import hiiragi283.lib.text.HTHasTranslationKey
 import net.minecraft.data.PackOutput
 import net.minecraft.resources.Identifier
@@ -57,6 +58,14 @@ abstract class HTLangProvider(output: PackOutput, modId: String, val langType: H
 
     fun add(translatable: HTHasTranslationKey, pattern: HTLangPatternProvider, name: HTLangName) {
         add(translatable, pattern.translate(langType, name))
+    }
+
+    /**
+     * @since 26.1.20
+     */
+    fun add(tag: BlockItemTag, value: String) {
+        add(tag.block, value)
+        add(tag.item, value)
     }
 
     /**

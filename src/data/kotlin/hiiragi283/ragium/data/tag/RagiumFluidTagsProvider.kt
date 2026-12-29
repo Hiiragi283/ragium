@@ -4,7 +4,6 @@ import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.tag.HTFluidTagsProvider
 import hiiragi283.lib.data.tag.HTTagDependType
 import hiiragi283.lib.resource.toId
-import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
@@ -36,7 +35,7 @@ class RagiumFluidTagsProvider(output: PackOutput, lookupProvider: CompletableFut
         }
         useBuilder(RagiumTags.Fluids.OIL_PETROLEUM) {
             addContentTag(RagiumFluids.CRUDE_OIL)
-            addTag(HTCommonTags.Fluids.OIL, type = HTTagDependType.OPTIONAL)
+            addTag(HTConstants.COMMON.toId("oil"), type = HTTagDependType.OPTIONAL)
         }
         useBuilder(RagiumTags.Fluids.OIL_PLANT) {
             addContentTag(RagiumFluids.PLANT_OIL)
