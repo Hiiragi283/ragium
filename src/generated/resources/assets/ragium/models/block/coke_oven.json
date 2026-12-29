@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "ragium:block/coke_oven_bottom",
+    "front": "ragium:block/coke_oven_front",
+    "side": "ragium:block/coke_oven_side",
+    "top": "ragium:block/coke_oven_top"
+  }
+}

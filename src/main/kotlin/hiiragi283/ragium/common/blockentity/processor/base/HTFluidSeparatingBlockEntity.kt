@@ -32,7 +32,7 @@ abstract class HTFluidSeparatingBlockEntity(type: BlockEntityType<*>, pos: Block
         val capacity: () -> Int = ::getTankCapacity
         createInputTank(builder, listener)
         leftOutputTank = builder.addSlot(HTSlotInfo.OUTPUT, HTVariableFluidTank.output(capacity, listener))
-        rightOutputTank = builder.addSlot(HTSlotInfo.EXTRA_OUTPUT, HTVariableFluidTank.output(capacity, listener))
+        rightOutputTank = builder.addSlot(HTSlotInfo.OUTPUT, HTVariableFluidTank.output(capacity, listener))
     }
 
     private lateinit var outputSlot: HTBasicItemSlot

@@ -4,10 +4,13 @@ import hiiragi283.lib.capability.HTEnergyCapabilities
 import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.transfer.energy.HTEnergyStorageUtil
 import hiiragi283.lib.transfer.energy.HTVariableEnergyStorage
+import hiiragi283.ragium.api.machine.HTMachineUpgrade
 import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
+import hiiragi283.ragium.common.blockentity.component.HTUpgradeBEComponent
 import hiiragi283.ragium.common.gui.widget.HTEnergySlotWidget
 import hiiragi283.ragium.common.transfer.holder.HTBasicEnergyStorageHolder
 import hiiragi283.ragium.config.HTEnergyConfig
+import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponentGetter
@@ -60,4 +63,19 @@ abstract class HTElectricMachineBlockEntity(type: BlockEntityType<*>, pos: Block
         neighborEnergyCaches ?: Direction.entries
             .associateWith { direction: Direction -> HTEnergyCapabilities.createCache(level, pos.relative(direction), direction.opposite) }
             .also { neighborEnergyCaches = it }
+
+    // Upgrade
+    private lateinit var upgradeComponent: HTUpgradeBEComponent
+
+    override fun collectComponent(collector: Collector) {
+        super.collectComponent(collector)
+        upgradeComponent = collector.collect(HTUpgradeBEComponent())
+    }
+
+    val combinedUpgrade: HTMachineUpgrade get() = when {
+        ::upgradeComponent.isInitialized -> upgradeComponent.combinedUpgrade
+        else -> HTMachineUpgrade.EMPTY
+    }
+
+    override fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(combinedUpgrade, RagiumConfig.SERVER.machineTankCapacity)
 }

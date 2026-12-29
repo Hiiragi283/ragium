@@ -77,9 +77,6 @@ data object HTConstants {
     const val PROGRESS = "progress"
     const val MAX_PROGRESS = "max_progress"
 
-    const val ELEMENT = "element"
-    const val CHEMICAL = "chemical"
-
     //    Recipes    //
 
     // Vanilla

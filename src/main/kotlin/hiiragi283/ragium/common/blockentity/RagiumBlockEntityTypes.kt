@@ -16,6 +16,7 @@ import hiiragi283.ragium.common.blockentity.generator.HTWindMillBlockEntity
 import hiiragi283.ragium.common.blockentity.generator.dynamo.HTCombustionDynamoBlockEntity
 import hiiragi283.ragium.common.blockentity.generator.dynamo.HTSteamDynamoBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTBoilerBlockEntity
+import hiiragi283.ragium.common.blockentity.misc.HTCokeOvenBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTNuclearReactorBlockEntity
 import hiiragi283.ragium.common.blockentity.misc.HTUpgradeStationBlockEntity
 import hiiragi283.ragium.common.blockentity.processor.HTAlloySmelterBlockEntity
@@ -271,6 +272,10 @@ data object RagiumBlockEntityTypes {
     //    Misc    //
 
     @JvmField
+    val COKE_OVEN: HTDeferredBlockEntityType<HTCokeOvenBlockEntity> =
+        registerTick("coke_oven", ::HTCokeOvenBlockEntity)
+
+    @JvmField
     val UPGRADE_STATION: HTDeferredBlockEntityType<HTUpgradeStationBlockEntity> =
         registerTick("upgrade_station", ::HTUpgradeStationBlockEntity)
 
@@ -351,6 +356,7 @@ data object RagiumBlockEntityTypes {
         registerBlockEntity(BATTERY.get())
         registerBlockEntity(CREATIVE_BATTERY.get())
         // Misc
+        registerBlockEntity(COKE_OVEN.get())
         registerBlockEntity(UPGRADE_STATION.get())
     }
 }

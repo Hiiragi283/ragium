@@ -106,6 +106,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumBlocks.BATTERY, "Variable Battery")
         add(RagiumBlocks.CREATIVE_BATTERY, "Creative Battery")
 
+        add(RagiumBlocks.COKE_OVEN, "Coke Oven")
         add(RagiumBlocks.UPGRADE_STATION, "Upgrade Station")
         // Creative Mode Tab
         addFromKey(RagiumCreativeModeTabs.COMMON, "Ragium - Common")

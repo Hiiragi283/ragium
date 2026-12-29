@@ -35,7 +35,7 @@ abstract class HTItemCombineBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
         topInputSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, canInsert = ::hasRecipeForFirst))
-        bottomInputSlot = builder.addSlot(HTSlotInfo.EXTRA_INPUT, HTBasicItemSlot.input(listener, canInsert = ::hasRecipeForSecond))
+        bottomInputSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, canInsert = ::hasRecipeForSecond))
         outputSlot = builder.addSlot(HTSlotInfo.OUTPUT, HTBasicItemSlot.output(listener))
     }
 
@@ -43,10 +43,10 @@ abstract class HTItemCombineBlockEntity(type: BlockEntityType<*>, pos: BlockPos,
         super.setupMenu(widgetHolder)
         addEnergySlot(widgetHolder, HTSlotHelper.getSlotPosX(4), HTSlotHelper.getSlotPosY(2))
         // progress
-        widgetHolder += HTArrowWidget.Right(::progression, HTSlotHelper.getSlotPosX(2.25), HTSlotHelper.getSlotPosY(1))
-        widgetHolder += HTArrowWidget.Left(::progression, HTSlotHelper.getSlotPosX(5.25), HTSlotHelper.getSlotPosY(1))
-        widgetHolder += HTIntSyncSlot.create(::progress)
-        widgetHolder += HTIntSyncSlot.create(::maxProgress)
+        widgetHolder += HTArrowWidget.Right({ progressComponent.getProgression(false) }, HTSlotHelper.getSlotPosX(2.25), HTSlotHelper.getSlotPosY(1))
+        widgetHolder += HTArrowWidget.Left({ progressComponent.getProgression(false) }, HTSlotHelper.getSlotPosX(5.25), HTSlotHelper.getSlotPosY(1))
+        widgetHolder += HTIntSyncSlot.create(progressComponent::progress)
+        widgetHolder += HTIntSyncSlot.create(progressComponent::maxProgress)
         // inputs
         widgetHolder += HTItemWidget.Container(
             topInputSlot,

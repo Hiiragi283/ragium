@@ -1,7 +1,7 @@
 package hiiragi283.ragium.common.blockentity
 
 import com.mojang.logging.LogUtils
-import hiiragi283.lib.block.entity.HTAbstractBlockEntity
+import hiiragi283.lib.blockentity.HTAbstractBlockEntity
 import hiiragi283.ragium.common.network.HTUpdateBlockEntityPacket
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
@@ -12,11 +12,10 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.ProblemReporter
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
@@ -120,9 +119,9 @@ abstract class HTExtendedBlockEntity(type: BlockEntityType<*>, pos: BlockPos, bl
     open fun getComparatorOutput(state: BlockState, level: Level, pos: BlockPos): Int = 0
 
     /**
-     * 隣接ブロックが更新された時に呼び出されます。
+     * @since 26.1.20
      */
-    open fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, movedByPiston: Boolean) {}
+    open fun onBlockStateChange(level: LevelReader, pos: BlockPos, oldState: BlockState, newState: BlockState) {}
 
     //    BlockEntity    //
 

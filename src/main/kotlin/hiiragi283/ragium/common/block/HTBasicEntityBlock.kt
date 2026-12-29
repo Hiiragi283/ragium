@@ -8,13 +8,13 @@ import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.EntityBlock
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.redstone.Orientation
 
 open class HTBasicEntityBlock(val type: HTDeferredBlockEntityType<*>, properties: Properties) :
     Block(properties),
@@ -53,18 +53,9 @@ open class HTBasicEntityBlock(val type: HTDeferredBlockEntityType<*>, properties
         return level.getBlockEntity(pos)?.triggerEvent(id, param) ?: false
     }
 
-    final override fun neighborChanged(
-        state: BlockState,
-        level: Level,
-        pos: BlockPos,
-        block: Block,
-        orientation: Orientation?,
-        movedByPiston: Boolean,
-    ) {
-        super.neighborChanged(state, level, pos, block, orientation, movedByPiston)
-        level.getTypedBlockEntity<HTExtendedBlockEntity>(
-            pos,
-        )?.neighborChanged(state, level, pos, block, orientation, movedByPiston)
+    final override fun onBlockStateChange(level: LevelReader, pos: BlockPos, oldState: BlockState, newState: BlockState) {
+        super.onBlockStateChange(level, pos, oldState, newState)
+        level.getTypedBlockEntity<HTExtendedBlockEntity>(pos)?.onBlockStateChange(level, pos, oldState, newState)
     }
 
     final override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = type.create(pos, state)

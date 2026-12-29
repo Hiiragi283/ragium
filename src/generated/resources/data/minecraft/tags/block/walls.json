@@ -1,5 +1,7 @@
 {
   "values": [
-    "ragium:fluorite_wall"
+    "ragium:fluorite_wall",
+    "ragium:sandy_block_wall",
+    "ragium:sandy_brick_wall"
   ]
 }

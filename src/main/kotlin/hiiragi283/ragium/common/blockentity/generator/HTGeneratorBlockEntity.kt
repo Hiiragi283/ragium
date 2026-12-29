@@ -39,4 +39,6 @@ abstract class HTGeneratorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
             )
         }
     }
+
+    override fun getEnergySlotInfo(side: Direction): HTSlotInfo = HTSlotInfo.OUTPUT
 }

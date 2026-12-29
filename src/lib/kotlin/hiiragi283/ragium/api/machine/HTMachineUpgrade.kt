@@ -55,6 +55,12 @@ data class HTMachineUpgrade(val speed: Int = 0, val efficiency: Int = 0, val cap
             HTMachineUpgrade::customKeys,
             ::HTMachineUpgrade,
         )
+
+        /**
+         * @since 26.1.20
+         */
+        @JvmField
+        val EMPTY = HTMachineUpgrade()
     }
 
     override fun addToTooltip(context: Item.TooltipContext, consumer: Consumer<Component>, flag: TooltipFlag, components: DataComponentGetter) {

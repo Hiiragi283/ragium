@@ -1,7 +1,6 @@
 package hiiragi283.ragium.common.blockentity
 
 import hiiragi283.lib.gui.widget.HTWidgetHolder
-import hiiragi283.ragium.api.machine.HTMachineUpgradeHelper
 import hiiragi283.ragium.common.block.RagiumBlockStateProperties
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.BlockPos
@@ -10,9 +9,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 
 abstract class HTBaseMachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
-    HTUpgradableBlockEntity(type, pos, state),
+    HTConfigurableBlockEntity(type, pos, state),
     HTBlockEntityWithMenu {
-    protected fun getTankCapacity(): Int = HTMachineUpgradeHelper.modifyCapacity(combinedUpgrade, RagiumConfig.SERVER.machineTankCapacity)
+    protected open fun getTankCapacity(): Int = RagiumConfig.SERVER.machineTankCapacity.asInt
 
     fun isActive(): Boolean = isActive(this.blockState)
 

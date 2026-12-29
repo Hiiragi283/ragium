@@ -204,26 +204,25 @@ data object RagiumBlocks {
     )
 
     @JvmField
-    val FLUORITE_DECORATION: HTDecorationContent = HTDecorationContent.create(
-        REGISTER,
-        RagiumMaterial.Gem.FLUORITE.materialName,
-        FLUORITE_BLOCK,
-    )
+    val FLUORITE_DECORATION: HTDecorationContent = HTDecorationContent.create(REGISTER, RagiumMaterial.Gem.FLUORITE.materialName, FLUORITE_BLOCK)
 
-    // Cryolite
-    /*@JvmField
-    val CRYOLITE_BLOCK: HTSimpleDeferredBlockAndItem = REGISTER.registerSimple(
-        "cryolite_block",
-        copyOf(Blocks.QUARTZ_BLOCK),
-        itemProp = { it.delayedHolderComponent(RagiumDataComponents.CHEMICAL, RagiumChemicals.CRYOLITE) }
-    )
+    // Sandy
+    @JvmField
+    val SANDY_BLOCK: HTSimpleDeferredBlockAndItem = REGISTER.registerSimple("sandy_block", copyOf(Blocks.BRICKS).mapColor(MapColor.SAND))
 
     @JvmField
-    val CRYOLITE_DECORATION: HTDecorationContent = HTDecorationContent.create(
+    val SANDY_BLOCK_DECORATION: HTDecorationContent = HTDecorationContent.create(REGISTER, "sandy_block", SANDY_BLOCK)
+
+    @JvmField
+    val SANDY_BRICKS: HTSimpleDeferredBlockAndItem = REGISTER.registerSimple("sandy_bricks", copyOf(Blocks.BRICKS).mapColor(MapColor.SAND))
+
+    @JvmField
+    val SANDY_BRICK_DECORATION: HTDecorationContent = HTDecorationContent.create(
         REGISTER,
-        RagiumMaterial.Gem.CRYOLITE.materialName,
-        CRYOLITE_BLOCK
-    )*/
+        "sandy_brick",
+        SANDY_BRICKS,
+        parent = SANDY_BLOCK_DECORATION,
+    )
 
     // Glass
     @JvmField
@@ -238,7 +237,8 @@ data object RagiumBlocks {
     @JvmField
     val ALL_DECORATIONS: List<HTDecorationContent> = listOf(
         FLUORITE_DECORATION,
-        // CRYOLITE_DECORATION
+        SANDY_BLOCK_DECORATION,
+        SANDY_BRICK_DECORATION,
     )
 
     //    Machine    //
@@ -512,6 +512,10 @@ data object RagiumBlocks {
     val BATTERIES: List<HTSimpleDeferredBlockAndItem> = listOf(BATTERY, CREATIVE_BATTERY)
 
     //    Misc    //
+
+    @JvmField
+    val COKE_OVEN: HTBasicDeferredBlockAndItem<HTMachineBlock> =
+        registerProcessor(RagiumBlockEntityTypes.COKE_OVEN, copyOf(Blocks.BRICKS).mapColor(MapColor.SAND))
 
     @JvmField
     val UPGRADE_STATION: HTBasicDeferredBlockAndItem<HTUpgradeStationBlock> =

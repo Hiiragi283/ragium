@@ -41,7 +41,7 @@ class HTSteamDynamoBlockEntity(pos: BlockPos, state: BlockState) : HTDynamoBlock
     override fun setupMenu(widgetHolder: HTWidgetHolder) {
         super.setupMenu(widgetHolder)
         // progress
-        addProgressBar(widgetHolder)
+        progressComponent.addReversedProgressBar(widgetHolder)
         // input
         widgetHolder += HTFluidWidget.Tank(
             fuelTank,

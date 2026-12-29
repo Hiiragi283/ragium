@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    "ragium:sandy_bricks",
+    "ragium:sandy_block"
+  ],
+  "result": {
+    "id": "ragium:sandy_brick_stairs"
+  }
+}

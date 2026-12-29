@@ -33,7 +33,7 @@ class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockE
 
     override fun createItemSlots(builder: HTBasicItemSlotHolder.Builder, listener: Runnable) {
         targetSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, canInsert = HTMemoryDiscDataHelper::isNotDisc))
-        discSlot = builder.addSlot(HTSlotInfo.EXTRA_INPUT, HTBasicItemSlot.input(listener, canInsert = HTMemoryDiscDataHelper::isBlankDisc))
+        discSlot = builder.addSlot(HTSlotInfo.INPUT, HTBasicItemSlot.input(listener, canInsert = HTMemoryDiscDataHelper::isBlankDisc))
         outputSlot = builder.addSlot(HTSlotInfo.OUTPUT, HTBasicItemSlot.output(listener))
     }
 
@@ -74,7 +74,7 @@ class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockE
         if (targetSlot.isEmpty || discSlot.isEmpty) {
             return run {
                 shouldCheck = false
-                resetProgress()
+                progressComponent.resetProgress()
                 false
             }
         }

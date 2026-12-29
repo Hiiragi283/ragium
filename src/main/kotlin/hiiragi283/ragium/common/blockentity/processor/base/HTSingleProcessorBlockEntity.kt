@@ -43,7 +43,7 @@ abstract class HTSingleProcessorBlockEntity<INPUT : Any, OUTPUT : Any, RECIPE : 
         val recipe: RECIPE = findFirstRecipe(input) ?: return run {
             shouldCheck = false
             inputCache = null
-            resetProgress()
+            progressComponent.resetProgress()
             false
         }
         // アウトプットに完成品を搬出できるか判定する

@@ -112,9 +112,16 @@ abstract class HTTextureProvider(output: PackOutput, val modId: String, val exis
         ARGB.color(ARGB.alpha(pixel), replaced)
     }
 
-    protected fun BufferedImage.gradientMap(shadow: Int, highlight: Int): BufferedImage = mapPixels { pixel ->
-        val brightness: Float = ARGB.red(pixel) / 255f
-        val color: Int = ARGB.srgbLerp(brightness, shadow, highlight)
+    protected fun BufferedImage.gradientMap(
+        shadow: Int,
+        highlight: Int,
+        min: Int = 0,
+        max: Int = 255,
+        lerp: (Float, Int, Int) -> Int = ARGB::srgbLerp,
+    ): BufferedImage = mapPixels { pixel: Int ->
+        val brightness: Int = ARGB.red(pixel)
+        val brightness1: Float = normalize(brightness, min, max)
+        val color: Int = lerp(brightness1, shadow, highlight)
         ARGB.color(ARGB.alpha(pixel), color)
     }
 
@@ -131,11 +138,15 @@ abstract class HTTextureProvider(output: PackOutput, val modId: String, val exis
                 lines
                     .filterNot { it == paletteId || it.startsWith("Name") || it.startsWith("Columns") }
                     .map { it.split(PALETTE_REGEX, limit = 4).take(3).map(String::toInt) }
-                    .map { (red: Int, green: Int, blue: Int) -> combine(red, green, blue) }
+                    .map { (red: Int, green: Int, blue: Int) -> ARGB.color(red, green, blue) }
                     .toIntArray()
             }
         }
     }
 
-    private fun combine(red: Int, green: Int, blue: Int): Int = (red shl 16) or (green shl 8) or blue
+    fun normalize(pixel: Int, min: Int, max: Int): Float {
+        require(min <= max)
+        if (min == max) return 0.5f
+        return ((pixel - min).toFloat() / (max - min)).coerceIn(0f, 1f)
+    }
 }

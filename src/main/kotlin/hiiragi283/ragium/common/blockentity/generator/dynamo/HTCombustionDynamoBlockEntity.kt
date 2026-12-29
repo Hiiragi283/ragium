@@ -50,7 +50,7 @@ class HTCombustionDynamoBlockEntity(pos: BlockPos, state: BlockState) :
             HTVariableFluidTank.input(::getTankCapacity, listener, filter = { it.getData(RagiumDataMaps.COMBUSTION_FUEL) != null }),
         )
         coolantTank = builder.addSlot(
-            HTSlotInfo.EXTRA_INPUT,
+            HTSlotInfo.INPUT,
             HTVariableFluidTank.input(::getTankCapacity, listener, filter = { it.getData(RagiumDataMaps.COOLANT) != null }),
         )
     }
@@ -58,7 +58,7 @@ class HTCombustionDynamoBlockEntity(pos: BlockPos, state: BlockState) :
     override fun setupMenu(widgetHolder: HTWidgetHolder) {
         super.setupMenu(widgetHolder)
         // progress
-        addProgressBar(widgetHolder)
+        progressComponent.addReversedProgressBar(widgetHolder)
         // input
         widgetHolder += HTFluidWidget.Tank(
             coolantTank,

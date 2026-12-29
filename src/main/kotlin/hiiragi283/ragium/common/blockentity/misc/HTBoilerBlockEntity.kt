@@ -1,19 +1,16 @@
 package hiiragi283.ragium.common.blockentity.misc
 
-import hiiragi283.lib.HTConstants
 import hiiragi283.lib.gui.HTBackgroundType
 import hiiragi283.lib.gui.HTSlotHelper
-import hiiragi283.lib.gui.sync.HTIntSyncSlot
 import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.fluid.HTVariableFluidTank
 import hiiragi283.lib.transfer.item.HTBasicItemSlot
 import hiiragi283.lib.transfer.useTransaction
-import hiiragi283.lib.util.fixedFraction
 import hiiragi283.ragium.common.blockentity.HTBaseMachineBlockEntity
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
+import hiiragi283.ragium.common.blockentity.component.HTProgressBEComponent
 import hiiragi283.ragium.common.fluid.RagiumFluids
-import hiiragi283.ragium.common.gui.widget.HTArrowWidget
 import hiiragi283.ragium.common.gui.widget.HTFluidWidget
 import hiiragi283.ragium.common.gui.widget.HTItemWidget
 import hiiragi283.ragium.common.gui.widget.HTSolarWidget
@@ -22,13 +19,12 @@ import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.entity.FuelValues
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.Fluids
-import net.minecraft.world.level.storage.ValueInput
-import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.item.ItemResource
@@ -104,9 +100,7 @@ abstract class HTBoilerBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
 
         override fun setupMenu(widgetHolder: HTWidgetHolder) {
             // progress
-            widgetHolder += HTArrowWidget.Right(::progression, HTSlotHelper.getSlotPosX(3.75), HTSlotHelper.getSlotPosY(1))
-            widgetHolder += HTIntSyncSlot.create(::progress)
-            widgetHolder += HTIntSyncSlot.create(::maxProgress)
+            progressComponent.addProgressBar(widgetHolder)
             // inputs
             widgetHolder += HTItemWidget.Container(
                 fuelSlot,
@@ -133,37 +127,28 @@ abstract class HTBoilerBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
         }
 
         // Boiler
-        private var maxProgress: Int = 0
-        private var progress: Int = 0
-        private val progression: Float get() = fixedFraction(maxProgress - progress, maxProgress)
+        private lateinit var progressComponent: HTProgressBEComponent
 
-        override fun writeValue(output: ValueOutput) {
-            super.writeValue(output)
-            output.putInt(HTConstants.PROGRESS, progress)
-            output.putInt(HTConstants.MAX_PROGRESS, maxProgress)
-        }
-
-        override fun readValue(input: ValueInput) {
-            super.readValue(input)
-            input.getInt(HTConstants.MAX_PROGRESS).ifPresent(::maxProgress::set)
-            input.getInt(HTConstants.PROGRESS).ifPresent(::progress::set)
+        override fun collectComponent(collector: Collector) {
+            super.collectComponent(collector)
+            progressComponent = collector.collect(HTProgressBEComponent())
         }
 
         override fun isBurning(level: ServerLevel, transaction: Transaction): Boolean {
-            if (progress <= 0) {
+            if (progressComponent.progress <= 0) {
                 val burnTime: Int = fuelSlot.resource.toStack(1).getBurnTime(null, level.fuelValues())
                 if (burnTime <= 0) return false
                 val extracted: Int = fuelSlot.extractSelf(1, transaction, HTTransferAccess.INTERNAL)
                 if (extracted == 1) {
-                    this.maxProgress = burnTime
-                    this.progress = maxProgress
+                    progressComponent.maxProgress = burnTime
+                    progressComponent.progress = progressComponent.maxProgress
                     transaction.commit()
                 } else {
                     return false
                 }
             }
-            if (maxProgress > 0) {
-                progress--
+            if (progressComponent.maxProgress > 0) {
+                progressComponent.progress--
                 return true
             } else {
                 return false
@@ -200,5 +185,10 @@ abstract class HTBoilerBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
         }
 
         override fun isBurning(level: ServerLevel, transaction: Transaction): Boolean = getSunAngle() > 0
+
+        override fun getFluidSlotInfo(side: Direction): HTSlotInfo = when (side) {
+            Direction.UP -> HTSlotInfo.NONE
+            else -> HTSlotInfo.OUTPUT
+        }
     }
 }

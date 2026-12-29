@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ragium:sandy_block",
+  "result": {
+    "id": "ragium:sandy_block_wall"
+  }
+}
