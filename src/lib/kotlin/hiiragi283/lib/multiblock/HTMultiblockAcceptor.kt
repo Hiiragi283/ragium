@@ -48,7 +48,7 @@ fun interface HTMultiblockAcceptor {
     fun ringY(x: IntRange, y: Int, z: IntRange, part: HTMultiblockPart, hole: HTMultiblockPart): HTMultiblockAcceptor = apply {
         for (i: Int in x) {
             for (j: Int in z) {
-                if ((i == x.first || i == x.last) && (j == z.first || j == z.last)) {
+                if ((i == x.first || i == x.last) || (j == z.first || j == z.last)) {
                     add(i, y, j, part)
                 } else {
                     add(i, y, j, hole)

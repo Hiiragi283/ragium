@@ -106,6 +106,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumBlocks.BATTERY, "可変バッテリー")
         add(RagiumBlocks.CREATIVE_BATTERY, "クリエイティブ用バッテリー")
 
+        add(RagiumBlocks.COKE_OVEN, "コークス炉")
         add(RagiumBlocks.UPGRADE_STATION, "強化ステーション")
         // Creative Mode Tab
         addFromKey(RagiumCreativeModeTabs.COMMON, "ラギウム - 共通")

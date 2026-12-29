@@ -166,7 +166,7 @@ abstract class HTBlockEntity(type: BlockEntityType<*>, worldPosition: BlockPos, 
             return
         }
         val validator = HTMultiblockValidator(getter, blockPos)
-        writeMultiblock(validator)
+        writeMultiblock(validator.rotate(getFront() ?: Direction.NORTH))
         validStructure = TriState.from(validator.isValid)
     }
 

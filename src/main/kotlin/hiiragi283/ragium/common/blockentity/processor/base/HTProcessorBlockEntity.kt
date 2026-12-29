@@ -32,7 +32,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction
 abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) :
     HTElectricMachineBlockEntity(type, pos, state),
     HTRecipeLookupHandler {
-    override fun getFront(): Direction? = blockState.getValue(HTHorizontalEntityBlock.FACING)
+    override fun getFront(): Direction = blockState.getValue(HTHorizontalEntityBlock.FACING)
 
     // Progression
     protected var progress: Int = 0
