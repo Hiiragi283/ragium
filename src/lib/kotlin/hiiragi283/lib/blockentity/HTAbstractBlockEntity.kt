@@ -1,4 +1,4 @@
-package hiiragi283.lib.block.entity
+package hiiragi283.lib.blockentity
 
 import hiiragi283.lib.HTPhysicalSideHelper
 import net.minecraft.core.BlockPos

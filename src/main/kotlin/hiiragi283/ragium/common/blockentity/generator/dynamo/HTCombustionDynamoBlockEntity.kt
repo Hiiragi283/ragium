@@ -58,7 +58,7 @@ class HTCombustionDynamoBlockEntity(pos: BlockPos, state: BlockState) :
     override fun setupMenu(widgetHolder: HTWidgetHolder) {
         super.setupMenu(widgetHolder)
         // progress
-        addProgressBar(widgetHolder)
+        progressComponent.addReversedProgressBar(widgetHolder)
         // input
         widgetHolder += HTFluidWidget.Tank(
             coolantTank,

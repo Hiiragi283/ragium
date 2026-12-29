@@ -3,7 +3,6 @@ package hiiragi283.ragium.common.blockentity.misc
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.gui.HTBackgroundType
 import hiiragi283.lib.gui.HTSlotHelper
-import hiiragi283.lib.gui.sync.HTIntSyncSlot
 import hiiragi283.lib.gui.widget.HTWidgetHolder
 import hiiragi283.lib.multiblock.HTMultiblockAcceptor
 import hiiragi283.lib.multiblock.HTMultiblockPart
@@ -20,13 +19,12 @@ import hiiragi283.lib.recipe.result.HTItemAndFluidStack
 import hiiragi283.lib.transfer.fluid.HTVariableFluidTank
 import hiiragi283.lib.transfer.item.HTBasicItemSlot
 import hiiragi283.lib.transfer.useTransaction
-import hiiragi283.lib.util.fixedFraction
 import hiiragi283.ragium.api.recipe.RagiumRecipeLookups
 import hiiragi283.ragium.common.block.HTHorizontalEntityBlock
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.blockentity.HTBaseMachineBlockEntity
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
-import hiiragi283.ragium.common.gui.widget.HTArrowWidget
+import hiiragi283.ragium.common.blockentity.component.HTProgressBEComponent
 import hiiragi283.ragium.common.gui.widget.HTFluidWidget
 import hiiragi283.ragium.common.gui.widget.HTItemWidget
 import hiiragi283.ragium.common.transfer.holder.HTBasicFluidTankHolder
@@ -66,7 +64,7 @@ class HTCokeOvenBlockEntity(pos: BlockPos, state: BlockState) :
     override fun setupMenu(widgetHolder: HTWidgetHolder) {
         super.setupMenu(widgetHolder)
         // progress
-        addProgressBar(widgetHolder, y = HTSlotHelper.getSlotPosY(1.5))
+        progressComponent.addProgressBar(widgetHolder, y = HTSlotHelper.getSlotPosY(1.5))
         // inputs
         widgetHolder += HTItemWidget.Container(
             inputSlot,
@@ -93,9 +91,12 @@ class HTCokeOvenBlockEntity(pos: BlockPos, state: BlockState) :
     }
 
     // Processing
-    private var progress: Int = 0
-    private var maxProgress: Int = 0
-    val progression: Float get() = fixedFraction(progress, maxProgress)
+    private lateinit var progressComponent: HTProgressBEComponent
+
+    override fun collectComponent(collector: Collector) {
+        super.collectComponent(collector)
+        progressComponent = collector.collect(HTProgressBEComponent())
+    }
 
     private var shouldCheck: Boolean = true
     private var canProgress: Boolean = false
@@ -103,17 +104,6 @@ class HTCokeOvenBlockEntity(pos: BlockPos, state: BlockState) :
     private var outputCache: HTItemAndFluidStack? = null
     override val recipeCache: HTRecipeCacheHelper.SingleItem<HTItemToItemAndFluidRecipe> =
         HTRecipeCacheHelper.SingleItem(RagiumRecipeLookups.PYROLYZING)
-
-    private fun addProgressBar(widgetHolder: HTWidgetHolder, x: Int = HTSlotHelper.getSlotPosX(3.75), y: Int = HTSlotHelper.getSlotPosY(1)) {
-        widgetHolder += HTArrowWidget.Right(::progression, x, y)
-        widgetHolder += HTIntSyncSlot.create(::progress)
-        widgetHolder += HTIntSyncSlot.create(::maxProgress)
-    }
-
-    private fun resetProgress() {
-        this.maxProgress = -1
-        progress = 0
-    }
 
     private inline fun updateProgress(recipe: HTProgressRecipe, onComplete: () -> Unit) {
         updateProgress(recipe.progressData, onComplete)
@@ -126,17 +116,17 @@ class HTCokeOvenBlockEntity(pos: BlockPos, state: BlockState) :
     private inline fun updateProgress(time: Int, onComplete: () -> Unit) {
         // レシピの最大進捗量を更新する
         val maxProgress: Int = time * 4
-        if (this.maxProgress != maxProgress) {
-            this.maxProgress = maxProgress
-            this.progress = 0
+        if (progressComponent.maxProgress != maxProgress) {
+            progressComponent.maxProgress = maxProgress
+            progressComponent.progress = 0
         }
         // 進捗を更新する
-        if (progress < maxProgress) {
-            progress++
+        if (progressComponent.progress < maxProgress) {
+            progressComponent.progress++
         }
         // 進捗が最大量を超えたらレシピを実行する
-        if (progress >= maxProgress) {
-            progress -= maxProgress
+        if (progressComponent.progress >= maxProgress) {
+            progressComponent.progress -= maxProgress
             canProgress = false
             onComplete()
         }
@@ -151,15 +141,11 @@ class HTCokeOvenBlockEntity(pos: BlockPos, state: BlockState) :
 
     override fun writeValue(output: ValueOutput) {
         super.writeValue(output)
-        output.putInt(HTConstants.PROGRESS, progress)
-        output.putInt(HTConstants.MAX_PROGRESS, maxProgress)
         output.putChild(HTConstants.LAST_RECIPE, recipeCache)
     }
 
     override fun readValue(input: ValueInput) {
         super.readValue(input)
-        input.getInt(HTConstants.MAX_PROGRESS).ifPresent(::maxProgress::set)
-        input.getInt(HTConstants.PROGRESS).ifPresent(::progress::set)
         input.readChild(HTConstants.LAST_RECIPE, recipeCache)
     }
 
@@ -175,7 +161,7 @@ class HTCokeOvenBlockEntity(pos: BlockPos, state: BlockState) :
         val recipe: HTItemToItemAndFluidRecipe = findFirstRecipe(input) ?: return run {
             shouldCheck = false
             inputCache = null
-            resetProgress()
+            progressComponent.resetProgress()
             false
         }
         // アウトプットに完成品を搬出できるか判定する

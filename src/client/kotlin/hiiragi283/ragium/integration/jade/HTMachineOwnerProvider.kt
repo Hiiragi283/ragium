@@ -1,6 +1,6 @@
 package hiiragi283.ragium.integration.jade
 
-import hiiragi283.lib.block.entity.HTOwnedBlockEntity
+import hiiragi283.lib.blockentity.HTOwnedBlockEntity
 import hiiragi283.lib.text.HTTextUtil
 import hiiragi283.ragium.api.RagiumAPI
 import net.minecraft.ChatFormatting

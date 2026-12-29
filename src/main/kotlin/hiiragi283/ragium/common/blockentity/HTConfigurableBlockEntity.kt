@@ -59,7 +59,7 @@ abstract class HTConfigurableBlockEntity(type: BlockEntityType<*>, pos: BlockPos
     }
 
     final override fun createEnergyStorage(listener: Runnable): HTEnergyStorageHolder? {
-        val builder: HTBasicEnergyStorageHolder.Builder = HTBasicEnergyStorageHolder.builder(this)
+        val builder: HTBasicEnergyStorageHolder.Builder = HTBasicEnergyStorageHolder.builder(this::getSlotInfo)
         createEnergyStorage(builder, listener)
         return builder.build()
     }
@@ -67,7 +67,7 @@ abstract class HTConfigurableBlockEntity(type: BlockEntityType<*>, pos: BlockPos
     protected open fun createEnergyStorage(builder: HTBasicEnergyStorageHolder.Builder, listener: Runnable) {}
 
     final override fun createFluidHandler(listener: Runnable): HTResourceSlotHolder<HTFluidTank>? {
-        val builder: HTBasicFluidTankHolder.Builder = HTBasicFluidTankHolder.builder(this)
+        val builder: HTBasicFluidTankHolder.Builder = HTBasicFluidTankHolder.builder(this::getSlotInfo)
         createFluidTanks(builder, listener)
         return builder.build()
     }
@@ -75,7 +75,7 @@ abstract class HTConfigurableBlockEntity(type: BlockEntityType<*>, pos: BlockPos
     protected open fun createFluidTanks(builder: HTBasicFluidTankHolder.Builder, listener: Runnable) {}
 
     final override fun createItemHandler(listener: Runnable): HTResourceSlotHolder<HTItemSlot>? {
-        val builder: HTBasicItemSlotHolder.Builder = HTBasicItemSlotHolder.builder(this)
+        val builder: HTBasicItemSlotHolder.Builder = HTBasicItemSlotHolder.builder(this::getSlotInfo)
         createItemSlots(builder, listener)
         return builder.build()
     }

@@ -1,12 +1,13 @@
 package hiiragi283.ragium.common.blockentity
 
-import hiiragi283.lib.HTConstants
-import hiiragi283.lib.block.entity.HTOwnedBlockEntity
-import hiiragi283.lib.block.entity.HTSoundPlayerBlockEntity
+import hiiragi283.lib.blockentity.HTOwnedBlockEntity
+import hiiragi283.lib.blockentity.HTSoundPlayerBlockEntity
+import hiiragi283.lib.blockentity.component.HTBlockEntityComponent
+import hiiragi283.lib.blockentity.component.HTNameBEComponent
+import hiiragi283.lib.blockentity.component.HTOwnerBEComponent
 import hiiragi283.lib.item.HTItemDropHelper
 import hiiragi283.lib.multiblock.HTMultiblockAcceptor
 import hiiragi283.lib.multiblock.HTMultiblockValidator
-import hiiragi283.lib.serialization.codec.HTCodecs
 import hiiragi283.lib.text.Text
 import hiiragi283.lib.transfer.HTHandlerProvider
 import hiiragi283.lib.transfer.energy.HTEnergyStorage
@@ -19,7 +20,6 @@ import hiiragi283.lib.transfer.item.ItemResourceHandler
 import hiiragi283.lib.transfer.item.getItemStack
 import hiiragi283.lib.transfer.resolver.HTEnergyCapabilityManager
 import hiiragi283.lib.transfer.resolver.HTResourceCapabilityManager
-import hiiragi283.ragium.api.data.RagiumDataComponents
 import hiiragi283.ragium.common.transfer.codec.HTCapabilityCodec
 import hiiragi283.ragium.common.transfer.codec.HTEnergyCapabilityCodec
 import hiiragi283.ragium.common.transfer.codec.HTSlottedCapabilityCodec
@@ -27,7 +27,6 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponentGetter
 import net.minecraft.core.component.DataComponentMap
-import net.minecraft.core.component.DataComponents
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.TriState
 import net.minecraft.world.Nameable
@@ -102,58 +101,82 @@ abstract class HTBlockEntity(type: BlockEntityType<*>, worldPosition: BlockPos, 
      */
     protected abstract fun onUpdateServer(level: ServerLevel, pos: BlockPos, state: BlockState): Boolean
 
+    //    Components    //
+
+    private val blockEntityComponents: MutableList<HTBlockEntityComponent>
+
+    protected open fun collectComponent(collector: Collector) {
+        nameComponent = collector.collect(HTNameBEComponent())
+        ownerComponent = collector.collect(HTOwnerBEComponent())
+    }
+
+    protected interface Collector {
+        fun <T : HTBlockEntityComponent> collect(component: T): T
+    }
+
     //    Save & Read    //
 
+    // Persistent
     override fun writeValue(output: ValueOutput) {
         super.writeValue(output)
+        // Component
+        for (component: HTBlockEntityComponent in blockEntityComponents) {
+            component.serialize(output)
+        }
         // Capability
         for (codec: HTCapabilityCodec in CAPABILITY_CODECS) {
             if (codec.canHandle(this)) {
                 codec.saveTo(output, this)
             }
         }
-        // Custom Name
-        output.storeNullable("custom_name", HTCodecs.TEXT, this.customName)
-        // Owner
-        output.storeNullable(HTConstants.OWNER, HTCodecs.UUID, ownerId)
     }
 
     override fun readValue(input: ValueInput) {
         super.readValue(input)
+        // Component
+        for (component: HTBlockEntityComponent in blockEntityComponents) {
+            component.deserialize(input)
+        }
         // Capability
         for (codec: HTCapabilityCodec in CAPABILITY_CODECS) {
             if (codec.canHandle(this)) {
                 codec.loadFrom(input, this)
             }
         }
-        // Custom Name
-        input.read("custom_name", HTCodecs.TEXT).ifPresent(::customName::set)
-        // Owner
-        input.read(HTConstants.OWNER, HTCodecs.UUID).ifPresent(::ownerId::set)
     }
 
+    // Network
     override fun writeReducedUpdateTag(output: ValueOutput) {
         super.writeReducedUpdateTag(output)
-        // Multiblock Validation
-        output.store("valid_structure", TriState.CODEC, validStructure)
+        // Component
+        for (component: HTBlockEntityComponent in blockEntityComponents) {
+            component.writeReducedUpdateTag(output)
+        }
     }
 
     override fun readUpdateTag(input: ValueInput) {
         super.readUpdateTag(input)
-        // Multiblock Validation
-        input.read("valid_structure", TriState.CODEC).ifPresent(::validStructure::set)
+        // Component
+        for (component: HTBlockEntityComponent in blockEntityComponents) {
+            component.readUpdateTag(input)
+        }
     }
 
+    // Component
     override fun applyImplicitComponents(components: DataComponentGetter) {
         super.applyImplicitComponents(components)
-        components.get(DataComponents.CUSTOM_NAME)?.let(::customName::set)
-        components.get(RagiumDataComponents.OWNER_ID)?.let(::ownerId::set)
+        // Component
+        for (component: HTBlockEntityComponent in blockEntityComponents) {
+            component.applyImplicitComponents(components)
+        }
     }
 
     override fun collectImplicitComponents(components: DataComponentMap.Builder) {
         super.collectImplicitComponents(components)
-        components[DataComponents.CUSTOM_NAME] = customName
-        components[RagiumDataComponents.OWNER_ID] = ownerId
+        // Component
+        for (component: HTBlockEntityComponent in blockEntityComponents) {
+            component.collectImplicitComponents(components)
+        }
     }
 
     //    Multiblock    //
@@ -178,15 +201,21 @@ abstract class HTBlockEntity(type: BlockEntityType<*>, worldPosition: BlockPos, 
 
     //    Nameable    //
 
-    private var customName: Text? = null
+    private lateinit var nameComponent: HTNameBEComponent
 
     final override fun getName(): Text = customName ?: blockState.block.name
 
-    final override fun getCustomName(): Text? = customName
+    final override fun getCustomName(): Text? = nameComponent.customName
 
     //    HTOwnedBlockEntity    //
 
-    final override var ownerId: UUID? = null
+    private lateinit var ownerComponent: HTOwnerBEComponent
+
+    final override var ownerId: UUID?
+        get() = ownerComponent.ownerId
+        set(value) {
+            ownerComponent.ownerId = value
+        }
 
     //    Capability    //
 
@@ -199,6 +228,13 @@ abstract class HTBlockEntity(type: BlockEntityType<*>, worldPosition: BlockPos, 
         energyHandlerManager = createEnergyStorage(::setOnlySave)?.let(::HTEnergyCapabilityManager)
         fluidHandlerManager = createFluidHandler(::setOnlySave)?.let(::HTResourceCapabilityManager)
         itemHandlerManager = createItemHandler(::setOnlySave)?.let(::HTResourceCapabilityManager)
+        blockEntityComponents = mutableListOf()
+        collectComponent(object : Collector {
+            override fun <T : HTBlockEntityComponent> collect(component: T): T {
+                blockEntityComponents += component
+                return component
+            }
+        })
     }
 
     /**

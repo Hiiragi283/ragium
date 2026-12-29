@@ -74,7 +74,7 @@ class HTScannerBlockEntity(pos: BlockPos, state: BlockState) : HTProcessorBlockE
         if (targetSlot.isEmpty || discSlot.isEmpty) {
             return run {
                 shouldCheck = false
-                resetProgress()
+                progressComponent.resetProgress()
                 false
             }
         }

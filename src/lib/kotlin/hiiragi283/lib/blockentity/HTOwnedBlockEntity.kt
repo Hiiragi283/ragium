@@ -1,4 +1,4 @@
-package hiiragi283.lib.block.entity
+package hiiragi283.lib.blockentity
 
 import com.mojang.authlib.GameProfile
 import net.minecraft.server.MinecraftServer

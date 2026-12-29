@@ -1,7 +1,7 @@
 package hiiragi283.ragium.common.blockentity
 
 import com.mojang.logging.LogUtils
-import hiiragi283.lib.block.entity.HTAbstractBlockEntity
+import hiiragi283.lib.blockentity.HTAbstractBlockEntity
 import hiiragi283.ragium.common.network.HTUpdateBlockEntityPacket
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup

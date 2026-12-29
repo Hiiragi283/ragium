@@ -48,7 +48,7 @@ abstract class HTDoubleProcessorBlockEntity<IN_A : Any, IN_B : Any, OUT : Any, R
             shouldCheck = false
             firstInputCache = null
             secondInputCache = null
-            resetProgress()
+            progressComponent.resetProgress()
             false
         }
         // アウトプットに完成品を搬出できるか判定する
