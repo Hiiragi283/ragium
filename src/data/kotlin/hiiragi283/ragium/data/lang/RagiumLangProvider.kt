@@ -45,8 +45,13 @@ interface RagiumLangProvider {
         provider.add(RagiumBlocks.ECHO_BLOCK, HTStorageBlockPart.DEFAULT, RagiumMaterial.Gem.ECHO)
         provider.add(RagiumBlocks.FLUORITE_BLOCK, HTStorageBlockPart.DEFAULT, RagiumMaterial.Gem.FLUORITE)
         provider.addDecoration(RagiumBlocks.FLUORITE_DECORATION, RagiumMaterial.Gem.FLUORITE)
-        // provider.add(RagiumBlocks.CRYOLITE_BLOCK, HTStorageBlockPart.DEFAULT, RagiumMaterial.Gem.CRYOLITE)
-        // provider.addDecoration(RagiumBlocks.CRYOLITE_DECORATION, RagiumMaterial.Gem.CRYOLITE)
+
+        val sandyBlock = HTLangName("Sandy Block", "砂びたブロック")
+        provider.add(RagiumBlocks.SANDY_BLOCK, sandyBlock)
+        provider.addDecoration(RagiumBlocks.SANDY_BLOCK_DECORATION, sandyBlock)
+        val sandyBricks = HTLangName("Sandy Bricks", "砂レンガ")
+        provider.add(RagiumBlocks.SANDY_BRICKS, sandyBricks)
+        provider.addDecoration(RagiumBlocks.SANDY_BRICK_DECORATION, sandyBricks)
 
         translateTiered(provider, RagiumBlocks.MACHINE_CASINGS, HTLangName("Machine Casing", "機械筐体"))
         translateTiered(provider, RagiumBlocks.DECORATION_CASINGS, HTLangName("Decoration Casing", "装飾用筐体"))

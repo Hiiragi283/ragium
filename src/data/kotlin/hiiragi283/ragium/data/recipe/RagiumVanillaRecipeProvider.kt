@@ -250,6 +250,22 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
     private fun decoration() {
         RagiumBlocks.ALL_DECORATIONS.forEach(::registerDecoration)
 
+        // Sandy
+        VanillaRecipeBuilders.shaped {
+            mosaic4()
+            define('A') { +holderSet(Tags.Items.SANDSTONE_BLOCKS) }
+            define('B') { +holderSet(ItemTags.TERRACOTTA) }
+            result {
+                +RagiumBlocks.SANDY_BLOCK
+                count = 4
+            }
+        }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            mosaic4()
+            define('A') { +holderSet(Tags.Items.SANDS) }
+            define('B') { +holderSet(Tags.Items.BRICKS_NORMAL) }
+            result { +RagiumBlocks.SANDY_BRICKS }
+        }.save(exporter)
         // Quartz Glass Pane
         VanillaRecipeBuilders.shaped {
             +"AAA"
@@ -287,7 +303,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         val stonecutterInput: IngredientBuilder.() -> Unit = {
             items {
                 +base
-                content.parent()?.base?.let { +it }
+                content.parent?.base?.let { +it }
             }
         }
         // Slab

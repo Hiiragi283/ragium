@@ -77,7 +77,8 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             yieldAll(RagiumBlocks.MATERIAL_BLOCKS.values)
             yield(RagiumBlocks.ECHO_BLOCK)
             yield(RagiumBlocks.FLUORITE_BLOCK)
-            // yield(RagiumBlocks.CRYOLITE_BLOCK)
+            yield(RagiumBlocks.SANDY_BLOCK)
+            yield(RagiumBlocks.SANDY_BRICKS)
 
             yieldAll(RagiumBlocks.MACHINE_CASINGS)
 

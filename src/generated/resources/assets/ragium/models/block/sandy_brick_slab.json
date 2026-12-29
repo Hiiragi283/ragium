@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "ragium:block/sandy_bricks",
+    "side": "ragium:block/sandy_bricks",
+    "top": "ragium:block/sandy_bricks"
+  }
+}

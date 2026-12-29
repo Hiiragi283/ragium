@@ -23,7 +23,7 @@ data class HTDecorationContent(
     val slab: HTBasicDeferredBlockAndItem<SlabBlock>,
     val stairs: HTBasicDeferredBlockAndItem<StairBlock>?,
     val wall: HTBasicDeferredBlockAndItem<WallBlock>?,
-    val parent: () -> HTDecorationContent?,
+    val parent: HTDecorationContent?,
 ) {
     companion object {
         @JvmStatic
@@ -37,7 +37,7 @@ data class HTDecorationContent(
             base: HTSimpleDeferredBlockAndItem,
             hasStairs: Boolean = true,
             hasWall: Boolean = true,
-            parent: () -> HTDecorationContent? = { null },
+            parent: HTDecorationContent? = null,
         ): HTDecorationContent = HTDecorationContent(
             base,
             register.registerSimple(

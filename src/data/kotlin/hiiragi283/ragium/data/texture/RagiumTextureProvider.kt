@@ -1,10 +1,12 @@
 package hiiragi283.ragium.data.texture
 
+import hiiragi283.lib.HTConstants
 import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.data.texture.HTTextureProvider
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.modifyPath
+import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.HTPart
@@ -30,6 +32,16 @@ class RagiumTextureProvider(output: PackOutput, existingResources: ResourceManag
                     )
                 }
         }
+        // Blocks
+        output(
+            RagiumBlocks.SANDY_BLOCK.blockId(),
+            readTexture(vanillaId(HTConstants.BLOCK, "polished_tuff")).getOrThrow().gradientMap(0xaa6644, 0xffcc99, min = 32, max = 224),
+        )
+        output(
+            RagiumBlocks.SANDY_BRICKS.blockId(),
+            readTexture(vanillaId(HTConstants.BLOCK, "tuff_bricks")).getOrThrow().gradientMap(0xaa6644, 0xffcc99, min = 32, max = 224),
+        )
+
         // Material Items
         RagiumItems.MATERIAL_ITEMS.forEach { (part: HTItemPart, material: RagiumMaterial, item: HTSimpleDeferredItem) ->
             if (existingResources.getResource(id(material.palette).modifyPath { "palettes/$it.gpl" }).isEmpty) {

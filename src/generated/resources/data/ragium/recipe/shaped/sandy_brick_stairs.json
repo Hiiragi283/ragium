@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "sandy_brick_stairs",
+  "key": {
+    "A": "ragium:sandy_bricks"
+  },
+  "pattern": [
+    "A  ",
+    "AA ",
+    "AAA"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ragium:sandy_brick_stairs"
+  }
+}

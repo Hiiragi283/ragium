@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "sandy_brick_wall",
+  "key": {
+    "A": "ragium:sandy_bricks"
+  },
+  "pattern": [
+    "AAA",
+    "AAA"
+  ],
+  "result": {
+    "count": 6,
+    "id": "ragium:sandy_brick_wall"
+  }
+}
