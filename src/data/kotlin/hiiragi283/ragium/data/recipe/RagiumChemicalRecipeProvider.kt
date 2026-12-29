@@ -35,21 +35,6 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
     override fun getName(): String = "Chemical Recipes"
 
     private fun autoclaving() {
-        // Silica + Water -> Quartz
-        RagiumRecipeBuilders.autoclaving {
-            itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
-            fluidIngredient { +holderSet(RagiumFluids.STEAM) }
-            result { +Items.QUARTZ }
-            recipeId suffix "_from_silica"
-        }.save(exporter)
-        // Silica + Purple Dye -> Amethyst
-        RagiumRecipeBuilders.autoclaving {
-            itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
-            fluidIngredient { +waterSet() }
-            result { +Items.AMETHYST_SHARD }
-            recipeId suffix "_from_silica"
-        }.save(exporter)
-
         // Amethyst -> Amethyst Bud -> Amethyst Cluster
         RagiumRecipeBuilders.autoclaving {
             itemIngredient { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.AMETHYST) }
@@ -289,7 +274,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // SiO2 + Na2CO3 -> Glass
         RagiumRecipeBuilders.alloying {
             ingredient {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA)
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ)
                 count = 2
             }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_CARBONATE) }
@@ -469,7 +454,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         }.save(exporter)
         // SiO2 + Sand -> Quartz Glass
         RagiumRecipeBuilders.alloying {
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ) }
             ingredient { +holderSet(Tags.Items.SANDS) }
             result {
                 +RagiumBlocks.QUARTZ_GLASS

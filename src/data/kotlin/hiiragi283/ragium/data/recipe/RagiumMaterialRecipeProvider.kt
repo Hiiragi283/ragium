@@ -85,11 +85,11 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             RagiumRecipeBuilders.crushing {
                 ingredient { +holderSet(CommonTagPrefixes.GEM, gem) }
                 result { +holderSet(CommonTagPrefixes.DUST, gem) }
-                recipeId suffix "_from_gem"
                 condition {
                     itemTagPresent(CommonTagPrefixes.GEM, gem)
                     itemTagPresent(CommonTagPrefixes.DUST, gem)
                 }
+                recipeId suffix "_from_gem"
             }.save(exporter)
             // Gem -> Dust
             RagiumRecipeBuilders.autoclaving {

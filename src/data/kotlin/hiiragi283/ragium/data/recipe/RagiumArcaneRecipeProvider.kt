@@ -204,7 +204,7 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
         // Bow
         RagiumRecipeBuilders.enchanting {
             ingredient {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA)
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ)
                 count = 64
             }
             result { +registries.getOrThrow(Enchantments.POWER) }

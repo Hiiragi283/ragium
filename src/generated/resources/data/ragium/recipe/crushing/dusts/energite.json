@@ -3,6 +3,20 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/energite"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/energite"
+      }
     }
   ],
   "type": "ragium:crushing",

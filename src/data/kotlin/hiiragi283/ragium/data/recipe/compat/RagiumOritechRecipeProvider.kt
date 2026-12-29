@@ -45,11 +45,11 @@ class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFut
             recipeId suffix "_from_gravel"
         }.save(exporter)
         RagiumRecipeBuilders.mixing {
-            itemIngredient { +dustOrGem(RagiumMaterial.Chemical.SILICA) }
+            itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ) }
             fluidIngredient { +holderSet(TagContent.NAPHTHA) }
             result { +FluidContent.STILL_SILICON_WASH }
             time /= 4
-            recipeId suffix "_from_silica"
+            recipeId suffix "_from_quartz"
         }.save(exporter)
 
         // Basic Battery
@@ -138,7 +138,11 @@ class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFut
             RagiumRecipeBuilders.crushing {
                 ingredient { +holderSet(prefix, material) }
                 result { +holderSet(CommonTagPrefixes.DUST, material) }
-                condition { modLoaded() }
+                condition {
+                    modLoaded()
+                    itemTagPresent(prefix, material)
+                    itemTagPresent(CommonTagPrefixes.DUST, material)
+                }
             }.save(exporter)
         }
     }

@@ -1,13 +1,13 @@
 {
   "type": "ragium:crushing",
   "ingredient": {
-    "count": 4,
-    "items": "#c:gems/amethyst"
+    "count": 1,
+    "items": "minecraft:amethyst_block"
   },
   "result": {
     "type": "ragium:tag",
-    "count": 1,
-    "tag": "#c:dusts/silica"
+    "count": 4,
+    "tag": "#c:dusts/amethyst"
   },
   "time": 200
 }

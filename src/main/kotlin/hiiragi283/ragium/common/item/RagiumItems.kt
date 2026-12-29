@@ -105,6 +105,8 @@ data object RagiumItems {
         REGISTER.addAlias("alkali_hydroxide", "small_dust/alkali_hydroxide")
         REGISTER.addAlias("alkali_carbonate", "small_dust/alkali_carbonate")
         REGISTER.addAlias("alkali_sulfate", "small_dust/alkali_sulfate")
+        REGISTER.addAlias("dust/silica", "dust/quartz")
+        REGISTER.addAlias("small_dust/silica", "small_dust/quartz")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -124,14 +126,14 @@ data object RagiumItems {
             putAll(RagiumMaterial.Fuel.PITCH_COKE, HTItemPart.TINY)
             // Gem
             putAll(RagiumMaterial.Gem.LAPIS, HTItemPart.DUST)
+            putAll(RagiumMaterial.Gem.QUARTZ, HTItemPart.DUST)
+            putAll(RagiumMaterial.Gem.AMETHYST, HTItemPart.DUST)
             putAll(RagiumMaterial.Gem.DIAMOND, HTItemPart.DUST, HTItemPart.GEAR)
             putAll(RagiumMaterial.Gem.EMERALD, HTItemPart.DUST, HTItemPart.GEAR)
             putAll(RagiumMaterial.Gem.ECHO, HTItemPart.DUST)
-            // putAll(RagiumMaterial.Gem.PRISMARINE, HTItemPart.DUST)
             putAll(RagiumMaterial.Gem.CINNABAR, HTItemPart.DUST, HTItemPart.GEM)
             putAll(RagiumMaterial.Gem.FLUORITE, HTItemPart.DUST, HTItemPart.GEM)
             putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
-            // putAll(RagiumMaterial.Gem.CRYOLITE, HTItemPart.DUST, HTItemPart.GEM)
             // Metal
             putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
             putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)

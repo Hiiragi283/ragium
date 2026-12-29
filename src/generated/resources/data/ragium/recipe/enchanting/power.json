@@ -2,7 +2,7 @@
   "type": "ragium:enchanting",
   "ingredient": {
     "count": 64,
-    "items": "#c:dusts/silica"
+    "items": "#c:dusts/quartz"
   },
   "result": {
     "type": "ragium:enchanted_book",

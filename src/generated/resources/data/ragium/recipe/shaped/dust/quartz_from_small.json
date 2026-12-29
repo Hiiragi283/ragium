@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "#c:small_dusts/silica",
-    "B": "ragium:small_dust/silica"
+    "A": "#c:small_dusts/quartz",
+    "B": "ragium:small_dust/quartz"
   },
   "pattern": [
     "AA",
     "AB"
   ],
   "result": {
-    "id": "ragium:dust/silica"
+    "id": "ragium:dust/quartz"
   }
 }

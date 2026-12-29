@@ -2,12 +2,12 @@
   "type": "ragium:crushing",
   "ingredient": {
     "count": 1,
-    "items": "minecraft:amethyst_block"
+    "items": "#ragium:quartz_blocks"
   },
   "result": {
     "type": "ragium:tag",
-    "count": 1,
-    "tag": "#c:dusts/silica"
+    "count": 4,
+    "tag": "#c:dusts/quartz"
   },
   "time": 200
 }

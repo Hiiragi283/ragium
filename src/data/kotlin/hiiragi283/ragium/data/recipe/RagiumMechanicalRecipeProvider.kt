@@ -20,7 +20,6 @@ import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
@@ -149,7 +148,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         }.save(exporter)
         RagiumRecipeBuilders.assembling {
             ingredient { items { +Items.REPEATER } }
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ) }
             result { +Items.COMPARATOR }
         }.save(exporter)
         // Dispenser
@@ -558,32 +557,21 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.ENDER_PEARL) }
         }.save(exporter)
 
-        val silicaDust: HolderSet<Item> = holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.QUARTZ) }
-            result { +silicaDust }
-            recipeId suffix "_from_quartz"
-        }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
             result {
-                +silicaDust
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ)
                 count = 4
             }
-            recipeId suffix "_from_quartz_block"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient {
-                +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.AMETHYST)
-                count = 4
-            }
-            result { +silicaDust }
-            recipeId suffix "_from_amethyst"
+            recipeId suffix "_from_blocks"
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.AMETHYST_BLOCK } }
-            result { +silicaDust }
-            recipeId suffix "_from_amethyst_block"
+            result {
+                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.AMETHYST)
+                count = 4
+            }
+            recipeId suffix "_from_block"
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.OBSIDIANS_NORMAL) }

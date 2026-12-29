@@ -24,9 +24,7 @@ import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
-import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
@@ -161,14 +159,10 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         count: Int = 1,
         builderAction: HTItemToMultiItemRecipeBuilder<RTCrushingRecipe>.() -> Unit = {},
     ) {
-        val dust: HolderSet<Item> = when (material) {
-            RagiumMaterial.Gem.QUARTZ -> holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA)
-            else -> holderSet(CommonTagPrefixes.DUST, material)
-        }
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, material) }
             result {
-                +dust
+                +holderSet(CommonTagPrefixes.DUST, material)
                 this.count = count
             }
             builderAction()

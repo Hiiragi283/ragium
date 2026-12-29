@@ -272,13 +272,6 @@ sealed interface RagiumMaterial :
          */
         SILICON("Silicon", "シリコン"), // Si
 
-        /**
-         * @since 26.1.11
-         */
-        SILICA("Silica", "シリカ") {
-            override val palette: String = "quartz"
-        }, // SiO2
-
         SULFUR("Sulfur", "硫黄") {
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         }, // S

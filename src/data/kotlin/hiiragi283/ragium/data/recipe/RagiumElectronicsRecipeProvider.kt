@@ -232,7 +232,7 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
         // Plastic -> Blank Circuit Board
         RagiumRecipeBuilders.alloying {
             ingredient { +holderSet(RagiumTags.Items.PLASTICS) }
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ) }
             result { +RagiumItems.BLANK_CIRCUIT_BOARD }
         }.save(exporter)
         RagiumRecipeBuilders.alloying {
@@ -367,7 +367,7 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
     private fun silicon() {
         // SiO2 + C -> Si + CO2
         RagiumRecipeBuilders.alloying {
-            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ) }
             ingredient {
                 +materialTags(
                     nelOf(
