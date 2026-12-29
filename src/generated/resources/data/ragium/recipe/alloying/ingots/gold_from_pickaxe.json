@@ -1,0 +1,25 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "neoforge:components",
+        "components": {
+          "minecraft:damage": 0
+        },
+        "items": "minecraft:golden_pickaxe"
+      }
+    },
+    {
+      "count": 1,
+      "items": "#c:sands"
+    }
+  ],
+  "result": {
+    "type": "ragium:tag",
+    "count": 3,
+    "tag": "#c:ingots/gold"
+  },
+  "time": 200
+}

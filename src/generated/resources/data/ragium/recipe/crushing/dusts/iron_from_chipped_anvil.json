@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:chipped_anvil"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 21,
+    "tag": "#c:dusts/iron"
+  },
+  "time": 200
+}

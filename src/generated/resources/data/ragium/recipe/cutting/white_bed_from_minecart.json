@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railcraft"
+    }
+  ],
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "railcraft:bed_minecart"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:white_bed"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:minecart"
+    }
+  ],
+  "time": 200
+}

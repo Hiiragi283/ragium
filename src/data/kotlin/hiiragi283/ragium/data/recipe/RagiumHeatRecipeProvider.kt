@@ -1,5 +1,6 @@
 package hiiragi283.ragium.data.recipe
 
+import hiiragi283.lib.collection.nelOf
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
@@ -16,8 +17,10 @@ import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.fluids.crafting.FluidIngredient
@@ -122,6 +125,65 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
             }
         }.save(exporter)
 
+        // Sooty Iron
+        val ironIngot: HolderSet<Item> = holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.IRON)
+        val sootyIronIngot: HTSimpleDeferredItem =
+            RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
+        VanillaRecipeBuilders.shaped {
+            hollow8()
+            define('A') {
+                +materialTags(
+                    CommonTagPrefixes.TINY,
+                    nelOf(RagiumMaterial.Fuel.COAL, RagiumMaterial.Fuel.CHARCOAL),
+                )
+            }
+            define('B') { +ironIngot }
+            result { +sootyIronIngot }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coal"
+        }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            hollow4()
+            define('A') {
+                +materialTags(
+                    CommonTagPrefixes.TINY,
+                    nelOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE, RagiumMaterial.Chemical.CARBON),
+                )
+            }
+            define('B') { +ironIngot }
+            result { +sootyIronIngot }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coke"
+        }.save(exporter)
+
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +ironIngot }
+            ingredient {
+                +materialTags(
+                    CommonTagPrefixes.DUST,
+                    nelOf(RagiumMaterial.Fuel.COAL, RagiumMaterial.Fuel.CHARCOAL),
+                )
+            }
+            result { +sootyIronIngot }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coal_dust"
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +ironIngot }
+            ingredient { +ironIngot }
+            ingredient {
+                +materialTags(
+                    CommonTagPrefixes.DUST,
+                    nelOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE, RagiumMaterial.Chemical.CARBON),
+                )
+            }
+            result {
+                +sootyIronIngot
+                count = 2
+            }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coke_dust"
+        }.save(exporter)
         // Invar + Obsidian Dust -> Black Steel
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Alloy.INVAR) }

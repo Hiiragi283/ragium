@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:fence_gates/wooden"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 4,
+    "tag": "#c:dusts/wood"
+  },
+  "time": 200
+}

@@ -1,0 +1,26 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:iron_sword"
+    }
+  },
+  "results": [
+    {
+      "type": "ragium:tag",
+      "count": 2,
+      "tag": "#c:dusts/iron"
+    },
+    {
+      "type": "ragium:tag",
+      "count": 1,
+      "tag": "#c:dusts/wood"
+    }
+  ],
+  "time": 200
+}

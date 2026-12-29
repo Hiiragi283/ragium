@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/apatite"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gems/apatite"
+      }
+    }
+  ],
+  "type": "ragium:autoclaving",
+  "ingredients": {
+    "fluid": {
+      "amount": 1000,
+      "fluids": "#c:steam"
+    },
+    "item": {
+      "count": 1,
+      "items": "#c:dusts/apatite"
+    }
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 1,
+    "tag": "#c:gems/apatite"
+  },
+  "time": 200
+}

@@ -1,0 +1,14 @@
+{
+  "type": "ragium:pressing",
+  "catalyst": "ragium:press_die/gear",
+  "ingredient": {
+    "count": 4,
+    "items": "#minecraft:planks"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 1,
+    "tag": "#c:gears/wood"
+  },
+  "time": 200
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:charcoal"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 1,
+    "tag": "#c:dusts/charcoal"
+  },
+  "time": 200
+}

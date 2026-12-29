@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gems/echo"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gears/echo"
+      }
+    }
+  ],
+  "type": "ragium:pressing",
+  "catalyst": "ragium:press_die/gear",
+  "ingredient": {
+    "count": 4,
+    "items": "#c:gems/echo"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 1,
+    "tag": "#c:gears/echo"
+  },
+  "time": 200
+}

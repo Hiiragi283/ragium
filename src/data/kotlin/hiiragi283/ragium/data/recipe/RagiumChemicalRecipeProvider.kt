@@ -16,13 +16,10 @@ import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
-import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.Potions
-import net.minecraft.world.level.material.Fluid
 import net.neoforged.neoforge.common.Tags
 import java.util.concurrent.CompletableFuture
 
@@ -38,22 +35,10 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
     override fun getName(): String = "Chemical Recipes"
 
     private fun autoclaving() {
-        val steamSet: HolderSet<Fluid> = holderSet(RagiumFluids.STEAM)
-        // XX Dust -> XX Gem
-        for (gem: RagiumMaterial.Gem in RagiumMaterial.Gem.entries) {
-            val item: HTSimpleDeferredItem = RagiumMaterialHelper.getGem(gem) ?: continue
-            RagiumRecipeBuilders.autoclaving {
-                itemIngredient { +holderSet(CommonTagPrefixes.DUST, gem) }
-                fluidIngredient { +steamSet }
-                result { +item }
-                condition { itemTagPresent(CommonTagPrefixes.DUST, gem) }
-                recipeId suffix "_from_dust"
-            }.save(exporter)
-        }
         // Silica + Water -> Quartz
         RagiumRecipeBuilders.autoclaving {
             itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
-            fluidIngredient { +steamSet }
+            fluidIngredient { +holderSet(RagiumFluids.STEAM) }
             result { +Items.QUARTZ }
             recipeId suffix "_from_silica"
         }.save(exporter)

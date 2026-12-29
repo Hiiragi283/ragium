@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#minecraft:wooden_shelves"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 6,
+    "tag": "#c:dusts/wood"
+  },
+  "time": 200
+}

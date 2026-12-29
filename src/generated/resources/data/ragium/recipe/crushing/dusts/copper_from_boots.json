@@ -1,0 +1,19 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:copper_boots"
+    }
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 4,
+    "tag": "#c:dusts/copper"
+  },
+  "time": 200
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:cauldron"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 7,
+    "tag": "#c:dusts/iron"
+  },
+  "time": 200
+}

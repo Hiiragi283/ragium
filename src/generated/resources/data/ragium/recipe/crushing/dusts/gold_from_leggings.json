@@ -1,0 +1,19 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:golden_leggings"
+    }
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 7,
+    "tag": "#c:dusts/gold"
+  },
+  "time": 200
+}

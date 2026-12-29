@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/sooty_iron"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gears/sooty_iron"
+      }
+    }
+  ],
+  "type": "ragium:pressing",
+  "catalyst": "ragium:press_die/gear",
+  "ingredient": {
+    "count": 4,
+    "items": "#c:ingots/sooty_iron"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 1,
+    "tag": "#c:gears/sooty_iron"
+  },
+  "time": 200
+}

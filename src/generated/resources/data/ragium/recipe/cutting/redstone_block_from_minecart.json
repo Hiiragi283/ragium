@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railcraft"
+    }
+  ],
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "railcraft:energy_minecart"
+  },
+  "results": [
+    {
+      "count": 4,
+      "id": "minecraft:redstone_block"
+    },
+    {
+      "type": "ragium:tag",
+      "count": 4,
+      "tag": "#c:ingots/lead"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:minecart"
+    }
+  ],
+  "time": 200
+}

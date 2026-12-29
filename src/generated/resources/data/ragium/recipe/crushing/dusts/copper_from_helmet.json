@@ -1,0 +1,19 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "minecraft:copper_helmet"
+    }
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 5,
+    "tag": "#c:dusts/copper"
+  },
+  "time": 200
+}

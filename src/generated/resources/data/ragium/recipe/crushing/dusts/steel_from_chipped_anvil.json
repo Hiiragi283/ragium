@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railcraft"
+    }
+  ],
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "railcraft:chipped_steel_anvil"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 21,
+    "tag": "#c:dusts/steel"
+  },
+  "time": 200
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#minecraft:wooden_pressure_plates"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 2,
+    "tag": "#c:dusts/wood"
+  },
+  "time": 200
+}

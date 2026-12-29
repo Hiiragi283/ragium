@@ -4,13 +4,14 @@ import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.debugPath
 import hiiragi283.lib.resource.vanillaId
+import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.common.item.RagiumItems
-import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
@@ -21,10 +22,10 @@ import java.util.concurrent.CompletableFuture
 
 class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
     HTRecipeProvider(packOutput, future, RagiumAPI.MOD_ID) {
-    val woodPulp: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.WOOD)
-    val ironDust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.IRON)
-    val goldDust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.GOLD)
-    val diamondDust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.DIAMOND)
+    val woodPulp: HolderSet<Item> by lazy { holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.WOOD) }
+    val ironDust: HolderSet<Item> by lazy { holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) }
+    val goldDust: HolderSet<Item> by lazy { holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.GOLD) }
+    val diamondDust: HolderSet<Item> by lazy { holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.DIAMOND) }
 
     override fun exportValues() {
         equipment()
@@ -51,7 +52,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     fun crushArmor(material: RagiumMaterial, prefix: String = material.materialName) {
-        val dust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, material)
+        val dust: HolderSet<Item> = holderSet(CommonTagPrefixes.DUST, material)
         // XX Armor -> XX Dust
         RagiumRecipeBuilders.crushing {
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_helmet")) } }
@@ -88,7 +89,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     fun crushTool(material: RagiumMaterial, prefix: String = material.materialName) {
-        val dust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, material)
+        val dust: HolderSet<Item> = holderSet(CommonTagPrefixes.DUST, material)
         // XX Tool -> XX Dust + Sawdust
         RagiumRecipeBuilders.crushing {
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_shovel")) } }
@@ -170,7 +171,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     private fun smeltEquipment(material: RagiumMaterial.MetalLike, prefix: String = material.materialName) {
-        val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(material) ?: return
+        val ingot: HolderSet<Item> = holderSet(CommonTagPrefixes.INGOT, material)
         // XX Armor -> XX Dust
         RagiumRecipeBuilders.alloying {
             ingredient { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_helmet")) } }

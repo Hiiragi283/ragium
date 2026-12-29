@@ -1,0 +1,13 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:minecart"
+  },
+  "result": {
+    "type": "ragium:tag",
+    "count": 5,
+    "tag": "#c:dusts/iron"
+  },
+  "time": 200
+}

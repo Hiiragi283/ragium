@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railcraft"
+    }
+  ],
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "railcraft:world_spike_minecart"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "railcraft:world_spike"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:minecart"
+    }
+  ],
+  "time": 200
+}

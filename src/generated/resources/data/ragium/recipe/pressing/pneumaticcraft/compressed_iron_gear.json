@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pneumaticcraft"
+    }
+  ],
   "type": "ragium:pressing",
   "catalyst": "ragium:press_die/gear",
   "ingredient": {

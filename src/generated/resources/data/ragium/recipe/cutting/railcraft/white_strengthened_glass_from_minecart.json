@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railcraft"
+    }
+  ],
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": "railcraft:tank_minecart"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "railcraft:white_strengthened_glass"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:minecart"
+    }
+  ],
+  "time": 200
+}

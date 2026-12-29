@@ -1,0 +1,20 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "minecraft:jukebox"
+  },
+  "results": [
+    {
+      "type": "ragium:tag",
+      "count": 1,
+      "tag": "#c:dusts/diamond"
+    },
+    {
+      "type": "ragium:tag",
+      "count": 8,
+      "tag": "#c:dusts/wood"
+    }
+  ],
+  "time": 200
+}

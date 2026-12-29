@@ -15,6 +15,7 @@ import hiiragi283.ragium.data.recipe.RagiumColoringRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumElectronicsRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumHeatRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumMachineRecipeProvider
+import hiiragi283.ragium.data.recipe.RagiumMaterialRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumMechanicalRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumOreProcessingRecipeProvider
 import hiiragi283.ragium.data.recipe.RagiumRecipePriorityProvider
@@ -25,6 +26,7 @@ import hiiragi283.ragium.data.recipe.RagiumVanillaRecipeProvider
 import hiiragi283.ragium.data.recipe.compat.RagiumAE2RecipeProvider
 import hiiragi283.ragium.data.recipe.compat.RagiumOritechRecipeProvider
 import hiiragi283.ragium.data.recipe.compat.RagiumPnCRecipeProvider
+import hiiragi283.ragium.data.recipe.compat.RagiumRCRecipeProvider
 import hiiragi283.ragium.data.tag.RagiumBlockTagsProvider
 import hiiragi283.ragium.data.tag.RagiumDamageTypeTagsProvider
 import hiiragi283.ragium.data.tag.RagiumFluidTagsProvider
@@ -66,6 +68,7 @@ data object RagiumDataGen {
 
         event.createProvider(::RagiumColoringRecipeProvider)
         event.createProvider(::RagiumMachineRecipeProvider)
+        event.createProvider(::RagiumMaterialRecipeProvider)
         event.createProvider(::RagiumOreProcessingRecipeProvider)
         event.createProvider(::RagiumRecycleRecipeProvider)
         event.createProvider(::RagiumTankInteractionRecipeProvider)
@@ -80,6 +83,7 @@ data object RagiumDataGen {
         event.createProvider(::RagiumAE2RecipeProvider)
         event.createProvider(::RagiumOritechRecipeProvider)
         event.createProvider(::RagiumPnCRecipeProvider)
+        event.createProvider(::RagiumRCRecipeProvider)
 
         event.createProvider(::RagiumRecipePriorityProvider)
 
