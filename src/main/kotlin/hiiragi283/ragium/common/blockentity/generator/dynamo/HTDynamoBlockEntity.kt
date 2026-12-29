@@ -1,9 +1,12 @@
 package hiiragi283.ragium.common.blockentity.generator.dynamo
 
 import hiiragi283.lib.transfer.useTransaction
+import hiiragi283.ragium.common.block.HTDirectionalEntityBlock
 import hiiragi283.ragium.common.blockentity.component.HTProgressBEComponent
 import hiiragi283.ragium.common.blockentity.generator.HTGeneratorBlockEntity
+import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
@@ -11,6 +14,13 @@ import net.neoforged.neoforge.transfer.transaction.Transaction
 import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
 abstract class HTDynamoBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : HTGeneratorBlockEntity(type, pos, state) {
+    override fun getFront(): Direction = blockState.getValue(HTDirectionalEntityBlock.FACING)
+
+    override fun getEnergySlotInfo(side: Direction): HTSlotInfo = when (side) {
+        getFront() -> HTSlotInfo.OUTPUT
+        else -> HTSlotInfo.NONE
+    }
+
     // Ticking
     protected lateinit var progressComponent: HTProgressBEComponent
 

@@ -29,6 +29,21 @@ abstract class HTProcessorBlockEntity(type: BlockEntityType<*>, pos: BlockPos, s
     HTRecipeLookupHandler {
     override fun getFront(): Direction = blockState.getValue(HTHorizontalEntityBlock.FACING)
 
+    override fun getEnergySlotInfo(side: Direction): HTSlotInfo = when (side) {
+        getFront() -> HTSlotInfo.NONE
+        else -> HTSlotInfo.BOTH
+    }
+
+    override fun getFluidSlotInfo(side: Direction): HTSlotInfo = when (side) {
+        getFront() -> HTSlotInfo.NONE
+        else -> HTSlotInfo.BOTH
+    }
+
+    override fun getItemSlotInfo(side: Direction): HTSlotInfo = when (side) {
+        getFront() -> HTSlotInfo.NONE
+        else -> HTSlotInfo.BOTH
+    }
+
     // Progression
     protected lateinit var progressComponent: HTProgressBEComponent
         private set

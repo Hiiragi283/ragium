@@ -19,6 +19,7 @@ import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import hiiragi283.ragium.config.RagiumConfig
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.entity.FuelValues
@@ -184,5 +185,10 @@ abstract class HTBoilerBlockEntity(type: BlockEntityType<*>, pos: BlockPos, stat
         }
 
         override fun isBurning(level: ServerLevel, transaction: Transaction): Boolean = getSunAngle() > 0
+
+        override fun getFluidSlotInfo(side: Direction): HTSlotInfo = when (side) {
+            Direction.UP -> HTSlotInfo.NONE
+            else -> HTSlotInfo.OUTPUT
+        }
     }
 }

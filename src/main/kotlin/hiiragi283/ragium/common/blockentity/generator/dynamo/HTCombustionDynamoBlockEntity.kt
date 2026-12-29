@@ -50,7 +50,7 @@ class HTCombustionDynamoBlockEntity(pos: BlockPos, state: BlockState) :
             HTVariableFluidTank.input(::getTankCapacity, listener, filter = { it.getData(RagiumDataMaps.COMBUSTION_FUEL) != null }),
         )
         coolantTank = builder.addSlot(
-            HTSlotInfo.EXTRA_INPUT,
+            HTSlotInfo.INPUT,
             HTVariableFluidTank.input(::getTankCapacity, listener, filter = { it.getData(RagiumDataMaps.COOLANT) != null }),
         )
     }

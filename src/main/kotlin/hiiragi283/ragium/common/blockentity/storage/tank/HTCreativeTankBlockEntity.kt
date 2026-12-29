@@ -17,6 +17,7 @@ import hiiragi283.ragium.common.transfer.holder.HTBasicFluidTankHolder
 import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponentGetter
 import net.minecraft.core.component.DataComponentMap
 import net.minecraft.world.level.block.state.BlockState
@@ -68,6 +69,8 @@ class HTCreativeTankBlockEntity(pos: BlockPos, state: BlockState) :
     override fun fillContainerFromSlot(transaction: Transaction): Boolean = false
 
     override fun drainContainerToSlot(transaction: Transaction): Boolean = drainSlot.drainContainerToSlot(transaction)
+
+    override fun getFluidSlotInfo(side: Direction): HTSlotInfo = HTSlotInfo.OUTPUT
 
     //    Sync    //
 

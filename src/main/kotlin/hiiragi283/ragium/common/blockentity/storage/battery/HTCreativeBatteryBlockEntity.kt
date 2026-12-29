@@ -74,6 +74,8 @@ class HTCreativeBatteryBlockEntity(worldPosition: BlockPos, blockState: BlockSta
 
     override fun drainContainerToSlot(transaction: Transaction): Boolean = drainSlot.drainContainerToSlot(transaction)
 
+    override fun getEnergySlotInfo(side: Direction): HTSlotInfo = HTSlotInfo.OUTPUT
+
     // Energy Cache
     private var neighborEnergyCaches: Map<Direction, BlockCapabilityCache<EnergyHandler, Direction?>>? = null
 

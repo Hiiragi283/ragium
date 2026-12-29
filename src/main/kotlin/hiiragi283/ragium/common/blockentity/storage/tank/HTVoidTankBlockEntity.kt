@@ -12,6 +12,7 @@ import hiiragi283.ragium.common.transfer.holder.HTBasicFluidTankHolder
 import hiiragi283.ragium.common.transfer.holder.HTBasicItemSlotHolder
 import hiiragi283.ragium.common.transfer.holder.HTSlotInfo
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.transfer.transaction.Transaction
 
@@ -46,4 +47,6 @@ class HTVoidTankBlockEntity(pos: BlockPos, state: BlockState) : HTBaseTankBlockE
     override fun fillContainerFromSlot(transaction: Transaction): Boolean = fillSlot.fillContainerFromSlot(transaction)
 
     override fun drainContainerToSlot(transaction: Transaction): Boolean = false
+
+    override fun getFluidSlotInfo(side: Direction): HTSlotInfo = HTSlotInfo.INPUT
 }

@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer
 import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.core.BlockPos
-import net.minecraft.core.Direction
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
@@ -37,8 +36,7 @@ class HTMultiblockPreviewRenderer<BE : HTBlockEntity>(context: BlockEntityRender
         state.states.clear()
         val level: Level = blockEntity.level ?: return
         if (blockEntity.hasMultiblock() && blockEntity.validStructure.isFalse) {
-            val front: Direction = blockEntity.getFront() ?: Direction.NORTH
-            blockEntity.writeMultiblock(HTMultiblockViewer(level, resolver, state).rotate(front))
+            blockEntity.writeMultiblock(HTMultiblockViewer(level, resolver, state).rotate(blockEntity.getFrontOrNorth()))
         }
     }
 
