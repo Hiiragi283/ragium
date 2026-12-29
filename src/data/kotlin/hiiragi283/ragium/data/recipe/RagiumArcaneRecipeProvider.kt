@@ -5,7 +5,6 @@ import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.tag.CommonTagPrefixes
-import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
@@ -175,7 +174,7 @@ class RagiumArcaneRecipeProvider(packOutput: PackOutput, future: CompletableFutu
         }.save(exporter)
         RagiumRecipeBuilders.enchanting {
             ingredient {
-                +holderSet(HTCommonTags.Items.PLASTICS)
+                +holderSet(RagiumTags.Items.PLASTICS)
                 count = 32
             }
             result { +registries.getOrThrow(Enchantments.SWEEPING_EDGE) }

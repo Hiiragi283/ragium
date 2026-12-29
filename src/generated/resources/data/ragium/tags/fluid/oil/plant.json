@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:plantoil",
+      "required": false
+    },
+    {
+      "id": "#c:seed_oil",
+      "required": false
+    },
+    "#c:plant_oil"
+  ]
+}

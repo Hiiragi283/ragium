@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#pneumaticcraft:plastic_sheets",
+      "required": false
+    },
+    "#c:plastics"
+  ]
+}

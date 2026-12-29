@@ -15,7 +15,7 @@
     "#c:naphtha": {
       "tick/mb": 15
     },
-    "#ragium:crude_oil": {
+    "#ragium:oil/petroleum": {
       "tick/mb": 5
     }
   }

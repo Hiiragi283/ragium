@@ -328,14 +328,14 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.bathing {
             itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ASH) }
             fluidIngredient {
-                +holderSet(RagiumFluids.PLANT_OIL)
+                +holderSet(RagiumTags.Fluids.OIL_PLANT)
                 amount /= 4
             }
             result { +RagiumItems.SOAP }
         }.save(exporter)
         RagiumRecipeBuilders.fluidReacting {
             ingredient { +holderSet(RagiumFluids.HYDROXIDE_SOLUTION) }
-            ingredient { +holderSet(RagiumFluids.PLANT_OIL) }
+            ingredient { +holderSet(RagiumTags.Fluids.OIL_PLANT) }
             itemResult {
                 +RagiumItems.SOAP
                 count = 4

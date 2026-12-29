@@ -7,7 +7,7 @@
     },
     {
       "amount": 1000,
-      "fluids": "#c:plant_oil"
+      "fluids": "#ragium:oil/plant"
     }
   ],
   "results": {

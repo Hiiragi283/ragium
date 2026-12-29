@@ -7,7 +7,6 @@ import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.recipe.ingredient.HTFluidIngredient
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.tag.CommonTagPrefixes
-import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
@@ -375,7 +374,7 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
         }.save(exporter)
         // Crude Oil -> Sulfuric Naphtha + Sulfuric Fuel + Residue Oil
         RagiumRecipeBuilders.refining {
-            ingredient { +holderSet(RagiumTags.Fluids.CRUDE_OIL) }
+            ingredient { +holderSet(RagiumTags.Fluids.OIL_PETROLEUM) }
             fluidResult {
                 +RagiumFluids.SULFURIC_NAPHTHA
                 amount = 300
@@ -456,7 +455,7 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
         // TODO: Molten Plastic
         // Molten Plastic <-> Plastic
         RagiumRecipeBuilders.melting {
-            ingredient { +holderSet(HTCommonTags.Items.PLASTICS) }
+            ingredient { +holderSet(RagiumTags.Items.PLASTICS) }
             result {
                 +RagiumFluids.MOLTEN_PLASTIC
                 amount = 90

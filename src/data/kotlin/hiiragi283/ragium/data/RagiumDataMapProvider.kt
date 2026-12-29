@@ -172,7 +172,7 @@ class RagiumDataMapProvider(packOutput: PackOutput, lookupProvider: CompletableF
             .add(Tags.Fluids.LAVA, HTFluidFuel(5), false)
 
         builder(RagiumDataMaps.COMBUSTION_FUEL)
-            .add(RagiumTags.Fluids.CRUDE_OIL, HTFluidFuel(5), false)
+            .add(RagiumTags.Fluids.OIL_PETROLEUM, HTFluidFuel(5), false)
             .add(RagiumFluids.CREOSOTE, HTFluidFuel(10), false)
             .add(RagiumFluids.BLACK_LIQUOR, HTFluidFuel(10), false)
             .add(RagiumFluids.NAPHTHA, HTFluidFuel(15), false)

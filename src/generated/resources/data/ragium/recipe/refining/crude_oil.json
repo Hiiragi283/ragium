@@ -2,7 +2,7 @@
   "type": "ragium:refining",
   "ingredient": {
     "amount": 1000,
-    "fluids": "#ragium:crude_oil"
+    "fluids": "#ragium:oil/petroleum"
   },
   "result": {
     "fluids": [

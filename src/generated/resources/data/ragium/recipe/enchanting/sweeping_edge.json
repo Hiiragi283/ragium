@@ -2,7 +2,7 @@
   "type": "ragium:enchanting",
   "ingredient": {
     "count": 32,
-    "items": "#c:plastics"
+    "items": "#ragium:plastics"
   },
   "result": {
     "type": "ragium:enchanted_book",

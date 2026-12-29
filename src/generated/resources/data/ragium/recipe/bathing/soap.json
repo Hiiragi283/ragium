@@ -3,7 +3,7 @@
   "ingredients": {
     "fluid": {
       "amount": 250,
-      "fluids": "#c:plant_oil"
+      "fluids": "#ragium:oil/plant"
     },
     "item": {
       "count": 1,

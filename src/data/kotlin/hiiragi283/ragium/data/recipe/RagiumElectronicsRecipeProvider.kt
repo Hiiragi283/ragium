@@ -67,7 +67,7 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
         // Memory Disc
         RagiumRecipeBuilders.assembling {
             ingredient {
-                +holderSet(HTCommonTags.Items.PLASTICS)
+                +holderSet(RagiumTags.Items.PLASTICS)
                 count = 4
             }
             ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.industrial) }
@@ -92,7 +92,7 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
             +" A "
             +"A A"
             +" A "
-            define('A') { +holderSet(HTCommonTags.Items.PLASTICS) }
+            define('A') { +holderSet(RagiumTags.Items.PLASTICS) }
             result { +RagiumItems.BLANK_MUSIC_DISC }
         }.save(exporter)
         // Blank Music Disc + Music Disc
@@ -231,13 +231,13 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
     private fun circuitBoard() {
         // Plastic -> Blank Circuit Board
         RagiumRecipeBuilders.alloying {
-            ingredient { +holderSet(HTCommonTags.Items.PLASTICS) }
+            ingredient { +holderSet(RagiumTags.Items.PLASTICS) }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICA) }
             result { +RagiumItems.BLANK_CIRCUIT_BOARD }
         }.save(exporter)
         RagiumRecipeBuilders.alloying {
             ingredient {
-                +holderSet(HTCommonTags.Items.PLASTICS)
+                +holderSet(RagiumTags.Items.PLASTICS)
                 count = 2
             }
             ingredient { +holderSet(HTCommonTags.Items.SILICON) }
@@ -249,7 +249,7 @@ class RagiumElectronicsRecipeProvider(packOutput: PackOutput, future: Completabl
         }.save(exporter)
         RagiumRecipeBuilders.alloying {
             ingredient {
-                +holderSet(HTCommonTags.Items.PLASTICS)
+                +holderSet(RagiumTags.Items.PLASTICS)
                 count = 4
             }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICON) }

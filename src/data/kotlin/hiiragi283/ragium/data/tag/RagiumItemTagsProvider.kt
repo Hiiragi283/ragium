@@ -24,6 +24,7 @@ import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
+import me.desht.pneumaticcraft.api.data.PneumaticCraftTags
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
@@ -159,7 +160,14 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         createBuilder(HTCommonTags.Items.COAL_COKE).add(RagiumItems.COAL_COKE)
         createBuilder(HTCommonTags.Items.PAPER).add(vanillaId("paper"))
         createBuilder(HTCommonTags.Items.PITCH_COKE).add(RagiumItems.PITCH_COKE)
-        createBuilder(HTCommonTags.Items.PLASTICS).add(RagiumItems.PLASTIC_PLATE)
+        useBuilder(RagiumTags.Items.PLASTICS) {
+            addTag(HTCommonTags.Items.PLASTICS) {
+                add(RagiumItems.PLASTIC_PLATE)
+            }
+            addTag(PneumaticCraftTags.Items.PLASTIC_SHEETS, HTTagDependType.OPTIONAL) {
+                add(RagiumItems.PLASTIC_PLATE)
+            }
+        }
         createBuilder(HTCommonTags.Items.SILICON).add(RagiumItems.CRUDE_SILICON)
 
         useBuilder(RagiumTags.Items.COALS) {

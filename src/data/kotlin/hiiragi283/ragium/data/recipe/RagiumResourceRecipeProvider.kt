@@ -496,7 +496,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
 
         // Plant Oil + R-OH + NaOH -> Fuel + Glycerol
         RagiumRecipeBuilders.fluidReacting {
-            ingredient { +holderSet(RagiumFluids.PLANT_OIL) }
+            ingredient { +holderSet(RagiumTags.Fluids.OIL_PLANT) }
             ingredient {
                 +holderSet(RagiumTags.Fluids.ALCOHOLS)
                 amount *= 6

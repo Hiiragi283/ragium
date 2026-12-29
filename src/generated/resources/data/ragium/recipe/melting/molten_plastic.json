@@ -2,7 +2,7 @@
   "type": "ragium:melting",
   "ingredient": {
     "count": 1,
-    "items": "#c:plastics"
+    "items": "#ragium:plastics"
   },
   "result": {
     "amount": 90,

@@ -80,7 +80,7 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         // Elite
         VanillaRecipeBuilders.shaped {
             cross8()
-            define('A') { +holderSet(HTCommonTags.Items.PLASTICS) }
+            define('A') { +holderSet(RagiumTags.Items.PLASTICS) }
             define('B') { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.DIAMOND) }
             define('C') { items { +MachineCasing.ADVANCED } }
             result { +MachineCasing.INDUSTRIAL }
