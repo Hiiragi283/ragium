@@ -243,11 +243,11 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
 
         final override fun modifyId(id: Identifier): Identifier {
             val namespace: String = id.namespace
-            return if (namespace !in builtInIds) {
-                val path: List<String> = id.path.split("/", limit = 2)
-                id(path[0], namespace, path[1])
+            val path: List<String> = id.path.split("/", limit = 2)
+            return if (namespace in builtInIds) {
+                id(path[0], integrationModId, path[1])
             } else {
-                super.modifyId(id)
+                id(path[0], namespace, path[1])
             }
         }
 
