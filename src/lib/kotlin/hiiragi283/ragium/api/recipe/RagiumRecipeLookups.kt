@@ -65,9 +65,6 @@ data object RagiumRecipeLookups {
     @JvmField
     val REFINING: HTMutableRecipeLookup<RTRefiningRecipe> = create(RagiumConstants.REFINING)
 
-    @JvmField
-    val SMELTING: HTMutableRecipeLookup<RTSmeltingRecipe> = create(HTConstants.SMELTING)
-
     // Chemical
     @JvmField
     val AUTOCLAVING: HTMutableRecipeLookup<RTAutoclavingRecipe> = create(RagiumConstants.AUTOCLAVING)

@@ -8,12 +8,10 @@ import hiiragi283.lib.recipe.base.HTProgressData
 import hiiragi283.lib.recipe.handler.output.HTOutputHandler
 import hiiragi283.lib.recipe.handler.output.HTOutputHandlerHelper
 import hiiragi283.lib.recipe.ingredient.HTItemIngredient
-import hiiragi283.lib.recipe.lookup.HTCompoundRecipeLookup
 import hiiragi283.lib.recipe.lookup.HTRecipeLookup
 import hiiragi283.lib.recipe.lookup.HTVanillaRecipeLookup
 import hiiragi283.lib.recipe.lookup.map
 import hiiragi283.lib.transfer.item.HTBasicItemSlot
-import hiiragi283.ragium.api.recipe.RagiumRecipeLookups
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.blockentity.processor.base.HTItemToBlockEntity
 import hiiragi283.ragium.common.gui.widget.HTItemWidget
@@ -93,7 +91,7 @@ class HTSmelterBlockEntity(pos: BlockPos, state: BlockState) :
         return when {
             resourceIn.`is`(Items.BLAST_FURNACE) -> blastingLookup
             resourceIn.`is`(Items.SMOKER) -> smokingLookup
-            else -> HTCompoundRecipeLookup(smeltingLookup, RagiumRecipeLookups.SMELTING)
+            else -> smeltingLookup
         }
     }
 

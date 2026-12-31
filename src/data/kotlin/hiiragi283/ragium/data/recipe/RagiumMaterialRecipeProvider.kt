@@ -115,7 +115,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // Dust <-> Ingot
         for (metal: RagiumMaterial.MetalLike in RagiumMaterial.MetalLike.entries) {
             val dust: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getDust(metal)
-            val ingot: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getIngot(metal)
+
             // Ingot <-> Block
             nineToBlock(metal, HTItemPart.INGOT)
             // Crushing
@@ -127,17 +127,9 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                     condition { itemTagPresent(CommonTagPrefixes.INGOT, metal) }
                 }.save(exporter)
             }
-            // Tag-Based Smelting
-            ingot?.let {
-                RagiumRecipeBuilders.smelting {
-                    ingredient { +holderSet(CommonTagPrefixes.DUST, metal) }
-                    result { +it }
-                    condition { itemTagPresent(CommonTagPrefixes.DUST, metal) }
-                    recipeId suffix "_from_dust_by_tag"
-                }.save(exporter)
-            }
-            // Item-Based Smelting
-            if (dust != null && ingot != null) {
+            // Smelting
+            val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getIngot(metal) ?: continue
+            if (dust != null) {
                 VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
                     ingredient { items { +dust } }
                     result { +ingot }

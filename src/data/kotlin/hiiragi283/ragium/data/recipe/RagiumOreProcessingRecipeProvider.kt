@@ -7,8 +7,6 @@ import hiiragi283.lib.data.ConditionBuilder
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.HTItemToMultiItemRecipeBuilder
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
-import hiiragi283.lib.data.recipe.builder.ingredient
-import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.tag.CommonTagPrefixes
@@ -45,14 +43,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         // Crushed XX Ore -> XX Ingot
         for (metal: RagiumMaterial.Metal in RagiumMaterial.Metal.entries) {
             val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getIngot(metal) ?: continue
-            // Tag-Based
-            RagiumRecipeBuilders.smelting {
-                ingredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, metal) }
-                result { +ingot }
-                condition { itemTagPresent(CommonTagPrefixes.CRUSHED_ORES, metal) }
-                recipeId suffix "_from_crushed_by_tag"
-            }.save(exporter)
-            // Item-Based
+            // Smelting
             VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
                 ingredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, metal) }
                 result { +ingot }

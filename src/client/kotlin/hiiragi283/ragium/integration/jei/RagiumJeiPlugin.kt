@@ -194,11 +194,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
                 RagiumTranslation.RECIPE_CATEGORY_REFINING,
                 guiHelper.createDrawableItemLike(RagiumBlocks.REFINERY),
             ),
-            HTSingleToSingleViewerRecipeCategory(
-                RagiumJeiRecipeTypes.SMELTING,
-                RagiumTranslation.RECIPE_CATEGORY_SMELTING,
-                guiHelper.createDrawableItemLike(RagiumBlocks.SMELTER),
-            ),
             // Chemical
             HTDoubleToSingleViewerRecipeCategory(
                 RagiumJeiRecipeTypes.AUTOCLAVING,
@@ -313,7 +308,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         registration.addRecipes(RagiumJeiRecipeTypes.MELTING, RagiumRecipeLookups.MELTING, HTViewerRecipeHelper::singleToSingle)
         registration.addRecipes(RagiumJeiRecipeTypes.PYROLYZING, RagiumRecipeLookups.PYROLYZING, HTViewerRecipeHelper::singleToItemAndFluid)
         registration.addRecipes(RagiumJeiRecipeTypes.REFINING, RagiumRecipeLookups.REFINING, HTViewerRecipeHelper::fluidSeparating)
-        registration.addRecipes(RagiumJeiRecipeTypes.SMELTING, RagiumRecipeLookups.SMELTING, HTViewerRecipeHelper::singleToSingle)
         // Chemical
         registration.addRecipes(RagiumJeiRecipeTypes.AUTOCLAVING, RagiumRecipeLookups.AUTOCLAVING, HTViewerRecipeHelper::itemAndFluidToItem)
         registration.addRecipes(RagiumJeiRecipeTypes.BATHING, RagiumRecipeLookups.BATHING, HTViewerRecipeHelper::itemAndFluidToItem)
@@ -535,7 +529,6 @@ class RagiumJeiPlugin : HTJeiPlugin(RagiumAPI.MOD_ID) {
         registration.addCraftingStation(RagiumJeiRecipeTypes.MELTING, RagiumBlocks.MELTER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.PYROLYZING, RagiumBlocks.PYROLYZER)
         registration.addCraftingStation(RagiumJeiRecipeTypes.REFINING, RagiumBlocks.REFINERY)
-        registration.addCraftingStation(RagiumJeiRecipeTypes.SMELTING, RagiumBlocks.SMELTER)
         registration.addCraftingStation(RecipeTypes.SMELTING, RagiumBlocks.SMELTER)
         registration.addCraftingStation(RecipeTypes.BLASTING, RagiumBlocks.SMELTER)
         registration.addCraftingStation(RecipeTypes.SMOKING, RagiumBlocks.SMELTER)

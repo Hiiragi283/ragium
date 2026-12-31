@@ -1,6 +1,5 @@
 package hiiragi283.ragium.api.recipe
 
-import hiiragi283.lib.HTConstants
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.RagiumConstants
 import hiiragi283.ragium.api.recipe.tank.HTTankDrainingRecipe
@@ -83,9 +82,6 @@ data object RagiumRecipeTypes {
 
     @JvmField
     val REFINING: RecipeType<RTRefiningRecipe> = create(RagiumConstants.REFINING)
-
-    @JvmField
-    val SMELTING: RecipeType<RTSmeltingRecipe> = create(HTConstants.SMELTING)
 
     // Chemical
     @JvmField
