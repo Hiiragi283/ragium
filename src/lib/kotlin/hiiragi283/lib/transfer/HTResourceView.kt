@@ -56,4 +56,10 @@ interface HTResourceView<T : Resource> {
      * 保持しているリソースに対する占有率を取得します。
      */
     val currentFilledLevel: Float get() = getFilledLevel(this.resource)
+
+    /**
+     * このビューが有効かどうか返します。
+     * @since 26.1.20
+     */
+    val isEnabled: Boolean get() = true
 }

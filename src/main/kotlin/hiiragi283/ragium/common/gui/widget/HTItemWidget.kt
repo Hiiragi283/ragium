@@ -8,8 +8,10 @@ import hiiragi283.lib.gui.widget.HTWidget
 import hiiragi283.lib.gui.widget.HTWidgetType
 import hiiragi283.lib.recipe.widget.HTGhostWidget
 import hiiragi283.lib.recipe.widget.HTIngredientWidget
-import hiiragi283.lib.transfer.item.HTItemStackSlot
-import hiiragi283.lib.transfer.item.getItemStack
+import hiiragi283.lib.transfer.HTTransferAccess
+import hiiragi283.lib.transfer.access.HTItemSlotItemAccess
+import hiiragi283.lib.transfer.item.HTItemSlot
+import hiiragi283.lib.transfer.item.HTItemStackHolder
 import hiiragi283.ragium.common.gui.slot.HTItemContainerSlot
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
@@ -29,12 +31,19 @@ sealed class HTItemWidget(val backgroundType: HTBackgroundType) :
     //    Container    //
 
     class Container(val slot: Slot, backgroundType: HTBackgroundType) : HTItemWidget(backgroundType) {
-        constructor(
-            slot: HTItemStackSlot,
-            x: Int,
-            y: Int,
-            backgroundType: HTBackgroundType,
-        ) : this(HTItemContainerSlot.create(slot, x, y), backgroundType)
+        companion object {
+            @JvmStatic
+            fun <T> create(slot: T, x: Int, y: Int, backgroundType: HTBackgroundType): Container where T : HTItemSlot, T : HTItemStackHolder =
+                Container(HTItemContainerSlot.create(slot, x, y), backgroundType)
+
+            @JvmStatic
+            operator fun <T> invoke(
+                slot: T,
+                x: Int,
+                y: Int,
+                backgroundType: HTBackgroundType,
+            ): Container where T : HTItemSlot, T : HTItemStackHolder = create(slot, x, y, backgroundType)
+        }
 
         override fun getStack(): ItemStack = slot.item
 
@@ -51,43 +60,25 @@ sealed class HTItemWidget(val backgroundType: HTBackgroundType) :
 
     class Fake(
         private val stackGetter: () -> ItemStack,
-        private val stackSetter: ItemStackSetter?,
+        private val stackSetter: (ItemAccess) -> Unit,
         override val bounds: HTBounds,
         backgroundType: HTBackgroundType,
         val isGhost: Boolean,
     ) : HTItemWidget(backgroundType),
         HTCursorInteractiveWidget,
         HTGhostWidget {
-        constructor(
-            stackGetter: () -> ItemStack,
-            stackSetter: ItemStackSetter?,
-            x: Int,
-            y: Int,
-            backgroundType: HTBackgroundType,
-            isGhost: Boolean,
-        ) : this(stackGetter, stackSetter, HTBounds.createSlot(x - 1, y - 1), backgroundType, isGhost)
-
-        constructor(slot: HTItemStackSlot, x: Int, y: Int, backgroundType: HTBackgroundType, isGhost: Boolean) : this(
-            slot::getStackCopy,
-            slot::setStack,
-            x,
-            y,
-            backgroundType,
-            isGhost,
-        )
-
         override fun getStack(): ItemStack = stackGetter()
 
         override fun interactWithCursor(access: ItemAccess) {
             if (isGhost) {
-                val cursorStack: ItemStack = HTItemCapabilities.getSlot(access, 0)?.getItemStack() ?: return
-                stackSetter?.invoke(cursorStack)
+                val slot: HTItemSlot = HTItemCapabilities.getSlot(access, 0) ?: return
+                HTItemSlotItemAccess(slot, HTTransferAccess.MANUAL).let(stackSetter)
             }
         }
 
         override fun getGhostConsumer(): HTGhostWidget.ItemConsumer = HTGhostWidget.ItemConsumer { stack: Any ->
             if (stack is ItemStack) {
-                stackSetter?.invoke(stack)
+                ItemAccess.forStack(stack).let(stackSetter)
             }
         }
 

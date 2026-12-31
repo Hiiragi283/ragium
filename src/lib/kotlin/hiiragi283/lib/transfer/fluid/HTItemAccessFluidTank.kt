@@ -2,7 +2,6 @@ package hiiragi283.lib.transfer.fluid
 
 import hiiragi283.lib.serialization.value.EmptyValueIOSerializable
 import hiiragi283.lib.transfer.HTStackResourceHelper
-import hiiragi283.lib.transfer.HTStackSlot
 import hiiragi283.lib.transfer.HTTransferAccess
 import hiiragi283.lib.transfer.HTTransferPredicates
 import hiiragi283.lib.transfer.HTTransferValidators
@@ -29,7 +28,7 @@ open class HTItemAccessFluidTank(
     protected val canExtract: BiPredicate<FluidResource, HTTransferAccess>,
     protected val canInsert: BiPredicate<FluidResource, HTTransferAccess>,
     protected val filter: Predicate<FluidResource>,
-) : HTStackSlot<FluidStack, FluidResource>,
+) : HTFluidStackTank,
     EmptyValueIOSerializable {
     companion object {
         @JvmStatic

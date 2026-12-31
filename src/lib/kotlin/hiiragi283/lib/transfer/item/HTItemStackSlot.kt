@@ -9,4 +9,6 @@ import net.neoforged.neoforge.transfer.item.ItemResource
  * @author Hiiragi Tsubasa
  * @since 26.1.12
  */
-interface HTItemStackSlot : HTStackSlot<ItemStack, ItemResource>
+interface HTItemStackSlot :
+    HTStackSlot<ItemStack, ItemResource>,
+    HTItemStackHolder

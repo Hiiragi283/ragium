@@ -11,18 +11,10 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext
  * @author Hiiragi Tsubasa
  * @since 26.1.12
  */
-interface HTStackSlot<S : Any, T : Resource> : HTResourceSlot<T> {
+interface HTStackSlot<S : Any, T : Resource> :
+    HTResourceSlot<T>,
+    HTStackHolder<S> {
     fun getHelper(): HTStackResourceHelper<S, T>
-
-    /**
-     * 保持しているスタックのコピーを取得します。
-     */
-    fun getStackCopy(): S
-
-    /**
-     * 保持しているスタックを置き換えます。
-     */
-    fun setStack(stack: S, transaction: TransactionContext? = null)
 
     /**
      * 一度に搬入される量の上限を返します。

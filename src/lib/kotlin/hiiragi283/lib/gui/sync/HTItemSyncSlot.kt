@@ -1,6 +1,6 @@
 package hiiragi283.lib.gui.sync
 
-import hiiragi283.lib.transfer.item.HTItemStackSlot
+import hiiragi283.lib.transfer.item.HTItemStackHolder
 import hiiragi283.lib.util.HTDelegates
 import net.minecraft.core.RegistryAccess
 import net.minecraft.world.item.ItemStack
@@ -25,7 +25,7 @@ class HTItemSyncSlot(property: ReadWriteProperty<Any?, ItemStack>) : HTIntSyncSl
 
     constructor(property: KMutableProperty0<ItemStack>) : this(HTDelegates.LazyDelegate(property::get, property::set))
 
-    constructor(slot: HTItemStackSlot) : this(slot::getStackCopy, slot::setStack)
+    constructor(slot: HTItemStackHolder) : this(slot::getStackCopy, slot::setStack)
 
     private var lastStack: ItemStack = ItemStack.EMPTY
 

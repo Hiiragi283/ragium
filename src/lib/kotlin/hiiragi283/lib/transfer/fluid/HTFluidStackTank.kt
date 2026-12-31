@@ -9,4 +9,6 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource
  * @author Hiiragi Tsubasa
  * @since 26.1.12
  */
-interface HTFluidStackTank : HTStackSlot<FluidStack, FluidResource>
+interface HTFluidStackTank :
+    HTStackSlot<FluidStack, FluidResource>,
+    HTFluidStackHolder
