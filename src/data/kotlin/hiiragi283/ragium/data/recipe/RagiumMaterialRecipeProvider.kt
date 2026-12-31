@@ -14,10 +14,10 @@ import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
-import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.HolderSet
 import net.minecraft.data.PackOutput
@@ -32,7 +32,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
     override fun exportValues() {
         fuel()
         gem()
-        ingot()
+        metal()
 
         gear()
 
@@ -53,7 +53,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
 
     private fun fuel() {
         for (fuel: RagiumMaterial.Fuel in RagiumMaterial.Fuel.entries) {
-            val base: HTSimpleDeferredItem = RagiumMaterialHelper.getBase(fuel)
+            val base: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getFuel(fuel)
             // Storage
             nineToBlock(fuel, Ingredient.of(base), base)
             // Tiny
@@ -81,31 +81,29 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         gemBlock(RagiumMaterial.Gem.FLUORITE, RagiumBlocks.FLUORITE_BLOCK)
 
         for (gem: RagiumMaterial.Gem in RagiumMaterial.Gem.entries) {
-            // Dust -> Gem
-            RagiumRecipeBuilders.crushing {
-                ingredient { +holderSet(CommonTagPrefixes.GEM, gem) }
-                result { +holderSet(CommonTagPrefixes.DUST, gem) }
-                condition {
-                    // itemTagPresent(CommonTagPrefixes.GEM, gem)
-                    itemTagPresent(CommonTagPrefixes.DUST, gem)
-                }
-                recipeId suffix "_from_gem"
-            }.save(exporter)
+            val dust: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getDust(gem)
+            val gemItem: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getGem(gem)
+            dust?.let {
+                // Dust -> Gem
+                RagiumRecipeBuilders.crushing {
+                    ingredient { +holderSet(CommonTagPrefixes.GEM, gem) }
+                    result { +it }
+                    recipeId suffix "_from_gem"
+                }.save(exporter)
+            }
             // Gem -> Dust
-            RagiumRecipeBuilders.autoclaving {
-                itemIngredient { +holderSet(CommonTagPrefixes.DUST, gem) }
-                fluidIngredient { +holderSet(RagiumFluids.STEAM) }
-                result { +holderSet(CommonTagPrefixes.GEM, gem) }
-                condition {
-                    itemTagPresent(CommonTagPrefixes.DUST, gem)
-                    itemTagPresent(CommonTagPrefixes.GEM, gem)
-                }
-                recipeId suffix "_from_dust"
-            }.save(exporter)
+            gemItem?.let {
+                RagiumRecipeBuilders.autoclaving {
+                    itemIngredient { +holderSet(CommonTagPrefixes.DUST, gem) }
+                    fluidIngredient { +holderSet(RagiumFluids.STEAM) }
+                    result { +it }
+                    recipeId suffix "_from_dust"
+                }.save(exporter)
+            }
         }
     }
 
-    private fun ingot() {
+    private fun metal() {
         ingotToNugget(RagiumMaterial.Metal.ALUMINUM)
         ingotToNugget(RagiumMaterial.Metal.SILVER)
         ingotToNugget(RagiumMaterial.Metal.RAGIUM)
@@ -116,37 +114,37 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         ingotToNugget(RagiumMaterial.Alloy.BLACK_STEEL)
         // Dust <-> Ingot
         for (metal: RagiumMaterial.MetalLike in RagiumMaterial.MetalLike.entries) {
+            val dust: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getDust(metal)
+            val ingot: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getIngot(metal)
             // Ingot <-> Block
             nineToBlock(metal, HTItemPart.INGOT)
             // Crushing
-            RagiumRecipeBuilders.crushing {
-                ingredient { +holderSet(CommonTagPrefixes.INGOT, metal) }
-                result { +holderSet(CommonTagPrefixes.DUST, metal) }
-                recipeId suffix "_from_ingot"
-                condition {
-                    itemTagPresent(CommonTagPrefixes.INGOT, metal)
-                    itemTagPresent(CommonTagPrefixes.DUST, metal)
-                }
-            }.save(exporter)
+            dust?.let {
+                RagiumRecipeBuilders.crushing {
+                    ingredient { +holderSet(CommonTagPrefixes.INGOT, metal) }
+                    result { +it }
+                    recipeId suffix "_from_ingot"
+                    condition { itemTagPresent(CommonTagPrefixes.INGOT, metal) }
+                }.save(exporter)
+            }
             // Tag-Based Smelting
-            RagiumRecipeBuilders.smelting {
-                ingredient { +holderSet(CommonTagPrefixes.DUST, metal) }
-                result { +holderSet(CommonTagPrefixes.INGOT, metal) }
-                condition {
-                    itemTagPresent(CommonTagPrefixes.DUST, metal)
-                    itemTagPresent(CommonTagPrefixes.INGOT, metal)
-                }
-                recipeId suffix "_from_dust_by_tag"
-            }.save(exporter)
+            ingot?.let {
+                RagiumRecipeBuilders.smelting {
+                    ingredient { +holderSet(CommonTagPrefixes.DUST, metal) }
+                    result { +it }
+                    condition { itemTagPresent(CommonTagPrefixes.DUST, metal) }
+                    recipeId suffix "_from_dust_by_tag"
+                }.save(exporter)
+            }
             // Item-Based Smelting
-            val dust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, metal] ?: continue
-            val item: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(metal) ?: continue
-            VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
-                ingredient { items { +dust } }
-                result { +item }
-                exp = 0.35f
-                group = item.id.path
-                recipeId suffix "_from_dust"
+            if (dust != null && ingot != null) {
+                VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
+                    ingredient { items { +dust } }
+                    result { +ingot }
+                    exp = 0.35f
+                    group = ingot.id.path
+                    recipeId suffix "_from_dust"
+                }
             }
         }
     }
@@ -167,7 +165,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 count = 4
             }
             catalyst { items { +RagiumItems.GEAR_DIE } }
-            result { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Other.WOOD) }
+            result { +RagiumItems.getOrThrow(HTItemPart.GEAR, RagiumMaterial.Other.WOOD) }
         }.save(exporter)
         VanillaRecipeBuilders.shaped {
             hollow4()
@@ -266,41 +264,42 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
 
     private fun registerGear(basePrefix: HTTagPrefix, material: RagiumMaterial) {
         val inputs: HolderSet<Item> = holderSet(basePrefix, material)
-        // Pressing
-        RagiumRecipeBuilders.pressing {
-            ingredient {
-                +inputs
-                count = 4
-            }
-            catalyst { items { +RagiumItems.GEAR_DIE } }
-            result { +holderSet(CommonTagPrefixes.GEAR, material) }
-            condition {
-                itemTagPresent(basePrefix, material)
-                itemTagPresent(CommonTagPrefixes.GEAR, material)
-            }
-        }.save(exporter)
+        val gear: HTSimpleDeferredItem? = RagiumItems.MATERIAL_ITEMS[HTItemPart.GEAR, material]
+        val dust: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getDust(material)
+        gear?.let {
+            // Crafting
+            VanillaRecipeBuilders.shaped {
+                hollow4()
+                define('A') { +inputs }
+                define('B') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Other.WOOD) }
+                result { +it }
+            }.save(exporter)
+            // Pressing
+            RagiumRecipeBuilders.pressing {
+                ingredient {
+                    +inputs
+                    count = 4
+                }
+                catalyst { items { +RagiumItems.GEAR_DIE } }
+                result { +it }
+                condition { itemTagPresent(basePrefix, material) }
+            }.save(exporter)
+        }
         // Crushing
-        RagiumRecipeBuilders.crushing {
-            ingredient { +holderSet(CommonTagPrefixes.GEAR, material) }
-            result {
-                +holderSet(CommonTagPrefixes.DUST, material)
-                count = 4
-            }
-            condition {
-                itemTagPresent(CommonTagPrefixes.GEAR, material)
-                itemTagPresent(CommonTagPrefixes.DUST, material)
-            }
-            recipeId suffix "_from_gear"
-        }.save(exporter)
-
-        // Crafting
-        val gear: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.GEAR, material] ?: return
-        VanillaRecipeBuilders.shaped {
-            hollow4()
-            define('A') { +inputs }
-            define('B') { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Other.WOOD) }
-            result { +gear }
-        }.save(exporter)
+        dust?.let {
+            RagiumRecipeBuilders.crushing {
+                ingredient { +holderSet(CommonTagPrefixes.GEAR, material) }
+                result {
+                    +it
+                    count = 4
+                }
+                condition {
+                    itemTagPresent(CommonTagPrefixes.GEAR, material)
+                    itemTagPresent(CommonTagPrefixes.DUST, material)
+                }
+                recipeId suffix "_from_gear"
+            }.save(exporter)
+        }
     }
 
     override fun getName(): String = "Material Recipes"

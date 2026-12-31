@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:ender_pearls"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/ender_pearl"
+  },
+  "time": 200
+}

@@ -1,0 +1,18 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/silver"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "ragium:dust/silver"
+    },
+    {
+      "count": 1,
+      "id": "ragium:small_dust/gold"
+    }
+  ],
+  "time": 200
+}

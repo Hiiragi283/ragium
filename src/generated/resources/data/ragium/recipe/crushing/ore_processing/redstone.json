@@ -1,0 +1,18 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/redstone"
+  },
+  "results": [
+    {
+      "count": 4,
+      "id": "minecraft:redstone"
+    },
+    {
+      "count": 1,
+      "id": "ragium:small_dust/cinnabar"
+    }
+  ],
+  "time": 200
+}

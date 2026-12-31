@@ -10,9 +10,8 @@
       "id": "minecraft:quartz"
     },
     {
-      "type": "ragium:tag",
       "count": 1,
-      "tag": "#c:gems/fluorite"
+      "id": "ragium:gem/fluorite"
     }
   ],
   "time": 200

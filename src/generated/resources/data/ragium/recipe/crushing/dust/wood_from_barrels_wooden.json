@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:barrels/wooden"
+  },
+  "result": {
+    "count": 7,
+    "id": "ragium:dust/wood"
+  },
+  "time": 200
+}

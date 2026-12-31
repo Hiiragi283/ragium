@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:gems/lapis"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/lapis"
+  },
+  "time": 200
+}

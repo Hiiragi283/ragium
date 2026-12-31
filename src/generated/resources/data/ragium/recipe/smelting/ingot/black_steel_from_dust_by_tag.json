@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/black_steel"
+      }
+    }
+  ],
+  "type": "ragium:smelting",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:dusts/black_steel"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:ingot/black_steel"
+  },
+  "time": 200
+}

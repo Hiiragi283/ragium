@@ -17,12 +17,12 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.api.recipe.RTCrushingRecipe
 import hiiragi283.ragium.api.recipe.RTSiftingRecipe
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
-import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.world.item.Items
@@ -44,18 +44,15 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
 
         // Crushed XX Ore -> XX Ingot
         for (metal: RagiumMaterial.Metal in RagiumMaterial.Metal.entries) {
+            val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getIngot(metal) ?: continue
             // Tag-Based
             RagiumRecipeBuilders.smelting {
                 ingredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, metal) }
-                result { +holderSet(CommonTagPrefixes.INGOT, metal) }
-                condition {
-                    itemTagPresent(CommonTagPrefixes.CRUSHED_ORES, metal)
-                    itemTagPresent(CommonTagPrefixes.INGOT, metal)
-                }
+                result { +ingot }
+                condition { itemTagPresent(CommonTagPrefixes.CRUSHED_ORES, metal) }
                 recipeId suffix "_from_crushed_by_tag"
             }.save(exporter)
             // Item-Based
-            val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.getIngot(metal) ?: continue
             VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
                 ingredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, metal) }
                 result { +ingot }
@@ -127,18 +124,18 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         pulverizeOre(RagiumMaterial.Gem.DIAMOND)
         pulverizeOre(RagiumMaterial.Gem.EMERALD)
 
-        pulverizeOre(RagiumMaterial.Metal.COPPER) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.GOLD) } }
-        pulverizeOre(RagiumMaterial.Metal.IRON) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.NICKEL) } }
-        pulverizeOre(RagiumMaterial.Metal.GOLD) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.SILVER) } }
+        pulverizeOre(RagiumMaterial.Metal.COPPER) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.GOLD) } }
+        pulverizeOre(RagiumMaterial.Metal.IRON) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.NICKEL) } }
+        pulverizeOre(RagiumMaterial.Metal.GOLD) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.SILVER) } }
 
         pulverizeOre(RagiumMaterial.Metal.ALUMINUM)
-        pulverizeOre(RagiumMaterial.Metal.NICKEL) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.IRON) } }
+        pulverizeOre(RagiumMaterial.Metal.NICKEL) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.IRON) } }
         pulverizeOre(RagiumMaterial.Metal.ZINC)
-        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.GOLD) } }
-        pulverizeOre(RagiumMaterial.Metal.PLATINUM) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.NICKEL) } }
-        pulverizeOre(RagiumMaterial.Metal.LEAD) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Metal.SILVER) } }
+        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.GOLD) } }
+        pulverizeOre(RagiumMaterial.Metal.PLATINUM) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.NICKEL) } }
+        pulverizeOre(RagiumMaterial.Metal.LEAD) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.SILVER) } }
 
-        pulverizeOre(RagiumMaterial.Other.REDSTONE, 4) { result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Gem.CINNABAR) } }
+        pulverizeOre(RagiumMaterial.Other.REDSTONE, 4) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Gem.CINNABAR) } }
     }
 
     private fun crushOre(material: RagiumMaterial) {
@@ -159,10 +156,11 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         count: Int = 1,
         builderAction: HTItemToMultiItemRecipeBuilder<RTCrushingRecipe>.() -> Unit = {},
     ) {
+        val dust: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getDust(material) ?: return
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, material) }
             result {
-                +holderSet(CommonTagPrefixes.DUST, material)
+                +dust
                 this.count = count
             }
             builderAction()
@@ -190,10 +188,11 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
     }
 
     private fun cuttingOre(material: RagiumMaterial.Gem, multiplier: Int = 1) {
+        val gem: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getGem(material) ?: return
         RagiumRecipeBuilders.cutting {
             ingredient { +oreOrRaw(material) }
             result {
-                +holderSet(CommonTagPrefixes.GEM, material)
+                +gem
                 count = multiplier * 2
             }
             condition { oreOreRawPresent(material) }
@@ -243,15 +242,15 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
 
     private fun sifting() {
         // 3x Crushed XX Ore -> 2x XX + 1x extra
-        sifting(RagiumMaterial.Fuel.COAL, Items.COAL) { result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SULFUR) } }
+        sifting(RagiumMaterial.Fuel.COAL, Items.COAL) { result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.SULFUR) } }
 
-        sifting(RagiumMaterial.Gem.LAPIS, Items.LAPIS_LAZULI, 3) { result { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.APATITE) } }
-        sifting(RagiumMaterial.Gem.QUARTZ, Items.QUARTZ, 3) { result { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.FLUORITE) } }
-        sifting(RagiumMaterial.Gem.DIAMOND, Items.DIAMOND) { result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.CARBON) } }
+        sifting(RagiumMaterial.Gem.LAPIS, Items.LAPIS_LAZULI, 3) { result { +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.APATITE) } }
+        sifting(RagiumMaterial.Gem.QUARTZ, Items.QUARTZ, 3) { result { +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.FLUORITE) } }
+        sifting(RagiumMaterial.Gem.DIAMOND, Items.DIAMOND) { result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON) } }
         sifting(RagiumMaterial.Gem.EMERALD, Items.EMERALD)
 
         sifting(RagiumMaterial.Other.REDSTONE, Items.REDSTONE, 4) {
-            result { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Other.RAGINITE) }
+            result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.RAGINITE) }
         }
     }
 

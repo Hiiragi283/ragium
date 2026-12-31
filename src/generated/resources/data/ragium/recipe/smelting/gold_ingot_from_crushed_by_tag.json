@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crushed_ores/gold"
+      }
+    }
+  ],
+  "type": "ragium:smelting",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:gold_ingot"
+  },
+  "time": 200
+}

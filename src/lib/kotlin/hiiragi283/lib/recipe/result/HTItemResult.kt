@@ -1,8 +1,6 @@
 package hiiragi283.lib.recipe.result
 
-import com.google.common.collect.Comparators
 import com.mojang.serialization.Codec
-import com.mojang.serialization.DataResult
 import com.mojang.serialization.MapCodec
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.data.buildDataPatch
@@ -14,18 +12,14 @@ import hiiragi283.lib.registry.getKeyOrThrow
 import hiiragi283.lib.serialization.codec.HTCodecs
 import hiiragi283.lib.serialization.network.HTStreamCodecs
 import hiiragi283.lib.util.DFUEither
-import hiiragi283.ragium.api.RagiumConfigAccess
 import hiiragi283.ragium.api.RagiumRegistries
 import net.minecraft.core.Holder
-import net.minecraft.core.HolderSet
 import net.minecraft.core.component.DataComponentPatch
 import net.minecraft.core.component.DataComponents
-import net.minecraft.core.registries.Registries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.Identifier
-import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.ItemStackTemplate
@@ -173,57 +167,6 @@ data class HTItemResult(val entry: Entry, val count: Int) :
         override fun getId(): Identifier = item.getKeyOrThrow().identifier()
 
         override fun display(): SlotDisplay = HTSlotDisplayHelper.create(ItemStackTemplate(item, 1, components))
-    }
-
-    @JvmRecord
-    data class TagEntry(val tag: HolderSet<Item>) : Entry {
-        companion object {
-            @JvmField
-            val CODEC: MapCodec<TagEntry> = HTCodecs.holderSet(Registries.ITEM)
-                .validate { holderSet: HolderSet<Item> ->
-                    if (holderSet.unwrapKey().isEmpty) {
-                        DataResult.error { "TagEntry only accepts tag set" }
-                    } else {
-                        DataResult.success(holderSet)
-                    }
-                }
-                .fieldOf(HTConstants.TAG)
-                .xmap(::TagEntry, TagEntry::tag)
-
-            @JvmField
-            val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, TagEntry> =
-                HTStreamCodecs.holderSet(Registries.ITEM).map(::TagEntry, TagEntry::tag)
-
-            @JvmField
-            val TYPE: HTItemResultType<TagEntry> = HTItemResultType(CODEC, STREAM_CODEC)
-
-            /**
-             * @since 26.1.4
-             */
-            @JvmField
-            val HOLDER_COMPARATOR: Comparator<Holder<Item>> = run {
-                compareBy(RagiumConfigAccess.INSTANCE.modIdComparator, ResourceKey<Item>::identifier)
-                    .let(Comparators::emptiesLast)
-                    .let { compareBy(it, Holder<Item>::unwrapKey) }
-            }
-        }
-
-        override fun type(): HTItemResultType<*> = TYPE
-
-        override fun create(count: Int): ItemStack = tag
-            .asSequence()
-            .sortedWith(HOLDER_COMPARATOR)
-            .firstOrNull()
-            ?.let { ItemStack(it, count) }
-            ?: ItemStack.EMPTY
-
-        override fun getId(): Identifier = tag.unwrapKey().orElseThrow().location()
-
-        override fun display(): SlotDisplay = tag
-            .asSequence()
-            .sortedWith(HOLDER_COMPARATOR)
-            .firstOrNull()
-            .let(HTSlotDisplayHelper::create)
     }
 
     /**

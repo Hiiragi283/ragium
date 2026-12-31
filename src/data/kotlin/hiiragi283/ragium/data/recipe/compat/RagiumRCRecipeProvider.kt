@@ -3,11 +3,11 @@ package hiiragi283.ragium.data.recipe.compat
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.vanillaId
-import hiiragi283.lib.tag.CommonTagPrefixes
-import hiiragi283.lib.tag.HTMaterialKey
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
+import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.common.item.RagiumItems
 import mods.railcraft.world.item.RailcraftItems
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
@@ -15,6 +15,7 @@ import net.minecraft.data.PackOutput
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
+import net.minecraft.world.level.ItemLike
 import java.util.concurrent.CompletableFuture
 
 class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -43,7 +44,7 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
                 count = 4
             }
             result {
-                +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.LEAD)
+                +RailcraftItems.LEAD_INGOT
                 count = 4
             }
             result { +Items.MINECART }
@@ -55,40 +56,28 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
         RagiumRecipeBuilders.crushing {
             ingredient { items { +RailcraftItems.CRUSHED_OBSIDIAN } }
             result {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.OBSIDIAN)
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
                 count = 4
             }
             condition { modLoaded() }
             recipeId suffix "_from_crushed"
         }.save(exporter)
-        // Steel Anvil
-        val steel = HTMaterialKey("steel")
-        RagiumRecipeBuilders.crushing {
-            ingredient { items { +RailcraftItems.STEEL_ANVIL } }
-            result {
-                +holderSet(CommonTagPrefixes.DUST, steel)
-                count = 31
-            }
-            condition { modLoaded() }
-            recipeId suffix "_from_anvil"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { items { +RailcraftItems.CHIPPED_STEEL_ANVIL } }
-            result {
-                +holderSet(CommonTagPrefixes.DUST, steel)
-                count = 21
-            }
-            condition { modLoaded() }
-            recipeId suffix "_from_chipped_anvil"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { items { +RailcraftItems.DAMAGED_STEEL_ANVIL } }
-            result {
-                +holderSet(CommonTagPrefixes.DUST, steel)
-                count = 11
-            }
-            condition { modLoaded() }
-            recipeId suffix "_from_damaged_anvil"
-        }.save(exporter)
+        // Steel Recycling
+        val steelMaterial = RagiumMaterial.Alloy.STEEL
+        val steelIngot: ItemLike = RailcraftItems.STEEL_INGOT
+        recycleMaterial(steelMaterial, 5, "_from_helmet", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_HELMET } }
+        recycleMaterial(steelMaterial, 8, "_from_chestplate", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_CHESTPLATE } }
+        recycleMaterial(steelMaterial, 7, "_from_leggings", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_LEGGINGS } }
+        recycleMaterial(steelMaterial, 4, "_from_boots", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_BOOTS } }
+
+        recycleMaterial(steelMaterial, 1, "_from_shovel", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_SHOVEL } }
+        recycleMaterial(steelMaterial, 3, "_from_pickaxe", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_PICKAXE } }
+        recycleMaterial(steelMaterial, 3, "_from_axe", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_AXE } }
+        recycleMaterial(steelMaterial, 2, "_from_hoe", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_HOE } }
+        recycleMaterial(steelMaterial, 2, "_from_sword", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_PICKAXE } }
+
+        recycleMaterial(steelMaterial, 31, "_from_anvil", ingot = steelIngot) { items { +RailcraftItems.STEEL_ANVIL } }
+        recycleMaterial(steelMaterial, 21, "_from_chipped_anvil", ingot = steelIngot) { items { +RailcraftItems.CHIPPED_STEEL_ANVIL } }
+        recycleMaterial(steelMaterial, 11, "_from_damaged_anvil", ingot = steelIngot) { items { +RailcraftItems.DAMAGED_STEEL_ANVIL } }
     }
 }

@@ -13,6 +13,7 @@ import hiiragi283.lib.data.buildDataPatch
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.data.recipe.builder.vanilla.HTSmithingRecipeBuilder
+import hiiragi283.lib.data.recipe.ingredient.HTItemIngredientBuilder
 import hiiragi283.lib.data.recipe.ingredient.IngredientBuilder
 import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
 import hiiragi283.lib.registry.HTSimpleDeferredItem
@@ -23,6 +24,7 @@ import hiiragi283.lib.tag.HTTagPrefix
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.HolderSet
 import net.minecraft.core.component.DataComponents
@@ -36,6 +38,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.ItemLike
+import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient
 import java.util.concurrent.CompletableFuture
@@ -173,6 +176,54 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
                     recipeId replace id("${color.serializedName}/${contents.serializedName}")
                 }.save(exporter)
             }
+        }
+    }
+
+    /**
+     * @since 26.1.20
+     */
+    protected fun recycleMaterial(
+        material: HTMaterialLike,
+        outputCount: Int,
+        suffix: String,
+        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
+        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
+        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+        ingredient: HTItemIngredientBuilder.() -> Unit,
+    ) {
+        // Crushing
+        dust?.let {
+            RagiumRecipeBuilders.crushing {
+                ingredient(ingredient)
+                result {
+                    +it.asItem()
+                    count = outputCount
+                }
+                recipeId suffix suffix
+            }.save(exporter)
+        }
+        // Cutting
+        gem?.let {
+            RagiumRecipeBuilders.cutting {
+                ingredient(ingredient)
+                result {
+                    +it.asItem()
+                    count = outputCount
+                }
+                recipeId suffix suffix
+            }.save(exporter)
+        }
+        // Alloying
+        ingot?.let {
+            RagiumRecipeBuilders.alloying {
+                ingredient(ingredient)
+                ingredient { +holderSet(Tags.Items.SANDS) }
+                result {
+                    +it.asItem()
+                    count = outputCount
+                }
+                recipeId suffix suffix
+            }.save(exporter)
         }
     }
 

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crushed_ores/aluminum"
+      }
+    }
+  ],
+  "type": "ragium:smelting",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:crushed_ores/aluminum"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:ingot/aluminum"
+  },
+  "time": 200
+}

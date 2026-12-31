@@ -9,8 +9,10 @@ import hiiragi283.lib.tag.HTTagPrefix
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.RagiumMaterial
+import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
+import net.minecraft.world.item.Item
 import net.neoforged.neoforge.common.Tags
 import rearth.oritech.init.BlockContent
 import rearth.oritech.init.FluidContent
@@ -101,47 +103,46 @@ class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFut
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
             ingredient { +dustOrGem(RagiumMaterial.Gem.DIAMOND) }
-            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.ADAMANT) }
+            result { +ItemContent.ADAMANT_INGOT }
             condition { modLoaded() }
         }.save(exporter)
         // Biosteel
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Metal.IRON) }
             ingredient { items { +ItemContent.RAW_BIOPOLYMER } }
-            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.BIOSTEEL) }
+            result { +ItemContent.BIOSTEEL_INGOT }
             condition { modLoaded() }
         }.save(exporter)
         // Duratium
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Metal.PLATINUM) }
             ingredient { +dustOrIngot(RagiumMaterial.Alloy.NETHERITE) }
-            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.DURATIUM) }
+            result { +ItemContent.DURATIUM_INGOT }
             condition { modLoaded() }
         }.save(exporter)
         // Energite
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
             ingredient { +dustOrGem(OritechMaterial.FLUXITE) }
-            result { +holderSet(CommonTagPrefixes.INGOT, OritechMaterial.ENERGITE) }
+            result { +ItemContent.ENERGITE_INGOT }
             condition { modLoaded() }
         }.save(exporter)
     }
 
     private fun crushing() {
         // XX Dust
-        for (material: OritechMaterial in OritechMaterial.entries) {
-            val prefix: HTTagPrefix = when (material) {
-                OritechMaterial.FLUXITE -> CommonTagPrefixes.GEM
-                OritechMaterial.BIOMASS -> continue
-                else -> CommonTagPrefixes.INGOT
-            }
+        setOf(
+            Triple(CommonTagPrefixes.INGOT, OritechMaterial.ADAMANT, ItemContent.ADAMANT_DUST),
+            Triple(CommonTagPrefixes.INGOT, OritechMaterial.BIOSTEEL, ItemContent.BIOSTEEL_DUST),
+            Triple(CommonTagPrefixes.INGOT, OritechMaterial.DURATIUM, ItemContent.DURATIUM_DUST),
+            Triple(CommonTagPrefixes.INGOT, OritechMaterial.ENERGITE, ItemContent.ENERGITE_DUST),
+        ).forEach { (prefix: HTTagPrefix, material: OritechMaterial, output: Holder<Item>) ->
             RagiumRecipeBuilders.crushing {
                 ingredient { +holderSet(prefix, material) }
-                result { +holderSet(CommonTagPrefixes.DUST, material) }
+                result { +output }
                 condition {
                     modLoaded()
                     itemTagPresent(prefix, material)
-                    itemTagPresent(CommonTagPrefixes.DUST, material)
                 }
             }.save(exporter)
         }

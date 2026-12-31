@@ -814,8 +814,7 @@
   ],
   "ragium:item_result_type": [
     "enchanted_book",
-    "simple",
-    "tag"
+    "simple"
   ],
   "ragium:syncable_payload_type": [
     "boolean",

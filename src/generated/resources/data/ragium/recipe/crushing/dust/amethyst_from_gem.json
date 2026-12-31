@@ -1,0 +1,12 @@
+{
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:gems/amethyst"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/amethyst"
+  },
+  "time": 200
+}

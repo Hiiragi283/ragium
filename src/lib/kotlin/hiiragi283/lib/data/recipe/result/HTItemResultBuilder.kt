@@ -9,7 +9,6 @@ import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.util.HTBuilderMarker
 import hiiragi283.lib.util.HTDelegates
 import net.minecraft.core.Holder
-import net.minecraft.core.HolderSet
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.Item
@@ -79,11 +78,6 @@ class HTItemResultBuilder @PublishedApi internal constructor() {
     fun from(stack: ItemStack) {
         +HTItemResult.SimpleEntry(stack)
         count = stack.count
-    }
-
-    // Tag
-    operator fun HolderSet<Item>.unaryPlus() {
-        +HTItemResult.TagEntry(this)
     }
 
     // Enchanted Book

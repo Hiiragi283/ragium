@@ -16,9 +16,8 @@
       "id": "minecraft:redstone_block"
     },
     {
-      "type": "ragium:tag",
       "count": 4,
-      "tag": "#c:ingots/lead"
+      "id": "railcraft:lead_ingot"
     },
     {
       "count": 1,

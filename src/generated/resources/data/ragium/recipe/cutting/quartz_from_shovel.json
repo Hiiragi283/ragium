@@ -1,0 +1,18 @@
+{
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "ae2:nether_quartz_shovel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:quartz"
+  },
+  "time": 200
+}

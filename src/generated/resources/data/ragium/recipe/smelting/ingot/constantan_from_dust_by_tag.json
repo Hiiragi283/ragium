@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/constantan"
+      }
+    }
+  ],
+  "type": "ragium:smelting",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:dusts/constantan"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:ingot/constantan"
+  },
+  "time": 200
+}

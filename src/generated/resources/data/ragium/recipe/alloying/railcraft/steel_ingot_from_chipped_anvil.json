@@ -1,0 +1,18 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": "railcraft:chipped_steel_anvil"
+    },
+    {
+      "count": 1,
+      "items": "#c:sands"
+    }
+  ],
+  "result": {
+    "count": 21,
+    "id": "railcraft:steel_ingot"
+  },
+  "time": 200
+}

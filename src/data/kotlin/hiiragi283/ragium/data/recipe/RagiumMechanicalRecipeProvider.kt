@@ -14,11 +14,11 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
-import hiiragi283.ragium.common.material.RagiumMaterialHelper
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
 import net.minecraft.tags.ItemTags
@@ -303,7 +303,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
 
         // XX Dust -> XX
         for (fuel: RagiumMaterial.Fuel in RagiumMaterial.Fuel.entries) {
-            val baseItem: HTSimpleDeferredItem = RagiumMaterialHelper.getBase(fuel)
+            val baseItem: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getFuel(fuel)
             RagiumRecipeBuilders.compressing {
                 ingredient { +holderSet(CommonTagPrefixes.DUST, fuel) }
                 result { +baseItem }
@@ -418,7 +418,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.BOOK } }
             result {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.PAPER)
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.PAPER)
                 count = 3
             }
             recipeId suffix "_from_book"
@@ -523,15 +523,15 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         // XX Dust
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.COAL } }
-            result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Fuel.COAL) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.COAL) }
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.CHARCOAL } }
-            result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Fuel.CHARCOAL) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.CHARCOAL) }
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(RagiumTags.Items.COKES) }
-            result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.CARBON) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON) }
         }.save(exporter)
 
         RagiumRecipeBuilders.crushing {
@@ -541,26 +541,26 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                     +Items.DRIPSTONE_BLOCK
                 }
             }
-            result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient {
                 items { +Items.POINTED_DRIPSTONE }
                 count = 4
             }
-            result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
             recipeId suffix "_from_pointed"
         }.save(exporter)
 
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.ENDER_PEARLS) }
-            result { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.ENDER_PEARL) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) }
         }.save(exporter)
 
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
             result {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.QUARTZ)
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.QUARTZ)
                 count = 4
             }
             recipeId suffix "_from_blocks"
@@ -568,7 +568,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.AMETHYST_BLOCK } }
             result {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.AMETHYST)
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.AMETHYST)
                 count = 4
             }
             recipeId suffix "_from_block"
@@ -576,7 +576,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.OBSIDIANS_NORMAL) }
             result {
-                +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.OBSIDIAN)
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
                 count = 4
             }
         }.save(exporter)
