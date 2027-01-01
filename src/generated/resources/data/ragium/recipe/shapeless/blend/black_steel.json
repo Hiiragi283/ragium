@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dusts/steel",
+    "#c:dusts/steel",
+    "#c:dusts/nickel",
+    "#c:dusts/obsidian"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ragium:blend/black_steel"
+  }
+}

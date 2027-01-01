@@ -91,6 +91,7 @@ data object RagiumBlocks {
             }
         }
         REGISTER.addAlias("chemical_labo", RagiumConstants.CHEMICAL_REACTOR)
+        REGISTER.addAlias("storage_block/invar", "storage_block/steel")
 
         eventBus.addListener(::registerCapabilities)
 
@@ -172,7 +173,6 @@ data object RagiumBlocks {
         // Alloy
         RagiumMaterial.Alloy.CONSTANTAN to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_ORANGE),
         RagiumMaterial.Alloy.STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY),
-        RagiumMaterial.Alloy.INVAR to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN),
         RagiumMaterial.Alloy.STAINLESS_STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_BLUE),
         RagiumMaterial.Alloy.SOOTY_IRON to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY),
         RagiumMaterial.Alloy.BLACK_STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLACK),

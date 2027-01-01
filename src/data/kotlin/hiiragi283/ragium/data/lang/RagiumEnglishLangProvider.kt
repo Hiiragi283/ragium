@@ -29,7 +29,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumAdvancementKeys.UPGRADE_STATION, "Build Up", "Craft Upgrade Station")
 
         add(RagiumAdvancementKeys.SOOTY_IRON, "Like a Marble", "Craft Sooty Iron Ingot")
-        add(RagiumAdvancementKeys.INVAR, "Invariable", "Craft Invar Ingot")
+        add(RagiumAdvancementKeys.STEEL, "Invariable", "Craft Invar Ingot")
         add(RagiumAdvancementKeys.BLACK_STEEL, "Not like TFC...", "Craft Black Steel Ingot")
 
         add(RagiumAdvancementKeys.ASSEMBLER, "Gotcha!", "Craft Assembler")

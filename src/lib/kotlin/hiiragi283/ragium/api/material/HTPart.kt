@@ -126,6 +126,11 @@ enum class HTItemPart(private val idPattern: String, override val tagPrefix: HTT
      */
     SMALL_DUST("small_%s_dust", CommonTagPrefixes.SMALL_DUST, "Small %s Dust", "小さな%sの粉"),
 
+    /**
+     * @since 26.1.20
+     */
+    BLEND("%s_blend", CommonTagPrefixes.BLEND, "%s Blend", "%s混合物"),
+
     // Base
     GEM("%s", CommonTagPrefixes.GEM, HTLangPatternProvider.IDENTITY),
     INGOT("%s_ingot", CommonTagPrefixes.INGOT, "%s Ingot", "%sインゴット"),

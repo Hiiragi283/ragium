@@ -1,5 +1,5 @@
 {
-  "parent": "ragium:invar",
+  "parent": "ragium:steel",
   "criteria": {
     "has_ingot_black_steel": {
       "conditions": {

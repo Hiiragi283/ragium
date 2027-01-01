@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#c:ingots/black_steel",
+    "#c:ingots/steel",
     "#c:gears/copper",
     "#c:circuits/basic"
   ],

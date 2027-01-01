@@ -1,0 +1,24 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 2,
+      "items": {
+        "neoforge:ingredient_type": "ragium:material_tags",
+        "tags": [
+          "c:dusts/sooty_iron",
+          "c:ingots/sooty_iron"
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "items": "#c:small_dusts/lime"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "ragium:ingot/steel"
+  },
+  "time": 200
+}

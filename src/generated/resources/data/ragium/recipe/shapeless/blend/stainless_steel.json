@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/nickel",
+    "#c:dusts/nickel",
+    "#c:dusts/chromium"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:blend/stainless_steel"
+  }
+}

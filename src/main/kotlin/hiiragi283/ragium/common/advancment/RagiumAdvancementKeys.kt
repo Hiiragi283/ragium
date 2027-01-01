@@ -31,7 +31,7 @@ data object RagiumAdvancementKeys {
     val SOOTY_IRON: AdvancementKey = create(RagiumMaterial.Alloy.SOOTY_IRON)
 
     @JvmField
-    val INVAR: AdvancementKey = create(RagiumMaterial.Alloy.INVAR)
+    val STEEL: AdvancementKey = create(RagiumMaterial.Alloy.STEEL)
 
     @JvmField
     val BLACK_STEEL: AdvancementKey = create(RagiumMaterial.Alloy.BLACK_STEEL)

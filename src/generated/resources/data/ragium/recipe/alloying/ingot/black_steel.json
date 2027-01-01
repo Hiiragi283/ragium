@@ -3,17 +3,11 @@
   "ingredients": [
     {
       "count": 1,
-      "items": {
-        "neoforge:ingredient_type": "ragium:material_tags",
-        "tags": [
-          "c:dusts/invar",
-          "c:ingots/invar"
-        ]
-      }
+      "items": "#c:blends/black_steel"
     },
     {
-      "count": 4,
-      "items": "#c:dusts/obsidian"
+      "count": 1,
+      "items": "#ragium:cokes"
     }
   ],
   "result": {

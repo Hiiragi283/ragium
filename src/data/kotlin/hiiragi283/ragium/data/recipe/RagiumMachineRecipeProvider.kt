@@ -62,20 +62,27 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
         VanillaRecipeBuilders.shaped {
             hollow()
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.STEEL) }
             result {
                 +MachineCasing.BASIC
                 count = 2
             }
-            recipeId suffix "_from_black_steel"
+            recipeId suffix "_from_steel"
         }.save(exporter)
         // Advanced
         VanillaRecipeBuilders.shaped {
             cross4()
             define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.SILVER) }
-            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR) }
+            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.NICKEL) }
             define('C') { items { +MachineCasing.BASIC } }
             result { +MachineCasing.ADVANCED }
+            recipeId suffix "_from_basic"
+        }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            hollow()
+            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            result { +MachineCasing.ADVANCED }
+            recipeId suffix "_from_black_steel"
         }.save(exporter)
         // Elite
         VanillaRecipeBuilders.shaped {
@@ -100,17 +107,7 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             recipeId suffix "_by_sooty_iron_and_copper"
         }.save(exporter)
         VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            ingredient { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Alloy.INVAR) }
-            ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.basic) }
-            result {
-                +MachineParts.MECHANICAL
-                count = 6
-            }
-            recipeId suffix "_by_sooty_iron_and_invar"
-        }.save(exporter)
-        VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.STEEL) }
             ingredient { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Metal.COPPER) }
             ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.basic) }
             result {
@@ -119,21 +116,11 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
             }
             recipeId suffix "_by_black_steel_and_copper"
         }.save(exporter)
-        VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
-            ingredient { +holderSet(CommonTagPrefixes.GEAR, RagiumMaterial.Alloy.INVAR) }
-            ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.basic) }
-            result {
-                +MachineParts.MECHANICAL
-                count = 12
-            }
-            recipeId suffix "_by_black_steel_and_invar"
-        }.save(exporter)
         // Heat
         VanillaRecipeBuilders.shaped {
             cross4()
-            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON) }
-            define('B') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR) }
+            define('A') { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.STEEL) }
+            define('B') { items { +MachineParts.MECHANICAL } }
             define('C') {
                 +CompoundIngredient.of(ingredient(CommonTagPrefixes.STORAGE_BLOCK, RagiumMaterial.Metal.COPPER), Ingredient.of(Items.MAGMA_BLOCK))
             }
@@ -141,9 +128,31 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
         // Chemical
         RagiumRecipeBuilders.alloying {
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
-            ingredient { +dustOrIngot(RagiumMaterial.Metal.GOLD) }
+            ingredient { items { +MachineParts.HEAT } }
+            ingredient {
+                +dustOrIngot(RagiumMaterial.Metal.GOLD)
+                count = 2
+            }
             result { +MachineParts.CHEMICAL }
+            recipeId suffix "_from_heat"
+        }.save(exporter)
+        RagiumRecipeBuilders.alloying {
+            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            ingredient {
+                +dustOrIngot(RagiumMaterial.Metal.GOLD)
+                count = 2
+            }
+            result { +MachineParts.CHEMICAL }
+            recipeId suffix "_from_black_steel"
+        }.save(exporter)
+        RagiumRecipeBuilders.alloying {
+            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.STAINLESS_STEEL) }
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.GOLD) }
+            result {
+                +MachineParts.CHEMICAL
+                count = 2
+            }
+            recipeId suffix "_from_stainless_steel"
         }.save(exporter)
         // Resource
         RagiumRecipeBuilders.bathing {
@@ -156,14 +165,14 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
         // Electronics
         RagiumRecipeBuilders.assembling {
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.STAINLESS_STEEL) }
             ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.advanced) }
             result { +MachineParts.ELECTRONICS }
             recipeId suffix "_by_advanced_circuit"
         }.save(exporter)
 
         RagiumRecipeBuilders.assembling {
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.STAINLESS_STEEL) }
             ingredient { +holderSet(CommonTagPrefixes.CIRCUITS, HTTieredContents.MATERIAL.industrial) }
             result {
                 +MachineParts.ELECTRONICS

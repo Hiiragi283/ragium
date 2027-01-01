@@ -185,17 +185,9 @@ sealed interface RagiumMaterial :
         CONSTANTAN("Constantan", "コンスタンタン"),
 
         /**
-         * 他modとの連携用
          * @since 26.1.20
          */
         STEEL("Steel", "鋼鉄") {
-            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
-        },
-
-        /**
-         * @since 26.1.14
-         */
-        INVAR("Invar", "インバー") {
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
         },
 

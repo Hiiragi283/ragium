@@ -20,6 +20,12 @@ data object CommonTagPrefixes {
     //    Item    //
 
     /**
+     * @since 26.1.20
+     */
+    @JvmField
+    val BLEND = HTTagPrefix("blends", "blends/%s")
+
+    /**
      * @since 26.1.14
      */
     @JvmField

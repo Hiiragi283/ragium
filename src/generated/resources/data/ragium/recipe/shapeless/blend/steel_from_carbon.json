@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    "#c:dusts/iron",
+    {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:dusts/coal_coke",
+        "c:dusts/pitch_coke",
+        "c:dusts/carbon"
+      ]
+    },
+    {
+      "neoforge:ingredient_type": "ragium:material_tags",
+      "tags": [
+        "c:dusts/coal_coke",
+        "c:dusts/pitch_coke",
+        "c:dusts/carbon"
+      ]
+    },
+    "#c:dusts/lime"
+  ],
+  "result": {
+    "count": 8,
+    "id": "ragium:blend/steel"
+  }
+}

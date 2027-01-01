@@ -104,6 +104,11 @@ data object RagiumItems {
         REGISTER.addAlias("alkali_sulfate", "small_dust/alkali_sulfate")
         REGISTER.addAlias("dust/silica", "dust/quartz")
         REGISTER.addAlias("small_dust/silica", "small_dust/quartz")
+        REGISTER.addAlias("dust/invar", "dust/steel")
+        REGISTER.addAlias("gear/invar", "gear/steel")
+        REGISTER.addAlias("ingot/invar", "ingot/steel")
+        REGISTER.addAlias("mining_drill/invar", "mining_drill/steel")
+        REGISTER.addAlias("nugget/invar", "nugget/steel")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -142,12 +147,12 @@ data object RagiumItems {
             remove(RagiumMaterial.Metal.RAGIUM, HTItemPart.CRUSHED_ORE)
             // Alloy
             for (alloy: RagiumMaterial.Alloy in RagiumMaterial.Alloy.entries) {
-                putAll(alloy, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
+                putAll(alloy, HTItemPart.DUST, HTItemPart.BLEND, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
             }
             remove(RagiumMaterial.Alloy.NETHERITE, HTItemPart.INGOT)
             remove(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.GEAR)
-            removeAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.DUST, HTItemPart.GEAR)
-            removeAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.DUST, HTItemPart.GEAR)
+            removeAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.DUST, HTItemPart.BLEND, HTItemPart.GEAR)
+            removeAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.GEAR)
             // Other
             for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
                 if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) {
@@ -174,7 +179,7 @@ data object RagiumItems {
                 RagiumMaterial.Metal.GOLD,
                 RagiumMaterial.Metal.RAGIUM,
                 RagiumMaterial.Alloy.NETHERITE,
-                RagiumMaterial.Alloy.INVAR,
+                RagiumMaterial.Alloy.STEEL,
                 RagiumMaterial.Alloy.SOOTY_IRON,
                 RagiumMaterial.Alloy.BLACK_STEEL,
             ).forEach { put(it, HTItemPart.MINING_DRILL) }

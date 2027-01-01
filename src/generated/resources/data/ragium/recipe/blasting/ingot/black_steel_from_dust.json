@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "group": "ingot/black_steel",
+  "ingredient": "ragium:dust/black_steel",
+  "result": {
+    "id": "ragium:ingot/black_steel"
+  }
+}

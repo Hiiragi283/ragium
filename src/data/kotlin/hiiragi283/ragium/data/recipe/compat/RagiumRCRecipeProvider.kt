@@ -54,7 +54,7 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
             ingredient { items { +RailcraftItems.CRUSHED_OBSIDIAN } }
             result {
                 +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
-                count = 4
+                count = 6
             }
             recipeId suffix "_from_crushed"
         }.save(exporter)

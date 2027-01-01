@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.5,
+  "ingredient": "#c:blends/steel",
+  "result": {
+    "id": "ragium:ingot/steel"
+  }
+}

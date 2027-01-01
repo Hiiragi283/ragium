@@ -29,7 +29,7 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         add(RagiumAdvancementKeys.UPGRADE_STATION, "ビルドアップ", "強化ステーションを作る")
 
         add(RagiumAdvancementKeys.SOOTY_IRON, "大理石のように", "煤鉄インゴットを作る")
-        add(RagiumAdvancementKeys.INVAR, "不変", "インバーインゴットを作る")
+        add(RagiumAdvancementKeys.STEEL, "不変", "インバーインゴットを作る")
         add(RagiumAdvancementKeys.BLACK_STEEL, "TFCではない…", "黒鋼インゴットを作る")
 
         add(RagiumAdvancementKeys.ASSEMBLER, "ガッチャーンコ！", "組立機を作る")

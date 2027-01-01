@@ -1,9 +1,11 @@
 package hiiragi283.ragium.data.recipe
 
+import hiiragi283.lib.collection.nelOf
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
+import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.vanillaId
@@ -15,6 +17,7 @@ import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.material.RagiumMaterialHelper
+import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.item.RagiumItems
@@ -34,6 +37,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         gem()
         metal()
 
+        alloy()
         gear()
 
         // 4x Small Dust -> Dust
@@ -109,7 +113,6 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         ingotToNugget(RagiumMaterial.Metal.RAGIUM)
         ingotToNugget(RagiumMaterial.Alloy.NETHERITE, ingot = HTSimpleDeferredItem(vanillaId("netherite_ingot")))
         ingotToNugget(RagiumMaterial.Alloy.CONSTANTAN)
-        ingotToNugget(RagiumMaterial.Alloy.INVAR)
         ingotToNugget(RagiumMaterial.Alloy.SOOTY_IRON)
         ingotToNugget(RagiumMaterial.Alloy.BLACK_STEEL)
         // Dust <-> Ingot
@@ -139,6 +142,190 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 }
             }
         }
+    }
+
+    private fun alloy() {
+        sootyIron()
+        steel()
+
+        // Copper + Nickel -> Constantan
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.COPPER) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.CONSTANTAN)
+                count = 2
+            }
+        }.save(exporter)
+        VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
+            ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.CONSTANTAN) }
+            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.CONSTANTAN) }
+            exp = 0.35f
+            recipeId suffix "_from_blend"
+        }
+        RagiumRecipeBuilders.alloying {
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.COPPER) }
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.CONSTANTAN)
+                count = 2
+            }
+        }.save(exporter)
+        // Steel + Nickel + Obsidian -> Black Steel
+        VanillaRecipeBuilders.shapeless {
+            repeat(2) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Alloy.STEEL) } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.OBSIDIAN) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.BLACK_STEEL)
+                count = 4
+            }
+        }.save(exporter)
+        RagiumRecipeBuilders.alloying {
+            ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.BLACK_STEEL) }
+            ingredient { +holderSet(RagiumTags.Items.COKES) }
+            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+        }.save(exporter)
+        // Iron + Nickel + Chromium -> Stainless Steel
+        VanillaRecipeBuilders.shapeless {
+            repeat(6) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) } }
+            repeat(2) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.CHROMIUM) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STAINLESS_STEEL)
+                count = 9
+            }
+        }.save(exporter)
+        RagiumRecipeBuilders.alloying {
+            ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.STAINLESS_STEEL) }
+            ingredient { +holderSet(RagiumTags.Items.COKES) }
+            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STAINLESS_STEEL) }
+        }.save(exporter)
+    }
+
+    private fun sootyIron() {
+        // Tiny Fuel
+        val ironIngot: HolderSet<Item> = holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.IRON)
+        val sootyIronIngot: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
+        VanillaRecipeBuilders.shaped {
+            hollow8()
+            define('A') {
+                +materialTags(
+                    CommonTagPrefixes.TINY,
+                    nelOf(RagiumMaterial.Fuel.COAL, RagiumMaterial.Fuel.CHARCOAL),
+                )
+            }
+            define('B') { +ironIngot }
+            result { +sootyIronIngot }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coal"
+        }.save(exporter)
+        VanillaRecipeBuilders.shaped {
+            hollow4()
+            define('A') {
+                +materialTags(
+                    CommonTagPrefixes.TINY,
+                    nelOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE, RagiumMaterial.Chemical.CARBON),
+                )
+            }
+            define('B') { +ironIngot }
+            result { +sootyIronIngot }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coke"
+        }.save(exporter)
+        // Dust
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +ironIngot }
+            ingredient {
+                +materialTags(
+                    CommonTagPrefixes.DUST,
+                    nelOf(RagiumMaterial.Fuel.COAL, RagiumMaterial.Fuel.CHARCOAL),
+                )
+            }
+            result { +sootyIronIngot }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coal_dust"
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +ironIngot }
+            ingredient { +ironIngot }
+            ingredient {
+                +materialTags(
+                    CommonTagPrefixes.DUST,
+                    nelOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE, RagiumMaterial.Chemical.CARBON),
+                )
+            }
+            result {
+                +sootyIronIngot
+                count = 2
+            }
+            group = sootyIronIngot.id.path
+            recipeId suffix "_by_coke_dust"
+        }.save(exporter)
+    }
+
+    private fun steel() {
+        val carbonDusts: HTMaterialTagsIngredient = materialTags(
+            CommonTagPrefixes.DUST,
+            nelOf(RagiumMaterial.Fuel.COAL_COKE, RagiumMaterial.Fuel.PITCH_COKE, RagiumMaterial.Chemical.CARBON),
+        )
+
+        // Iron + Carbon + Flux -> Steel Blend
+        VanillaRecipeBuilders.shapeless {
+            repeat(6) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) } }
+            repeat(2) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Fuel.CHARCOAL) } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STEEL)
+                count = 8
+            }
+            recipeId suffix "_from_charcoal"
+        }.save(exporter)
+        VanillaRecipeBuilders.shapeless {
+            repeat(6) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) } }
+            repeat(2) { ingredient { +carbonDusts } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STEEL)
+                count = 8
+            }
+            recipeId suffix "_from_carbon"
+        }.save(exporter)
+        VanillaRecipeBuilders.blasting {
+            ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.STEEL) }
+            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STEEL) }
+            exp = 0.5f
+            recipeId suffix "_from_blend"
+        }.save(exporter)
+        // Sooty Iron + Flux -> Steel
+        RagiumRecipeBuilders.alloying {
+            ingredient {
+                +dustOrIngot(RagiumMaterial.Alloy.SOOTY_IRON)
+                count = 2
+            }
+            ingredient { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Chemical.LIME) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STEEL)
+                count = 2
+            }
+            recipeId suffix "_from_sooty_iron"
+        }.save(exporter)
+        // Iron + Coal -> Steel
+        RagiumRecipeBuilders.alloying {
+            ingredient {
+                +dustOrIngot(RagiumMaterial.Metal.IRON)
+                count = 6
+            }
+            ingredient {
+                +carbonDusts
+                count = 2
+            }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STEEL)
+                count = 8
+            }
+            recipeId suffix "_from_iron"
+        }.save(exporter)
     }
 
     private fun gear() {

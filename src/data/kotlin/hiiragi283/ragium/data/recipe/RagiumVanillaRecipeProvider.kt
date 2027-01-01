@@ -199,19 +199,21 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         fossilFuels(8, "coal_coke") { +holderSet(HTCommonTags.Items.COAL_COKE) }
         // Iron Alt
         fun ironAlt(material: HTMaterialLike, modifier: Float) {
-            // Hopper
-            VanillaRecipeBuilders.shaped {
-                +"A A"
-                +"ABA"
-                +" A "
-                define('A') { +holderSet(CommonTagPrefixes.INGOT, material) }
-                define('B') { +holderSet(Tags.Items.CHESTS_WOODEN) }
-                result {
-                    +Items.HOPPER
-                    count = modifier.toInt()
-                }
-                recipeId suffix "_by_${material.materialName}"
-            }.save(exporter)
+            if (modifier > 2) {
+                // Hopper
+                VanillaRecipeBuilders.shaped {
+                    +"A A"
+                    +"ABA"
+                    +" A "
+                    define('A') { +holderSet(CommonTagPrefixes.INGOT, material) }
+                    define('B') { +holderSet(Tags.Items.CHESTS_WOODEN) }
+                    result {
+                        +Items.HOPPER
+                        count = modifier.toInt()
+                    }
+                    recipeId suffix "_by_${material.materialName}"
+                }.save(exporter)
+            }
             // Rail
             VanillaRecipeBuilders.shaped {
                 +"A A"
@@ -227,9 +229,9 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
             }.save(exporter)
         }
 
-        ironAlt(RagiumMaterial.Alloy.SOOTY_IRON, 2f)
-        ironAlt(RagiumMaterial.Alloy.INVAR, 3f)
+        ironAlt(RagiumMaterial.Alloy.STEEL, 2f)
         ironAlt(RagiumMaterial.Alloy.BLACK_STEEL, 4f)
+        ironAlt(RagiumMaterial.Alloy.STAINLESS_STEEL, 6f)
     }
 
     //    Decoration    //

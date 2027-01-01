@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#c:nuggets/steel",
+    "B": "#c:ingots/steel",
+    "C": "#c:gears/iron",
+    "D": "#c:storage_blocks/steel",
+    "E": "#c:circuits/advanced"
+  },
+  "pattern": [
+    " AB",
+    "CDA",
+    "EC "
+  ],
+  "result": {
+    "id": "ragium:mining_drill/steel"
+  }
+}

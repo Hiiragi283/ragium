@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "ingot/black_steel",
+  "ingredient": "ragium:dust/black_steel",
+  "result": {
+    "id": "ragium:ingot/black_steel"
+  }
+}

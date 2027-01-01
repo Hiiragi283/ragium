@@ -1,0 +1,18 @@
+{
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": "#c:blends/stainless_steel"
+    },
+    {
+      "count": 1,
+      "items": "#ragium:cokes"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ragium:ingot/stainless_steel"
+  },
+  "time": 200
+}
