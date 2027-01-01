@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "pitch_coke",
   "ingredients": [
-    "#c:storage_blocks/pitch_coke"
+    "ragium:storage_block/pitch_coke"
   ],
   "result": {
     "count": 9,

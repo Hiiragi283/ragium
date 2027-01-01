@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "ingot/sooty_iron",
   "ingredients": [
-    "#c:storage_blocks/sooty_iron"
+    "ragium:storage_block/sooty_iron"
   ],
   "result": {
     "count": 9,

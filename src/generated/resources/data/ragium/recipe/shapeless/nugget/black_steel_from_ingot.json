@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "nugget/black_steel",
   "ingredients": [
-    "#c:ingots/black_steel"
+    "ragium:ingot/black_steel"
   ],
   "result": {
     "count": 9,

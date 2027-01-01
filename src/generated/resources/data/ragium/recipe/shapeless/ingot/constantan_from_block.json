@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "ingot/constantan",
   "ingredients": [
-    "#c:storage_blocks/constantan"
+    "ragium:storage_block/constantan"
   ],
   "result": {
     "count": 9,

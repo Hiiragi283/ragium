@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "nugget/constantan",
   "ingredients": [
-    "#c:ingots/constantan"
+    "ragium:ingot/constantan"
   ],
   "result": {
     "count": 9,

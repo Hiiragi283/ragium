@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "coal_coke",
   "ingredients": [
-    "#c:storage_blocks/coal_coke"
+    "ragium:storage_block/coal_coke"
   ],
   "result": {
     "count": 9,

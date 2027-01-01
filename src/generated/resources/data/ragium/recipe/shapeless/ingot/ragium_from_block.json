@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "ingot/ragium",
   "ingredients": [
-    "#c:storage_blocks/ragium"
+    "ragium:storage_block/ragium"
   ],
   "result": {
     "count": 9,

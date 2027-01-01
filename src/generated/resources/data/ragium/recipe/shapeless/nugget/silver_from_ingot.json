@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "nugget/silver",
   "ingredients": [
-    "#c:ingots/silver"
+    "ragium:ingot/silver"
   ],
   "result": {
     "count": 9,

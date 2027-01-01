@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "nugget/netherite",
   "ingredients": [
-    "#c:ingots/netherite"
+    "minecraft:netherite_ingot"
   ],
   "result": {
     "count": 9,

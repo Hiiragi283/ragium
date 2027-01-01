@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "charcoal",
   "ingredients": [
-    "#c:storage_blocks/charcoal"
+    "ragium:storage_block/charcoal"
   ],
   "result": {
     "count": 9,

@@ -190,7 +190,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         val base: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[basePart, material] ?: return
         val block: HTSimpleDeferredBlockAndItem = RagiumBlocks.MATERIAL_BLOCKS[HTStorageBlockPart.DEFAULT, material] ?: return
         VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, material) }
+            ingredient { items { +block } }
             result {
                 +base
                 count = 9
@@ -211,7 +211,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
     private fun nineToBlock(material: RagiumMaterial, baseInput: Ingredient, base: HTSimpleDeferredItem) {
         val block: HTSimpleDeferredBlockAndItem = RagiumBlocks.STORAGE_BLOCKS[material] ?: return
         VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, material) }
+            ingredient { items { +block } }
             result {
                 +base
                 count = 9
@@ -236,7 +236,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
     ) {
         if (ingot == null || nugget == null) return
         VanillaRecipeBuilders.shapeless {
-            ingredient { +holderSet(CommonTagPrefixes.INGOT, material) }
+            ingredient { items { +ingot } }
             result {
                 +nugget
                 count = 9

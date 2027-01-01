@@ -3,7 +3,7 @@
   "category": "misc",
   "group": "nugget/invar",
   "ingredients": [
-    "#c:ingots/invar"
+    "ragium:ingot/invar"
   ],
   "result": {
     "count": 9,
