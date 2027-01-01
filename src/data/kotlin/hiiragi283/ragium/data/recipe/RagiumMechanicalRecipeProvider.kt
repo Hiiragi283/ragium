@@ -359,8 +359,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
     }
 
     private fun crushing() {
-        crushMaterial()
-
         // Stone -> Cobblestone
         RagiumRecipeBuilders.crushing {
             ingredient { +CompoundIngredient.of(Ingredient.of(Items.STONE), ingredient(ItemTags.STONE_BRICKS)) }
@@ -413,6 +411,14 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 recipeId suffix "_from_sandstone"
             }.save(exporter)
         }
+        // Obsidian Dust
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.OBSIDIANS_NORMAL) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
+                count = 4
+            }
+        }.save(exporter)
 
         // Book -> 3x Paper Pulp
         RagiumRecipeBuilders.crushing {
@@ -493,6 +499,11 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             }
         }.save(exporter)
 
+        // Ender Pearl -> Ender Dust
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(Tags.Items.ENDER_PEARLS) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) }
+        }.save(exporter)
         // Blaze Rod -> 4x Blaze Powder
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.RODS_BLAZE) }
@@ -515,69 +526,6 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             result {
                 +Items.BONE_MEAL
                 count = 6
-            }
-        }.save(exporter)
-    }
-
-    private fun crushMaterial() {
-        // XX Dust
-        RagiumRecipeBuilders.crushing {
-            ingredient { items { +Items.COAL } }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.COAL) }
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { items { +Items.CHARCOAL } }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.CHARCOAL) }
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +holderSet(RagiumTags.Items.COKES) }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON) }
-        }.save(exporter)
-
-        RagiumRecipeBuilders.crushing {
-            ingredient {
-                items {
-                    +Items.CALCITE
-                    +Items.DRIPSTONE_BLOCK
-                }
-            }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient {
-                items { +Items.POINTED_DRIPSTONE }
-                count = 4
-            }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
-            recipeId suffix "_from_pointed"
-        }.save(exporter)
-
-        RagiumRecipeBuilders.crushing {
-            ingredient { +holderSet(Tags.Items.ENDER_PEARLS) }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) }
-        }.save(exporter)
-
-        RagiumRecipeBuilders.crushing {
-            ingredient { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
-            result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.QUARTZ)
-                count = 4
-            }
-            recipeId suffix "_from_blocks"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { items { +Items.AMETHYST_BLOCK } }
-            result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.AMETHYST)
-                count = 4
-            }
-            recipeId suffix "_from_block"
-        }.save(exporter)
-        RagiumRecipeBuilders.crushing {
-            ingredient { +holderSet(Tags.Items.OBSIDIANS_NORMAL) }
-            result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
-                count = 4
             }
         }.save(exporter)
     }

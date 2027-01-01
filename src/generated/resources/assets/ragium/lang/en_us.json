@@ -754,6 +754,7 @@
   "tooltip.ragium.cinnabar": "Dropped from Redstone Ores",
   "tooltip.ragium.fluorite": "Dropped from Quartz Ores",
   "tooltip.ragium.fortune_pickaxe": "Fortune III always applied",
+  "tooltip.ragium.integration_content": "This is content for mod integration",
   "tooltip.ragium.intrinsic_enchantment": "Always has at least %1$s",
   "tooltip.ragium.memory_disc_data": "Scanned Item: %1$s",
   "tooltip.ragium.show_description": "Press Shift to show description",

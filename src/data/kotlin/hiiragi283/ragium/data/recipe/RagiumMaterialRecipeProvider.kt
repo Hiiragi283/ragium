@@ -43,7 +43,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // 4x Small Dust -> Dust
         for (material: RagiumMaterial in RagiumMaterial.entries) {
             val smallDust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.SMALL_DUST, material] ?: continue
-            val dust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.DUST, material] ?: continue
+            val dust: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getDust(material) ?: continue
             VanillaRecipeBuilders.shaped {
                 +"AA"
                 +"AB"

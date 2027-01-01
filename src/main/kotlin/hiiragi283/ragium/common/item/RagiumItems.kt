@@ -222,6 +222,8 @@ data object RagiumItems {
     @JvmField
     val REDSTONE_CIRCUIT_BOARD: HTSimpleDeferredItem = REGISTER.registerSimpleItem("circuit_board/redstone")
 
+    // val HEAVY_METAL_SCRAP: HTSimpleDeferredItem = REGISTER.registerSimpleItem("heavy_metal_scrap")
+
     // Heat
     @JvmField
     val COAL_COKE: HTSimpleDeferredItem = REGISTER.registerSimpleItem(RagiumMaterial.Fuel.COAL_COKE.materialName)
@@ -574,5 +576,13 @@ data object RagiumItems {
 
         setTooltip(FORTUNE_PICKAXE, RagiumTranslation.TOOLTIPS_FORTUNE_PICKAXE)
         setTooltip(SILKY_PICKAXE, RagiumTranslation.TOOLTIPS_SILKY_PICKAXE)
+
+        setOf(RagiumMaterial.Metal.ZINC, RagiumMaterial.Metal.PLATINUM, RagiumMaterial.Metal.LEAD)
+            .map(MATERIAL_ITEMS::column)
+            .flatMap { it.values }
+            .forEach { setTooltip(it, RagiumTranslation.TOOLTIPS_INTEGRATION_CONTENT) }
+        setOf(RagiumMaterial.Metal.NICKEL, RagiumMaterial.Metal.SILVER)
+            .map { getOrThrow(HTItemPart.CRUSHED_ORE, it) }
+            .forEach { setTooltip(it, RagiumTranslation.TOOLTIPS_INTEGRATION_CONTENT) }
     }
 }

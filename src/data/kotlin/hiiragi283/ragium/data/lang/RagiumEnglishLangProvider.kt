@@ -378,6 +378,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
 
         add(RagiumTranslation.TOOLTIPS_FLUID_WIDGET, "Click while holding a fluid container to insert or extract fluids.")
 
+        add(RagiumTranslation.TOOLTIPS_INTEGRATION_CONTENT, "This is content for mod integration")
         add(RagiumTranslation.TOOLTIPS_MEMORY_DISC_DATA, $$"Scanned Item: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_SPEED, $$"Speed: %1$s")
         add(RagiumTranslation.TOOLTIPS_UPGRADE_EFFICIENCY, $$"Energy Efficiency: %1$s")

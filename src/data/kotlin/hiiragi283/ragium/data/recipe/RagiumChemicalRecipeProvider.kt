@@ -120,6 +120,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
     //    Element    //
 
     private fun element() {
+        carbon()
         nitrogen()
         explosive()
         fluorine()
@@ -195,6 +196,23 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             fluidResult { water() }
             itemResult { +item }
             recipeId replace item.id().withSuffix("_from_solution")
+        }.save(exporter)
+    }
+
+    private fun carbon() {
+        // Coals
+        RagiumRecipeBuilders.crushing {
+            ingredient { items { +Items.COAL } }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.COAL) }
+        }.save(exporter)
+        RagiumRecipeBuilders.crushing {
+            ingredient { items { +Items.CHARCOAL } }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.CHARCOAL) }
+        }.save(exporter)
+        // Coke -> Carbon
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(RagiumTags.Items.COKES) }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON) }
         }.save(exporter)
     }
 
@@ -429,6 +447,23 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
     }*/
 
     private fun silica() {
+        // XX Block -> 4x XX Dust
+        RagiumRecipeBuilders.crushing {
+            ingredient { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.QUARTZ)
+                count = 4
+            }
+            recipeId suffix "_from_blocks"
+        }.save(exporter)
+        RagiumRecipeBuilders.crushing {
+            ingredient { items { +Items.AMETHYST_BLOCK } }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.AMETHYST)
+                count = 4
+            }
+            recipeId suffix "_from_block"
+        }.save(exporter)
         // Glass -> Molten Glass
         RagiumRecipeBuilders.melting {
             ingredient { +holderSet(Tags.Items.GLASS_BLOCKS_CHEAP) }
@@ -602,6 +637,25 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
     }
 
     private fun calcium() {
+        // CaCO3
+        RagiumRecipeBuilders.crushing {
+            ingredient {
+                items {
+                    +Items.CALCITE
+                    +Items.DRIPSTONE_BLOCK
+                }
+            }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
+        }.save(exporter)
+        RagiumRecipeBuilders.crushing {
+            ingredient {
+                items { +Items.POINTED_DRIPSTONE }
+                count = 4
+            }
+            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
+            recipeId suffix "_from_pointed"
+        }.save(exporter)
+
         // CaCO3 -> CaO + CO2
         RagiumRecipeBuilders.pyrolyzing {
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }

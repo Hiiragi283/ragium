@@ -66,6 +66,7 @@ enum class RagiumTranslation(type: String, vararg path: String) : HTTranslation 
 
     TOOLTIPS_FLUID_WIDGET(HTConstants.TOOLTIP, "widget", "fluid"),
 
+    TOOLTIPS_INTEGRATION_CONTENT(HTConstants.TOOLTIP, "integration_content"),
     TOOLTIPS_MEMORY_DISC_DATA(HTConstants.TOOLTIP, "memory_disc_data"),
     TOOLTIPS_UPGRADE_SPEED(HTConstants.TOOLTIP, HTConstants.UPGRADE, HTConstants.SPEED),
     TOOLTIPS_UPGRADE_EFFICIENCY(HTConstants.TOOLTIP, HTConstants.UPGRADE, HTConstants.EFFICIENCY),

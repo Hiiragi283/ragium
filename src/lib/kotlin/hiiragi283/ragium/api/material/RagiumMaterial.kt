@@ -246,22 +246,22 @@ sealed interface RagiumMaterial :
         /**
          * @since 26.1.19
          */
-        ALKALI_HYDROXIDE("Alkali Hydroxide", "水酸化アルカリ"), // MOH
+        ALKALI_HYDROXIDE("Alkali Hydroxide", "アルカリ水酸化物"), // MOH
 
         /**
          * @since 26.1.19
          */
-        ALKALI_CARBONATE("Alkali Carbonate", "炭酸アルカリ"), // M2CO3
+        ALKALI_CARBONATE("Alkali Carbonate", "アルカリ炭酸塩"), // M2CO3
 
         /**
          * @since 26.1.19
          */
-        ALKALI_NITRATE("Alkali Nitrate", "硝酸アルカリ"), // MNO3
+        ALKALI_NITRATE("Alkali Nitrate", "アルカリ硝酸塩"), // MNO3
 
         /**
          * @since 26.1.19
          */
-        ALKALI_SULFATE("Alkali Sulfate", "硫酸アルカリ"), // M2SO4
+        ALKALI_SULFATE("Alkali Sulfate", "アルカリ硫酸塩"), // M2SO4
 
         SALT("Salt", "食塩") {
             override val palette: String = "white"
