@@ -4,10 +4,15 @@
     "#c:ingots/black_steel",
     "#c:ingots/constantan",
     "#c:ingots/invar",
+    "#c:ingots/lead",
+    "#c:ingots/nickel",
+    "#c:ingots/platinum",
     "#c:ingots/ragium",
     "#c:ingots/silver",
     "#c:ingots/sooty_iron",
+    "#c:ingots/stainless_steel",
     "#c:ingots/steel",
+    "#c:ingots/zinc",
     "ragium:ingot/cooked_meat",
     "ragium:ingot/meat"
   ]

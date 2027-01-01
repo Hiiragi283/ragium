@@ -142,6 +142,23 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             }
             recipeId suffix "_from_wind_charge"
         }.save(exporter)
+        // Chromium
+        RagiumRecipeBuilders.mixing {
+            itemIngredient { +holderSet(CommonTagPrefixes.CRUSHED_ORES, RagiumMaterial.Metal.IRON) }
+            fluidIngredient { +holderSet(RagiumFluids.HYDROCHLORIC_ACID) }
+            result { +RagiumFluids.CHROMIUM_HYDROCHLORIC_SOLUTION }
+        }.save(exporter)
+        RagiumRecipeBuilders.drying {
+            ingredient {
+                +holderSet(RagiumFluids.CHROMIUM_HYDROCHLORIC_SOLUTION)
+                amount /= 2
+            }
+            itemResult { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.CHROMIUM) }
+            fluidResult {
+                +RagiumFluids.HYDROCHLORIC_ACID
+                amount /= 2
+            }
+        }.save(exporter)
 
         uranium()
     }

@@ -288,6 +288,11 @@ data object RagiumClient : HTClientMod() {
             dull()
             colorTint(Color(0x006699))
         }
+        // Cr
+        register.register(RagiumFluids.CHROMIUM_HYDROCHLORIC_SOLUTION) {
+            dull()
+            colorTint(Color(0x66cc99))
+        }
 
         // Arcane
         register.register(RagiumFluids.ELDRITCH_FLUX) {

@@ -4,10 +4,15 @@
     "ragium:nugget/black_steel",
     "ragium:nugget/constantan",
     "ragium:nugget/invar",
+    "ragium:nugget/lead",
     "ragium:nugget/netherite",
+    "ragium:nugget/nickel",
+    "ragium:nugget/platinum",
     "ragium:nugget/ragium",
     "ragium:nugget/silver",
     "ragium:nugget/sooty_iron",
-    "ragium:nugget/steel"
+    "ragium:nugget/stainless_steel",
+    "ragium:nugget/steel",
+    "ragium:nugget/zinc"
   ]
 }

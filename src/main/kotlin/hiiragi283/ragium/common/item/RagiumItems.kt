@@ -132,27 +132,22 @@ data object RagiumItems {
             putAll(RagiumMaterial.Gem.FLUORITE, HTItemPart.DUST, HTItemPart.GEM)
             putAll(RagiumMaterial.Gem.APATITE, HTItemPart.DUST, HTItemPart.GEM)
             // Metal
-            putAll(RagiumMaterial.Metal.COPPER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
-            putAll(RagiumMaterial.Metal.IRON, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
-            putAll(RagiumMaterial.Metal.GOLD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.GEAR)
-
-            putAll(RagiumMaterial.Metal.ALUMINUM, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
-            putAll(RagiumMaterial.Metal.NICKEL, HTItemPart.CRUSHED_ORE, HTItemPart.DUST)
-            putAll(RagiumMaterial.Metal.ZINC, HTItemPart.CRUSHED_ORE, HTItemPart.DUST)
-            putAll(RagiumMaterial.Metal.SILVER, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
-            putAll(RagiumMaterial.Metal.PLATINUM, HTItemPart.CRUSHED_ORE, HTItemPart.DUST)
-            putAll(RagiumMaterial.Metal.LEAD, HTItemPart.CRUSHED_ORE, HTItemPart.DUST)
-
-            putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
+            for (metal: RagiumMaterial.Metal in RagiumMaterial.Metal.entries) {
+                putAll(metal, HTItemPart.CRUSHED_ORE, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
+                if (metal.isVanilla) {
+                    put(metal, HTItemPart.GEAR)
+                    removeAll(metal, HTItemPart.INGOT, HTItemPart.NUGGET)
+                }
+            }
+            remove(RagiumMaterial.Metal.RAGIUM, HTItemPart.CRUSHED_ORE)
             // Alloy
-            putAll(RagiumMaterial.Alloy.NETHERITE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.NUGGET)
-
-            putAll(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
-            putAll(RagiumMaterial.Alloy.STEEL, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
-            putAll(RagiumMaterial.Alloy.INVAR, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
-
-            putAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT, HTItemPart.NUGGET)
-            putAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
+            for (alloy: RagiumMaterial.Alloy in RagiumMaterial.Alloy.entries) {
+                putAll(alloy, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
+            }
+            remove(RagiumMaterial.Alloy.NETHERITE, HTItemPart.INGOT)
+            remove(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.GEAR)
+            removeAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.DUST, HTItemPart.GEAR)
+            removeAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.DUST, HTItemPart.GEAR)
             // Other
             for (dustLike: RagiumMaterial.DustLike in RagiumMaterial.DustLike.entries) {
                 if (dustLike is RagiumMaterial.Other && dustLike.hasExistingDust) {

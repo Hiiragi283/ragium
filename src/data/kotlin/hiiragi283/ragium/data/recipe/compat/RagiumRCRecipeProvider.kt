@@ -42,7 +42,7 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
                 count = 4
             }
             result {
-                +RailcraftItems.LEAD_INGOT
+                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Metal.LEAD)
                 count = 4
             }
             result { +Items.MINECART }

@@ -4,10 +4,15 @@
     "#c:nuggets/black_steel",
     "#c:nuggets/constantan",
     "#c:nuggets/invar",
+    "#c:nuggets/lead",
     "#c:nuggets/netherite",
+    "#c:nuggets/nickel",
+    "#c:nuggets/platinum",
     "#c:nuggets/ragium",
     "#c:nuggets/silver",
     "#c:nuggets/sooty_iron",
-    "#c:nuggets/steel"
+    "#c:nuggets/stainless_steel",
+    "#c:nuggets/steel",
+    "#c:nuggets/zinc"
   ]
 }

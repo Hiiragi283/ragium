@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "group": "ingot/platinum",
+  "ingredient": "ragium:dust/platinum",
+  "result": {
+    "id": "ragium:ingot/platinum"
+  }
+}

@@ -122,7 +122,7 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
         pulverizeOre(RagiumMaterial.Metal.ALUMINUM)
         pulverizeOre(RagiumMaterial.Metal.NICKEL) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.IRON) } }
         pulverizeOre(RagiumMaterial.Metal.ZINC)
-        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.GOLD) } }
+        pulverizeOre(RagiumMaterial.Metal.SILVER) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.LEAD) } }
         pulverizeOre(RagiumMaterial.Metal.PLATINUM) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.NICKEL) } }
         pulverizeOre(RagiumMaterial.Metal.LEAD) { result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Metal.SILVER) } }
 
@@ -204,17 +204,10 @@ class RagiumOreProcessingRecipeProvider(packOutput: PackOutput, future: Completa
             put(RagiumMaterial.Gem.DIAMOND, Items.DIAMOND, 1)
             put(RagiumMaterial.Gem.EMERALD, Items.EMERALD, 1)
 
-            put(RagiumMaterial.Metal.COPPER, Items.COPPER_INGOT, 1)
-            put(RagiumMaterial.Metal.IRON, Items.IRON_INGOT, 1)
-            put(RagiumMaterial.Metal.GOLD, Items.GOLD_INGOT, 1)
-
-            setOf(
-                RagiumMaterial.Metal.ALUMINUM,
-                // RagiumMaterial.Metal.NICKEL,
-                // RagiumMaterial.Metal.ZINC,
-                RagiumMaterial.Metal.SILVER,
-                // RagiumMaterial.Metal.LEAD,
-            ).forEach { put(it, RagiumItems.getOrThrow(HTItemPart.INGOT, it), 1) }
+            for (metal: RagiumMaterial.Metal in RagiumMaterial.Metal.entries) {
+                val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getIngot(metal) ?: continue
+                put(metal, ingot, 1)
+            }
         }.forEach { (material: HTMaterialLike, result: ItemLike, multiplier: Int) ->
             RagiumRecipeBuilders.alloying {
                 ingredient { +oreOrRaw(material) }

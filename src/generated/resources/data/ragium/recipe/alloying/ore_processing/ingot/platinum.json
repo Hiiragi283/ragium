@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:ores/platinum"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:raw_materials/platinum"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "ragium:material_tags",
+        "tags": [
+          "c:ores/platinum",
+          "c:raw_materials/platinum"
+        ]
+      }
+    },
+    {
+      "count": 1,
+      "items": "#ragium:smelting_fluxes"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "ragium:ingot/platinum"
+  },
+  "time": 200
+}

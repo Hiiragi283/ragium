@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "storage_block/stainless_steel",
+  "key": {
+    "A": "#c:ingots/stainless_steel",
+    "B": "ragium:ingot/stainless_steel"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "ragium:storage_block/stainless_steel"
+  }
+}

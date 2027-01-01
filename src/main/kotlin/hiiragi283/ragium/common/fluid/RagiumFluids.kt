@@ -259,6 +259,10 @@ data object RagiumFluids {
     @JvmField
     val LIMEWATER: HTFluidContent.Flowing = REGISTER.registerFlowing("limewater") { properties = liquid() }
 
+    // Cr
+    @JvmField
+    val CHROMIUM_HYDROCHLORIC_SOLUTION: HTFluidContent.Flowing = REGISTER.registerFlowing("chromium_hydrochloric_solution") { properties = liquid() }
+
     //    Arcane    //
 
     @JvmField

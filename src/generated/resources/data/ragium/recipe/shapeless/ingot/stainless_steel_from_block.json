@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "ingot/stainless_steel",
+  "ingredients": [
+    "ragium:storage_block/stainless_steel"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ragium:ingot/stainless_steel"
+  }
+}

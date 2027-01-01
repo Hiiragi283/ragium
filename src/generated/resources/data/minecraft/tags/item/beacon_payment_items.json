@@ -7,9 +7,14 @@
     "ragium:ingot/black_steel",
     "ragium:ingot/constantan",
     "ragium:ingot/invar",
+    "ragium:ingot/lead",
+    "ragium:ingot/nickel",
+    "ragium:ingot/platinum",
     "ragium:ingot/ragium",
     "ragium:ingot/silver",
     "ragium:ingot/sooty_iron",
-    "ragium:ingot/steel"
+    "ragium:ingot/stainless_steel",
+    "ragium:ingot/steel",
+    "ragium:ingot/zinc"
   ]
 }

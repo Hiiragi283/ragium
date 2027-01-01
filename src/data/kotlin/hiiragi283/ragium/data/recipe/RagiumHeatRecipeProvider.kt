@@ -124,6 +124,16 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
                 count = 3
             }
         }.save(exporter)
+        // Iron + Nickel + Chromium -> Stainless Steel
+        VanillaRecipeBuilders.shapeless {
+            repeat(6) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) } }
+            repeat(2) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) } }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.CHROMIUM) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Alloy.STAINLESS_STEEL)
+                count = 9
+            }
+        }.save(exporter)
 
         // Sooty Iron
         val ironIngot: HolderSet<Item> = holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.IRON)
@@ -194,7 +204,7 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
             result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
         }.save(exporter)
 
-        // Silicon + Ragium -> ragi-Crystal
+        // Silicon + Ragium -> Ragi-Crystal
         RagiumRecipeBuilders.alloying {
             ingredient {
                 +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.SILICON)

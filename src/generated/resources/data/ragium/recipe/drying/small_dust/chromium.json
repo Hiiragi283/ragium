@@ -1,0 +1,18 @@
+{
+  "type": "ragium:drying",
+  "ingredient": {
+    "amount": 500,
+    "fluids": "#c:chromium_hydrochloric_solution"
+  },
+  "results": {
+    "fluid": {
+      "amount": 500,
+      "id": "ragium:hydrochloric_acid"
+    },
+    "item": {
+      "count": 1,
+      "id": "ragium:small_dust/chromium"
+    }
+  },
+  "time": 200
+}

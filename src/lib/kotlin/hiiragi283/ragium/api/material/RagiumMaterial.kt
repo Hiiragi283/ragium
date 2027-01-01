@@ -126,7 +126,9 @@ sealed interface RagiumMaterial :
          * 他modとの連携用
          * @since 26.1.19
          */
-        ZINC("Zinc", "亜鉛"),
+        ZINC("Zinc", "亜鉛") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        },
 
         /**
          * @since 26.1.11
@@ -139,13 +141,17 @@ sealed interface RagiumMaterial :
          * 他modとの連携用
          * @since 26.1.20
          */
-        PLATINUM("Platinum", "白金"),
+        PLATINUM("Platinum", "白金") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.MYSTICAL
+        },
 
         /**
          * 他modとの連携用
          * @since 26.1.19
          */
-        LEAD("Lead", "鉛"),
+        LEAD("Lead", "鉛") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
+        },
 
         // Ragium
 
@@ -161,6 +167,8 @@ sealed interface RagiumMaterial :
         constructor(enName: String, jaName: String) : this(HTLangName(enName, jaName))
 
         override val materialName: String = name.lowercase()
+
+        val isVanilla: Boolean get() = this == COPPER || this == IRON || this == GOLD
     }
 
     enum class Alloy(langName: HTLangName) :
@@ -188,6 +196,13 @@ sealed interface RagiumMaterial :
          * @since 26.1.14
          */
         INVAR("Invar", "インバー") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
+        },
+
+        /**
+         * @since 26.1.20
+         */
+        STAINLESS_STEEL("Stainless Steel", "ステンレス鋼") {
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
         },
 
@@ -310,6 +325,13 @@ sealed interface RagiumMaterial :
         GYPSUM("Gypsum", "石膏") {
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         }, // CaSO4
+
+        /**
+         * @since 26.1.20
+         */
+        CHROMIUM("Chromium", "クロム") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.SHINE
+        }, // Cr
 
         /**
          * @since 26.1.17

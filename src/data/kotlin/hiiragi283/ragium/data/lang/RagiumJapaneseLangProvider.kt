@@ -173,6 +173,8 @@ class RagiumJapaneseLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.HYDROCHLORIC_ACID, "塩酸")
         // Ca
         addFluid(RagiumFluids.LIMEWATER, "石灰水")
+        // Cr
+        addFluid(RagiumFluids.CHROMIUM_HYDROCHLORIC_SOLUTION, "クロム含有塩酸溶液")
         // Arcane
         addFluid(RagiumFluids.ELDRITCH_FLUX, "異質な流動体")
 

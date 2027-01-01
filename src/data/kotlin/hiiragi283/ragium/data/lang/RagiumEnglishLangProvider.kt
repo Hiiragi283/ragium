@@ -173,6 +173,8 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         addFluid(RagiumFluids.HYDROCHLORIC_ACID, "Hydrochloric Acid")
         // Ca
         addFluid(RagiumFluids.LIMEWATER, "Limewater")
+        // Cr
+        addFluid(RagiumFluids.CHROMIUM_HYDROCHLORIC_SOLUTION, "Chromium Hydrochloric Solution")
         // Arcane
         addFluid(RagiumFluids.ELDRITCH_FLUX, "Eldritch Flux")
 
