@@ -6,7 +6,7 @@ import hiiragi283.lib.collection.Nel
 import hiiragi283.lib.collection.nelOf
 import hiiragi283.lib.collection.toNel
 import hiiragi283.lib.color.HTColoredContents
-import hiiragi283.lib.data.ConditionBuilder
+import hiiragi283.lib.data.ConditionalExporter
 import hiiragi283.lib.data.ExporterDataProvider
 import hiiragi283.lib.data.HolderAcceptor
 import hiiragi283.lib.data.buildDataPatch
@@ -39,6 +39,7 @@ import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.level.ItemLike
 import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.common.conditions.NeoForgeConditions
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient
 import java.util.concurrent.CompletableFuture
@@ -135,14 +136,13 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
     /**
      * @since 26.1.20
      */
-    protected inline fun coloring(contents: HTColoredContents, builderAction: ConditionBuilder.() -> Unit = {}) {
+    protected fun coloring(contents: HTColoredContents) {
         contents.uncolored?.let { uncolored: ItemLike ->
             // Bleaching
             RagiumRecipeBuilders.assembling {
                 ingredient { +holderSet(contents.allTag) }
                 ingredient { items { +HTSimpleDeferredItem(RagiumAPI.id("soap")) } }
                 result { +uncolored.asItem() }
-                condition(builderAction)
                 time /= 4
                 recipeId replace id("uncolored/${contents.serializedName}")
             }.save(exporter)
@@ -156,7 +156,6 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
                         amount /= 8
                     }
                     result { +contents.items[color].asItem() }
-                    condition(builderAction)
                     time /= 4
                     recipeId replace id("$name/${contents.serializedName}")
                 }.save(exporter)
@@ -171,7 +170,6 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
                         amount /= 8
                     }
                     result { +contents.items[color].asItem() }
-                    condition(builderAction)
                     time /= 4
                     recipeId replace id("${color.serializedName}/${contents.serializedName}")
                 }.save(exporter)
@@ -235,10 +233,6 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
         modId: String,
         protected val integrationModId: String,
     ) : HTRecipeProvider(packOutput, future, modId) {
-        protected fun ConditionBuilder.modLoaded() {
-            this.modLoaded(integrationModId)
-        }
-
         private val builtInIds: Set<String> = HTConstants.getBuiltInIdSet(modId)
 
         final override fun modifyId(id: Identifier): Identifier {
@@ -250,6 +244,9 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
                 id(path[0], namespace, path[1])
             }
         }
+
+        override fun initExporter(default: ConditionalExporter<Recipe<*>>): ConditionalExporter<Recipe<*>> =
+            default.withConditions(NeoForgeConditions.modLoaded(integrationModId))
 
         override fun getName(): String = "Integration Recipes - $integrationModId"
     }

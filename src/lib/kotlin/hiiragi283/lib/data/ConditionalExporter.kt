@@ -23,4 +23,30 @@ fun interface ConditionalExporter<T : Any> {
      * @param value 受け取った値
      */
     fun accept(key: ResourceKey<T>, value: T): ResourceKey<T> = accept(key, value, emptyList())
+
+    /**
+     * デフォルトの[ICondition]をもつ[ConditionalExporter]を作成します。
+     * @param conditions デフォルトの[ICondition]の一覧
+     * @since 26.1.20
+     */
+    fun withConditions(vararg conditions: ICondition): ConditionalExporter<T> = withConditions(conditions.toList())
+
+    /**
+     * デフォルトの[ICondition]をもつ[ConditionalExporter]を作成します。
+     * @param conditions デフォルトの[ICondition]の一覧
+     * @since 26.1.20
+     */
+    fun withConditions(conditions: Iterable<ICondition>): ConditionalExporter<T> = WithDefault(this, conditions)
+
+    /**
+     * @author Hiiragi Tsubasa
+     * @since 26.1.20
+     */
+    private class WithDefault<T : Any>(private val parent: ConditionalExporter<T>, private val defaults: Iterable<ICondition>) :
+        ConditionalExporter<T> {
+        override fun accept(key: ResourceKey<T>, value: T, conditions: List<ICondition>): ResourceKey<T> =
+            parent.accept(key, value, defaults + conditions)
+
+        override fun withConditions(conditions: Iterable<ICondition>): ConditionalExporter<T> = WithDefault(parent, defaults + conditions)
+    }
 }

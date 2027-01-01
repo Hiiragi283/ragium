@@ -58,9 +58,6 @@ data object RagiumItems {
 
     @JvmStatic
     fun register(eventBus: IEventBus) {
-        REGISTER.addAlias("steel_dust", "dust/sooty_iron")
-        REGISTER.addAlias("steel_ingot", "ingot/sooty_iron")
-        REGISTER.addAlias("steel_nugget", "nugget/sooty_iron")
         REGISTER.addAlias("coal_coke_dust", "carbon_dust")
         REGISTER.addAlias("circuit_chip", "silicon_chip")
         REGISTER.addAlias("bio_machine_parts", "resource_machine_parts")
@@ -149,8 +146,11 @@ data object RagiumItems {
             putAll(RagiumMaterial.Metal.RAGIUM, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
             // Alloy
             putAll(RagiumMaterial.Alloy.NETHERITE, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.NUGGET)
+
             putAll(RagiumMaterial.Alloy.CONSTANTAN, HTItemPart.DUST, HTItemPart.INGOT, HTItemPart.NUGGET)
+            putAll(RagiumMaterial.Alloy.STEEL, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
             putAll(RagiumMaterial.Alloy.INVAR, HTItemPart.DUST, HTItemPart.GEAR, HTItemPart.INGOT, HTItemPart.NUGGET)
+
             putAll(RagiumMaterial.Alloy.SOOTY_IRON, HTItemPart.INGOT, HTItemPart.NUGGET)
             putAll(RagiumMaterial.Alloy.BLACK_STEEL, HTItemPart.INGOT, HTItemPart.NUGGET)
             // Other

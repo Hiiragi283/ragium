@@ -62,7 +62,6 @@ data object RagiumBlocks {
 
     @JvmStatic
     fun register(eventBus: IEventBus) {
-        REGISTER.addAlias("steel_block", "storage_block/sooty_iron")
         REGISTER.addAlias("bio_machine_casing", "resource_machine_casing")
         REGISTER.addAlias("precision_assembler", "assembler")
         REGISTER.addAlias("void_metal_block", "storage_block/black_steel")
@@ -162,13 +161,17 @@ data object RagiumBlocks {
 
     @JvmField
     val STORAGE_BLOCKS: Map<RagiumMaterial, HTSimpleDeferredBlockAndItem> = setOf(
+        // Fuel
         RagiumMaterial.Fuel.CHARCOAL to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.TUFF),
         RagiumMaterial.Fuel.COAL_COKE to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_GRAY),
         RagiumMaterial.Fuel.PITCH_COKE to copyOf(Blocks.COAL_BLOCK).mapColor(MapColor.TERRACOTTA_BLUE),
+        // Metal
         RagiumMaterial.Metal.ALUMINUM to copyOf(Blocks.COPPER_BLOCK).mapColor(MapColor.COLOR_PINK),
         RagiumMaterial.Metal.SILVER to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY),
         RagiumMaterial.Metal.RAGIUM to copyOf(Blocks.NETHERITE_BLOCK).mapColor(MapColor.CRIMSON_NYLIUM),
+        // Alloy
         RagiumMaterial.Alloy.CONSTANTAN to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_ORANGE),
+        RagiumMaterial.Alloy.STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY),
         RagiumMaterial.Alloy.INVAR to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN),
         RagiumMaterial.Alloy.SOOTY_IRON to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY),
         RagiumMaterial.Alloy.BLACK_STEEL to copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLACK),

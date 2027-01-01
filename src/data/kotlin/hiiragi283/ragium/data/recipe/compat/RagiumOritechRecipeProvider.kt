@@ -104,28 +104,24 @@ class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFut
             ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
             ingredient { +dustOrGem(RagiumMaterial.Gem.DIAMOND) }
             result { +ItemContent.ADAMANT_INGOT }
-            condition { modLoaded() }
         }.save(exporter)
         // Biosteel
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Metal.IRON) }
             ingredient { items { +ItemContent.RAW_BIOPOLYMER } }
             result { +ItemContent.BIOSTEEL_INGOT }
-            condition { modLoaded() }
         }.save(exporter)
         // Duratium
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Metal.PLATINUM) }
             ingredient { +dustOrIngot(RagiumMaterial.Alloy.NETHERITE) }
             result { +ItemContent.DURATIUM_INGOT }
-            condition { modLoaded() }
         }.save(exporter)
         // Energite
         RagiumRecipeBuilders.alloying {
             ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
             ingredient { +dustOrGem(OritechMaterial.FLUXITE) }
             result { +ItemContent.ENERGITE_INGOT }
-            condition { modLoaded() }
         }.save(exporter)
     }
 
@@ -140,10 +136,7 @@ class RagiumOritechRecipeProvider(packOutput: PackOutput, future: CompletableFut
             RagiumRecipeBuilders.crushing {
                 ingredient { +holderSet(prefix, material) }
                 result { +output }
-                condition {
-                    modLoaded()
-                    itemTagPresent(prefix, material)
-                }
+                condition { itemTagPresent(prefix, material) }
             }.save(exporter)
         }
     }

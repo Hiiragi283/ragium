@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "railcraft:steel_chestplate"
+        "items": "ragium:sooty_iron_shovel"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 8,
-    "id": "railcraft:steel_ingot"
+    "count": 1,
+    "id": "ragium:ingot/sooty_iron"
   },
   "time": 200
 }

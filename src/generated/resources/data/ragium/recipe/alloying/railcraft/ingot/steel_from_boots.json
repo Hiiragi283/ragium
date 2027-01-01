@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "railcraft"
+    }
+  ],
   "type": "ragium:alloying",
   "ingredients": [
     {
@@ -8,7 +14,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "railcraft:steel_leggings"
+        "items": "railcraft:steel_boots"
       }
     },
     {
@@ -17,8 +23,8 @@
     }
   ],
   "result": {
-    "count": 7,
-    "id": "railcraft:steel_ingot"
+    "count": 4,
+    "id": "ragium:ingot/steel"
   },
   "time": 200
 }

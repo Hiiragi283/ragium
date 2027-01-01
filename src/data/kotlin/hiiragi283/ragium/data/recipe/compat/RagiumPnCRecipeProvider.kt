@@ -24,7 +24,6 @@ class RagiumPnCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<
             }
             catalyst { items { +RagiumItems.GEAR_DIE } }
             result { +ModItems.COMPRESSED_IRON_GEAR }
-            condition { modLoaded() }
         }.save(exporter)
     }
 }

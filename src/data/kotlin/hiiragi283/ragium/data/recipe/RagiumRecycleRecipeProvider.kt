@@ -11,6 +11,7 @@ import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
@@ -38,29 +39,34 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
         metalEquipment(RagiumMaterial.Metal.IRON)
         metalEquipment(RagiumMaterial.Metal.GOLD, "golden")
         metalEquipment(RagiumMaterial.Gem.DIAMOND)
+
+        recycleTool(RagiumMaterial.Alloy.SOOTY_IRON, id = ::id)
     }
 
-    private fun metalEquipment(material: RagiumMaterial, prefix: String = material.materialName) {
-        recycleArmor(material, prefix)
-        recycleTool(material, prefix)
+    private fun metalEquipment(material: RagiumMaterial, prefix: String = material.materialName, id: (String) -> Identifier = ::vanillaId) {
+        recycleArmor(material, prefix, id)
+        recycleTool(material, prefix, id)
     }
 
-    private fun recycleArmor(material: RagiumMaterial, prefix: String = material.materialName) {
+    private fun recycleArmor(material: RagiumMaterial, prefix: String = material.materialName, id: (String) -> Identifier = ::vanillaId) {
         // XX Armor -> XX Dust
-        recycleMaterial(material, 5, "_from_helmet") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_helmet")) } }
-        recycleMaterial(material, 8, "_from_chestplate") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_chestplate")) } }
-        recycleMaterial(material, 7, "_from_leggings") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_leggings")) } }
-        recycleMaterial(material, 4, "_from_boots") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_boots")) } }
+        recycleMaterial(material, 5, "_from_helmet") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_helmet")) } }
+        recycleMaterial(material, 8, "_from_chestplate") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_chestplate")) } }
+        recycleMaterial(material, 7, "_from_leggings") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_leggings")) } }
+        recycleMaterial(material, 4, "_from_boots") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_boots")) } }
     }
 
-    private fun recycleTool(material: RagiumMaterial, prefix: String = material.materialName) {
+    private fun recycleTool(material: RagiumMaterial, prefix: String = material.materialName, id: (String) -> Identifier = ::vanillaId) {
         // XX Tool -> XX Dust + Sawdust
-        recycleMaterial(material, 1, "_from_shovel") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_shovel")) } }
-        recycleMaterial(material, 3, "_from_pickaxe") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_pickaxe")) } }
-        recycleMaterial(material, 3, "_from_axe") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_axe")) } }
-        recycleMaterial(material, 2, "_from_hoe") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_hoe")) } }
-        recycleMaterial(material, 2, "_from_sword") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_sword")) } }
-        recycleMaterial(material, 1, "_from_spear") { +nonDamaged { +HTSimpleDeferredItem(vanillaId("${prefix}_spear")) } }
+        recycleMaterial(material, 1, "_from_shovel") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_shovel")) } }
+        recycleMaterial(material, 3, "_from_pickaxe") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_pickaxe")) } }
+        recycleMaterial(material, 3, "_from_axe") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_axe")) } }
+        recycleMaterial(material, 2, "_from_hoe") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_hoe")) } }
+        recycleMaterial(material, 2, "_from_sword") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_sword")) } }
+        val spear = HTSimpleDeferredItem(id("${prefix}_spear"))
+        if (spear.isBound) {
+            recycleMaterial(material, 1, "_from_spear") { +nonDamaged { +spear } }
+        }
     }
 
     private fun wood() {

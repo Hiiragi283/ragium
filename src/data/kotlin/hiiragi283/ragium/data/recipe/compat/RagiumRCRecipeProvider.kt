@@ -15,7 +15,6 @@ import net.minecraft.data.PackOutput
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
-import net.minecraft.world.level.ItemLike
 import java.util.concurrent.CompletableFuture
 
 class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
@@ -33,7 +32,6 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
                 ingredient { items { +input } }
                 result { +output }
                 result { +Items.MINECART }
-                condition { modLoaded() }
                 recipeId suffix "_from_minecart"
             }.save(exporter)
         }
@@ -48,7 +46,6 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
                 count = 4
             }
             result { +Items.MINECART }
-            condition { modLoaded() }
             recipeId suffix "_from_minecart"
         }.save(exporter)
 
@@ -59,12 +56,11 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
                 +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
                 count = 4
             }
-            condition { modLoaded() }
             recipeId suffix "_from_crushed"
         }.save(exporter)
         // Steel Recycling
         val steelMaterial = RagiumMaterial.Alloy.STEEL
-        val steelIngot: ItemLike = RailcraftItems.STEEL_INGOT
+        val steelIngot: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.INGOT, steelMaterial)
         recycleMaterial(steelMaterial, 5, "_from_helmet", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_HELMET } }
         recycleMaterial(steelMaterial, 8, "_from_chestplate", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_CHESTPLATE } }
         recycleMaterial(steelMaterial, 7, "_from_leggings", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_LEGGINGS } }

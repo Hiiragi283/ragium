@@ -33,37 +33,32 @@ import java.util.concurrent.CompletableFuture
 class RagiumAE2RecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>) :
     HTRecipeProvider.Integration(packOutput, future, RagiumAPI.MOD_ID, "ae2") {
     override fun exportValues() {
-        ColoredContents.entries.forEach { coloring(it) { modLoaded() } }
+        ColoredContents.entries.forEach { coloring(it) }
 
         // XX Dust
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(ConventionTags.CERTUS_QUARTZ) }
             result { +AEItems.CERTUS_QUARTZ_DUST }
-            condition { modLoaded() }
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(ConventionTags.FLUIX_CRYSTAL) }
             result { +AEItems.FLUIX_DUST }
-            condition { modLoaded() }
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { items { +AEBlocks.SKY_STONE_BLOCK } }
             result { +AEItems.SKY_DUST }
-            condition { modLoaded() }
         }.save(exporter)
         // XX Dust -> XX Gem
         RagiumRecipeBuilders.autoclaving {
             itemIngredient { +holderSet(CommonTagPrefixes.DUST, AE2Material.CERTUS_QUARTZ) }
             fluidIngredient { +holderSet(RagiumFluids.STEAM) }
             result { +AEItems.CERTUS_QUARTZ_CRYSTAL }
-            condition { modLoaded() }
             recipeId suffix "_from_dust"
         }.save(exporter)
         RagiumRecipeBuilders.autoclaving {
             itemIngredient { +holderSet(CommonTagPrefixes.DUST, AE2Material.FLUIX) }
             fluidIngredient { +holderSet(RagiumFluids.STEAM) }
             result { +AEItems.FLUIX_CRYSTAL }
-            condition { modLoaded() }
             recipeId suffix "_from_dust"
         }.save(exporter)
 
@@ -72,25 +67,21 @@ class RagiumAE2RecipeProvider(packOutput: PackOutput, future: CompletableFuture<
             ingredient { +holderSet(CommonTagPrefixes.GEM, AE2Material.CERTUS_QUARTZ) }
             catalyst { items { +AEItems.CALCULATION_PROCESSOR_PRESS } }
             result { +AEItems.CALCULATION_PROCESSOR_PRINT }
-            condition { modLoaded() }
         }.save(exporter)
         RagiumRecipeBuilders.pressing {
             ingredient { +holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.GOLD) }
             catalyst { items { +AEItems.LOGIC_PROCESSOR_PRESS } }
             result { +AEItems.LOGIC_PROCESSOR_PRINT }
-            condition { modLoaded() }
         }.save(exporter)
         RagiumRecipeBuilders.pressing {
             ingredient { +holderSet(CommonTagPrefixes.GEM, RagiumMaterial.Gem.DIAMOND) }
             catalyst { items { +AEItems.ENGINEERING_PROCESSOR_PRESS } }
             result { +AEItems.ENGINEERING_PROCESSOR_PRINT }
-            condition { modLoaded() }
         }.save(exporter)
         RagiumRecipeBuilders.pressing {
             ingredient { +holderSet(HTCommonTags.Items.SILICON) }
             catalyst { items { +AEItems.SILICON_PRESS } }
             result { +AEItems.SILICON_PRINT }
-            condition { modLoaded() }
         }.save(exporter)
 
         // Quartz Tool Recycling

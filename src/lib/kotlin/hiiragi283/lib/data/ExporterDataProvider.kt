@@ -66,7 +66,7 @@ abstract class ExporterDataProvider<R : Any>(
                     error("Duplicate registration for $fixedKey, new=$value, old=$oldValue")
                 }
                 fixedKey
-            }
+            }.let(::initExporter)
             exportValues()
 
             val dynamicOps: RegistryOps<JsonElement> = registries.createSerializationContext(JsonOps.INSTANCE)
@@ -89,6 +89,11 @@ abstract class ExporterDataProvider<R : Any>(
      * 受け取った[id]を[exporter]内で変換します。
      */
     protected open fun modifyId(id: Identifier): Identifier = modId.toId(id.path)
+
+    /**
+     * @since 26.1.20
+     */
+    protected open fun initExporter(default: ConditionalExporter<R>): ConditionalExporter<R> = default
 
     //    Extensions    //
 

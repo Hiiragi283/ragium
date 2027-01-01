@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "railcraft:steel_boots"
+        "items": "ragium:sooty_iron_sword"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 4,
-    "id": "railcraft:steel_ingot"
+    "count": 2,
+    "id": "ragium:ingot/sooty_iron"
   },
   "time": 200
 }

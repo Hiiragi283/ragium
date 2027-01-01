@@ -8,7 +8,7 @@
         "components": {
           "minecraft:damage": 0
         },
-        "items": "railcraft:steel_shovel"
+        "items": "ragium:sooty_iron_pickaxe"
       }
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "result": {
-    "count": 1,
-    "id": "railcraft:steel_ingot"
+    "count": 3,
+    "id": "ragium:ingot/sooty_iron"
   },
   "time": 200
 }
