@@ -94,7 +94,7 @@ value class ConditionBuilder(private val consumer: (ICondition) -> Unit) {
      * [TagKey]が登録されているか判定する[ICondition]を追加します。
      */
     fun <T : Any> tagPresent(tagKey: TagKey<T>) {
-        add(NeoForgeConditions.not(NeoForgeConditions.tagEmpty(tagKey)))
+        add(HTTagPresentCondition(tagKey))
     }
 
     /**

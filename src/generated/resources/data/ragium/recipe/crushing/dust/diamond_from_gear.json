@@ -1,18 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:gears/diamond"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/diamond"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:gears/diamond"
     }
   ],
   "type": "ragium:crushing",

@@ -1,18 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:gears/gold"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/gold"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:gears/gold"
     }
   ],
   "type": "ragium:crushing",

@@ -1,11 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/pitch_coke"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:dusts/pitch_coke"
     }
   ],
   "type": "ragium:compressing",

@@ -1,11 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:ingots/black_steel"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:ingots/black_steel"
     }
   ],
   "type": "ragium:crushing",

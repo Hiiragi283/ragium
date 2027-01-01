@@ -6,7 +6,6 @@ import hiiragi283.lib.data.model.HTModelTemplates
 import hiiragi283.lib.data.model.buildTextureMapping
 import hiiragi283.lib.data.model.create
 import hiiragi283.lib.data.model.createBlock
-import hiiragi283.lib.data.model.createWithSuffix
 import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.resource.HTSimpleValueWithKey
@@ -193,7 +192,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             )
         }
         // Misc
-        RagiumBlocks.COKE_OVEN.run {
+        /*RagiumBlocks.COKE_OVEN.run {
             val block = this.getOrThrow()
             createMachineBlock(
                 generators,
@@ -204,7 +203,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
                     .updateTextures { it.put(TextureSlot.FRONT, Material(this.blockId().withSuffix("_front_active"))) }
                     .createWithSuffix(block, "_active", generators.modelOutput),
             )
-        }
+        }*/
         generators.createSimple(RagiumBlocks.UPGRADE_STATION, TexturedModel.CUBE_TOP_BOTTOM)
     }
 

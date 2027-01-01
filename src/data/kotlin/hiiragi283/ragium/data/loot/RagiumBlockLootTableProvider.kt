@@ -37,7 +37,6 @@ class RagiumBlockLootTableProvider(registries: HolderLookup.Provider) :
             add(blockItem, ::copyComponent)
         }
         // Misc
-        add(RagiumBlocks.COKE_OVEN, ::copyComponent)
         add(RagiumBlocks.UPGRADE_STATION, ::copyComponent)
     }
 

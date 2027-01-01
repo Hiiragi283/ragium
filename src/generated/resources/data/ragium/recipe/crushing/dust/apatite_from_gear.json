@@ -1,18 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:gears/apatite"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/apatite"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:gears/apatite"
     }
   ],
   "type": "ragium:crushing",

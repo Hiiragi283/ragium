@@ -254,14 +254,6 @@ class RagiumMachineRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     private fun processor() {
-        // Coke Oven
-        VanillaRecipeBuilders.shaped {
-            hollow8()
-            define('A') { items { +RagiumBlocks.SANDY_BRICKS } }
-            define('B') { items { +Items.FURNACE } }
-            result { +RagiumBlocks.COKE_OVEN }
-        }.save(exporter)
-
         // Mechanical
         VanillaRecipeBuilders.shapeless {
             ingredient { items { +MachineCasing.BASIC } }

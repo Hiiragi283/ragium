@@ -472,10 +472,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                     +it
                     count = 4
                 }
-                condition {
-                    itemTagPresent(CommonTagPrefixes.GEAR, material)
-                    itemTagPresent(CommonTagPrefixes.DUST, material)
-                }
+                condition { itemTagPresent(CommonTagPrefixes.GEAR, material) }
                 recipeId suffix "_from_gear"
             }.save(exporter)
         }

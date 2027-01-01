@@ -33,7 +33,6 @@ import hiiragi283.ragium.client.renderer.HTBatteryBlockEntityRenderer
 import hiiragi283.ragium.client.renderer.HTBatteryItemRenderer
 import hiiragi283.ragium.client.renderer.HTTankBlockEntityRenderer
 import hiiragi283.ragium.client.renderer.HTTankItemRenderer
-import hiiragi283.ragium.client.renderer.multiblock.HTMultiblockPreviewRenderer
 import hiiragi283.ragium.common.blockentity.RagiumBlockEntityTypes
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import hiiragi283.ragium.common.gui.factory.HTBlockWidgetHolderContext
@@ -312,8 +311,6 @@ data object RagiumClient : HTClientMod() {
 
         event.registerBlockEntityRenderer(RagiumBlockEntityTypes.BATTERY.get(), ::HTBatteryBlockEntityRenderer)
         event.registerBlockEntityRenderer(RagiumBlockEntityTypes.CREATIVE_BATTERY.get(), ::HTBatteryBlockEntityRenderer)
-
-        event.registerBlockEntityRenderer(RagiumBlockEntityTypes.COKE_OVEN.get(), ::HTMultiblockPreviewRenderer)
     }
 
     @JvmStatic

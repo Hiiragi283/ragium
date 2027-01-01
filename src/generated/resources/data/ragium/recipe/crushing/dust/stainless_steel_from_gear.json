@@ -1,18 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:gears/stainless_steel"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/stainless_steel"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:gears/stainless_steel"
     }
   ],
   "type": "ragium:crushing",

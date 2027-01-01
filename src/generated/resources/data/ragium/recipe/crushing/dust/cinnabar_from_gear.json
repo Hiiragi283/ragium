@@ -1,18 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:gears/cinnabar"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/cinnabar"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:gears/cinnabar"
     }
   ],
   "type": "ragium:crushing",

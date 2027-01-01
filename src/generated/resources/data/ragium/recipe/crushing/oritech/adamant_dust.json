@@ -5,11 +5,8 @@
       "modid": "oritech"
     },
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:ingots/adamant"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:ingots/adamant"
     }
   ],
   "type": "ragium:crushing",

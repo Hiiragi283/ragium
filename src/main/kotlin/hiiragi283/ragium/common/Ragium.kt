@@ -2,6 +2,7 @@ package hiiragi283.ragium.common
 
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.advancement.criterion.HTFluidChangedTrigger
+import hiiragi283.lib.data.HTTagPresentCondition
 import hiiragi283.lib.data.loot.predicates.HTBlockSetLootCondition
 import hiiragi283.lib.gui.sync.HTBoolSyncPayload
 import hiiragi283.lib.gui.sync.HTFloatSyncPayload
@@ -120,6 +121,9 @@ data object Ragium : HTCommonMod() {
         }
         event.register(NeoForgeRegistries.Keys.FLUID_INGREDIENT_TYPES) { helper ->
             helper.register(RagiumAPI.id(HTConstants.POTION), HTPotionFluidIngredient.TYPE)
+        }
+        event.register(NeoForgeRegistries.Keys.CONDITION_CODECS) { helper ->
+            helper.register(RagiumAPI.id("tag_present"), HTTagPresentCondition.CODEC)
         }
         event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES) { helper ->
             helper.register(RagiumAPI.id("energy_network"), HTEnergyNetwork.TYPE)

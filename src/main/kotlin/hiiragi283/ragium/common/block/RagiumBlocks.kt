@@ -518,10 +518,6 @@ data object RagiumBlocks {
     //    Misc    //
 
     @JvmField
-    val COKE_OVEN: HTBasicDeferredBlockAndItem<HTMachineBlock> =
-        registerProcessor(RagiumBlockEntityTypes.COKE_OVEN, copyOf(Blocks.BRICKS).mapColor(MapColor.SAND))
-
-    @JvmField
     val UPGRADE_STATION: HTBasicDeferredBlockAndItem<HTUpgradeStationBlock> =
         registerWithBE(RagiumBlockEntityTypes.UPGRADE_STATION, ::HTUpgradeStationBlock)
 

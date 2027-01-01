@@ -4,18 +4,12 @@
       "type": "neoforge:or",
       "values": [
         {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:ores/silver"
-          }
+          "type": "ragium:tag_present",
+          "tag": "c:ores/silver"
         },
         {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:raw_materials/silver"
-          }
+          "type": "ragium:tag_present",
+          "tag": "c:raw_materials/silver"
         }
       ]
     }

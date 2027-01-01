@@ -1,18 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:gears/amethyst"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/amethyst"
-      }
+      "type": "ragium:tag_present",
+      "tag": "c:gears/amethyst"
     }
   ],
   "type": "ragium:crushing",
