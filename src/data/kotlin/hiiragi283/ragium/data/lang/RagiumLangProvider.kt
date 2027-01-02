@@ -7,7 +7,7 @@ import hiiragi283.lib.data.lang.HTLangName
 import hiiragi283.lib.data.lang.HTLangPatternProvider
 import hiiragi283.lib.data.lang.HTLangProvider
 import hiiragi283.lib.data.lang.HTLangType
-import hiiragi283.lib.item.component.HTToolType
+import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.text.HTCommonTranslation
 import hiiragi283.lib.text.HTHasTranslationKey
 import hiiragi283.ragium.api.machine.HTMachineType
@@ -91,6 +91,7 @@ interface RagiumLangProvider {
         }
         for (toolType: HTToolType in HTToolType.entries) {
             provider.add(RagiumItems.SOOTY_IRON_TOOLS[toolType], toolType, RagiumMaterial.Alloy.SOOTY_IRON)
+            provider.add(RagiumItems.INVAR_TOOLS[toolType], toolType, RagiumMaterial.Alloy.INVAR)
         }
         // Text
         // API - Constants

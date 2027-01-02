@@ -1,6 +1,10 @@
 package hiiragi283.ragium.data.recipe.compat
 
 import hiiragi283.lib.data.recipe.HTRecipeProvider
+import hiiragi283.lib.item.armor.HTArmorCollection
+import hiiragi283.lib.item.armor.HTArmorType
+import hiiragi283.lib.item.tool.HTToolCollection
+import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
@@ -59,21 +63,29 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
             recipeId suffix "_from_crushed"
         }.save(exporter)
         // Steel Recycling
-        val steelMaterial = RagiumMaterial.Alloy.STEEL
-        val steelIngot: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.INGOT, steelMaterial)
-        recycleMaterial(steelMaterial, 5, "_from_helmet", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_HELMET } }
-        recycleMaterial(steelMaterial, 8, "_from_chestplate", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_CHESTPLATE } }
-        recycleMaterial(steelMaterial, 7, "_from_leggings", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_LEGGINGS } }
-        recycleMaterial(steelMaterial, 4, "_from_boots", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_BOOTS } }
+        recycleEquipment(
+            RagiumMaterial.Alloy.STEEL,
+            HTToolCollection { toolType: HTToolType ->
+                when (toolType) {
+                    HTToolType.SWORD -> RailcraftItems.STEEL_SWORD
+                    HTToolType.SHOVEL -> RailcraftItems.STEEL_SHOVEL
+                    HTToolType.PICKAXE -> RailcraftItems.STEEL_PICKAXE
+                    HTToolType.AXE -> RailcraftItems.STEEL_AXE
+                    HTToolType.HOE -> RailcraftItems.STEEL_HOE
+                }
+            },
+            HTArmorCollection { armorType: HTArmorType ->
+                when (armorType) {
+                    HTArmorType.HELMET -> RailcraftItems.STEEL_HELMET
+                    HTArmorType.CHESTPLATE -> RailcraftItems.STEEL_CHESTPLATE
+                    HTArmorType.LEGGINGS -> RailcraftItems.STEEL_LEGGINGS
+                    HTArmorType.BOOTS -> RailcraftItems.STEEL_BOOTS
+                }
+            },
+        )
 
-        recycleMaterial(steelMaterial, 1, "_from_shovel", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_SHOVEL } }
-        recycleMaterial(steelMaterial, 3, "_from_pickaxe", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_PICKAXE } }
-        recycleMaterial(steelMaterial, 3, "_from_axe", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_AXE } }
-        recycleMaterial(steelMaterial, 2, "_from_hoe", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_HOE } }
-        recycleMaterial(steelMaterial, 2, "_from_sword", ingot = steelIngot) { +nonDamaged { +RailcraftItems.STEEL_PICKAXE } }
-
-        recycleMaterial(steelMaterial, 31, "_from_anvil", ingot = steelIngot) { items { +RailcraftItems.STEEL_ANVIL } }
-        recycleMaterial(steelMaterial, 21, "_from_chipped_anvil", ingot = steelIngot) { items { +RailcraftItems.CHIPPED_STEEL_ANVIL } }
-        recycleMaterial(steelMaterial, 11, "_from_damaged_anvil", ingot = steelIngot) { items { +RailcraftItems.DAMAGED_STEEL_ANVIL } }
+        recycleMaterial(RagiumMaterial.Alloy.STEEL, 31, "_from_anvil") { items { +RailcraftItems.STEEL_ANVIL } }
+        recycleMaterial(RagiumMaterial.Alloy.STEEL, 21, "_from_chipped_anvil") { items { +RailcraftItems.CHIPPED_STEEL_ANVIL } }
+        recycleMaterial(RagiumMaterial.Alloy.STEEL, 11, "_from_damaged_anvil") { items { +RailcraftItems.DAMAGED_STEEL_ANVIL } }
     }
 }

@@ -192,6 +192,13 @@ sealed interface RagiumMaterial :
         },
 
         /**
+         * @since 26.1.14
+         */
+        INVAR("Invar", "インバー") {
+            override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
+        },
+
+        /**
          * @since 26.1.20
          */
         STAINLESS_STEEL("Stainless Steel", "ステンレス鋼") {

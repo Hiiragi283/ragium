@@ -15,6 +15,8 @@ import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.data.recipe.builder.vanilla.HTSmithingRecipeBuilder
 import hiiragi283.lib.data.recipe.ingredient.HTItemIngredientBuilder
 import hiiragi283.lib.data.recipe.ingredient.IngredientBuilder
+import hiiragi283.lib.item.armor.HTArmorCollection
+import hiiragi283.lib.item.tool.HTToolCollection
 import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.tag.CommonTagPrefixes
@@ -223,6 +225,56 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
                 recipeId suffix suffix
             }.save(exporter)
         }
+    }
+
+    /**
+     * @since 26.1.20
+     */
+    protected fun recycleArmor(
+        material: HTMaterialLike,
+        armors: HTArmorCollection<ItemLike>,
+        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
+        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
+        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+    ) {
+        // XX Armor -> XX Dust
+        recycleMaterial(material, 5, "_from_helmet", dust, gem, ingot) { +nonDamaged { +armors.helmet.asItem() } }
+        recycleMaterial(material, 8, "_from_chestplate", dust, gem, ingot) { +nonDamaged { +armors.chestplate.asItem() } }
+        recycleMaterial(material, 7, "_from_leggings", dust, gem, ingot) { +nonDamaged { +armors.leggings.asItem() } }
+        recycleMaterial(material, 4, "_from_boots", dust, gem, ingot) { +nonDamaged { +armors.boots.asItem() } }
+    }
+
+    /**
+     * @since 26.1.20
+     */
+    protected fun recycleTool(
+        material: HTMaterialLike,
+        tools: HTToolCollection<ItemLike>,
+        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
+        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
+        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+    ) {
+        // XX Tool -> XX Dust + Sawdust
+        recycleMaterial(material, 1, "_from_shovel", dust, gem, ingot) { +nonDamaged { +tools.shovel.asItem() } }
+        recycleMaterial(material, 3, "_from_pickaxe", dust, gem, ingot) { +nonDamaged { +tools.pickaxe.asItem() } }
+        recycleMaterial(material, 3, "_from_axe", dust, gem, ingot) { +nonDamaged { +tools.axe.asItem() } }
+        recycleMaterial(material, 2, "_from_hoe", dust, gem, ingot) { +nonDamaged { +tools.hoe.asItem() } }
+        recycleMaterial(material, 2, "_from_sword", dust, gem, ingot) { +nonDamaged { +tools.sword.asItem() } }
+    }
+
+    /**
+     * @since 26.1.20
+     */
+    protected fun recycleEquipment(
+        material: HTMaterialLike,
+        tools: HTToolCollection<ItemLike>,
+        armors: HTArmorCollection<ItemLike>,
+        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
+        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
+        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+    ) {
+        recycleArmor(material, armors, dust, gem, ingot)
+        recycleTool(material, tools, dust, gem, ingot)
     }
 
     //    Integration    //

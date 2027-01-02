@@ -15,6 +15,8 @@ import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.ingredient
 import hiiragi283.lib.data.recipe.builder.result
 import hiiragi283.lib.data.recipe.result.HTItemResultBuilder
+import hiiragi283.lib.item.tool.HTToolCollection
+import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.lib.tag.HTMaterialLike
@@ -85,21 +87,32 @@ class RagiumAE2RecipeProvider(packOutput: PackOutput, future: CompletableFuture<
         }.save(exporter)
 
         // Quartz Tool Recycling
-        val quartz = RagiumMaterial.Gem.QUARTZ
-        recycleMaterial(quartz, 1, "_from_shovel") { +nonDamaged { +AEItems.NETHER_QUARTZ_SHOVEL } }
-        recycleMaterial(quartz, 3, "_from_pickaxe") { +nonDamaged { +AEItems.NETHER_QUARTZ_PICK } }
-        recycleMaterial(quartz, 3, "_from_axe") { +nonDamaged { +AEItems.NETHER_QUARTZ_AXE } }
-        recycleMaterial(quartz, 2, "_from_hoe") { +nonDamaged { +AEItems.NETHER_QUARTZ_HOE } }
-        recycleMaterial(quartz, 2, "_from_sword") { +nonDamaged { +AEItems.NETHER_QUARTZ_SWORD } }
-
-        val certus = AE2Material.CERTUS_QUARTZ
-        val certusDust: ItemLike = AEItems.CERTUS_QUARTZ_DUST
-        val certusGem: ItemLike = AEItems.CERTUS_QUARTZ_CRYSTAL
-        recycleMaterial(certus, 1, "_from_shovel", dust = certusDust, gem = certusGem) { +nonDamaged { +AEItems.CERTUS_QUARTZ_SHOVEL } }
-        recycleMaterial(certus, 3, "_from_pickaxe", dust = certusDust, gem = certusGem) { +nonDamaged { +AEItems.CERTUS_QUARTZ_PICK } }
-        recycleMaterial(certus, 3, "_from_axe", dust = certusDust, gem = certusGem) { +nonDamaged { +AEItems.CERTUS_QUARTZ_AXE } }
-        recycleMaterial(certus, 2, "_from_hoe", dust = certusDust, gem = certusGem) { +nonDamaged { +AEItems.CERTUS_QUARTZ_HOE } }
-        recycleMaterial(certus, 2, "_from_sword", dust = certusDust, gem = certusGem) { +nonDamaged { +AEItems.CERTUS_QUARTZ_SWORD } }
+        recycleTool(
+            RagiumMaterial.Gem.QUARTZ,
+            HTToolCollection { toolType: HTToolType ->
+                when (toolType) {
+                    HTToolType.SWORD -> AEItems.NETHER_QUARTZ_SWORD
+                    HTToolType.SHOVEL -> AEItems.NETHER_QUARTZ_SHOVEL
+                    HTToolType.PICKAXE -> AEItems.NETHER_QUARTZ_PICK
+                    HTToolType.AXE -> AEItems.NETHER_QUARTZ_AXE
+                    HTToolType.HOE -> AEItems.NETHER_QUARTZ_HOE
+                }
+            },
+        )
+        recycleTool(
+            AE2Material.CERTUS_QUARTZ,
+            HTToolCollection { toolType: HTToolType ->
+                when (toolType) {
+                    HTToolType.SWORD -> AEItems.CERTUS_QUARTZ_SWORD
+                    HTToolType.SHOVEL -> AEItems.CERTUS_QUARTZ_SHOVEL
+                    HTToolType.PICKAXE -> AEItems.CERTUS_QUARTZ_PICK
+                    HTToolType.AXE -> AEItems.CERTUS_QUARTZ_AXE
+                    HTToolType.HOE -> AEItems.CERTUS_QUARTZ_HOE
+                }
+            },
+            dust = AEItems.CERTUS_QUARTZ_DUST,
+            gem = AEItems.CERTUS_QUARTZ_CRYSTAL,
+        )
     }
 
     // Extension

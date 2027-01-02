@@ -29,7 +29,7 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumAdvancementKeys.UPGRADE_STATION, "Build Up", "Craft Upgrade Station")
 
         add(RagiumAdvancementKeys.SOOTY_IRON, "Like a Marble", "Craft Sooty Iron Ingot")
-        add(RagiumAdvancementKeys.STEEL, "Invariable", "Craft Invar Ingot")
+        add(RagiumAdvancementKeys.INVAR, "Invariable", "Craft Invar Ingot")
         add(RagiumAdvancementKeys.BLACK_STEEL, "Not like TFC...", "Craft Black Steel Ingot")
 
         add(RagiumAdvancementKeys.ASSEMBLER, "Gotcha!", "Craft Assembler")
@@ -294,7 +294,6 @@ class RagiumEnglishLangProvider(output: PackOutput) :
         add(RagiumTags.Items.SHOW_ENERGY_TOOLTIPS, "Shows Energy Tooltips")
         add(RagiumTags.Items.SHOW_FLUID_TOOLTIPS, "Shows Fluid Tooltips")
         add(RagiumTags.Items.SMELTING_FLUXES, "Fluxes for Smelting")
-        add(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS, "Tool Materials for Sooty Iron")
         add(RagiumTags.Items.SUPPORT_UPGRADES, "Support Upgrades")
         add(RagiumTags.Items.WAXES, "Waxes")
 

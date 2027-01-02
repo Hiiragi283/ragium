@@ -171,6 +171,33 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 count = 2
             }
         }.save(exporter)
+        // Iron + Nickel -> Invar
+        VanillaRecipeBuilders.shapeless {
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) }
+            ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.INVAR)
+                count = 3
+            }
+        }.save(exporter)
+        VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
+            ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.INVAR) }
+            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.INVAR) }
+            exp = 0.35f
+            recipeId suffix "_from_blend"
+        }
+        RagiumRecipeBuilders.alloying {
+            ingredient {
+                +dustOrIngot(RagiumMaterial.Metal.IRON)
+                count = 2
+            }
+            ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
+            result {
+                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.INVAR)
+                count = 3
+            }
+        }.save(exporter)
         // Steel + Nickel + Obsidian -> Black Steel
         VanillaRecipeBuilders.shapeless {
             repeat(2) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Alloy.STEEL) } }

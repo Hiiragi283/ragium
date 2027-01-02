@@ -3,6 +3,8 @@ package hiiragi283.ragium.data.texture
 import hiiragi283.lib.HTConstants
 import hiiragi283.lib.collection.forEach
 import hiiragi283.lib.data.texture.HTTextureProvider
+import hiiragi283.lib.item.tool.HTToolCollection
+import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.modifyPath
@@ -73,10 +75,24 @@ class RagiumTextureProvider(output: PackOutput, existingResources: ResourceManag
                 .getOrThrow()
                 .replacePalette(getOrCreateColors(id(RagiumMaterial.Metal.RAGIUM.palette))),
         )
+        // Tool Items
+        generateTools(output, RagiumMaterial.Alloy.SOOTY_IRON, RagiumItems.SOOTY_IRON_TOOLS)
+        generateTools(output, RagiumMaterial.Alloy.INVAR, RagiumItems.INVAR_TOOLS)
     }
 
     private fun getPartTexture(part: HTPart, material: RagiumMaterial): Result<BufferedImage> =
         material.textureSet.getPartTexture(part, ::readTexture)
+
+    private fun generateTools(output: (Identifier, BufferedImage) -> Unit, material: RagiumMaterial, tools: HTToolCollection<HTSimpleDeferredItem>) {
+        tools.zip(HTToolCollection.VALUES) { tool: HTSimpleDeferredItem, toolType: HTToolType ->
+            output(
+                tool.itemId(),
+                readTexture(id("material_set", "default", toolType.serializedName))
+                    .getOrThrow()
+                    .replacePalette(getOrCreateColors(id(material.palette))),
+            )
+        }
+    }
 
     private fun BufferedImage.replacePalette(colors: IntArray): BufferedImage = this.replacePalette(
         mapOf(

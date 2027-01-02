@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": "#ragium:sooty_iron_tool_materials",
+    "A": "#c:ingots/sooty_iron",
     "B": "#c:rods/wooden"
   },
   "pattern": [

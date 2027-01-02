@@ -1,9 +1,10 @@
 package hiiragi283.ragium.data.recipe
 
 import hiiragi283.lib.data.recipe.HTRecipeProvider
+import hiiragi283.lib.item.armor.VanillaArmorCollections
+import hiiragi283.lib.item.tool.VanillaToolCollections
 import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.debugPath
-import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
@@ -11,7 +12,6 @@ import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.PackOutput
-import net.minecraft.resources.Identifier
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
@@ -34,39 +34,14 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
     override fun getName(): String = "Recycle Recipes"
 
     private fun equipment() {
-        recycleTool(RagiumMaterial.Other.WOOD, "wooden")
-        metalEquipment(RagiumMaterial.Metal.COPPER)
-        metalEquipment(RagiumMaterial.Metal.IRON)
-        metalEquipment(RagiumMaterial.Metal.GOLD, "golden")
-        metalEquipment(RagiumMaterial.Gem.DIAMOND)
+        recycleTool(RagiumMaterial.Other.WOOD, VanillaToolCollections.WOOD)
+        recycleEquipment(RagiumMaterial.Metal.COPPER, VanillaToolCollections.COPPER, VanillaArmorCollections.COPPER)
+        recycleEquipment(RagiumMaterial.Metal.IRON, VanillaToolCollections.IRON, VanillaArmorCollections.IRON)
+        recycleEquipment(RagiumMaterial.Metal.GOLD, VanillaToolCollections.GOLD, VanillaArmorCollections.GOLD)
+        recycleEquipment(RagiumMaterial.Gem.DIAMOND, VanillaToolCollections.DIAMOND, VanillaArmorCollections.DIAMOND)
 
-        recycleTool(RagiumMaterial.Alloy.SOOTY_IRON, id = ::id)
-    }
-
-    private fun metalEquipment(material: RagiumMaterial, prefix: String = material.materialName, id: (String) -> Identifier = ::vanillaId) {
-        recycleArmor(material, prefix, id)
-        recycleTool(material, prefix, id)
-    }
-
-    private fun recycleArmor(material: RagiumMaterial, prefix: String = material.materialName, id: (String) -> Identifier = ::vanillaId) {
-        // XX Armor -> XX Dust
-        recycleMaterial(material, 5, "_from_helmet") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_helmet")) } }
-        recycleMaterial(material, 8, "_from_chestplate") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_chestplate")) } }
-        recycleMaterial(material, 7, "_from_leggings") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_leggings")) } }
-        recycleMaterial(material, 4, "_from_boots") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_boots")) } }
-    }
-
-    private fun recycleTool(material: RagiumMaterial, prefix: String = material.materialName, id: (String) -> Identifier = ::vanillaId) {
-        // XX Tool -> XX Dust + Sawdust
-        recycleMaterial(material, 1, "_from_shovel") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_shovel")) } }
-        recycleMaterial(material, 3, "_from_pickaxe") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_pickaxe")) } }
-        recycleMaterial(material, 3, "_from_axe") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_axe")) } }
-        recycleMaterial(material, 2, "_from_hoe") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_hoe")) } }
-        recycleMaterial(material, 2, "_from_sword") { +nonDamaged { +HTSimpleDeferredItem(id("${prefix}_sword")) } }
-        val spear = HTSimpleDeferredItem(id("${prefix}_spear"))
-        if (spear.isBound) {
-            recycleMaterial(material, 1, "_from_spear") { +nonDamaged { +spear } }
-        }
+        recycleTool(RagiumMaterial.Alloy.SOOTY_IRON, RagiumItems.SOOTY_IRON_TOOLS)
+        recycleTool(RagiumMaterial.Alloy.INVAR, RagiumItems.INVAR_TOOLS)
     }
 
     private fun wood() {

@@ -46,14 +46,14 @@ class RagiumAdvancementProvider(packOutput: PackOutput, future: CompletableFutur
             RagiumMaterial.Alloy.SOOTY_IRON,
         )
         createSimple(
-            RagiumAdvancementKeys.STEEL,
+            RagiumAdvancementKeys.INVAR,
             RagiumAdvancementKeys.SOOTY_IRON,
             HTItemPart.INGOT,
             RagiumMaterial.Alloy.STEEL,
         )
         createSimple(
             RagiumAdvancementKeys.BLACK_STEEL,
-            RagiumAdvancementKeys.STEEL,
+            RagiumAdvancementKeys.INVAR,
             HTItemPart.INGOT,
             RagiumMaterial.Alloy.BLACK_STEEL,
             AdvancementType.GOAL,
@@ -105,7 +105,7 @@ class RagiumAdvancementProvider(packOutput: PackOutput, future: CompletableFutur
         val machineParts: AdvancementKey = RagiumAdvancementKeys.MACHINE_PARTS.getValue(HTMachineType.HEAT)
         createSimple(
             machineParts,
-            RagiumAdvancementKeys.STEEL,
+            RagiumAdvancementKeys.INVAR,
             RagiumItems.getParts(HTMachineType.HEAT),
         )
         createSimple(

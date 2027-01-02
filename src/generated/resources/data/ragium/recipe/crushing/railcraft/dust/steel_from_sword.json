@@ -13,7 +13,7 @@
       "components": {
         "minecraft:damage": 0
       },
-      "items": "railcraft:steel_pickaxe"
+      "items": "railcraft:steel_sword"
     }
   },
   "result": {

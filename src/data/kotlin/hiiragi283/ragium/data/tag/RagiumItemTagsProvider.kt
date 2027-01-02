@@ -6,7 +6,7 @@ import hiiragi283.lib.color.VanillaColoredCollections
 import hiiragi283.lib.data.tag.HTBlockItemTagsProvider
 import hiiragi283.lib.data.tag.HTItemTagsProvider
 import hiiragi283.lib.data.tag.HTTagDependType
-import hiiragi283.lib.item.component.HTToolType
+import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.registry.HTFluidContent
 import hiiragi283.lib.resource.HTSimpleValueWithKey
 import hiiragi283.lib.resource.toId
@@ -92,15 +92,20 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         }
         // Tools
         for (toolType: HTToolType in HTToolType.entries) {
-            createBuilder(toolType.toolTag).add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
+            useBuilder(toolType.toolTag) {
+                add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
+                add(RagiumItems.INVAR_TOOLS[toolType])
+            }
+            useBuilder(toolType.subTags) {
+                add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
+                add(RagiumItems.INVAR_TOOLS[toolType])
+            }
         }
         useBuilder(ItemTags.PICKAXES) {
             add(RagiumItems.FORTUNE_PICKAXE)
             add(RagiumItems.SILKY_PICKAXE)
         }
         createBuilder(ItemTags.SWORDS).add(RagiumItems.RAGIUM_SABER)
-
-        createBuilder(RagiumTags.Items.SOOTY_IRON_TOOL_MATERIALS).addTag(CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
         // Foods
         useBuilder(Tags.Items.FOODS) {
             /*addTag(RagiumTags.Items.BUTTERS) {

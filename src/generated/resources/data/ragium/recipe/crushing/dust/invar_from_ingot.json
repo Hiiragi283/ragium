@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "ragium:tag_present",
+      "tag": "c:ingots/invar"
+    }
+  ],
+  "type": "ragium:crushing",
+  "ingredient": {
+    "count": 1,
+    "items": "#c:ingots/invar"
+  },
+  "result": {
+    "count": 1,
+    "id": "ragium:dust/invar"
+  },
+  "time": 200
+}

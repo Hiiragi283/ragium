@@ -6,10 +6,11 @@ import hiiragi283.lib.collection.Table
 import hiiragi283.lib.collection.buildSetMultiMap
 import hiiragi283.lib.collection.flatMapTable
 import hiiragi283.lib.collection.forEach
-import hiiragi283.lib.item.component.HTToolCollection
-import hiiragi283.lib.item.component.HTToolType
+import hiiragi283.lib.item.tool.HTToolCollection
+import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.registry.HTDeferredItemRegister
 import hiiragi283.lib.registry.HTSimpleDeferredItem
+import hiiragi283.lib.tag.HTMaterialLike
 import hiiragi283.lib.text.HTHasTranslationKey
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.RagiumDataComponents
@@ -40,6 +41,7 @@ import net.minecraft.world.item.HoneycombItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.Rarity
+import net.minecraft.world.item.ToolMaterial
 import net.minecraft.world.item.component.ItemAttributeModifiers
 import net.minecraft.world.item.component.Tool
 import net.minecraft.world.item.component.Weapon
@@ -104,11 +106,6 @@ data object RagiumItems {
         REGISTER.addAlias("alkali_sulfate", "small_dust/alkali_sulfate")
         REGISTER.addAlias("dust/silica", "dust/quartz")
         REGISTER.addAlias("small_dust/silica", "small_dust/quartz")
-        REGISTER.addAlias("dust/invar", "dust/steel")
-        REGISTER.addAlias("gear/invar", "gear/steel")
-        REGISTER.addAlias("ingot/invar", "ingot/steel")
-        REGISTER.addAlias("mining_drill/invar", "mining_drill/steel")
-        REGISTER.addAlias("nugget/invar", "nugget/steel")
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -179,7 +176,7 @@ data object RagiumItems {
                 RagiumMaterial.Metal.GOLD,
                 RagiumMaterial.Metal.RAGIUM,
                 RagiumMaterial.Alloy.NETHERITE,
-                RagiumMaterial.Alloy.STEEL,
+                RagiumMaterial.Alloy.INVAR,
                 RagiumMaterial.Alloy.SOOTY_IRON,
                 RagiumMaterial.Alloy.BLACK_STEEL,
             ).forEach { put(it, HTItemPart.MINING_DRILL) }
@@ -414,12 +411,19 @@ data object RagiumItems {
     //    Tool    //
 
     @JvmField
-    val SOOTY_IRON_TOOLS: HTToolCollection<HTSimpleDeferredItem> = HTToolCollection { toolType: HTToolType ->
-        REGISTER.registerItem(
-            toolType.createPath(RagiumMaterial.Alloy.SOOTY_IRON),
-            { prop: Item.Properties -> toolType.createItem(prop, RagiumToolMaterials.SOOTY_IRON, 6f, -3.1f, -2f, -1f) },
-        )
-    }
+    val SOOTY_IRON_TOOLS: HTToolCollection<HTSimpleDeferredItem> = registerTools(RagiumMaterial.Alloy.SOOTY_IRON, RagiumToolMaterials.SOOTY_IRON)
+
+    @JvmField
+    val INVAR_TOOLS: HTToolCollection<HTSimpleDeferredItem> = registerTools(RagiumMaterial.Alloy.INVAR, RagiumToolMaterials.INVAR)
+
+    @JvmStatic
+    private fun registerTools(material: HTMaterialLike, toolMaterial: ToolMaterial): HTToolCollection<HTSimpleDeferredItem> =
+        HTToolCollection { toolType: HTToolType ->
+            REGISTER.registerItem(
+                toolType.createPath(material),
+                { prop: Item.Properties -> toolType.createItem(prop, toolMaterial, 6f, -3.1f, -2f, -1f) },
+            )
+        }
 
     @JvmField
     val FORTUNE_PICKAXE: HTSimpleDeferredItem = REGISTER.registerItem(

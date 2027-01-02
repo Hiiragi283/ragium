@@ -281,7 +281,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         register(RagiumMaterial.Alloy.SOOTY_IRON, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.basic)
         // Advanced
         register(RagiumMaterial.Metal.GOLD, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.advanced)
-        register(RagiumMaterial.Alloy.STEEL, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.advanced)
+        register(RagiumMaterial.Alloy.INVAR, RagiumMaterial.Metal.IRON, HTTieredContents.MATERIAL.advanced)
         register(RagiumMaterial.Alloy.BLACK_STEEL, RagiumMaterial.Metal.GOLD, HTTieredContents.MATERIAL.advanced)
         // Industrial
         register(RagiumMaterial.Alloy.NETHERITE, RagiumMaterial.Gem.DIAMOND, HTTieredContents.MATERIAL.industrial)
@@ -307,7 +307,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
             time *= 6
             recipeId replace id("overworld")
         }.save(exporter)
-        // Steel TODO
+        // Invar TODO
         // Sooty Iron -> Redstone, Lapis, Emerald, Diamond
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.SOOTY_IRON) }

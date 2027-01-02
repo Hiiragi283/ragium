@@ -3,8 +3,8 @@ package hiiragi283.ragium.data.recipe
 import hiiragi283.lib.data.recipe.HTRecipeProvider
 import hiiragi283.lib.data.recipe.builder.VanillaRecipeBuilders
 import hiiragi283.lib.data.recipe.ingredient.IngredientBuilder
-import hiiragi283.lib.item.component.HTToolCollection
-import hiiragi283.lib.item.component.HTToolType
+import hiiragi283.lib.item.tool.HTToolCollection
+import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.registry.HTDecorationContent
 import hiiragi283.lib.registry.HTSimpleDeferredBlockAndItem
 import hiiragi283.lib.registry.HTSimpleDeferredItem
@@ -67,6 +67,7 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
 
         // XX Tools
         registerTools(RagiumItems.SOOTY_IRON_TOOLS, RagiumToolMaterials.SOOTY_IRON)
+        registerTools(RagiumItems.INVAR_TOOLS, RagiumToolMaterials.INVAR)
         // Fortune Pickaxe
         VanillaRecipeBuilders.shaped {
             +" B "
