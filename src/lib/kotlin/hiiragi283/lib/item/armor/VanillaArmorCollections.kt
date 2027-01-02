@@ -12,6 +12,9 @@ data object VanillaArmorCollections {
     val COPPER: HTArmorCollection<HTSimpleDeferredItem> = create("copper")
 
     @JvmField
+    val CHAINMAIL: HTArmorCollection<HTSimpleDeferredItem> = create("chainmail")
+
+    @JvmField
     val IRON: HTArmorCollection<HTSimpleDeferredItem> = create("iron")
 
     @JvmField

@@ -35,7 +35,9 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
 
     private fun equipment() {
         recycleTool(RagiumMaterial.Other.WOOD, VanillaToolCollections.WOOD)
+        recycleTool(VanillaToolCollections.STONE, dust = Items.GRAVEL)
         recycleEquipment(RagiumMaterial.Metal.COPPER, VanillaToolCollections.COPPER, VanillaArmorCollections.COPPER)
+        recycleArmor(VanillaArmorCollections.CHAINMAIL, gem = Items.IRON_CHAIN)
         recycleEquipment(RagiumMaterial.Metal.IRON, VanillaToolCollections.IRON, VanillaArmorCollections.IRON)
         recycleEquipment(RagiumMaterial.Metal.GOLD, VanillaToolCollections.GOLD, VanillaArmorCollections.GOLD)
         recycleEquipment(RagiumMaterial.Gem.DIAMOND, VanillaToolCollections.DIAMOND, VanillaArmorCollections.DIAMOND)
