@@ -13,7 +13,13 @@ data object RagiumToolMaterials {
     val SOOTY_IRON: ToolMaterial = copyOf(ToolMaterial.IRON, CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.SOOTY_IRON, durability = 500)
 
     @JvmField
-    val INVAR: ToolMaterial = copyOf(ToolMaterial.IRON, CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR, durability = 1000, speed = 8f)
+    val STEEL: ToolMaterial = copyOf(ToolMaterial.IRON, CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR, durability = 1000)
+
+    @JvmField
+    val INVAR: ToolMaterial = copyOf(ToolMaterial.IRON, CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.INVAR, durability = 750, speed = 8f)
+
+    @JvmField
+    val BLACK_STEEL: ToolMaterial = copyOf(ToolMaterial.DIAMOND, CommonTagPrefixes.INGOT, RagiumMaterial.Alloy.BLACK_STEEL)
 
     @JvmStatic
     fun copyOf(

@@ -1,8 +1,10 @@
 {
   "values": [
+    "ragium:black_steel_hoe",
+    "ragium:black_steel_shovel",
     "ragium:invar_hoe",
     "ragium:invar_shovel",
-    "ragium:sooty_iron_hoe",
-    "ragium:sooty_iron_shovel"
+    "ragium:steel_hoe",
+    "ragium:steel_shovel"
   ]
 }

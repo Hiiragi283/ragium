@@ -106,6 +106,9 @@ data object RagiumItems {
         REGISTER.addAlias("alkali_sulfate", "small_dust/alkali_sulfate")
         REGISTER.addAlias("dust/silica", "dust/quartz")
         REGISTER.addAlias("small_dust/silica", "small_dust/quartz")
+        for (type: HTToolType in HTToolType.entries) {
+            REGISTER.addAlias(type.createPath(RagiumMaterial.Alloy.SOOTY_IRON), type.createPath(RagiumMaterial.Alloy.STEEL))
+        }
 
         eventBus.addListener(::registerCapabilities)
         eventBus.addListener(::modifyDefaultComponents)
@@ -410,12 +413,6 @@ data object RagiumItems {
 
     //    Tool    //
 
-    @JvmField
-    val SOOTY_IRON_TOOLS: HTToolCollection<HTSimpleDeferredItem> = registerTools(RagiumMaterial.Alloy.SOOTY_IRON, RagiumToolMaterials.SOOTY_IRON)
-
-    @JvmField
-    val INVAR_TOOLS: HTToolCollection<HTSimpleDeferredItem> = registerTools(RagiumMaterial.Alloy.INVAR, RagiumToolMaterials.INVAR)
-
     @JvmStatic
     private fun registerTools(material: HTMaterialLike, toolMaterial: ToolMaterial): HTToolCollection<HTSimpleDeferredItem> =
         HTToolCollection { toolType: HTToolType ->
@@ -424,6 +421,22 @@ data object RagiumItems {
                 { prop: Item.Properties -> toolType.createItem(prop, toolMaterial, 6f, -3.1f, -2f, -1f) },
             )
         }
+
+    @JvmField
+    val STEEL_TOOLS: HTToolCollection<HTSimpleDeferredItem> = registerTools(RagiumMaterial.Alloy.STEEL, RagiumToolMaterials.STEEL)
+
+    @JvmField
+    val INVAR_TOOLS: HTToolCollection<HTSimpleDeferredItem> = registerTools(RagiumMaterial.Alloy.INVAR, RagiumToolMaterials.INVAR)
+
+    @JvmField
+    val BLACK_STEEL_TOOLS: HTToolCollection<HTSimpleDeferredItem> = registerTools(RagiumMaterial.Alloy.BLACK_STEEL, RagiumToolMaterials.BLACK_STEEL)
+
+    @JvmField
+    val TOOLS: Map<RagiumMaterial, HTToolCollection<HTSimpleDeferredItem>> = mapOf(
+        RagiumMaterial.Alloy.STEEL to STEEL_TOOLS,
+        RagiumMaterial.Alloy.INVAR to INVAR_TOOLS,
+        RagiumMaterial.Alloy.BLACK_STEEL to BLACK_STEEL_TOOLS,
+    )
 
     @JvmField
     val FORTUNE_PICKAXE: HTSimpleDeferredItem = REGISTER.registerItem(

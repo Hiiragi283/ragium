@@ -31,9 +31,7 @@ sealed interface RagiumMaterial :
         CHARCOAL("Charcoal", "木炭"),
 
         // Common
-        COAL_COKE("Coal Coke", "石炭コークス") {
-            override val palette: String = "steel"
-        },
+        COAL_COKE("Coal Coke", "石炭コークス"),
 
         /**
          * @since 26.1.7
@@ -211,7 +209,6 @@ sealed interface RagiumMaterial :
          * @since 26.1.3
          */
         SOOTY_IRON("Sooty Iron", "煤鉄") {
-            override val palette: String = "black"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.DULL
         },
 
@@ -219,7 +216,6 @@ sealed interface RagiumMaterial :
          * @since 26.1.3
          */
         BLACK_STEEL("Black Steel", "黒鋼") {
-            override val palette: String = "black"
             override val textureSet: HTMaterialTextureSet = HTMaterialTextureSet.STEEL
         },
         ;

@@ -1,8 +1,10 @@
 {
   "values": [
+    "ragium:black_steel_axe",
+    "ragium:black_steel_sword",
     "ragium:invar_axe",
     "ragium:invar_sword",
-    "ragium:sooty_iron_axe",
-    "ragium:sooty_iron_sword"
+    "ragium:steel_axe",
+    "ragium:steel_sword"
   ]
 }

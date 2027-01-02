@@ -40,8 +40,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
         recycleEquipment(RagiumMaterial.Metal.GOLD, VanillaToolCollections.GOLD, VanillaArmorCollections.GOLD)
         recycleEquipment(RagiumMaterial.Gem.DIAMOND, VanillaToolCollections.DIAMOND, VanillaArmorCollections.DIAMOND)
 
-        recycleTool(RagiumMaterial.Alloy.SOOTY_IRON, RagiumItems.SOOTY_IRON_TOOLS)
-        recycleTool(RagiumMaterial.Alloy.INVAR, RagiumItems.INVAR_TOOLS)
+        RagiumItems.TOOLS.forEach(::recycleTool)
     }
 
     private fun wood() {

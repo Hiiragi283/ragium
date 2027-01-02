@@ -272,8 +272,7 @@ class RagiumModelProvider(output: PackOutput) : HTModelProvider(output, RagiumAP
             add(RagiumItems.BAMBOO_CHARCOAL)
             add(RagiumItems.WITHER_DOLL)
 
-            addAll(RagiumItems.SOOTY_IRON_TOOLS)
-            addAll(RagiumItems.INVAR_TOOLS)
+            addAll(RagiumItems.TOOLS.values.flatten())
             add(RagiumItems.FORTUNE_PICKAXE)
             add(RagiumItems.SILKY_PICKAXE)
             add(RagiumItems.RAGIUM_SABER)

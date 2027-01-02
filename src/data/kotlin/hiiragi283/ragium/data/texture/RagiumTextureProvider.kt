@@ -76,23 +76,20 @@ class RagiumTextureProvider(output: PackOutput, existingResources: ResourceManag
                 .replacePalette(getOrCreateColors(id(RagiumMaterial.Metal.RAGIUM.palette))),
         )
         // Tool Items
-        generateTools(output, RagiumMaterial.Alloy.SOOTY_IRON, RagiumItems.SOOTY_IRON_TOOLS)
-        generateTools(output, RagiumMaterial.Alloy.INVAR, RagiumItems.INVAR_TOOLS)
+        for ((material: RagiumMaterial, tools: HTToolCollection<HTSimpleDeferredItem>) in RagiumItems.TOOLS) {
+            tools.zip(HTToolCollection.VALUES) { tool: HTSimpleDeferredItem, toolType: HTToolType ->
+                output(
+                    tool.itemId(),
+                    readTexture(id("material_set", "default", toolType.serializedName))
+                        .getOrThrow()
+                        .replacePalette(getOrCreateColors(id(material.palette))),
+                )
+            }
+        }
     }
 
     private fun getPartTexture(part: HTPart, material: RagiumMaterial): Result<BufferedImage> =
         material.textureSet.getPartTexture(part, ::readTexture)
-
-    private fun generateTools(output: (Identifier, BufferedImage) -> Unit, material: RagiumMaterial, tools: HTToolCollection<HTSimpleDeferredItem>) {
-        tools.zip(HTToolCollection.VALUES) { tool: HTSimpleDeferredItem, toolType: HTToolType ->
-            output(
-                tool.itemId(),
-                readTexture(id("material_set", "default", toolType.serializedName))
-                    .getOrThrow()
-                    .replacePalette(getOrCreateColors(id(material.palette))),
-            )
-        }
-    }
 
     private fun BufferedImage.replacePalette(colors: IntArray): BufferedImage = this.replacePalette(
         mapOf(

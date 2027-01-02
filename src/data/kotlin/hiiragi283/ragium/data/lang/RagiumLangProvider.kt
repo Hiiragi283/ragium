@@ -7,7 +7,9 @@ import hiiragi283.lib.data.lang.HTLangName
 import hiiragi283.lib.data.lang.HTLangPatternProvider
 import hiiragi283.lib.data.lang.HTLangProvider
 import hiiragi283.lib.data.lang.HTLangType
+import hiiragi283.lib.item.tool.HTToolCollection
 import hiiragi283.lib.item.tool.HTToolType
+import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.text.HTCommonTranslation
 import hiiragi283.lib.text.HTHasTranslationKey
 import hiiragi283.ragium.api.machine.HTMachineType
@@ -89,10 +91,12 @@ interface RagiumLangProvider {
             val name: HTLangName = HTMachineType.TRANSLATED_NAMES[machineType] ?: continue
             provider.add(parts, partsPattern, name)
         }
-        for (toolType: HTToolType in HTToolType.entries) {
-            provider.add(RagiumItems.SOOTY_IRON_TOOLS[toolType], toolType, RagiumMaterial.Alloy.SOOTY_IRON)
-            provider.add(RagiumItems.INVAR_TOOLS[toolType], toolType, RagiumMaterial.Alloy.INVAR)
+        for ((material: RagiumMaterial, tools: HTToolCollection<HTSimpleDeferredItem>) in RagiumItems.TOOLS) {
+            for (toolType: HTToolType in HTToolType.entries) {
+                provider.add(tools[toolType], toolType, material)
+            }
         }
+
         // Text
         // API - Constants
         provider.add(HTCommonTranslation.TRUE, "True")

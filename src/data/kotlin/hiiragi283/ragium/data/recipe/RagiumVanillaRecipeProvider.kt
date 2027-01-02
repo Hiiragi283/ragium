@@ -66,8 +66,9 @@ class RagiumVanillaRecipeProvider(packOutput: PackOutput, future: CompletableFut
         }.save(exporter)
 
         // XX Tools
-        registerTools(RagiumItems.SOOTY_IRON_TOOLS, RagiumToolMaterials.SOOTY_IRON)
+        registerTools(RagiumItems.STEEL_TOOLS, RagiumToolMaterials.STEEL)
         registerTools(RagiumItems.INVAR_TOOLS, RagiumToolMaterials.INVAR)
+        registerTools(RagiumItems.BLACK_STEEL_TOOLS, RagiumToolMaterials.BLACK_STEEL)
         // Fortune Pickaxe
         VanillaRecipeBuilders.shaped {
             +" B "

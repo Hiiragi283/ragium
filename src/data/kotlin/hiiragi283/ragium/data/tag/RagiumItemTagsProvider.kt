@@ -6,8 +6,10 @@ import hiiragi283.lib.color.VanillaColoredCollections
 import hiiragi283.lib.data.tag.HTBlockItemTagsProvider
 import hiiragi283.lib.data.tag.HTItemTagsProvider
 import hiiragi283.lib.data.tag.HTTagDependType
+import hiiragi283.lib.item.tool.HTToolCollection
 import hiiragi283.lib.item.tool.HTToolType
 import hiiragi283.lib.registry.HTFluidContent
+import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.HTSimpleValueWithKey
 import hiiragi283.lib.resource.toId
 import hiiragi283.lib.resource.vanillaId
@@ -91,14 +93,10 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
             }
         }
         // Tools
-        for (toolType: HTToolType in HTToolType.entries) {
-            useBuilder(toolType.toolTag) {
-                add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
-                add(RagiumItems.INVAR_TOOLS[toolType])
-            }
-            useBuilder(toolType.subTags) {
-                add(RagiumItems.SOOTY_IRON_TOOLS[toolType])
-                add(RagiumItems.INVAR_TOOLS[toolType])
+        for (tools: HTToolCollection<HTSimpleDeferredItem> in RagiumItems.TOOLS.values) {
+            for (toolType: HTToolType in HTToolType.entries) {
+                createBuilder(toolType.toolTag).add(tools[toolType])
+                createBuilder(toolType.subTags).add(tools[toolType])
             }
         }
         useBuilder(ItemTags.PICKAXES) {
