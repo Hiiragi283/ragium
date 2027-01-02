@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "justdirethings"
+    }
+  ],
+  "type": "ragium:alloying",
+  "ingredients": [
+    {
+      "count": 1,
+      "items": {
+        "neoforge:ingredient_type": "neoforge:components",
+        "components": {
+          "minecraft:damage": 0
+        },
+        "items": "justdirethings:eclipsealloy_boots"
+      }
+    },
+    {
+      "count": 1,
+      "items": "#c:sands"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "justdirethings:eclipsealloy_ingot"
+  },
+  "time": 200
+}

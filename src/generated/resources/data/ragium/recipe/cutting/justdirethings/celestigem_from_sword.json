@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "justdirethings"
+    }
+  ],
+  "type": "ragium:cutting",
+  "ingredient": {
+    "count": 1,
+    "items": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "items": "justdirethings:celestigem_sword"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "justdirethings:celestigem"
+  },
+  "time": 200
+}

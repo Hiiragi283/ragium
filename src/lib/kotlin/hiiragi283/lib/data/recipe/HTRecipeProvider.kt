@@ -19,6 +19,7 @@ import hiiragi283.lib.item.armor.HTArmorCollection
 import hiiragi283.lib.item.tool.HTToolCollection
 import hiiragi283.lib.recipe.ingredient.HTMaterialTagsIngredient
 import hiiragi283.lib.registry.HTSimpleDeferredItem
+import hiiragi283.lib.resource.toId
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.lib.tag.HTCommonTags
 import hiiragi283.lib.tag.HTMaterialLike
@@ -372,6 +373,10 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
         protected val integrationModId: String,
     ) : HTRecipeProvider(packOutput, future, modId) {
         private val builtInIds: Set<String> = HTConstants.getBuiltInIdSet(modId)
+
+        fun integrationId(path: String): Identifier = integrationModId.toId(path)
+
+        fun integrationId(path: String, vararg path1: String): Identifier = integrationModId.toId(path, *path1)
 
         final override fun modifyId(id: Identifier): Identifier {
             val namespace: String = id.namespace
