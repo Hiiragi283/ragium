@@ -154,7 +154,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(RagiumFluids.CHROMIUM_HYDROCHLORIC_SOLUTION)
                 amount /= 2
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.CHROMIUM) }
+            itemResult { +materialHelper.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.CHROMIUM) }
             fluidResult {
                 +RagiumFluids.HYDROCHLORIC_ACID
                 amount /= 2
@@ -190,7 +190,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
             recipeId replace fluid.id().withSuffix("_from_salt")
         }.save(exporter)
         // Salt (aq) -> Salt + Water
-        val item: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, material)
+        val item: HTSimpleDeferredItem = materialHelper.dustOrThrow(material)
         RagiumRecipeBuilders.drying {
             ingredient { +holderSet(fluid) }
             fluidResult { water() }
@@ -203,16 +203,16 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // Coals
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.COAL } }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.COAL) }
+            result { +materialHelper.dustOrThrow(RagiumMaterial.Fuel.COAL) }
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.CHARCOAL } }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.CHARCOAL) }
+            result { +materialHelper.dustOrThrow(RagiumMaterial.Fuel.CHARCOAL) }
         }.save(exporter)
         // Coke -> Carbon
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(RagiumTags.Items.COKES) }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON) }
+            result { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.CARBON) }
         }.save(exporter)
     }
 
@@ -223,7 +223,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(Tags.Items.GUNPOWDERS)
                 count = 3
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.ALKALI_NITRATE) }
             recipeId suffix "_from_gunpowder"
         }.save(exporter)
         // H2SO4 + 2x KNO3 -> 2x HNO3 + K2SO4
@@ -233,7 +233,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 count = 2
             }
             fluidIngredient { +holderSet(RagiumFluids.SULFURIC_ACID) }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ALKALI_SULFATE) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.ALKALI_SULFATE) }
             fluidResult {
                 +RagiumFluids.NITRIC_ACID
                 amount *= 2
@@ -270,7 +270,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.itemReacting {
             itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Gem.FLUORITE) }
             fluidIngredient { +holderSet(RagiumFluids.SULFURIC_ACID) }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.GYPSUM) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.GYPSUM) }
             fluidResult {
                 +RagiumFluids.HYDROGEN_FLUORIDE
                 amount *= 2
@@ -294,12 +294,12 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // Dried Kelp -> Na2CO3
         VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
             ingredient { items { +Items.DRIED_KELP } }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ALKALI_CARBONATE) }
+            result { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.ALKALI_CARBONATE) }
             exp = 0.15f
         }
         // 2x NaOH (aq) + CO2 -> Na2CO3 + H2O
         RagiumRecipeBuilders.fluidReacting {
-            val dust: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ALKALI_CARBONATE)
+            val dust: HTSimpleDeferredItem = materialHelper.dustOrThrow(RagiumMaterial.Chemical.ALKALI_CARBONATE)
             ingredient { +holderSet(RagiumFluids.HYDROXIDE_SOLUTION) }
             ingredient { +holderSet(RagiumFluids.CARBON_DIOXIDE) }
             itemResult { +dust }
@@ -354,7 +354,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(setOf(RagiumFluids.HYDROXIDE_SOLUTION, RagiumFluids.SULFATE_SOLUTION))
                 amount = 250
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.PAPER) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Other.PAPER) }
             fluidResult {
                 +RagiumFluids.BLACK_LIQUOR
                 amount = 250
@@ -451,7 +451,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(RagiumTags.BlockItems.QUARTZ_BLOCKS.item) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.QUARTZ)
+                +materialHelper.dustOrThrow(RagiumMaterial.Gem.QUARTZ)
                 count = 4
             }
             recipeId suffix "_from_blocks"
@@ -459,7 +459,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.AMETHYST_BLOCK } }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.AMETHYST)
+                +materialHelper.dustOrThrow(RagiumMaterial.Gem.AMETHYST)
                 count = 4
             }
             recipeId suffix "_from_block"
@@ -524,7 +524,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 amount *= 3
             }
             itemResult {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.GYPSUM)
+                +materialHelper.dustOrThrow(RagiumMaterial.Chemical.GYPSUM)
                 count = 3
             }
             fluidResult { +RagiumFluids.PHOSPHORIC_ACID }
@@ -552,7 +552,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(Tags.Items.NETHERRACKS)
                 count = 8
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.SULFUR) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.SULFUR) }
             recipeId suffix "_from_netherrack"
         }.save(exporter)
 
@@ -595,7 +595,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // Blaze Powder -> SO3
         RagiumRecipeBuilders.pyrolyzing {
             ingredient { items { +Items.BLAZE_POWDER } }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ASH) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.ASH) }
             fluidResult { +RagiumFluids.SULFUR_TRIOXIDE }
         }.save(exporter)
         // SO3 + H2O -> H2SO4
@@ -614,7 +614,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(RagiumFluids.SULFURIC_ACID)
                 amount /= 2
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ALKALI_SULFATE) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.ALKALI_SULFATE) }
             fluidResult { +RagiumFluids.HYDROGEN_CHLORIDE }
             recipeId suffix "_from_salt"
         }.save(exporter)
@@ -645,21 +645,21 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                     +Items.DRIPSTONE_BLOCK
                 }
             }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
+            result { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.LIME) }
         }.save(exporter)
         RagiumRecipeBuilders.crushing {
             ingredient {
                 items { +Items.POINTED_DRIPSTONE }
                 count = 4
             }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
+            result { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.LIME) }
             recipeId suffix "_from_pointed"
         }.save(exporter)
 
         // CaCO3 -> CaO + CO2
         RagiumRecipeBuilders.pyrolyzing {
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.QUICK_LIME) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.QUICK_LIME) }
             fluidResult { +RagiumFluids.CARBON_DIOXIDE }
             recipeId suffix "_from_lime"
         }.save(exporter)
@@ -673,7 +673,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.fluidReacting {
             ingredient { +holderSet(RagiumFluids.LIMEWATER) }
             ingredient { +holderSet(RagiumFluids.CARBON_DIOXIDE) }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.LIME) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.LIME) }
             fluidResult { water() }
             recipeId replace id("lime_dust")
         }.save(exporter)
@@ -682,7 +682,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.itemReacting {
             itemIngredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.ALKALI_SULFATE) }
             fluidIngredient { +holderSet(RagiumFluids.LIMEWATER) }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.GYPSUM) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.GYPSUM) }
             fluidResult {
                 +RagiumFluids.HYDROXIDE_SOLUTION
                 amount *= 2
@@ -692,7 +692,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         // CaSO4 -> CaO + SO3
         RagiumRecipeBuilders.pyrolyzing {
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.GYPSUM) }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.QUICK_LIME) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.QUICK_LIME) }
             fluidResult { +RagiumFluids.SULFUR_TRIOXIDE }
             time *= 4
             recipeId suffix "_from_gypsum"
@@ -727,7 +727,7 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 +holderSet(RagiumFluids.HYDROFLUORIC_ACID)
                 amount *= 6
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.ENRICHED_URANIUM) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.ENRICHED_URANIUM) }
             fluidResult {
                 +RagiumFluids.HYDROFLUORIC_ACID
                 amount *= 4
@@ -752,10 +752,10 @@ class RagiumChemicalRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.crushing {
             ingredient { items { +RagiumItems.DEPLETED_URANIUM_FUEL_ROD } }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.DEPLETED_URANIUM)
+                +materialHelper.dustOrThrow(RagiumMaterial.Chemical.DEPLETED_URANIUM)
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.RAGINITE)
+                +materialHelper.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.RAGINITE)
             }
             recipeId replace id("recycle_depleted_fuel_rod")
         }.save(exporter)

@@ -55,7 +55,13 @@ import java.util.concurrent.CompletableFuture
  */
 abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFuture<HolderLookup.Provider>, modId: String) :
     ExporterDataProvider<Recipe<*>>(packOutput, future, Registries.RECIPE, modId, Recipe.CONDITIONAL_CODEC) {
+    companion object {
+        @JvmField
+        protected val materialHelper: RagiumMaterialHelper = RagiumMaterialHelper.INSTANCE
+    }
+
     // Ingredient
+
     /**
      * @since 26.1.19
      */
@@ -273,9 +279,9 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
         material: HTMaterialLike,
         outputCount: Int,
         suffix: String,
-        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
-        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
-        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+        dust: ItemLike? = materialHelper.dustOrNull(material),
+        gem: ItemLike? = materialHelper.gemOrNull(material),
+        ingot: ItemLike? = materialHelper.ingotOrNull(material),
         ingredient: HTItemIngredientBuilder.() -> Unit,
     ) {
         // Crushing
@@ -320,9 +326,9 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
     protected fun recycleArmor(
         material: HTMaterialLike,
         armors: HTArmorCollection<ItemLike>,
-        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
-        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
-        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+        dust: ItemLike? = materialHelper.dustOrNull(material),
+        gem: ItemLike? = materialHelper.gemOrNull(material),
+        ingot: ItemLike? = materialHelper.ingotOrNull(material),
     ) {
         // XX Armor -> XX Dust
         recycleMaterial(material, 5, "_from_helmet", dust, gem, ingot) { +nonDamaged { +armors.helmet.asItem() } }
@@ -337,9 +343,9 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
     protected fun recycleTool(
         material: HTMaterialLike,
         tools: HTToolCollection<ItemLike>,
-        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
-        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
-        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+        dust: ItemLike? = materialHelper.dustOrNull(material),
+        gem: ItemLike? = materialHelper.gemOrNull(material),
+        ingot: ItemLike? = materialHelper.ingotOrNull(material),
     ) {
         // XX Tool -> XX Dust + Sawdust
         recycleMaterial(material, 1, "_from_shovel", dust, gem, ingot) { +nonDamaged { +tools.shovel.asItem() } }
@@ -356,9 +362,9 @@ abstract class HTRecipeProvider(packOutput: PackOutput, future: CompletableFutur
         material: HTMaterialLike,
         tools: HTToolCollection<ItemLike>,
         armors: HTArmorCollection<ItemLike>,
-        dust: ItemLike? = RagiumMaterialHelper.INSTANCE.getDust(material),
-        gem: ItemLike? = RagiumMaterialHelper.INSTANCE.getGem(material),
-        ingot: ItemLike? = RagiumMaterialHelper.INSTANCE.getIngot(material),
+        dust: ItemLike? = materialHelper.dustOrNull(material),
+        gem: ItemLike? = materialHelper.gemOrNull(material),
+        ingot: ItemLike? = materialHelper.ingotOrNull(material),
     ) {
         recycleArmor(material, armors, dust, gem, ingot)
         recycleTool(material, tools, dust, gem, ingot)

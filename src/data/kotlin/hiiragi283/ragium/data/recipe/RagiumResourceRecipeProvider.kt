@@ -271,7 +271,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 define('C') { +holderSet(CommonTagPrefixes.GEAR, gear) }
                 define('D') { +holderSet(CommonTagPrefixes.STORAGE_BLOCK, material) }
                 define('E') { +holderSet(CommonTagPrefixes.CIRCUITS, circuit) }
-                result { +RagiumItems.getOrThrow(HTItemPart.MINING_DRILL, material) }
+                result { +materialHelper.getOrThrow(HTItemPart.MINING_DRILL, material) }
             }.save(exporter)
         }
 
@@ -293,7 +293,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.IRON) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Fuel.COAL)
+                +materialHelper.rawOrThrow(RagiumMaterial.Fuel.COAL)
                 count = 64
             }
             result {
@@ -312,19 +312,19 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.SOOTY_IRON) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Other.REDSTONE)
+                +materialHelper.rawOrThrow(RagiumMaterial.Other.REDSTONE)
                 count = 16
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.LAPIS)
+                +materialHelper.rawOrThrow(RagiumMaterial.Gem.LAPIS)
                 count = 16
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.EMERALD)
+                +materialHelper.rawOrThrow(RagiumMaterial.Gem.EMERALD)
                 count = 16
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.DIAMOND)
+                +materialHelper.rawOrThrow(RagiumMaterial.Gem.DIAMOND)
                 count = 16
             }
             time *= 6
@@ -334,19 +334,19 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Alloy.BLACK_STEEL) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.FLUORITE)
+                +materialHelper.gemOrThrow(RagiumMaterial.Gem.FLUORITE)
                 count = 32
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.APATITE)
+                +materialHelper.gemOrThrow(RagiumMaterial.Gem.APATITE)
                 count = 16
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.CINNABAR)
+                +materialHelper.gemOrThrow(RagiumMaterial.Gem.CINNABAR)
                 count = 8
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.DEPLETED_URANIUM)
+                +materialHelper.dustOrThrow(RagiumMaterial.Chemical.DEPLETED_URANIUM)
                 count = 4
             }
             time *= 6
@@ -361,7 +361,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 count = 64
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.RAW, RagiumMaterial.Gem.QUARTZ)
+                +materialHelper.rawOrThrow(RagiumMaterial.Gem.QUARTZ)
                 count = 32
             }
             result {
@@ -377,7 +377,7 @@ class RagiumResourceRecipeProvider(packOutput: PackOutput, future: CompletableFu
         RagiumRecipeBuilders.itemMining {
             ingredient { +holderSet(RagiumTagPrefixes.MINING_DRILL, RagiumMaterial.Metal.RAGIUM) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.RAGINITE)
+                +materialHelper.dustOrThrow(RagiumMaterial.Other.RAGINITE)
                 count = 64
             }
             time *= 6

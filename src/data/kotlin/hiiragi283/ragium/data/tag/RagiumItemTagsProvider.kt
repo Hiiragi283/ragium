@@ -21,6 +21,7 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.api.registry.HTTieredContents
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
@@ -152,7 +153,7 @@ class RagiumItemTagsProvider(output: PackOutput, lookupProvider: CompletableFutu
         createBuilder(Tags.Items.STRINGS).add(RagiumItems.SYNTHETIC_FIBER)
 
         createBuilder(Tags.Items.SLIME_BALLS).add(RagiumItems.STICKY_BALL)
-        createBuilder(Tags.Items.FERTILIZERS).add(RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Gem.APATITE))
+        createBuilder(Tags.Items.FERTILIZERS).add(RagiumMaterialHelper.INSTANCE.dustOrThrow(RagiumMaterial.Gem.APATITE))
         for (color: DyeColor in DyeColor.entries) {
             createBuilder(color.dyedTag).add(VanillaColoredCollections.HARNESS[color])
         }

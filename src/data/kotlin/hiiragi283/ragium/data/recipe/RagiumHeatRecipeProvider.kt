@@ -9,7 +9,6 @@ import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.tag.CommonTagPrefixes
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
-import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
@@ -222,7 +221,7 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
                 +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.WOOD)
                 count = 4
             }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Fuel.CHARCOAL) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Fuel.CHARCOAL) }
             fluidResult {
                 +RagiumFluids.CREOSOTE
                 amount = 250
@@ -284,7 +283,7 @@ class RagiumHeatRecipeProvider(packOutput: PackOutput, future: CompletableFuture
         }.save(exporter)
         RagiumRecipeBuilders.pyrolyzing {
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Fuel.COAL) }
-            itemResult { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON) }
+            itemResult { +materialHelper.dustOrThrow(RagiumMaterial.Chemical.CARBON) }
             fluidResult {
                 +RagiumFluids.CREOSOTE
                 amount = 500

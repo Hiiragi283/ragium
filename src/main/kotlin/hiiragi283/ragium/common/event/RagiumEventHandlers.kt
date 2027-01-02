@@ -1,8 +1,7 @@
 package hiiragi283.ragium.common.event
 
-import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
-import hiiragi283.ragium.common.item.RagiumItems
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.common.item.alchemy.RagiumPotions
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.PotionBrewing
@@ -18,7 +17,7 @@ data object RagiumEventHandlers {
         RagiumPotions.FROSTBITE.registerMix(builder, Items.SNOW_BLOCK)
         RagiumPotions.CHEMICAL_BURN.registerMix(
             builder,
-            RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.SULFUR),
+            RagiumMaterialHelper.INSTANCE.dustOrThrow(RagiumMaterial.Chemical.SULFUR),
         )
     }
 }

@@ -16,7 +16,6 @@ import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.HTStorageBlockPart
 import hiiragi283.ragium.api.material.RagiumMaterial
-import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
@@ -42,8 +41,8 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
 
         // 4x Small Dust -> Dust
         for (material: RagiumMaterial in RagiumMaterial.entries) {
-            val smallDust: HTSimpleDeferredItem = RagiumItems.MATERIAL_ITEMS[HTItemPart.SMALL_DUST, material] ?: continue
-            val dust: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getDust(material) ?: continue
+            val smallDust: HTSimpleDeferredItem = materialHelper.getOrNull(HTItemPart.SMALL_DUST, material) ?: continue
+            val dust: HTSimpleDeferredItem = materialHelper.dustOrNull(material) ?: continue
             VanillaRecipeBuilders.shaped {
                 +"AA"
                 +"AB"
@@ -57,11 +56,11 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
 
     private fun fuel() {
         for (fuel: RagiumMaterial.Fuel in RagiumMaterial.Fuel.entries) {
-            val base: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getFuel(fuel)
+            val base: HTSimpleDeferredItem = materialHelper.fuelOrThrow(fuel)
             // Storage
             nineToBlock(fuel, Ingredient.of(base), base)
             // Tiny
-            val tiny: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.TINY, fuel)
+            val tiny: HTSimpleDeferredItem = materialHelper.getOrThrow(HTItemPart.TINY, fuel)
             VanillaRecipeBuilders.shapeless {
                 ingredient { items { +base } }
                 result {
@@ -85,8 +84,8 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         gemBlock(RagiumMaterial.Gem.FLUORITE, RagiumBlocks.FLUORITE_BLOCK)
 
         for (gem: RagiumMaterial.Gem in RagiumMaterial.Gem.entries) {
-            val dust: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getDust(gem)
-            val gemItem: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getGem(gem)
+            val dust: HTSimpleDeferredItem? = materialHelper.dustOrNull(gem)
+            val gemItem: HTSimpleDeferredItem? = materialHelper.gemOrNull(gem)
             dust?.let {
                 // Dust -> Gem
                 RagiumRecipeBuilders.crushing {
@@ -117,7 +116,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
         ingotToNugget(RagiumMaterial.Alloy.BLACK_STEEL)
         // Dust <-> Ingot
         for (metal: RagiumMaterial.MetalLike in RagiumMaterial.MetalLike.entries) {
-            val dust: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getDust(metal)
+            val dust: HTSimpleDeferredItem? = materialHelper.dustOrNull(metal)
 
             // Ingot <-> Block
             nineToBlock(metal, HTItemPart.INGOT)
@@ -131,7 +130,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 }.save(exporter)
             }
             // Smelting
-            val ingot: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getIngot(metal) ?: continue
+            val ingot: HTSimpleDeferredItem = materialHelper.ingotOrNull(metal) ?: continue
             if (dust != null) {
                 VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
                     ingredient { items { +dust } }
@@ -153,13 +152,13 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.COPPER) }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.CONSTANTAN)
+                +materialHelper.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.CONSTANTAN)
                 count = 2
             }
         }.save(exporter)
         VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
             ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.CONSTANTAN) }
-            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.CONSTANTAN) }
+            result { +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.CONSTANTAN) }
             exp = 0.35f
             recipeId suffix "_from_blend"
         }
@@ -167,7 +166,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             ingredient { +dustOrIngot(RagiumMaterial.Metal.COPPER) }
             ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.CONSTANTAN)
+                +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.CONSTANTAN)
                 count = 2
             }
         }.save(exporter)
@@ -177,13 +176,13 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.IRON) }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.INVAR)
+                +materialHelper.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.INVAR)
                 count = 3
             }
         }.save(exporter)
         VanillaRecipeBuilders.smeltingAndBlasting(exporter) {
             ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.INVAR) }
-            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.INVAR) }
+            result { +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.INVAR) }
             exp = 0.35f
             recipeId suffix "_from_blend"
         }
@@ -194,7 +193,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             }
             ingredient { +dustOrIngot(RagiumMaterial.Metal.NICKEL) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.INVAR)
+                +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.INVAR)
                 count = 3
             }
         }.save(exporter)
@@ -204,14 +203,14 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Other.OBSIDIAN) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.BLACK_STEEL)
+                +materialHelper.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.BLACK_STEEL)
                 count = 4
             }
         }.save(exporter)
         RagiumRecipeBuilders.alloying {
             ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.BLACK_STEEL) }
             ingredient { +holderSet(RagiumTags.Items.COKES) }
-            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.BLACK_STEEL) }
+            result { +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.BLACK_STEEL) }
         }.save(exporter)
         // Iron + Nickel + Chromium -> Stainless Steel
         VanillaRecipeBuilders.shapeless {
@@ -219,21 +218,21 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             repeat(2) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Metal.NICKEL) } }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.CHROMIUM) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STAINLESS_STEEL)
+                +materialHelper.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STAINLESS_STEEL)
                 count = 9
             }
         }.save(exporter)
         RagiumRecipeBuilders.alloying {
             ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.STAINLESS_STEEL) }
             ingredient { +holderSet(RagiumTags.Items.COKES) }
-            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STAINLESS_STEEL) }
+            result { +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.STAINLESS_STEEL) }
         }.save(exporter)
     }
 
     private fun sootyIron() {
         // Tiny Fuel
         val ironIngot: HolderSet<Item> = holderSet(CommonTagPrefixes.INGOT, RagiumMaterial.Metal.IRON)
-        val sootyIronIngot: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.SOOTY_IRON)
+        val sootyIronIngot: HTSimpleDeferredItem = materialHelper.ingotOrThrow(RagiumMaterial.Alloy.SOOTY_IRON)
         VanillaRecipeBuilders.shaped {
             hollow8()
             define('A') {
@@ -303,7 +302,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             repeat(2) { ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Fuel.CHARCOAL) } }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STEEL)
+                +materialHelper.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STEEL)
                 count = 8
             }
             recipeId suffix "_from_charcoal"
@@ -313,14 +312,14 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             repeat(2) { ingredient { +carbonDusts } }
             ingredient { +holderSet(CommonTagPrefixes.DUST, RagiumMaterial.Chemical.LIME) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STEEL)
+                +materialHelper.getOrThrow(HTItemPart.BLEND, RagiumMaterial.Alloy.STEEL)
                 count = 8
             }
             recipeId suffix "_from_carbon"
         }.save(exporter)
         VanillaRecipeBuilders.blasting {
             ingredient { +holderSet(CommonTagPrefixes.BLEND, RagiumMaterial.Alloy.STEEL) }
-            result { +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STEEL) }
+            result { +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.STEEL) }
             exp = 0.5f
             recipeId suffix "_from_blend"
         }.save(exporter)
@@ -332,7 +331,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
             }
             ingredient { +holderSet(CommonTagPrefixes.SMALL_DUST, RagiumMaterial.Chemical.LIME) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STEEL)
+                +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.STEEL)
                 count = 2
             }
             recipeId suffix "_from_sooty_iron"
@@ -348,7 +347,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 count = 2
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Alloy.STEEL)
+                +materialHelper.ingotOrThrow(RagiumMaterial.Alloy.STEEL)
                 count = 8
             }
             recipeId suffix "_from_iron"
@@ -371,13 +370,13 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
                 count = 4
             }
             catalyst { items { +RagiumItems.GEAR_DIE } }
-            result { +RagiumItems.getOrThrow(HTItemPart.GEAR, RagiumMaterial.Other.WOOD) }
+            result { +materialHelper.getOrThrow(HTItemPart.GEAR, RagiumMaterial.Other.WOOD) }
         }.save(exporter)
         VanillaRecipeBuilders.shaped {
             hollow4()
             define('A') { +holderSet(ItemTags.PLANKS) }
             define('B') { +holderSet(ItemTags.WOODEN_BUTTONS) }
-            result { +RagiumItems.getOrThrow(HTItemPart.GEAR, RagiumMaterial.Other.WOOD) }
+            result { +materialHelper.getOrThrow(HTItemPart.GEAR, RagiumMaterial.Other.WOOD) }
         }.save(exporter)
         // Netherite Gear
         RagiumItems.MATERIAL_ITEMS[HTItemPart.GEAR, RagiumMaterial.Alloy.NETHERITE]?.let {
@@ -471,7 +470,7 @@ class RagiumMaterialRecipeProvider(packOutput: PackOutput, future: CompletableFu
     private fun registerGear(basePrefix: HTTagPrefix, material: RagiumMaterial) {
         val inputs: HolderSet<Item> = holderSet(basePrefix, material)
         val gear: HTSimpleDeferredItem? = RagiumItems.MATERIAL_ITEMS[HTItemPart.GEAR, material]
-        val dust: HTSimpleDeferredItem? = RagiumMaterialHelper.INSTANCE.getDust(material)
+        val dust: HTSimpleDeferredItem? = materialHelper.dustOrNull(material)
         gear?.let {
             // Crafting
             VanillaRecipeBuilders.shaped {

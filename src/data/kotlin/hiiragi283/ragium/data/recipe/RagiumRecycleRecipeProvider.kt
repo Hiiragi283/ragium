@@ -46,7 +46,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
     }
 
     private fun wood() {
-        val woodPulp: HTSimpleDeferredItem = RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.WOOD)
+        val woodPulp: HTSimpleDeferredItem = materialHelper.dustOrThrow(RagiumMaterial.Other.WOOD)
         // Full Dust
         setOf(
             Pair(ItemTags.PLANKS, 1),
@@ -94,7 +94,7 @@ class RagiumRecycleRecipeProvider(packOutput: PackOutput, future: CompletableFut
             RagiumRecipeBuilders.crushing {
                 ingredient { +holderSet(input) }
                 result {
-                    +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.WOOD)
+                    +materialHelper.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Other.WOOD)
                     count = outputCount
                 }
                 recipeId suffix "_from_${input.location().debugPath}"

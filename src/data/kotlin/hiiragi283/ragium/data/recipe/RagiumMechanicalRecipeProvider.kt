@@ -14,7 +14,6 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
-import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.api.tag.RagiumTags
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
@@ -303,10 +302,9 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
 
         // XX Dust -> XX
         for (fuel: RagiumMaterial.Fuel in RagiumMaterial.Fuel.entries) {
-            val baseItem: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getFuel(fuel)
             RagiumRecipeBuilders.compressing {
                 ingredient { +holderSet(CommonTagPrefixes.DUST, fuel) }
-                result { +baseItem }
+                result { +materialHelper.fuelOrThrow(fuel) }
                 recipeId suffix "_from_dust"
                 condition { itemTagPresent(CommonTagPrefixes.DUST, fuel) }
             }.save(exporter)
@@ -415,7 +413,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.OBSIDIANS_NORMAL) }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
+                +materialHelper.dustOrThrow(RagiumMaterial.Other.OBSIDIAN)
                 count = 4
             }
         }.save(exporter)
@@ -424,7 +422,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         RagiumRecipeBuilders.crushing {
             ingredient { items { +Items.BOOK } }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.PAPER)
+                +materialHelper.dustOrThrow(RagiumMaterial.Other.PAPER)
                 count = 3
             }
             recipeId suffix "_from_book"
@@ -502,7 +500,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
         // Ender Pearl -> Ender Dust
         RagiumRecipeBuilders.crushing {
             ingredient { +holderSet(Tags.Items.ENDER_PEARLS) }
-            result { +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.ENDER_PEARL) }
+            result { +materialHelper.dustOrThrow(RagiumMaterial.Other.ENDER_PEARL) }
         }.save(exporter)
         // Blaze Rod -> 4x Blaze Powder
         RagiumRecipeBuilders.crushing {
@@ -740,7 +738,7 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
             Items.PURPUR_BLOCK to Items.POPPED_CHORUS_FRUIT,
             Items.SNOW_BLOCK to Items.SNOWBALL,
             RagiumBlocks.ECHO_BLOCK to Items.ECHO_SHARD,
-            RagiumBlocks.FLUORITE_BLOCK to RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.FLUORITE),
+            RagiumBlocks.FLUORITE_BLOCK to materialHelper.gemOrThrow(RagiumMaterial.Gem.FLUORITE),
             // RagiumBlocks.CRYOLITE_BLOCK to RagiumItems.getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.CRYOLITE)
         ).forEach { (block: ItemLike, base: ItemLike) ->
             RagiumRecipeBuilders.pressing {
@@ -780,10 +778,10 @@ class RagiumMechanicalRecipeProvider(packOutput: PackOutput, future: Completable
                 count = 4
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.SALT)
+                +materialHelper.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.SALT)
                 count = 2
             }
-            result { +RagiumItems.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
+            result { +materialHelper.getOrThrow(HTItemPart.SMALL_DUST, RagiumMaterial.Chemical.ALKALI_NITRATE) }
         }.save(exporter)
     }
 

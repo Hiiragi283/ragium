@@ -9,9 +9,7 @@ import hiiragi283.lib.registry.HTSimpleDeferredItem
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.data.recipe.builder.RagiumRecipeBuilders
-import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
-import hiiragi283.ragium.common.item.RagiumItems
 import mods.railcraft.world.item.RailcraftItems
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
@@ -46,7 +44,7 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
                 count = 4
             }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Metal.LEAD)
+                +materialHelper.ingotOrThrow(RagiumMaterial.Metal.LEAD)
                 count = 4
             }
             result { +Items.MINECART }
@@ -57,7 +55,7 @@ class RagiumRCRecipeProvider(packOutput: PackOutput, future: CompletableFuture<H
         RagiumRecipeBuilders.crushing {
             ingredient { items { +RailcraftItems.CRUSHED_OBSIDIAN } }
             result {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Other.OBSIDIAN)
+                +materialHelper.dustOrThrow(RagiumMaterial.Other.OBSIDIAN)
                 count = 6
             }
             recipeId suffix "_from_crushed"

@@ -12,6 +12,7 @@ import hiiragi283.ragium.api.RagiumAPI
 import hiiragi283.ragium.api.machine.HTMachineType
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.common.advancment.RagiumAdvancementKeys
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
@@ -29,7 +30,7 @@ class RagiumAdvancementProvider(packOutput: PackOutput, future: CompletableFutur
         // Root
         HTAdvancementBuilder.create(RagiumAdvancementKeys.ROOT) {
             display {
-                +RagiumItems.getOrThrow(HTItemPart.DUST, RagiumMaterial.Metal.RAGIUM)
+                +RagiumMaterialHelper.INSTANCE.dustOrThrow(RagiumMaterial.Metal.RAGIUM)
                 +ClientAsset.ResourceTexture(vanillaId(HTConstants.BLOCK, "smooth_stone"))
                 showToast = false
                 showChat = false
@@ -264,7 +265,7 @@ class RagiumAdvancementProvider(packOutput: PackOutput, future: CompletableFutur
         material: RagiumMaterial,
         type: AdvancementType = AdvancementType.TASK,
     ) {
-        val item: HTSimpleDeferredItem = RagiumItems.getOrThrow(part, material)
+        val item: HTSimpleDeferredItem = RagiumMaterialHelper.INSTANCE.getOrThrow(part, material)
         HTAdvancementBuilder.create(key) {
             +parentKey
             display {

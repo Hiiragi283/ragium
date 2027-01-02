@@ -205,10 +205,6 @@ data object RagiumItems {
             }
         }
 
-    @JvmStatic
-    fun getOrThrow(part: HTItemPart, material: RagiumMaterial): HTSimpleDeferredItem =
-        MATERIAL_ITEMS[part, material] ?: error("Unregistered item: ${part.createName(material)}")
-
     // Mechanical
     @JvmField
     val BAMBOO_CHARCOAL: HTSimpleDeferredItem = REGISTER.registerSimpleItem("bamboo_charcoal")
@@ -585,11 +581,11 @@ data object RagiumItems {
             set(item, RagiumDataComponents.ITEM_TOOLTIP, HTItemTooltip.wrap(delegate))
         }
 
-        setTooltip(getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.SULFUR), RagiumTranslation.TOOLTIPS_SULFUR)
-        setTooltip(getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.CINNABAR), RagiumTranslation.TOOLTIPS_CINNABAR)
-        setTooltip(getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.APATITE), RagiumTranslation.TOOLTIPS_APATITE)
-        setTooltip(getOrThrow(HTItemPart.DUST, RagiumMaterial.Chemical.CARBON), RagiumTranslation.TOOLTIPS_CARBON)
-        setTooltip(getOrThrow(HTItemPart.GEM, RagiumMaterial.Gem.FLUORITE), RagiumTranslation.TOOLTIPS_FLUORITE)
+        setTooltip(MATERIAL_ITEMS[HTItemPart.DUST, RagiumMaterial.Chemical.SULFUR]!!, RagiumTranslation.TOOLTIPS_SULFUR)
+        setTooltip(MATERIAL_ITEMS[HTItemPart.GEM, RagiumMaterial.Gem.CINNABAR]!!, RagiumTranslation.TOOLTIPS_CINNABAR)
+        setTooltip(MATERIAL_ITEMS[HTItemPart.GEM, RagiumMaterial.Gem.APATITE]!!, RagiumTranslation.TOOLTIPS_APATITE)
+        setTooltip(MATERIAL_ITEMS[HTItemPart.DUST, RagiumMaterial.Chemical.CARBON]!!, RagiumTranslation.TOOLTIPS_CARBON)
+        setTooltip(MATERIAL_ITEMS[HTItemPart.GEM, RagiumMaterial.Gem.FLUORITE]!!, RagiumTranslation.TOOLTIPS_FLUORITE)
 
         setTooltip(FORTUNE_PICKAXE, RagiumTranslation.TOOLTIPS_FORTUNE_PICKAXE)
         setTooltip(SILKY_PICKAXE, RagiumTranslation.TOOLTIPS_SILKY_PICKAXE)
@@ -599,7 +595,7 @@ data object RagiumItems {
             .flatMap { it.values }
             .forEach { setTooltip(it, RagiumTranslation.TOOLTIPS_INTEGRATION_CONTENT) }
         setOf(RagiumMaterial.Metal.NICKEL, RagiumMaterial.Metal.SILVER)
-            .map { getOrThrow(HTItemPart.CRUSHED_ORE, it) }
+            .mapNotNull { MATERIAL_ITEMS[HTItemPart.CRUSHED_ORE, it] }
             .forEach { setTooltip(it, RagiumTranslation.TOOLTIPS_INTEGRATION_CONTENT) }
     }
 }

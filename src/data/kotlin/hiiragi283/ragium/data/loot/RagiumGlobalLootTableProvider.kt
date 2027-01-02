@@ -5,6 +5,7 @@ import hiiragi283.lib.data.loot.builder.HTLootTableBuilder
 import hiiragi283.lib.util.toOptional
 import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.common.item.RagiumItems
 import net.minecraft.advancements.criterion.EnchantmentPredicate
 import net.minecraft.advancements.criterion.MinMaxBounds
@@ -83,7 +84,7 @@ sealed class RagiumGlobalLootTableProvider(protected val provider: HolderLookup.
         }
 
         private fun item(part: HTItemPart, material: RagiumMaterial): LootPoolSingletonContainer.Builder<*> =
-            LootItem.lootTableItem(RagiumItems.getOrThrow(part, material))
+            LootItem.lootTableItem(RagiumMaterialHelper.INSTANCE.getOrThrow(part, material))
     }
 
     //    ForEntity    //

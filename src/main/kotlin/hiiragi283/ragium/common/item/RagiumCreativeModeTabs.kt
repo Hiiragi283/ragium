@@ -8,8 +8,8 @@ import hiiragi283.lib.registry.createKey
 import hiiragi283.lib.resource.vanillaId
 import hiiragi283.lib.transfer.fluid.HTFluidTankUtil
 import hiiragi283.ragium.api.RagiumAPI
-import hiiragi283.ragium.api.material.HTItemPart
 import hiiragi283.ragium.api.material.RagiumMaterial
+import hiiragi283.ragium.api.material.RagiumMaterialHelper
 import hiiragi283.ragium.common.block.RagiumBlocks
 import hiiragi283.ragium.common.fluid.RagiumFluids
 import net.minecraft.core.Holder
@@ -41,7 +41,7 @@ data object RagiumCreativeModeTabs {
             COMMON,
             HTCreativeModeTabHelper.createSimpleTab(
                 COMMON,
-                RagiumItems.getOrThrow(HTItemPart.INGOT, RagiumMaterial.Metal.RAGIUM),
+                RagiumMaterialHelper.INSTANCE.ingotOrThrow(RagiumMaterial.Metal.RAGIUM),
             ) { parameters: CreativeModeTab.ItemDisplayParameters, output: CreativeModeTab.Output ->
                 // Blocks
                 HTCreativeModeTabHelper.addToDisplay(parameters, output, items = RagiumBlocks.REGISTER.asItemSequence())
